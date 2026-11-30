@@ -1,0 +1,117 @@
+{
+  "title": "Mars Feels Too Red!",
+  "bpm": 100,
+  "bars": 76,
+  "width": 1080,
+  "height": 1920,
+  "voices": {
+    "singer":   { "voice": "af_heart",   "speed": 1.0,  "pitch": 1 },
+    "narrator": { "voice": "af_heart",   "speed": 0.95, "pitch": 0 },
+    "mars":     { "voice": "am_puck",    "speed": 0.95, "pitch": 4 },
+    "earth":    { "voice": "af_bella",   "speed": 0.95, "pitch": 0 },
+    "neptune":  { "voice": "am_onyx",    "speed": 0.8,  "pitch": -1 },
+    "saturn":   { "voice": "af_nova",    "speed": 1.0,  "pitch": 2 },
+    "jupiter":  { "voice": "am_michael", "speed": 0.9,  "pitch": -4 },
+    "rocket":   { "voice": "af_sky",     "speed": 1.1,  "pitch": 7 }
+  },
+  "everyone": ["singer", "mars", "earth", "saturn", "jupiter"],
+  "sections": [
+    { "name": "intro",   "from": 0,  "to": 2,  "style": "hook" },
+    { "name": "intro",   "from": 2,  "to": 6,  "style": "intro" },
+    { "name": "verse1",  "from": 6,  "to": 18, "style": "verse" },
+    { "name": "sad",     "from": 18, "to": 24, "style": "sad" },
+    { "name": "verse2",  "from": 24, "to": 30, "style": "bouncy" },
+    { "name": "verse2b", "from": 30, "to": 34, "style": "soft" },
+    { "name": "problem", "from": 34, "to": 40, "style": "dark" },
+    { "name": "shines",  "from": 40, "to": 48, "style": "build" },
+    { "name": "chorus",  "from": 48, "to": 54, "style": "chorus" },
+    { "name": "verse3",  "from": 54, "to": 60, "style": "verse" },
+    { "name": "dance",   "from": 60, "to": 66, "style": "dance" },
+    { "name": "final",   "from": 66, "to": 71, "style": "final" },
+    { "name": "outro",   "from": 71, "to": 76, "style": "outro" }
+  ],
+  "scenes": [
+    { "id": "s01", "name": "Hook",                "from": 0,  "to": 2 },
+    { "id": "s02", "name": "Title",               "from": 2,  "to": 6 },
+    { "id": "s03", "name": "Earth",               "from": 6,  "to": 9 },
+    { "id": "s04", "name": "Neptune",             "from": 9,  "to": 12 },
+    { "id": "s05", "name": "Saturn and Jupiter",  "from": 12, "to": 15 },
+    { "id": "s06", "name": "Mars hides",          "from": 15, "to": 18 },
+    { "id": "s07", "name": "Mars alone",          "from": 18, "to": 24 },
+    { "id": "s08", "name": "Blue paint",          "from": 24, "to": 27 },
+    { "id": "s09", "name": "Space rain",          "from": 27, "to": 30 },
+    { "id": "s10", "name": "Hiding again",        "from": 30, "to": 34 },
+    { "id": "s11", "name": "Lights out",          "from": 34, "to": 37 },
+    { "id": "s12", "name": "Little Rocket is lost","from": 37, "to": 40 },
+    { "id": "s13", "name": "Mars decides",        "from": 40, "to": 43 },
+    { "id": "s14", "name": "The big glow",        "from": 43, "to": 48 },
+    { "id": "s15", "name": "Rescue and chorus",   "from": 48, "to": 54 },
+    { "id": "s16", "name": "Friends love Mars",   "from": 54, "to": 60 },
+    { "id": "s17", "name": "Dance break",         "from": 60, "to": 66 },
+    { "id": "s18", "name": "Final chorus",        "from": 66, "to": 71 },
+    { "id": "s19", "name": "Mars talks to viewer","from": 71, "to": 74 },
+    { "id": "s20", "name": "End card",            "from": 74, "to": 76 }
+  ],
+  "lines": [
+    { "id": "m01", "scene": "s01", "speaker": "mars", "bar": 0.1, "free": true, "speed": 0.85, "text": "Everyone is blue and green...", "emoji": "" },
+    { "id": "m02", "scene": "s01", "speaker": "mars", "bar": 1.15, "free": true, "speed": 0.85, "text": "Why am I so red?", "emoji": "🥺" },
+
+    { "id": "m03", "scene": "s02", "speaker": "narrator", "bar": 4, "text": "Up in space where planets play,", "emoji": "" },
+    { "id": "m04", "scene": "s02", "speaker": "narrator", "bar": 5, "text": "Lived little Mars, so far away!", "emoji": "✨" },
+
+    { "id": "m05", "scene": "s03", "speaker": "singer", "bar": 6, "text": "Earth is blue with oceans wide,", "emoji": "" },
+    { "id": "m06", "scene": "s03", "speaker": "singer", "bar": 7, "text": "Trees and flowers on her side!", "emoji": "🌍" },
+    { "id": "m07", "scene": "s04", "speaker": "singer", "bar": 9, "text": "Neptune's blue like the deep sea,", "emoji": "" },
+    { "id": "m08", "scene": "s04", "speaker": "singer", "bar": 10, "text": "Sleepy, cozy, calm is he!", "emoji": "💙" },
+    { "id": "m09", "scene": "s05", "speaker": "singer", "bar": 12, "text": "Saturn twirls her yellow rings,", "emoji": "" },
+    { "id": "m10", "scene": "s05", "speaker": "singer", "bar": 13, "text": "Jupiter laughs and loudly sings!", "emoji": "🪐" },
+    { "id": "m11", "scene": "s06", "speaker": "singer", "bar": 15, "text": "But little Mars just hid away,", "emoji": "" },
+    { "id": "m12", "scene": "s06", "speaker": "singer", "bar": 16, "text": "He didn't want to come and play...", "emoji": "" },
+
+    { "id": "m13", "scene": "s07", "speaker": "mars", "bar": 18.25, "beats": 5, "speed": 0.82, "text": "I'm red, red, red, so very red,", "emoji": "" },
+    { "id": "m14", "scene": "s07", "speaker": "mars", "bar": 19.75, "beats": 5, "speed": 0.82, "text": "I wish I was blue instead...", "emoji": "" },
+    { "id": "m15", "scene": "s07", "speaker": "mars", "bar": 21.25, "beats": 5, "speed": 0.82, "text": "Nobody looks the same as me,", "emoji": "" },
+    { "id": "m16", "scene": "s07", "speaker": "mars", "bar": 22.75, "beats": 5, "speed": 0.82, "text": "I'm not as pretty as I could be...", "emoji": "😢" },
+
+    { "id": "m17", "scene": "s08", "speaker": "mars", "bar": 24, "text": "Splish splash! Paint me blue!", "emoji": "🎨" },
+    { "id": "m18", "scene": "s08", "speaker": "mars", "bar": 25, "text": "Now I look like Neptune too!", "emoji": "" },
+    { "id": "m19", "scene": "s09", "speaker": "mars", "bar": 27, "text": "Drip drop, drip drop, uh oh!", "emoji": "🌧️" },
+    { "id": "m20", "scene": "s09", "speaker": "mars", "bar": 28, "text": "The blue paint washed off, oh no!", "emoji": "" },
+    { "id": "m21", "scene": "s10", "speaker": "mars", "bar": 30.25, "beats": 5, "speed": 0.85, "text": "I'll hide my red, I'll hide away,", "emoji": "" },
+    { "id": "m22", "scene": "s10", "speaker": "mars", "bar": 31.75, "beats": 5, "speed": 0.85, "text": "Under my blanket I will stay...", "emoji": "" },
+
+    { "id": "m23", "scene": "s11", "speaker": "narrator", "bar": 34.25, "beats": 5, "text": "Then all the stars went off to sleep,", "emoji": "" },
+    { "id": "m24", "scene": "s11", "speaker": "narrator", "bar": 35.5, "beats": 5, "text": "The sky was dark, so dark and deep!", "emoji": "🌑" },
+    { "id": "m25", "scene": "s12", "speaker": "rocket", "bar": 37.25, "free": true, "text": "Beep beep! It's so dark!", "emoji": "🚀" },
+    { "id": "m26", "scene": "s12", "speaker": "rocket", "bar": 38.4, "free": true, "text": "I can't find my way home! Beep beep!", "emoji": "" },
+
+    { "id": "m27", "scene": "s13", "speaker": "mars", "bar": 40.25, "free": true, "speed": 0.9, "text": "Someone needs help, I can see...", "emoji": "" },
+    { "id": "m28", "scene": "s13", "speaker": "mars", "bar": 41.6, "free": true, "speed": 0.9, "text": "Maybe... they need ME!", "emoji": "" },
+    { "id": "m29", "scene": "s14", "speaker": "mars", "bar": 45, "pitch": 2, "text": "I'll shine my light, so warm and bright,", "emoji": "✨" },
+    { "id": "m30", "scene": "s14", "speaker": "mars", "bar": 46, "pitch": 2, "text": "My red will help you through the night!", "emoji": "🔴" },
+
+    { "id": "m31", "scene": "s15", "speaker": "everyone", "bar": 48, "text": "I'm red, I'm red, I'm bright and red!", "emoji": "👏👏", "chorus": true },
+    { "id": "m32", "scene": "s15", "speaker": "everyone", "bar": 49, "text": "I love my color, yes I said!", "emoji": "", "chorus": true },
+    { "id": "m33", "scene": "s15", "speaker": "everyone", "bar": 50, "text": "Blue or green or red like me,", "emoji": "", "chorus": true },
+    { "id": "m34", "scene": "s15", "speaker": "everyone", "bar": 51, "text": "We're all special, can't you see?", "emoji": "🎉", "chorus": true },
+
+    { "id": "m35", "scene": "s16", "speaker": "earth", "bar": 54, "text": "Your red is warm like a cozy fire!", "emoji": "🔥" },
+    { "id": "m36", "scene": "s16", "speaker": "saturn", "bar": 55.5, "text": "Brighter than my rings, I admire!", "emoji": "💛" },
+    { "id": "m37", "scene": "s16", "speaker": "jupiter", "bar": 57, "text": "You're small but mighty, that is true!", "emoji": "💪" },
+    { "id": "m38", "scene": "s16", "speaker": "neptune", "bar": 58.5, "beats": 5, "text": "We love you just because you're you!", "emoji": "💙" },
+
+    { "id": "m39", "scene": "s17", "speaker": "everyone", "bar": 60, "beats": 5, "text": "Clap like Mars! Clap clap clap!", "emoji": "👏", "action": "clap" },
+    { "id": "m40", "scene": "s17", "speaker": "everyone", "bar": 61.5, "beats": 5, "text": "Spin like Saturn! Spin spin spin!", "emoji": "🌀", "action": "spin" },
+    { "id": "m41", "scene": "s17", "speaker": "everyone", "bar": 63, "beats": 5, "text": "Jump like Jupiter! Jump jump jump!", "emoji": "⬆️", "action": "jump" },
+    { "id": "m42", "scene": "s17", "speaker": "everyone", "bar": 64.5, "beats": 5, "text": "Wiggle like Neptune! Wiggle wiggle wiggle!", "emoji": "〰️", "action": "wiggle" },
+
+    { "id": "m43", "scene": "s18", "speaker": "everyone", "bar": 66, "text": "I'm red, I'm red, I'm bright and red!", "emoji": "", "chorus": true },
+    { "id": "m44", "scene": "s18", "speaker": "everyone", "bar": 67, "text": "I love my color, yes I said!", "emoji": "", "chorus": true },
+    { "id": "m45", "scene": "s18", "speaker": "everyone", "bar": 68, "text": "Blue or green or red like me,", "emoji": "", "chorus": true },
+    { "id": "m46", "scene": "s18", "speaker": "everyone", "bar": 69, "text": "We're ALL special, can't you see?", "emoji": "🌈", "chorus": true },
+
+    { "id": "m47", "scene": "s19", "speaker": "mars", "bar": 71.25, "free": true, "text": "What color are YOU?", "emoji": "😊" },
+    { "id": "m48", "scene": "s19", "speaker": "mars", "bar": 72.4, "free": true, "text": "Say it loud! I love it too!", "emoji": "" },
+    { "id": "m49", "scene": "s20", "speaker": "mars", "bar": 74.2, "free": true, "text": "Bye bye, friends! See you next time!", "emoji": "👋" }
+  ]
+}

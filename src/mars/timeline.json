@@ -1,0 +1,2477 @@
+{
+ "bpm": 100,
+ "beat": 0.6,
+ "bar": 2.4,
+ "total": 182.4,
+ "fps": 30,
+ "title": "Mars Feels Too Red!",
+ "sections": [
+  {
+   "name": "intro",
+   "from": 0,
+   "to": 2,
+   "style": "hook",
+   "start": 0.0,
+   "end": 4.8
+  },
+  {
+   "name": "intro",
+   "from": 2,
+   "to": 6,
+   "style": "intro",
+   "start": 4.8,
+   "end": 14.399999999999999
+  },
+  {
+   "name": "verse1",
+   "from": 6,
+   "to": 18,
+   "style": "verse",
+   "start": 14.399999999999999,
+   "end": 43.199999999999996
+  },
+  {
+   "name": "sad",
+   "from": 18,
+   "to": 24,
+   "style": "sad",
+   "start": 43.199999999999996,
+   "end": 57.599999999999994
+  },
+  {
+   "name": "verse2",
+   "from": 24,
+   "to": 30,
+   "style": "bouncy",
+   "start": 57.599999999999994,
+   "end": 72.0
+  },
+  {
+   "name": "verse2b",
+   "from": 30,
+   "to": 34,
+   "style": "soft",
+   "start": 72.0,
+   "end": 81.6
+  },
+  {
+   "name": "problem",
+   "from": 34,
+   "to": 40,
+   "style": "dark",
+   "start": 81.6,
+   "end": 96.0
+  },
+  {
+   "name": "shines",
+   "from": 40,
+   "to": 48,
+   "style": "build",
+   "start": 96.0,
+   "end": 115.19999999999999
+  },
+  {
+   "name": "chorus",
+   "from": 48,
+   "to": 54,
+   "style": "chorus",
+   "start": 115.19999999999999,
+   "end": 129.6
+  },
+  {
+   "name": "verse3",
+   "from": 54,
+   "to": 60,
+   "style": "verse",
+   "start": 129.6,
+   "end": 144.0
+  },
+  {
+   "name": "dance",
+   "from": 60,
+   "to": 66,
+   "style": "dance",
+   "start": 144.0,
+   "end": 158.4
+  },
+  {
+   "name": "final",
+   "from": 66,
+   "to": 71,
+   "style": "final",
+   "start": 158.4,
+   "end": 170.4
+  },
+  {
+   "name": "outro",
+   "from": 71,
+   "to": 76,
+   "style": "outro",
+   "start": 170.4,
+   "end": 182.4
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "name": "Hook",
+   "from": 0,
+   "to": 2,
+   "start": 0.0,
+   "end": 4.8
+  },
+  {
+   "id": "s02",
+   "name": "Title",
+   "from": 2,
+   "to": 6,
+   "start": 4.8,
+   "end": 14.4
+  },
+  {
+   "id": "s03",
+   "name": "Earth",
+   "from": 6,
+   "to": 9,
+   "start": 14.4,
+   "end": 21.6
+  },
+  {
+   "id": "s04",
+   "name": "Neptune",
+   "from": 9,
+   "to": 12,
+   "start": 21.6,
+   "end": 28.8
+  },
+  {
+   "id": "s05",
+   "name": "Saturn and Jupiter",
+   "from": 12,
+   "to": 15,
+   "start": 28.8,
+   "end": 36.0
+  },
+  {
+   "id": "s06",
+   "name": "Mars hides",
+   "from": 15,
+   "to": 18,
+   "start": 36.0,
+   "end": 43.2
+  },
+  {
+   "id": "s07",
+   "name": "Mars alone",
+   "from": 18,
+   "to": 24,
+   "start": 43.2,
+   "end": 57.6
+  },
+  {
+   "id": "s08",
+   "name": "Blue paint",
+   "from": 24,
+   "to": 27,
+   "start": 57.6,
+   "end": 64.8
+  },
+  {
+   "id": "s09",
+   "name": "Space rain",
+   "from": 27,
+   "to": 30,
+   "start": 64.8,
+   "end": 72.0
+  },
+  {
+   "id": "s10",
+   "name": "Hiding again",
+   "from": 30,
+   "to": 34,
+   "start": 72.0,
+   "end": 81.6
+  },
+  {
+   "id": "s11",
+   "name": "Lights out",
+   "from": 34,
+   "to": 37,
+   "start": 81.6,
+   "end": 88.8
+  },
+  {
+   "id": "s12",
+   "name": "Little Rocket is lost",
+   "from": 37,
+   "to": 40,
+   "start": 88.8,
+   "end": 96.0
+  },
+  {
+   "id": "s13",
+   "name": "Mars decides",
+   "from": 40,
+   "to": 43,
+   "start": 96.0,
+   "end": 103.2
+  },
+  {
+   "id": "s14",
+   "name": "The big glow",
+   "from": 43,
+   "to": 48,
+   "start": 103.2,
+   "end": 115.2
+  },
+  {
+   "id": "s15",
+   "name": "Rescue and chorus",
+   "from": 48,
+   "to": 54,
+   "start": 115.2,
+   "end": 129.6
+  },
+  {
+   "id": "s16",
+   "name": "Friends love Mars",
+   "from": 54,
+   "to": 60,
+   "start": 129.6,
+   "end": 144.0
+  },
+  {
+   "id": "s17",
+   "name": "Dance break",
+   "from": 60,
+   "to": 66,
+   "start": 144.0,
+   "end": 158.4
+  },
+  {
+   "id": "s18",
+   "name": "Final chorus",
+   "from": 66,
+   "to": 71,
+   "start": 158.4,
+   "end": 170.4
+  },
+  {
+   "id": "s19",
+   "name": "Mars talks to viewer",
+   "from": 71,
+   "to": 74,
+   "start": 170.4,
+   "end": 177.6
+  },
+  {
+   "id": "s20",
+   "name": "End card",
+   "from": 74,
+   "to": 76,
+   "start": 177.6,
+   "end": 182.4
+  }
+ ],
+ "lines": [
+  {
+   "id": "m01",
+   "scene": "s01",
+   "speaker": "mars",
+   "bar": 0.1,
+   "free": true,
+   "speed": 0.85,
+   "text": "Everyone is blue and green...",
+   "emoji": "",
+   "start": 0.24,
+   "duration": 1.526,
+   "words": [
+    {
+     "w": "Everyone",
+     "s": 0.24,
+     "e": 0.52
+    },
+    {
+     "w": "is",
+     "s": 0.52,
+     "e": 0.74
+    },
+    {
+     "w": "blue",
+     "s": 0.74,
+     "e": 0.94
+    },
+    {
+     "w": "and",
+     "s": 0.94,
+     "e": 1.12
+    },
+    {
+     "w": "green...",
+     "s": 1.12,
+     "e": 1.34
+    }
+   ]
+  },
+  {
+   "id": "m02",
+   "scene": "s01",
+   "speaker": "mars",
+   "bar": 1.15,
+   "free": true,
+   "speed": 0.85,
+   "text": "Why am I so red?",
+   "emoji": "🥺",
+   "start": 2.76,
+   "duration": 1.083,
+   "words": [
+    {
+     "w": "Why",
+     "s": 2.76,
+     "e": 2.9
+    },
+    {
+     "w": "am",
+     "s": 2.9,
+     "e": 3.04
+    },
+    {
+     "w": "I",
+     "s": 3.04,
+     "e": 3.14
+    },
+    {
+     "w": "so",
+     "s": 3.14,
+     "e": 3.3
+    },
+    {
+     "w": "red?",
+     "s": 3.3,
+     "e": 3.54
+    }
+   ]
+  },
+  {
+   "id": "m03",
+   "scene": "s02",
+   "speaker": "narrator",
+   "bar": 4,
+   "text": "Up in space where planets play,",
+   "emoji": "",
+   "start": 9.6,
+   "duration": 1.949,
+   "words": [
+    {
+     "w": "Up",
+     "s": 9.6,
+     "e": 9.72
+    },
+    {
+     "w": "in",
+     "s": 9.72,
+     "e": 9.9
+    },
+    {
+     "w": "space",
+     "s": 9.9,
+     "e": 10.2
+    },
+    {
+     "w": "where",
+     "s": 10.2,
+     "e": 10.54
+    },
+    {
+     "w": "planets",
+     "s": 10.54,
+     "e": 10.88
+    },
+    {
+     "w": "play,",
+     "s": 10.88,
+     "e": 11.24
+    }
+   ]
+  },
+  {
+   "id": "m04",
+   "scene": "s02",
+   "speaker": "narrator",
+   "bar": 5,
+   "text": "Lived little Mars, so far away!",
+   "emoji": "✨",
+   "start": 12.0,
+   "duration": 2.201,
+   "words": [
+    {
+     "w": "Lived",
+     "s": 12.0,
+     "e": 12.22
+    },
+    {
+     "w": "little",
+     "s": 12.22,
+     "e": 12.44
+    },
+    {
+     "w": "Mars,",
+     "s": 12.44,
+     "e": 12.78
+    },
+    {
+     "w": "so",
+     "s": 12.78,
+     "e": 13.32
+    },
+    {
+     "w": "far",
+     "s": 13.32,
+     "e": 13.6
+    },
+    {
+     "w": "away!",
+     "s": 13.6,
+     "e": 13.94
+    }
+   ]
+  },
+  {
+   "id": "m05",
+   "scene": "s03",
+   "speaker": "singer",
+   "bar": 6,
+   "text": "Earth is blue with oceans wide,",
+   "emoji": "",
+   "start": 14.4,
+   "duration": 2.011,
+   "words": [
+    {
+     "w": "Earth",
+     "s": 14.4,
+     "e": 14.6
+    },
+    {
+     "w": "is",
+     "s": 14.6,
+     "e": 14.78
+    },
+    {
+     "w": "blue",
+     "s": 14.78,
+     "e": 15.02
+    },
+    {
+     "w": "with",
+     "s": 15.02,
+     "e": 15.28
+    },
+    {
+     "w": "oceans",
+     "s": 15.28,
+     "e": 15.58
+    },
+    {
+     "w": "wide,",
+     "s": 15.58,
+     "e": 16.08
+    }
+   ]
+  },
+  {
+   "id": "m06",
+   "scene": "s03",
+   "speaker": "singer",
+   "bar": 7,
+   "text": "Trees and flowers on her side!",
+   "emoji": "🌍",
+   "start": 16.8,
+   "duration": 1.945,
+   "words": [
+    {
+     "w": "Trees",
+     "s": 16.8,
+     "e": 17.08
+    },
+    {
+     "w": "and",
+     "s": 17.08,
+     "e": 17.38
+    },
+    {
+     "w": "flowers",
+     "s": 17.38,
+     "e": 17.66
+    },
+    {
+     "w": "on",
+     "s": 17.66,
+     "e": 18.06
+    },
+    {
+     "w": "her",
+     "s": 18.06,
+     "e": 18.16
+    },
+    {
+     "w": "side!",
+     "s": 18.16,
+     "e": 18.46
+    }
+   ]
+  },
+  {
+   "id": "m07",
+   "scene": "s04",
+   "speaker": "singer",
+   "bar": 9,
+   "text": "Neptune's blue like the deep sea,",
+   "emoji": "",
+   "start": 21.6,
+   "duration": 1.932,
+   "words": [
+    {
+     "w": "Neptune's",
+     "s": 21.6,
+     "e": 22.2
+    },
+    {
+     "w": "blue",
+     "s": 22.2,
+     "e": 22.4
+    },
+    {
+     "w": "like",
+     "s": 22.4,
+     "e": 22.64
+    },
+    {
+     "w": "the",
+     "s": 22.64,
+     "e": 22.78
+    },
+    {
+     "w": "deep",
+     "s": 22.78,
+     "e": 22.94
+    },
+    {
+     "w": "sea,",
+     "s": 22.94,
+     "e": 23.24
+    }
+   ]
+  },
+  {
+   "id": "m08",
+   "scene": "s04",
+   "speaker": "singer",
+   "bar": 10,
+   "text": "Sleepy, cozy, calm is he!",
+   "emoji": "💙",
+   "start": 24.0,
+   "duration": 2.018,
+   "words": [
+    {
+     "w": "Sleepy,",
+     "s": 24.0,
+     "e": 24.4
+    },
+    {
+     "w": "cozy,",
+     "s": 24.52,
+     "e": 24.76
+    },
+    {
+     "w": "calm",
+     "s": 25.18,
+     "e": 25.36
+    },
+    {
+     "w": "is",
+     "s": 25.36,
+     "e": 25.56
+    },
+    {
+     "w": "he!",
+     "s": 25.56,
+     "e": 25.74
+    }
+   ]
+  },
+  {
+   "id": "m09",
+   "scene": "s05",
+   "speaker": "singer",
+   "bar": 12,
+   "text": "Saturn twirls her yellow rings,",
+   "emoji": "",
+   "start": 28.8,
+   "duration": 2.036,
+   "words": [
+    {
+     "w": "Saturn",
+     "s": 28.8,
+     "e": 29.08
+    },
+    {
+     "w": "twirls",
+     "s": 29.08,
+     "e": 29.72
+    },
+    {
+     "w": "her",
+     "s": 29.72,
+     "e": 29.8
+    },
+    {
+     "w": "yellow",
+     "s": 29.8,
+     "e": 30.08
+    },
+    {
+     "w": "rings,",
+     "s": 30.08,
+     "e": 30.44
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "scene": "s05",
+   "speaker": "singer",
+   "bar": 13,
+   "text": "Jupiter laughs and loudly sings!",
+   "emoji": "🪐",
+   "start": 31.2,
+   "duration": 2.206,
+   "words": [
+    {
+     "w": "Jupiter",
+     "s": 31.2,
+     "e": 31.5
+    },
+    {
+     "w": "laughs",
+     "s": 31.5,
+     "e": 31.9
+    },
+    {
+     "w": "and",
+     "s": 31.9,
+     "e": 32.28
+    },
+    {
+     "w": "loudly",
+     "s": 32.28,
+     "e": 32.54
+    },
+    {
+     "w": "sings!",
+     "s": 32.54,
+     "e": 32.98
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "scene": "s06",
+   "speaker": "singer",
+   "bar": 15,
+   "text": "But little Mars just hid away,",
+   "emoji": "",
+   "start": 36.0,
+   "duration": 2.072,
+   "words": [
+    {
+     "w": "But",
+     "s": 36.0,
+     "e": 36.08
+    },
+    {
+     "w": "little",
+     "s": 36.08,
+     "e": 36.26
+    },
+    {
+     "w": "Mars",
+     "s": 36.26,
+     "e": 36.6
+    },
+    {
+     "w": "just",
+     "s": 36.6,
+     "e": 37.24
+    },
+    {
+     "w": "hid",
+     "s": 37.24,
+     "e": 37.5
+    },
+    {
+     "w": "away,",
+     "s": 37.5,
+     "e": 37.76
+    }
+   ]
+  },
+  {
+   "id": "m12",
+   "scene": "s06",
+   "speaker": "singer",
+   "bar": 16,
+   "text": "He didn't want to come and play...",
+   "emoji": "",
+   "start": 38.4,
+   "duration": 1.714,
+   "words": [
+    {
+     "w": "He",
+     "s": 38.4,
+     "e": 38.52
+    },
+    {
+     "w": "didn't",
+     "s": 38.52,
+     "e": 38.76
+    },
+    {
+     "w": "want",
+     "s": 38.76,
+     "e": 38.9
+    },
+    {
+     "w": "to",
+     "s": 38.9,
+     "e": 39.08
+    },
+    {
+     "w": "come",
+     "s": 39.08,
+     "e": 39.28
+    },
+    {
+     "w": "and",
+     "s": 39.28,
+     "e": 39.48
+    },
+    {
+     "w": "play...",
+     "s": 39.48,
+     "e": 39.74
+    }
+   ]
+  },
+  {
+   "id": "m13",
+   "scene": "s07",
+   "speaker": "mars",
+   "bar": 18.25,
+   "beats": 5,
+   "speed": 0.82,
+   "text": "I'm red, red, red, so very red,",
+   "emoji": "",
+   "start": 43.8,
+   "duration": 2.27,
+   "words": [
+    {
+     "w": "I'm",
+     "s": 43.8,
+     "e": 44.0
+    },
+    {
+     "w": "red,",
+     "s": 44.0,
+     "e": 44.18
+    },
+    {
+     "w": "red,",
+     "s": 44.18,
+     "e": 44.48
+    },
+    {
+     "w": "red,",
+     "s": 44.48,
+     "e": 44.78
+    },
+    {
+     "w": "so",
+     "s": 44.78,
+     "e": 45.06
+    },
+    {
+     "w": "very",
+     "s": 45.06,
+     "e": 45.32
+    },
+    {
+     "w": "red,",
+     "s": 45.32,
+     "e": 45.78
+    }
+   ]
+  },
+  {
+   "id": "m14",
+   "scene": "s07",
+   "speaker": "mars",
+   "bar": 19.75,
+   "beats": 5,
+   "speed": 0.82,
+   "text": "I wish I was blue instead...",
+   "emoji": "",
+   "start": 47.4,
+   "duration": 1.865,
+   "words": [
+    {
+     "w": "I",
+     "s": 47.4,
+     "e": 47.52
+    },
+    {
+     "w": "wish",
+     "s": 47.52,
+     "e": 47.72
+    },
+    {
+     "w": "I",
+     "s": 47.72,
+     "e": 47.92
+    },
+    {
+     "w": "was",
+     "s": 47.92,
+     "e": 48.08
+    },
+    {
+     "w": "blue",
+     "s": 48.08,
+     "e": 48.3
+    },
+    {
+     "w": "instead...",
+     "s": 48.3,
+     "e": 48.78
+    }
+   ]
+  },
+  {
+   "id": "m15",
+   "scene": "s07",
+   "speaker": "mars",
+   "bar": 21.25,
+   "beats": 5,
+   "speed": 0.82,
+   "text": "Nobody looks the same as me,",
+   "emoji": "",
+   "start": 51.0,
+   "duration": 1.97,
+   "words": [
+    {
+     "w": "Nobody",
+     "s": 51.0,
+     "e": 51.26
+    },
+    {
+     "w": "looks",
+     "s": 51.26,
+     "e": 51.66
+    },
+    {
+     "w": "the",
+     "s": 51.66,
+     "e": 51.88
+    },
+    {
+     "w": "same",
+     "s": 51.88,
+     "e": 52.12
+    },
+    {
+     "w": "as",
+     "s": 52.12,
+     "e": 52.36
+    },
+    {
+     "w": "me,",
+     "s": 52.36,
+     "e": 52.62
+    }
+   ]
+  },
+  {
+   "id": "m16",
+   "scene": "s07",
+   "speaker": "mars",
+   "bar": 22.75,
+   "beats": 5,
+   "speed": 0.82,
+   "text": "I'm not as pretty as I could be...",
+   "emoji": "😢",
+   "start": 54.6,
+   "duration": 2.063,
+   "words": [
+    {
+     "w": "I'm",
+     "s": 54.6,
+     "e": 54.8
+    },
+    {
+     "w": "not",
+     "s": 54.8,
+     "e": 54.96
+    },
+    {
+     "w": "as",
+     "s": 54.96,
+     "e": 55.1
+    },
+    {
+     "w": "pretty",
+     "s": 55.1,
+     "e": 55.36
+    },
+    {
+     "w": "as",
+     "s": 55.36,
+     "e": 55.64
+    },
+    {
+     "w": "I",
+     "s": 55.64,
+     "e": 55.78
+    },
+    {
+     "w": "could",
+     "s": 55.78,
+     "e": 55.98
+    },
+    {
+     "w": "be...",
+     "s": 55.98,
+     "e": 56.26
+    }
+   ]
+  },
+  {
+   "id": "m17",
+   "scene": "s08",
+   "speaker": "mars",
+   "bar": 24,
+   "text": "Splish splash! Paint me blue!",
+   "emoji": "🎨",
+   "start": 57.6,
+   "duration": 1.775,
+   "words": [
+    {
+     "w": "Splish",
+     "s": 57.6,
+     "e": 57.94
+    },
+    {
+     "w": "splash!",
+     "s": 57.94,
+     "e": 58.18
+    },
+    {
+     "w": "Paint",
+     "s": 58.18,
+     "e": 58.54
+    },
+    {
+     "w": "me",
+     "s": 58.54,
+     "e": 58.78
+    },
+    {
+     "w": "blue!",
+     "s": 58.78,
+     "e": 59.04
+    }
+   ]
+  },
+  {
+   "id": "m18",
+   "scene": "s08",
+   "speaker": "mars",
+   "bar": 25,
+   "text": "Now I look like Neptune too!",
+   "emoji": "",
+   "start": 60.0,
+   "duration": 1.74,
+   "words": [
+    {
+     "w": "Now",
+     "s": 60.0,
+     "e": 60.14
+    },
+    {
+     "w": "I",
+     "s": 60.14,
+     "e": 60.3
+    },
+    {
+     "w": "look",
+     "s": 60.3,
+     "e": 60.46
+    },
+    {
+     "w": "like",
+     "s": 60.46,
+     "e": 60.62
+    },
+    {
+     "w": "Neptune",
+     "s": 60.62,
+     "e": 60.88
+    },
+    {
+     "w": "too!",
+     "s": 60.88,
+     "e": 61.34
+    }
+   ]
+  },
+  {
+   "id": "m19",
+   "scene": "s09",
+   "speaker": "mars",
+   "bar": 27,
+   "text": "Drip drop, drip drop, uh oh!",
+   "emoji": "🌧️",
+   "start": 64.8,
+   "duration": 1.633,
+   "words": [
+    {
+     "w": "Drip",
+     "s": 64.8,
+     "e": 64.995
+    },
+    {
+     "w": "drop,",
+     "s": 64.995,
+     "e": 65.223
+    },
+    {
+     "w": "drip",
+     "s": 65.223,
+     "e": 65.419
+    },
+    {
+     "w": "drop,",
+     "s": 65.419,
+     "e": 65.647
+    },
+    {
+     "w": "uh",
+     "s": 65.647,
+     "e": 65.777
+    },
+    {
+     "w": "oh!",
+     "s": 65.777,
+     "e": 65.94
+    }
+   ]
+  },
+  {
+   "id": "m20",
+   "scene": "s09",
+   "speaker": "mars",
+   "bar": 28,
+   "text": "The blue paint washed off, oh no!",
+   "emoji": "",
+   "start": 67.2,
+   "duration": 1.878,
+   "words": [
+    {
+     "w": "The",
+     "s": 67.2,
+     "e": 67.26
+    },
+    {
+     "w": "blue",
+     "s": 67.26,
+     "e": 67.42
+    },
+    {
+     "w": "paint",
+     "s": 67.42,
+     "e": 67.64
+    },
+    {
+     "w": "washed",
+     "s": 67.64,
+     "e": 67.94
+    },
+    {
+     "w": "off,",
+     "s": 67.94,
+     "e": 68.28
+    },
+    {
+     "w": "oh",
+     "s": 68.44,
+     "e": 68.52
+    },
+    {
+     "w": "no!",
+     "s": 68.52,
+     "e": 68.78
+    }
+   ]
+  },
+  {
+   "id": "m21",
+   "scene": "s10",
+   "speaker": "mars",
+   "bar": 30.25,
+   "beats": 5,
+   "speed": 0.85,
+   "text": "I'll hide my red, I'll hide away,",
+   "emoji": "",
+   "start": 72.6,
+   "duration": 2.156,
+   "words": [
+    {
+     "w": "I'll",
+     "s": 72.6,
+     "e": 72.78
+    },
+    {
+     "w": "hide",
+     "s": 72.78,
+     "e": 72.98
+    },
+    {
+     "w": "my",
+     "s": 72.98,
+     "e": 73.18
+    },
+    {
+     "w": "red,",
+     "s": 73.18,
+     "e": 73.48
+    },
+    {
+     "w": "I'll",
+     "s": 73.74,
+     "e": 73.84
+    },
+    {
+     "w": "hide",
+     "s": 73.84,
+     "e": 74.04
+    },
+    {
+     "w": "away,",
+     "s": 74.04,
+     "e": 74.36
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "scene": "s10",
+   "speaker": "mars",
+   "bar": 31.75,
+   "beats": 5,
+   "speed": 0.85,
+   "text": "Under my blanket I will stay...",
+   "emoji": "",
+   "start": 76.2,
+   "duration": 1.914,
+   "words": [
+    {
+     "w": "Under",
+     "s": 76.2,
+     "e": 76.42
+    },
+    {
+     "w": "my",
+     "s": 76.42,
+     "e": 76.58
+    },
+    {
+     "w": "blanket",
+     "s": 76.58,
+     "e": 76.88
+    },
+    {
+     "w": "I",
+     "s": 77.22,
+     "e": 77.3
+    },
+    {
+     "w": "will",
+     "s": 77.3,
+     "e": 77.44
+    },
+    {
+     "w": "stay...",
+     "s": 77.44,
+     "e": 77.74
+    }
+   ]
+  },
+  {
+   "id": "m23",
+   "scene": "s11",
+   "speaker": "narrator",
+   "bar": 34.25,
+   "beats": 5,
+   "text": "Then all the stars went off to sleep,",
+   "emoji": "",
+   "start": 82.2,
+   "duration": 2.273,
+   "words": [
+    {
+     "w": "Then",
+     "s": 82.2,
+     "e": 82.4
+    },
+    {
+     "w": "all",
+     "s": 82.4,
+     "e": 82.7
+    },
+    {
+     "w": "the",
+     "s": 82.7,
+     "e": 82.84
+    },
+    {
+     "w": "stars",
+     "s": 82.84,
+     "e": 83.1
+    },
+    {
+     "w": "went",
+     "s": 83.1,
+     "e": 83.5
+    },
+    {
+     "w": "off",
+     "s": 83.5,
+     "e": 83.7
+    },
+    {
+     "w": "to",
+     "s": 83.7,
+     "e": 83.9
+    },
+    {
+     "w": "sleep,",
+     "s": 83.9,
+     "e": 84.16
+    }
+   ]
+  },
+  {
+   "id": "m24",
+   "scene": "s11",
+   "speaker": "narrator",
+   "bar": 35.5,
+   "beats": 5,
+   "text": "The sky was dark, so dark and deep!",
+   "emoji": "🌑",
+   "start": 85.2,
+   "duration": 2.543,
+   "words": [
+    {
+     "w": "The",
+     "s": 85.2,
+     "e": 85.26
+    },
+    {
+     "w": "sky",
+     "s": 85.26,
+     "e": 85.46
+    },
+    {
+     "w": "was",
+     "s": 85.46,
+     "e": 85.76
+    },
+    {
+     "w": "dark,",
+     "s": 85.76,
+     "e": 86.12
+    },
+    {
+     "w": "so",
+     "s": 86.5,
+     "e": 86.6
+    },
+    {
+     "w": "dark",
+     "s": 86.6,
+     "e": 86.96
+    },
+    {
+     "w": "and",
+     "s": 86.96,
+     "e": 87.22
+    },
+    {
+     "w": "deep!",
+     "s": 87.22,
+     "e": 87.44
+    }
+   ]
+  },
+  {
+   "id": "m25",
+   "scene": "s12",
+   "speaker": "rocket",
+   "bar": 37.25,
+   "free": true,
+   "text": "Beep beep! It's so dark!",
+   "emoji": "🚀",
+   "start": 89.4,
+   "duration": 1.405,
+   "words": [
+    {
+     "w": "Beep",
+     "s": 89.4,
+     "e": 89.62
+    },
+    {
+     "w": "beep!",
+     "s": 89.62,
+     "e": 89.92
+    },
+    {
+     "w": "It's",
+     "s": 89.98,
+     "e": 90.12
+    },
+    {
+     "w": "so",
+     "s": 90.12,
+     "e": 90.24
+    },
+    {
+     "w": "dark!",
+     "s": 90.24,
+     "e": 90.52
+    }
+   ]
+  },
+  {
+   "id": "m26",
+   "scene": "s12",
+   "speaker": "rocket",
+   "bar": 38.4,
+   "free": true,
+   "text": "I can't find my way home! Beep beep!",
+   "emoji": "",
+   "start": 92.16,
+   "duration": 2.124,
+   "words": [
+    {
+     "w": "I",
+     "s": 92.16,
+     "e": 92.22
+    },
+    {
+     "w": "can't",
+     "s": 92.22,
+     "e": 92.48
+    },
+    {
+     "w": "find",
+     "s": 92.48,
+     "e": 92.6
+    },
+    {
+     "w": "my",
+     "s": 92.6,
+     "e": 92.82
+    },
+    {
+     "w": "way",
+     "s": 92.82,
+     "e": 93.0
+    },
+    {
+     "w": "home!",
+     "s": 93.0,
+     "e": 93.32
+    },
+    {
+     "w": "Beep",
+     "s": 93.64,
+     "e": 93.82
+    },
+    {
+     "w": "beep!",
+     "s": 93.94,
+     "e": 94.16
+    }
+   ]
+  },
+  {
+   "id": "m27",
+   "scene": "s13",
+   "speaker": "mars",
+   "bar": 40.25,
+   "free": true,
+   "speed": 0.9,
+   "text": "Someone needs help, I can see...",
+   "emoji": "",
+   "start": 96.6,
+   "duration": 1.549,
+   "words": [
+    {
+     "w": "Someone",
+     "s": 96.6,
+     "e": 96.78
+    },
+    {
+     "w": "needs",
+     "s": 96.78,
+     "e": 96.96
+    },
+    {
+     "w": "help,",
+     "s": 96.96,
+     "e": 97.18
+    },
+    {
+     "w": "I",
+     "s": 97.18,
+     "e": 97.4
+    },
+    {
+     "w": "can",
+     "s": 97.4,
+     "e": 97.54
+    },
+    {
+     "w": "see...",
+     "s": 97.54,
+     "e": 97.8
+    }
+   ]
+  },
+  {
+   "id": "m28",
+   "scene": "s13",
+   "speaker": "mars",
+   "bar": 41.6,
+   "free": true,
+   "speed": 0.9,
+   "text": "Maybe... they need ME!",
+   "emoji": "",
+   "start": 99.84,
+   "duration": 1.221,
+   "words": [
+    {
+     "w": "Maybe...",
+     "s": 99.84,
+     "e": 100.0
+    },
+    {
+     "w": "they",
+     "s": 100.0,
+     "e": 100.28
+    },
+    {
+     "w": "need",
+     "s": 100.28,
+     "e": 100.5
+    },
+    {
+     "w": "ME!",
+     "s": 100.5,
+     "e": 100.8
+    }
+   ]
+  },
+  {
+   "id": "m29",
+   "scene": "s14",
+   "speaker": "mars",
+   "bar": 45,
+   "pitch": 2,
+   "text": "I'll shine my light, so warm and bright,",
+   "emoji": "✨",
+   "start": 108.0,
+   "duration": 2.193,
+   "words": [
+    {
+     "w": "I'll",
+     "s": 108.0,
+     "e": 108.1
+    },
+    {
+     "w": "shine",
+     "s": 108.1,
+     "e": 108.3
+    },
+    {
+     "w": "my",
+     "s": 108.3,
+     "e": 108.56
+    },
+    {
+     "w": "light,",
+     "s": 108.56,
+     "e": 108.78
+    },
+    {
+     "w": "so",
+     "s": 108.78,
+     "e": 109.06
+    },
+    {
+     "w": "warm",
+     "s": 109.06,
+     "e": 109.38
+    },
+    {
+     "w": "and",
+     "s": 109.38,
+     "e": 109.58
+    },
+    {
+     "w": "bright,",
+     "s": 109.58,
+     "e": 109.88
+    }
+   ]
+  },
+  {
+   "id": "m30",
+   "scene": "s14",
+   "speaker": "mars",
+   "bar": 46,
+   "pitch": 2,
+   "text": "My red will help you through the night!",
+   "emoji": "🔴",
+   "start": 110.4,
+   "duration": 1.82,
+   "words": [
+    {
+     "w": "My",
+     "s": 110.4,
+     "e": 110.52
+    },
+    {
+     "w": "red",
+     "s": 110.52,
+     "e": 110.72
+    },
+    {
+     "w": "will",
+     "s": 110.72,
+     "e": 110.94
+    },
+    {
+     "w": "help",
+     "s": 110.94,
+     "e": 111.1
+    },
+    {
+     "w": "you",
+     "s": 111.1,
+     "e": 111.26
+    },
+    {
+     "w": "through",
+     "s": 111.26,
+     "e": 111.48
+    },
+    {
+     "w": "the",
+     "s": 111.48,
+     "e": 111.62
+    },
+    {
+     "w": "night!",
+     "s": 111.62,
+     "e": 111.86
+    }
+   ]
+  },
+  {
+   "id": "m31",
+   "scene": "s15",
+   "speaker": "everyone",
+   "bar": 48,
+   "text": "I'm red, I'm red, I'm bright and red!",
+   "emoji": "👏👏",
+   "chorus": true,
+   "start": 115.2,
+   "duration": 2.205,
+   "words": [
+    {
+     "w": "I'm",
+     "s": 115.2,
+     "e": 115.36
+    },
+    {
+     "w": "red,",
+     "s": 115.36,
+     "e": 115.54
+    },
+    {
+     "w": "I'm",
+     "s": 115.82,
+     "e": 115.96
+    },
+    {
+     "w": "red,",
+     "s": 115.96,
+     "e": 116.12
+    },
+    {
+     "w": "I'm",
+     "s": 116.34,
+     "e": 116.5
+    },
+    {
+     "w": "bright",
+     "s": 116.5,
+     "e": 116.7
+    },
+    {
+     "w": "and",
+     "s": 116.7,
+     "e": 116.94
+    },
+    {
+     "w": "red!",
+     "s": 116.94,
+     "e": 117.14
+    }
+   ]
+  },
+  {
+   "id": "m32",
+   "scene": "s15",
+   "speaker": "everyone",
+   "bar": 49,
+   "text": "I love my color, yes I said!",
+   "emoji": "",
+   "chorus": true,
+   "start": 117.6,
+   "duration": 2.065,
+   "words": [
+    {
+     "w": "I",
+     "s": 117.6,
+     "e": 117.7
+    },
+    {
+     "w": "love",
+     "s": 117.7,
+     "e": 117.88
+    },
+    {
+     "w": "my",
+     "s": 117.88,
+     "e": 118.1
+    },
+    {
+     "w": "color,",
+     "s": 118.1,
+     "e": 118.5
+    },
+    {
+     "w": "yes",
+     "s": 118.8,
+     "e": 118.94
+    },
+    {
+     "w": "I",
+     "s": 118.94,
+     "e": 119.18
+    },
+    {
+     "w": "said!",
+     "s": 119.18,
+     "e": 119.46
+    }
+   ]
+  },
+  {
+   "id": "m33",
+   "scene": "s15",
+   "speaker": "everyone",
+   "bar": 50,
+   "text": "Blue or green or red like me,",
+   "emoji": "",
+   "chorus": true,
+   "start": 120.0,
+   "duration": 2.067,
+   "words": [
+    {
+     "w": "Blue",
+     "s": 120.0,
+     "e": 120.16
+    },
+    {
+     "w": "or",
+     "s": 120.16,
+     "e": 120.46
+    },
+    {
+     "w": "green",
+     "s": 120.46,
+     "e": 120.76
+    },
+    {
+     "w": "or",
+     "s": 120.76,
+     "e": 121.16
+    },
+    {
+     "w": "red",
+     "s": 121.16,
+     "e": 121.38
+    },
+    {
+     "w": "like",
+     "s": 121.38,
+     "e": 121.62
+    },
+    {
+     "w": "me,",
+     "s": 121.62,
+     "e": 121.84
+    }
+   ]
+  },
+  {
+   "id": "m34",
+   "scene": "s15",
+   "speaker": "everyone",
+   "bar": 51,
+   "text": "We're all special, can't you see?",
+   "emoji": "🎉",
+   "chorus": true,
+   "start": 122.4,
+   "duration": 1.864,
+   "words": [
+    {
+     "w": "We're",
+     "s": 122.4,
+     "e": 122.52
+    },
+    {
+     "w": "all",
+     "s": 122.52,
+     "e": 122.62
+    },
+    {
+     "w": "special,",
+     "s": 122.62,
+     "e": 123.06
+    },
+    {
+     "w": "can't",
+     "s": 123.4,
+     "e": 123.68
+    },
+    {
+     "w": "you",
+     "s": 123.68,
+     "e": 123.78
+    },
+    {
+     "w": "see?",
+     "s": 123.78,
+     "e": 124.0
+    }
+   ]
+  },
+  {
+   "id": "m35",
+   "scene": "s16",
+   "speaker": "earth",
+   "bar": 54,
+   "text": "Your red is warm like a cozy fire!",
+   "emoji": "🔥",
+   "start": 129.6,
+   "duration": 2.205,
+   "words": [
+    {
+     "w": "Your",
+     "s": 129.6,
+     "e": 129.72
+    },
+    {
+     "w": "red",
+     "s": 129.72,
+     "e": 129.92
+    },
+    {
+     "w": "is",
+     "s": 129.92,
+     "e": 130.08
+    },
+    {
+     "w": "warm",
+     "s": 130.08,
+     "e": 130.44
+    },
+    {
+     "w": "like",
+     "s": 130.44,
+     "e": 130.74
+    },
+    {
+     "w": "a",
+     "s": 130.74,
+     "e": 130.84
+    },
+    {
+     "w": "cozy",
+     "s": 130.84,
+     "e": 131.06
+    },
+    {
+     "w": "fire!",
+     "s": 131.06,
+     "e": 131.54
+    }
+   ]
+  },
+  {
+   "id": "m36",
+   "scene": "s16",
+   "speaker": "saturn",
+   "bar": 55.5,
+   "text": "Brighter than my rings, I admire!",
+   "emoji": "💛",
+   "start": 133.2,
+   "duration": 2.212,
+   "words": [
+    {
+     "w": "Brighter",
+     "s": 133.2,
+     "e": 133.48
+    },
+    {
+     "w": "than",
+     "s": 133.48,
+     "e": 133.74
+    },
+    {
+     "w": "my",
+     "s": 133.74,
+     "e": 133.9
+    },
+    {
+     "w": "rings,",
+     "s": 133.9,
+     "e": 134.22
+    },
+    {
+     "w": "I",
+     "s": 134.22,
+     "e": 134.68
+    },
+    {
+     "w": "admire!",
+     "s": 134.68,
+     "e": 135.12
+    }
+   ]
+  },
+  {
+   "id": "m37",
+   "scene": "s16",
+   "speaker": "jupiter",
+   "bar": 57,
+   "text": "You're small but mighty, that is true!",
+   "emoji": "💪",
+   "start": 136.8,
+   "duration": 2.222,
+   "words": [
+    {
+     "w": "You're",
+     "s": 136.8,
+     "e": 136.94
+    },
+    {
+     "w": "small",
+     "s": 136.94,
+     "e": 137.18
+    },
+    {
+     "w": "but",
+     "s": 137.18,
+     "e": 137.44
+    },
+    {
+     "w": "mighty,",
+     "s": 137.44,
+     "e": 137.72
+    },
+    {
+     "w": "that",
+     "s": 138.14,
+     "e": 138.26
+    },
+    {
+     "w": "is",
+     "s": 138.26,
+     "e": 138.4
+    },
+    {
+     "w": "true!",
+     "s": 138.4,
+     "e": 138.7
+    }
+   ]
+  },
+  {
+   "id": "m38",
+   "scene": "s16",
+   "speaker": "neptune",
+   "bar": 58.5,
+   "beats": 5,
+   "text": "We love you just because you're you!",
+   "emoji": "💙",
+   "start": 140.4,
+   "duration": 2.808,
+   "words": [
+    {
+     "w": "We",
+     "s": 140.4,
+     "e": 140.58
+    },
+    {
+     "w": "love",
+     "s": 140.58,
+     "e": 140.88
+    },
+    {
+     "w": "you",
+     "s": 140.88,
+     "e": 141.18
+    },
+    {
+     "w": "just",
+     "s": 141.18,
+     "e": 141.52
+    },
+    {
+     "w": "because",
+     "s": 141.52,
+     "e": 141.94
+    },
+    {
+     "w": "you're",
+     "s": 141.94,
+     "e": 142.54
+    },
+    {
+     "w": "you!",
+     "s": 142.54,
+     "e": 142.86
+    }
+   ]
+  },
+  {
+   "id": "m39",
+   "scene": "s17",
+   "speaker": "everyone",
+   "bar": 60,
+   "beats": 5,
+   "text": "Clap like Mars! Clap clap clap!",
+   "emoji": "👏",
+   "action": "clap",
+   "start": 144.0,
+   "duration": 2.474,
+   "words": [
+    {
+     "w": "Clap",
+     "s": 144.0,
+     "e": 144.24
+    },
+    {
+     "w": "like",
+     "s": 144.24,
+     "e": 144.38
+    },
+    {
+     "w": "Mars!",
+     "s": 144.38,
+     "e": 144.78
+    },
+    {
+     "w": "Clap",
+     "s": 145.26,
+     "e": 145.58
+    },
+    {
+     "w": "clap",
+     "s": 145.58,
+     "e": 145.9
+    },
+    {
+     "w": "clap!",
+     "s": 145.9,
+     "e": 146.32
+    }
+   ]
+  },
+  {
+   "id": "m40",
+   "scene": "s17",
+   "speaker": "everyone",
+   "bar": 61.5,
+   "beats": 5,
+   "text": "Spin like Saturn! Spin spin spin!",
+   "emoji": "🌀",
+   "action": "spin",
+   "start": 147.6,
+   "duration": 2.69,
+   "words": [
+    {
+     "w": "Spin",
+     "s": 147.6,
+     "e": 147.84
+    },
+    {
+     "w": "like",
+     "s": 147.84,
+     "e": 148.06
+    },
+    {
+     "w": "Saturn!",
+     "s": 148.06,
+     "e": 148.5
+    },
+    {
+     "w": "Spin",
+     "s": 149.02,
+     "e": 149.2
+    },
+    {
+     "w": "spin",
+     "s": 149.4,
+     "e": 149.58
+    },
+    {
+     "w": "spin!",
+     "s": 149.72,
+     "e": 149.88
+    }
+   ]
+  },
+  {
+   "id": "m41",
+   "scene": "s17",
+   "speaker": "everyone",
+   "bar": 63,
+   "beats": 5,
+   "text": "Jump like Jupiter! Jump jump jump!",
+   "emoji": "⬆️",
+   "action": "jump",
+   "start": 151.2,
+   "duration": 2.61,
+   "words": [
+    {
+     "w": "Jump",
+     "s": 151.2,
+     "e": 151.36
+    },
+    {
+     "w": "like",
+     "s": 151.36,
+     "e": 151.6
+    },
+    {
+     "w": "Jupiter!",
+     "s": 151.6,
+     "e": 151.92
+    },
+    {
+     "w": "Jump",
+     "s": 152.6,
+     "e": 152.76
+    },
+    {
+     "w": "jump",
+     "s": 152.98,
+     "e": 153.08
+    },
+    {
+     "w": "jump!",
+     "s": 153.08,
+     "e": 153.4
+    }
+   ]
+  },
+  {
+   "id": "m42",
+   "scene": "s17",
+   "speaker": "everyone",
+   "bar": 64.5,
+   "beats": 5,
+   "text": "Wiggle like Neptune! Wiggle wiggle wiggle!",
+   "emoji": "〰️",
+   "action": "wiggle",
+   "start": 154.8,
+   "duration": 2.711,
+   "words": [
+    {
+     "w": "Wiggle",
+     "s": 154.8,
+     "e": 155.02
+    },
+    {
+     "w": "like",
+     "s": 155.02,
+     "e": 155.26
+    },
+    {
+     "w": "Neptune!",
+     "s": 155.26,
+     "e": 155.64
+    },
+    {
+     "w": "Wiggle",
+     "s": 156.4,
+     "e": 156.54
+    },
+    {
+     "w": "wiggle",
+     "s": 156.54,
+     "e": 156.92
+    },
+    {
+     "w": "wiggle!",
+     "s": 156.92,
+     "e": 157.22
+    }
+   ]
+  },
+  {
+   "id": "m43",
+   "scene": "s18",
+   "speaker": "everyone",
+   "bar": 66,
+   "text": "I'm red, I'm red, I'm bright and red!",
+   "emoji": "",
+   "chorus": true,
+   "start": 158.4,
+   "duration": 2.205,
+   "words": [
+    {
+     "w": "I'm",
+     "s": 158.4,
+     "e": 158.56
+    },
+    {
+     "w": "red,",
+     "s": 158.56,
+     "e": 158.74
+    },
+    {
+     "w": "I'm",
+     "s": 159.02,
+     "e": 159.16
+    },
+    {
+     "w": "red,",
+     "s": 159.16,
+     "e": 159.32
+    },
+    {
+     "w": "I'm",
+     "s": 159.54,
+     "e": 159.7
+    },
+    {
+     "w": "bright",
+     "s": 159.7,
+     "e": 159.9
+    },
+    {
+     "w": "and",
+     "s": 159.9,
+     "e": 160.14
+    },
+    {
+     "w": "red!",
+     "s": 160.14,
+     "e": 160.34
+    }
+   ]
+  },
+  {
+   "id": "m44",
+   "scene": "s18",
+   "speaker": "everyone",
+   "bar": 67,
+   "text": "I love my color, yes I said!",
+   "emoji": "",
+   "chorus": true,
+   "start": 160.8,
+   "duration": 2.065,
+   "words": [
+    {
+     "w": "I",
+     "s": 160.8,
+     "e": 160.9
+    },
+    {
+     "w": "love",
+     "s": 160.9,
+     "e": 161.08
+    },
+    {
+     "w": "my",
+     "s": 161.08,
+     "e": 161.3
+    },
+    {
+     "w": "color,",
+     "s": 161.3,
+     "e": 161.7
+    },
+    {
+     "w": "yes",
+     "s": 162.0,
+     "e": 162.14
+    },
+    {
+     "w": "I",
+     "s": 162.14,
+     "e": 162.38
+    },
+    {
+     "w": "said!",
+     "s": 162.38,
+     "e": 162.66
+    }
+   ]
+  },
+  {
+   "id": "m45",
+   "scene": "s18",
+   "speaker": "everyone",
+   "bar": 68,
+   "text": "Blue or green or red like me,",
+   "emoji": "",
+   "chorus": true,
+   "start": 163.2,
+   "duration": 2.067,
+   "words": [
+    {
+     "w": "Blue",
+     "s": 163.2,
+     "e": 163.36
+    },
+    {
+     "w": "or",
+     "s": 163.36,
+     "e": 163.66
+    },
+    {
+     "w": "green",
+     "s": 163.66,
+     "e": 163.96
+    },
+    {
+     "w": "or",
+     "s": 163.96,
+     "e": 164.36
+    },
+    {
+     "w": "red",
+     "s": 164.36,
+     "e": 164.58
+    },
+    {
+     "w": "like",
+     "s": 164.58,
+     "e": 164.82
+    },
+    {
+     "w": "me,",
+     "s": 164.82,
+     "e": 165.04
+    }
+   ]
+  },
+  {
+   "id": "m46",
+   "scene": "s18",
+   "speaker": "everyone",
+   "bar": 69,
+   "text": "We're ALL special, can't you see?",
+   "emoji": "🌈",
+   "chorus": true,
+   "start": 165.6,
+   "duration": 1.864,
+   "words": [
+    {
+     "w": "We're",
+     "s": 165.6,
+     "e": 165.72
+    },
+    {
+     "w": "ALL",
+     "s": 165.72,
+     "e": 165.82
+    },
+    {
+     "w": "special,",
+     "s": 165.82,
+     "e": 166.26
+    },
+    {
+     "w": "can't",
+     "s": 166.6,
+     "e": 166.88
+    },
+    {
+     "w": "you",
+     "s": 166.88,
+     "e": 166.98
+    },
+    {
+     "w": "see?",
+     "s": 166.98,
+     "e": 167.2
+    }
+   ]
+  },
+  {
+   "id": "m47",
+   "scene": "s19",
+   "speaker": "mars",
+   "bar": 71.25,
+   "free": true,
+   "text": "What color are YOU?",
+   "emoji": "😊",
+   "start": 171.0,
+   "duration": 0.922,
+   "words": [
+    {
+     "w": "What",
+     "s": 171.0,
+     "e": 171.08
+    },
+    {
+     "w": "color",
+     "s": 171.08,
+     "e": 171.24
+    },
+    {
+     "w": "are",
+     "s": 171.24,
+     "e": 171.46
+    },
+    {
+     "w": "YOU?",
+     "s": 171.46,
+     "e": 171.64
+    }
+   ]
+  },
+  {
+   "id": "m48",
+   "scene": "s19",
+   "speaker": "mars",
+   "bar": 72.4,
+   "free": true,
+   "text": "Say it loud! I love it too!",
+   "emoji": "",
+   "start": 173.76,
+   "duration": 1.432,
+   "words": [
+    {
+     "w": "Say",
+     "s": 173.76,
+     "e": 173.86
+    },
+    {
+     "w": "it",
+     "s": 173.86,
+     "e": 173.98
+    },
+    {
+     "w": "loud!",
+     "s": 173.98,
+     "e": 174.12
+    },
+    {
+     "w": "I",
+     "s": 174.34,
+     "e": 174.38
+    },
+    {
+     "w": "love",
+     "s": 174.38,
+     "e": 174.56
+    },
+    {
+     "w": "it",
+     "s": 174.56,
+     "e": 174.7
+    },
+    {
+     "w": "too!",
+     "s": 174.7,
+     "e": 174.9
+    }
+   ]
+  },
+  {
+   "id": "m49",
+   "scene": "s20",
+   "speaker": "mars",
+   "bar": 74.2,
+   "free": true,
+   "text": "Bye bye, friends! See you next time!",
+   "emoji": "👋",
+   "start": 178.08,
+   "duration": 1.817,
+   "words": [
+    {
+     "w": "Bye",
+     "s": 178.08,
+     "e": 178.22
+    },
+    {
+     "w": "bye,",
+     "s": 178.22,
+     "e": 178.36
+    },
+    {
+     "w": "friends!",
+     "s": 178.36,
+     "e": 178.78
+    },
+    {
+     "w": "See",
+     "s": 179.02,
+     "e": 179.06
+    },
+    {
+     "w": "you",
+     "s": 179.06,
+     "e": 179.18
+    },
+    {
+     "w": "next",
+     "s": 179.18,
+     "e": 179.32
+    },
+    {
+     "w": "time!",
+     "s": 179.32,
+     "e": 179.66
+    }
+   ]
+  }
+ ]
+}
