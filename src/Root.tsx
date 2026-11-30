@@ -1,12 +1,15 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Story } from './Story';
+import { BosVideo } from './bos/BosVideo';
+import bos from '../story/bos.json';
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
 
 export const Root: React.FC = () => (
   <>
+  <Composition id="BosScreenshot" component={BosVideo} durationInFrames={Math.round(bos.total * bos.fps)} fps={bos.fps} width={1080} height={1920} />
   <Composition
     id="MarsSong"
     component={MarsSong}
