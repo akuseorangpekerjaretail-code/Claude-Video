@@ -1,0 +1,23 @@
+{
+  "style": "Premium children's picture-book illustration for ages 3-6, soft gouache and watercolor texture with clean rounded shapes, gentle glowing light, rich but soothing pastel colors (deep indigo, violet, teal, warm gold), cozy and magical, high detail, no text, no letters, no watermark, no border.",
+  "character_rules": "Single character only, centered, whole character fully visible with margin around it, facing the viewer, big friendly expressive cartoon eyes and a small cute mouth, soft shading. The background must be one perfectly flat solid color {KEY} with no gradient, no shadow, no stars, no texture and no other objects.",
+  "backgrounds": [
+    { "id": "bg_night",   "prompt": "Wide deep-space night sky scene, a dreamy indigo and violet nebula, thousands of tiny twinkling stars, soft glowing star clusters, a gentle aurora-like swirl, plenty of empty space in the center for characters. No planets, no characters." },
+    { "id": "bg_morning", "prompt": "Wide outer-space scene at 'morning': a big soft golden sun glowing at the far left edge, warm peach and lavender light washing over a starry sky, plenty of empty space in the center. No planets, no characters." },
+    { "id": "bg_mars",    "prompt": "Wide outer-space scene with a warm rusty-orange dusty nebula, little drifting red dust clouds and small rocky pebbles floating, twinkling stars, plenty of empty space in the center. No planets, no characters." },
+    { "id": "bg_jupiter", "prompt": "Wide outer-space scene with huge soft cream, tan and orange cloud bands swirling far in the background like ribbons, a few tiny moons as dots, twinkling stars, plenty of empty space in the center. No planets, no characters." },
+    { "id": "bg_earth",   "prompt": "Wide outer-space scene with a soft blue and teal glow, the pale silver Moon small in the top right corner, twinkling stars, plenty of empty space in the center. No planets, no characters." },
+    { "id": "bg_comet",   "prompt": "Wide magical outer-space scene full of sparkles and glittering stardust, soft pink, gold and violet light streaks, twinkling stars, plenty of empty space in the center. No planets, no characters." }
+  ],
+  "sprites": [
+    { "id": "saturn_happy",     "key": "green",   "prompt": "A cute round cartoon planet character named Saturn: a pale golden-yellow sphere with soft cream and honey stripes, rosy cheeks, a happy wide smile, two tiny stubby arms. IMPORTANT: the planet has NO rings at all." },
+    { "id": "saturn_surprised", "key": "green",   "ref": "saturn_happy", "prompt": "The exact same Saturn character from the reference image, same colors and stripes, NO rings, now looking down with a shocked surprised face: wide eyes and a small round open 'O' mouth, tiny arms raised to the cheeks." },
+    { "id": "saturn_sad",       "key": "green",   "ref": "saturn_happy", "prompt": "The exact same Saturn character from the reference image, same colors and stripes, NO rings, now feeling sad: droopy sleepy eyes, one small tear, a little wobbly frown, tiny arms down." },
+    { "id": "mars",             "key": "green",   "prompt": "A small cute round cartoon planet character named Mars: a dusty rusty-red sphere with darker red craters and a dusty texture, a funny little nose, a cheeky friendly smile, tiny stubby arms." },
+    { "id": "mars_sneeze",      "key": "green",   "ref": "mars", "prompt": "The exact same Mars character from the reference image, now mid-sneeze: eyes squeezed shut, mouth wide open in a big ACHOO, a small puff of red dust bursting from the nose." },
+    { "id": "jupiter",          "key": "green",   "prompt": "A very big, round, cuddly cartoon planet character named Jupiter: cream, tan, orange and brown horizontal cloud bands, a big swirly red spot on the lower right side, a wise kind smile, bushy friendly eyebrows, tiny stubby arms." },
+    { "id": "earth",            "key": "magenta", "prompt": "A cute round cartoon planet character named Earth: bright blue oceans, green continents with tiny trees, fluffy white clouds, rosy cheeks, a gentle warm smile, tiny stubby arms." },
+    { "id": "comet",            "key": "magenta", "prompt": "A cute little cartoon comet girl named Little Comet: a small glowing icy-blue and white round head with big sparkling eyes, a giggly happy open smile, a tiny star hair clip, and a long flowing sparkly tail of pale blue, lavender and gold stardust streaming behind her to the left. The comet is flying toward the right." },
+    { "id": "comet_sorry",      "key": "magenta", "ref": "comet", "prompt": "The exact same Little Comet character from the reference image, same colors and tail, now feeling sorry: shy eyes looking down, a small apologetic smile, cheeks blushing." }
+  ]
+}

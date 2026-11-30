@@ -1,0 +1,72 @@
+{
+  "title": "Saturn Lost His Rings",
+  "subtitle": "A bedtime story among the stars",
+  "voices": {
+    "narrator": { "voice": "Sulafat", "style": "Read aloud to young children at bedtime: warm, slow, smiling, gently expressive, with clear words." },
+    "saturn":   { "voice": "Puck",    "style": "You are Saturn, a friendly cartoon planet: warm, bouncy and cheerful." },
+    "mars":     { "voice": "Fenrir",  "style": "You are Mars, a small dusty cartoon planet: squeaky, a little sneezy and silly." },
+    "jupiter":  { "voice": "Algenib", "style": "You are Jupiter, the biggest planet: very deep, slow, rumbling and kind." },
+    "earth":    { "voice": "Achernar","style": "You are planet Earth: soft, gentle and caring, like a kind mother." },
+    "comet":    { "voice": "Leda",    "style": "You are Little Comet, a young girl comet: fast, giggly and playful, then sorry and sweet." },
+    "chant":    { "voice": "Sulafat", "style": "Chant this in a sing-song, rhythmic nursery-rhyme voice, inviting children to sing along, slow and happy." }
+  },
+  "scenes": [
+    { "id": "s1", "name": "Saturn spinning at night", "background": "bg_night" },
+    { "id": "s2", "name": "The rings are gone", "background": "bg_morning" },
+    { "id": "s3", "name": "Mars", "background": "bg_mars" },
+    { "id": "s4", "name": "Jupiter", "background": "bg_jupiter" },
+    { "id": "s5", "name": "Earth", "background": "bg_earth" },
+    { "id": "s6", "name": "Little Comet appears", "background": "bg_comet" },
+    { "id": "s7", "name": "Counting the rings", "background": "bg_comet" },
+    { "id": "s8", "name": "Dancing together", "background": "bg_night" }
+  ],
+  "lines": [
+    { "id": "l01", "scene": "s1", "speaker": "narrator", "text": "Way up high, where the stars go twinkle, twinkle, there lived a happy planet named Saturn.", "pause": 0.8 },
+    { "id": "l02", "scene": "s1", "speaker": "narrator", "text": "Saturn had seven shiny rings. Every night, he would spin and spin and spin! Wheee!", "pause": 1.0, "sfx": "wheee" },
+
+    { "id": "l03", "scene": "s2", "speaker": "narrator", "text": "But one morning, Saturn woke up, stretched his arms, and looked down...", "pause": 2.5 },
+    { "id": "l04", "scene": "s2", "speaker": "narrator", "text": "Oh no! His rings were GONE!", "pause": 0.8, "sfx": "gasp" },
+    { "id": "l05", "scene": "s2", "speaker": "saturn", "text": "My rings! My beautiful rings! Where can they be?", "pause": 0.6 },
+    { "id": "l06", "scene": "s2", "speaker": "narrator", "text": "Can YOU help Saturn find his rings?", "pause": 2.5 },
+    { "id": "l07", "scene": "s2", "speaker": "narrator", "text": "Let's sing his magic searching song together:", "pause": 0.4 },
+    { "id": "l08", "scene": "s2", "speaker": "chant", "text": "Rings, rings, where can you be? Rings, rings, come back to me!", "pause": 1.0, "chant": true },
+
+    { "id": "l09", "scene": "s3", "speaker": "narrator", "text": "First, Saturn floated to a little red planet. It was Mars!", "pause": 0.5 },
+    { "id": "l10", "scene": "s3", "speaker": "saturn", "text": "Mars, Mars, have you seen my rings?", "pause": 0.5 },
+    { "id": "l11", "scene": "s3", "speaker": "narrator", "text": "Mars shook his dusty head.", "pause": 0.3 },
+    { "id": "l12", "scene": "s3", "speaker": "mars", "text": "Ah... ah... ACHOO! Sorry, Saturn. I only have red dust here!", "pause": 0.6, "sfx": "achoo" },
+    { "id": "l13", "scene": "s3", "speaker": "narrator", "text": "No rings on Mars. Let's sing again!", "pause": 0.4 },
+    { "id": "l14", "scene": "s3", "speaker": "chant", "text": "Rings, rings, where can you be? Rings, rings, come back to me!", "pause": 1.0, "chant": true },
+
+    { "id": "l15", "scene": "s4", "speaker": "narrator", "text": "Next, Saturn floated to the biggest planet of all. It was Jupiter!", "pause": 0.4 },
+    { "id": "l16", "scene": "s4", "speaker": "narrator", "text": "Jupiter had a big, swirly red spot, round and round like a spinning top.", "pause": 0.5 },
+    { "id": "l17", "scene": "s4", "speaker": "saturn", "text": "Jupiter, Jupiter, have you seen my rings?", "pause": 0.5 },
+    { "id": "l18", "scene": "s4", "speaker": "narrator", "text": "Hmm, rumbled Jupiter in a deep, BIG voice.", "pause": 0.3 },
+    { "id": "l19", "scene": "s4", "speaker": "jupiter", "text": "I'm very big, but I don't see any rings here!", "pause": 0.6 },
+    { "id": "l20", "scene": "s4", "speaker": "narrator", "text": "No rings on Jupiter. One more time, everybody!", "pause": 0.4 },
+    { "id": "l21", "scene": "s4", "speaker": "chant", "text": "Rings, rings, where can you be? Rings, rings, come back to me!", "pause": 1.0, "chant": true },
+
+    { "id": "l22", "scene": "s5", "speaker": "narrator", "text": "Then, Saturn floated to a blue and green planet, with fluffy white clouds. It was Earth, our home!", "pause": 0.5 },
+    { "id": "l23", "scene": "s5", "speaker": "saturn", "text": "Earth, Earth, have you seen my rings?", "pause": 0.5 },
+    { "id": "l24", "scene": "s5", "speaker": "narrator", "text": "Earth smiled.", "pause": 0.3 },
+    { "id": "l25", "scene": "s5", "speaker": "earth", "text": "I have oceans and trees and lots of children, but no rings!", "pause": 0.6 },
+    { "id": "l26", "scene": "s5", "speaker": "narrator", "text": "Saturn felt sad. His eyes went droopy. Sniff, sniff.", "pause": 1.2 },
+
+    { "id": "l27", "scene": "s6", "speaker": "narrator", "text": "But then... WHOOOSH! Something zoomed past, with a long, sparkly tail.", "pause": 0.6, "sfx": "whoosh" },
+    { "id": "l28", "scene": "s6", "speaker": "narrator", "text": "It was Little Comet! And spinning around Comet's tummy were... Saturn's rings! Like a big, shiny hula hoop!", "pause": 0.6 },
+    { "id": "l29", "scene": "s6", "speaker": "saturn", "text": "Little Comet! Those are MY rings!", "pause": 0.4 },
+    { "id": "l30", "scene": "s6", "speaker": "narrator", "text": "Little Comet stopped.", "pause": 0.3 },
+    { "id": "l31", "scene": "s6", "speaker": "comet", "text": "I'm sorry, Saturn. They were so shiny and pretty, I just wanted to play.", "pause": 0.6 },
+    { "id": "l32", "scene": "s6", "speaker": "narrator", "text": "Saturn smiled a big smile.", "pause": 0.3 },
+    { "id": "l33", "scene": "s6", "speaker": "saturn", "text": "That's okay, Little Comet. Next time, just ask me first. And we can play TOGETHER!", "pause": 0.8 },
+
+    { "id": "l34", "scene": "s7", "speaker": "narrator", "text": "Little Comet gave back the rings, one by one. Let's count them!", "pause": 0.5 },
+    { "id": "l35", "scene": "s7", "speaker": "narrator", "text": "One... two... three... four... five... six... SEVEN!", "pause": 1.0, "counting": true },
+
+    { "id": "l36", "scene": "s8", "speaker": "narrator", "text": "Saturn put his rings back on, and he spun and spun and spun. Wheee!", "pause": 0.4, "sfx": "wheee" },
+    { "id": "l37", "scene": "s8", "speaker": "narrator", "text": "And Little Comet zoomed around and around beside him.", "pause": 0.4 },
+    { "id": "l38", "scene": "s8", "speaker": "narrator", "text": "The two new friends danced across the sky all night long.", "pause": 0.6 },
+    { "id": "l39", "scene": "s8", "speaker": "narrator", "text": "And from then on, whenever Little Comet wanted to play with something, she always remembered to ask first.", "pause": 1.0 },
+    { "id": "l40", "scene": "s8", "speaker": "narrator", "text": "The End.", "pause": 1.5 }
+  ]
+}

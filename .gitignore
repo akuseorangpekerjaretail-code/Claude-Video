@@ -1,0 +1,9 @@
+node_modules/
+out/
+public/renders/
+public/sprites/
+public/images/
+public/PLACEHOLDERS.txt
+hyperframes/*/.hyperframes/
+hyperframes/*/assets/bg.jpg
+hyperframes/*/renders/
