@@ -13,7 +13,7 @@ const force = args.includes('--force');
 const only = args.filter((a) => !a.startsWith('--'));
 
 const model = await pickModel('GEMINI_TTS_MODEL', [
-  'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-tts', 'gemini-2.5-flash-tts',
+  'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-pro-tts', 'gemini-2.5-flash-tts',
 ]);
 console.log(`TTS model: ${model}`);
 
@@ -33,7 +33,7 @@ for (const line of story.lines) {
   const v = story.voices[line.speaker];
   console.log(`tts ${line.id} [${line.speaker}/${v.voice}] ${line.text}`);
   const json = await gemini(`models/${model}:generateContent`, {
-    contents: [{ role: 'user', parts: [{ text: `${v.style} Say exactly this, nothing else:\n${line.text}` }] }],
+    contents: [{ role: 'user', parts: [{ text: `[${v.tag}] ${line.text}` }] }],
     generationConfig: {
       responseModalities: ['AUDIO'],
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: v.voice } } },
