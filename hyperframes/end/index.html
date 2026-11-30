@@ -25,7 +25,6 @@
           radial-gradient(ellipse 50% 45% at 75% 70%, rgba(40, 170, 220, .30), transparent 70%),
           linear-gradient(180deg, #0b0628 0%, #1d0f52 55%, #2b1468 100%);
       }
-      #bg { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
       .star { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(255,255,255,.7); }
       #planet { position: absolute; left: 50%; top: 335px; width: 520px; height: 300px; margin-left: -260px; }
       #title { position: absolute; left: 0; right: 0; top: 615px; text-align: center; }
@@ -44,7 +43,6 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
       <div id="sky" class="clip" data-start="0" data-duration="7" data-track-index="0">
-        <img id="bg" src="assets/bg.jpg" alt="" />
       </div>
       <div id="stars" class="clip" data-start="0" data-duration="7" data-track-index="1"></div>
       <div id="shoot" class="clip" data-start="0" data-duration="7" data-track-index="2"></div>
@@ -102,7 +100,6 @@
       }
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.1, duration: 7, ease: "none" }, 0);
       for (const [s, d, dur] of stars) {
         tl.to(s, { opacity: 1, duration: dur, ease: "sine.inOut", yoyo: true, repeat: Math.floor(6.5 / (dur * 2)) * 2 + 1 }, d);
       }

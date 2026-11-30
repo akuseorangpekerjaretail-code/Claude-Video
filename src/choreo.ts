@@ -188,7 +188,7 @@ export function stageAt(sceneId: string, t: number): StageState {
       let tr: TrailPoint[] = [];
       const hula = (c: ActorState, speed: number) => {
         const head = cometHead(c);
-        return ringSet(head.x + Math.cos(t * speed) * 8, head.y + 18 + Math.sin(t * speed) * 4, c.h * 0.62, t * speed, {
+        return ringSet(head.x + Math.cos(t * speed) * 8, head.y + 18 + Math.sin(t * speed) * 4, c.h * 0.78, t * speed, {
           tiltZ: 0.3 * Math.sin(t * speed), tilt: -1.25 + 0.12 * Math.cos(t * speed),
         });
       };
@@ -223,7 +223,7 @@ export function stageAt(sceneId: string, t: number): StageState {
       const head = cometHead(comet);
       const counts = line('l35').words.slice(0, 7).map((w) => w.s);
       const satRings = ringSet(sat.x, sat.y, sat.h, t * 0.9);
-      const cRings = ringSet(head.x, head.y + 16, comet.h * 0.62, t * 4, { tiltZ: 0.25 * Math.sin(t * 4) });
+      const cRings = ringSet(head.x, head.y + 16, comet.h * 0.78, t * 4, { tiltZ: 0.25 * Math.sin(t * 4) });
       const rings = satRings.map((target, i) => {
         // ring i leaves Comet just before the i-th counted word and lands on Saturn.
         const p = prog(t, counts[i] - 0.2, counts[i] + 0.45, Easing.inOut(Easing.cubic));

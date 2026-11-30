@@ -5,37 +5,72 @@
     "narrator": {
       "voice": "Sulafat",
       "style": "Say warmly and slowly, like a gentle bedtime storyteller reading to little children",
-      "tag": "warmly"
+      "tag": "warmly",
+      "kokoro": {
+        "voice": "af_heart",
+        "speed": 0.88,
+        "pitch": 0
+      }
     },
     "saturn": {
       "voice": "Puck",
       "style": "Say in a warm, bouncy, cheerful cartoon voice",
-      "tag": "cheerfully"
+      "tag": "cheerfully",
+      "kokoro": {
+        "voice": "am_puck",
+        "speed": 0.98,
+        "pitch": 1
+      }
     },
     "mars": {
       "voice": "Fenrir",
       "style": "Say in a squeaky, silly, sneezy little cartoon voice",
-      "tag": "playfully"
+      "tag": "playfully",
+      "kokoro": {
+        "voice": "am_fenrir",
+        "speed": 1.0,
+        "pitch": 5
+      }
     },
     "jupiter": {
       "voice": "Algenib",
       "style": "Say in a very deep, slow, rumbling and kind voice",
-      "tag": "slowly"
+      "tag": "slowly",
+      "kokoro": {
+        "voice": "am_onyx",
+        "speed": 0.82,
+        "pitch": -3
+      }
     },
     "earth": {
       "voice": "Achernar",
       "style": "Say softly and gently, like a kind and caring mother",
-      "tag": "gently"
+      "tag": "gently",
+      "kokoro": {
+        "voice": "bf_emma",
+        "speed": 0.88,
+        "pitch": 0
+      }
     },
     "comet": {
       "voice": "Leda",
       "style": "Say in a fast, giggly, playful little girl voice, a bit shy and sweet",
-      "tag": "giggling"
+      "tag": "giggling",
+      "kokoro": {
+        "voice": "af_sky",
+        "speed": 1.06,
+        "pitch": 3
+      }
     },
     "chant": {
       "voice": "Sulafat",
       "style": "Chant in a happy, slow, sing-song nursery-rhyme rhythm",
-      "tag": "singing"
+      "tag": "singing",
+      "kokoro": {
+        "voice": "af_heart",
+        "speed": 0.82,
+        "pitch": 1
+      }
     }
   },
   "scenes": [
@@ -167,7 +202,8 @@
       "speaker": "mars",
       "text": "Ah... ah... ACHOO! Sorry, Saturn. I only have red dust here!",
       "pause": 0.6,
-      "sfx": "achoo"
+      "sfx": "achoo",
+      "say": "Ah... ah... AH-CHOOO! Sorry, Saturn. I only have red dust here!"
     },
     {
       "id": "l13",

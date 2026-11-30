@@ -1,9 +1,9 @@
 import React from 'react';
 import {
-  AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame,
 } from 'remotion';
 import { stageAt } from './choreo';
-import { Stage } from './Stage';
+import { SKIES, Stage } from './Stage';
 import { FPS, le, line, ls, prog, rnd, timeline, type Line, type Scene } from './timeline';
 
 const XFADE = 0.6; // seconds of cross-fade between scenes
@@ -23,37 +23,12 @@ const SPEAKERS: Record<string, { name: string; color: string }> = {
   chant: { name: 'Sing along!', color: '#ff9fc6' },
 };
 
-// ---------------------------------------------------------------- background
-const Twinkles: React.FC<{ t: number; n?: number }> = ({ t, n = 70 }) => (
-  <AbsoluteFill>
-    {Array.from({ length: n }, (_, i) => {
-      const size = 2 + rnd(i * 3) * 4;
-      const o = 0.25 + 0.75 * Math.max(0, Math.sin(t * (0.8 + rnd(i * 7) * 1.6) + rnd(i) * 6.28));
-      return (
-        <div key={i} style={{
-          position: 'absolute', left: rnd(i * 11) * 1920, top: rnd(i * 13) * 1080, width: size, height: size,
-          borderRadius: '50%', background: '#fff', opacity: o, boxShadow: `0 0 ${size * 3}px rgba(255,255,255,.8)`,
-        }} />
-      );
-    })}
-  </AbsoluteFill>
-);
-
+// ---------------------------------------------------------------- scene (all three.js)
 const SceneView: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
-  const dur = scene.end - scene.start;
-  const p = (t - scene.start) / dur;
-  const scale = 1.06 + 0.06 * p;
-  const pan = (p - 0.5) * 30;
   const sad = scene.id === 's5' ? prog(t, ls('l26'), ls('l26') + 1.2) : 0;
   return (
     <AbsoluteFill style={{ background: '#120a35', overflow: 'hidden' }}>
-      <Img
-        src={staticFile(`images/${scene.background}.jpg`)}
-        style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale}) translateX(${pan}px)` }}
-      />
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 55%, transparent 40%, rgba(10,5,35,.55) 100%)' }} />
-      <Twinkles t={t} />
-      <Stage state={stageAt(scene.id, t)} />
+      <Stage state={stageAt(scene.id, t)} t={t} sky={SKIES[scene.id]} />
       <AbsoluteFill style={{ background: '#0a0626', opacity: sad * 0.28 }} />
     </AbsoluteFill>
   );
