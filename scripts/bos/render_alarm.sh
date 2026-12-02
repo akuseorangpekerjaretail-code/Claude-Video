@@ -16,6 +16,6 @@ for n in hook end; do
   (cd hyperframes/alarm-$n && npx --yes hyperframes@0.9.107 render --format webm -q delivery -o ../../public/alarm/$n.webm)
 done
 mkdir -p out
-npx remotion still src/index.ts SepuluhAlarm out/sepuluh-alarm-cover.png --frame=115
+npx remotion still src/index.ts SepuluhAlarm out/sepuluh-alarm-cover.png --frame=124
 npx remotion render src/index.ts SepuluhAlarm out/sepuluh-alarm.mp4 --crf=18 --audio-bitrate=192k --concurrency=3
 echo Done.

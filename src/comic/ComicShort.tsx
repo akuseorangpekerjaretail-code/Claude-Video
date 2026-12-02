@@ -18,7 +18,7 @@ export type Shot = {
   sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; toggles?: number[][]; stamps?: (string | number)[][];
 };
 export type ComicStory = {
-  title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
+  title: string; dir: string; fps: number; total: number; hook: number; endAt: number; hookStart?: number;
   counter?: string; counterEnd?: number; brand?: string; capBottom?: number;
   meter?: { title: string; start: number; end: number; labels: string[] };
   tracker?: { title: string; nodes: string[]; start: number; end: number; done?: string }; panels: Record<string, number[]>; shots: Shot[];
@@ -315,7 +315,7 @@ const Comic: React.FC = () => {
       <Brand />
       {/* progress bar: keeps people watching to the end */}
       <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: (W * t) / story.total, background: '#ffe234', boxShadow: '0 0 16px #ffe234' }} />
-      <Sequence from={0} durationInFrames={Math.round(story.hook * FPS)}>
+      <Sequence from={Math.round((story.hookStart ?? 0) * FPS)} durationInFrames={Math.round(story.hook * FPS)}>
         <OffthreadVideo src={staticFile(`${story.dir}/hook.webm`)} transparent muted />
       </Sequence>
       <Sequence from={Math.round(story.endAt * FPS)}>
