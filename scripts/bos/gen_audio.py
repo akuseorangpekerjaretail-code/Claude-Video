@@ -315,12 +315,31 @@ def sfx_liftding():
     return out * 0.35
 
 
+def sfx_alarm():
+    """Phone alarm: four quick 2 kHz beeps."""
+    out = np.zeros(int(0.32 * SR))
+    for k in range(4):
+        b = tone(2093, 0.045, "sq") * env(int(0.045 * SR), 0.002, r=0.01)
+        i = int(k * 0.07 * SR)
+        out[i: i + len(b)] += lp(b, 5000)
+    return out * 0.35
+
+
+def sfx_click():
+    """Toggle switch click."""
+    c = lp(noise(0.012), 8000) * env(int(0.012 * SR), 0.0003, d=0.003)
+    th = tone(900, 0.03) * env(int(0.03 * SR), 0.001, d=0.008)
+    out = th * 0.5
+    out[: len(c)] += c
+    return out
+
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 SFX_GAIN = {"boom": 0.9, "sting": 0.5, "rewind": 0.6, "ping": 0.55, "pop": 0.5, "whoosh": 0.35, "type": 0.35,
             "send": 0.4, "scratch": 0.55, "tap": 0.7, "chime": 0.6, "tick": 0.5, "dundun": 0.6, "scream": 0.45,
             "sad": 0.45, "shutter": 0.6, "drop": 0.85,
             "bell": 0.6, "crickets": 0.6, "whistle": 0.45, "fanfare": 0.7,
-            "buzzer": 0.6, "drumroll": 0.6, "liftding": 0.7}
+            "buzzer": 0.6, "drumroll": 0.6, "liftding": 0.7, "alarm": 0.55, "click": 0.8}
 cache = {}
 for shot in story["shots"]:
     for name, at in shot.get("sfx", []):

@@ -15,7 +15,7 @@ const ASPECT = H / W;
 export type Shot = {
   t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
-  sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; stamps?: (string | number)[][];
+  sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; toggles?: number[][]; stamps?: (string | number)[][];
 };
 export type ComicStory = {
   title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
@@ -104,6 +104,20 @@ const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local })
           const sc = interpolate(lt, [0, 0.1, 0.22], [3, 0.85, 1], { extrapolateRight: 'clamp' });
           const op = interpolate(lt, [0, 0.06], [0, 1], { extrapolateRight: 'clamp' });
           return <div key={i} style={{ position: 'absolute', left: x - 60, top: y - 60, fontSize: 110, lineHeight: 1, opacity: op, transform: `scale(${sc}) rotate(-8deg)`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,.6))' }}>{emoji}</div>;
+        })}
+        {s.toggles?.map(([px, py, at], i) => {
+          const lt = t - at;
+          if (lt < 0) return null;
+          const { x, y } = toScreen(px, py);
+          const tw = 88 * cam.k, th = 52 * cam.k;
+          const k = Math.min(1, lt / 0.12);
+          const knob = th - 8 * cam.k;
+          return (
+            <div key={i} style={{ position: 'absolute', left: x - tw / 2, top: y - th / 2, width: tw, height: th, borderRadius: th,
+              background: `rgb(${Math.round(52 + (90 - 52) * k)}, ${Math.round(199 + (90 - 199) * k)}, ${Math.round(89 + (96 - 89) * k)})`, transform: 'rotate(4deg)' }}>
+              <div style={{ position: 'absolute', top: 4 * cam.k, left: 4 * cam.k + (1 - k) * (tw - knob - 8 * cam.k), width: knob, height: knob, borderRadius: '50%', background: '#fff' }} />
+            </div>
+          );
         })}
         {s.tap && (() => {
           const [px, py, at] = s.tap;

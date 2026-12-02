@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Bangers"; src: url("assets/bangers-latin-400-normal.woff2") format("woff2"); }
+      :root { --ink: #0b0b0f; --white: #ffffff; --yellow: #ffe234; --red: #ff2d55; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070b1c; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Anton", sans-serif; }
+      .clip { position: absolute; left: 0; right: 0; text-align: center; }
+      #bg { inset: 0; height: 1920px; background: radial-gradient(circle at 50% 30%, #2a3f8f 0%, #111a44 45%, #070b1c 100%); }
+      #date { top: 250px; font-size: 54px; letter-spacing: 6px; color: rgba(255,255,255,.75); }
+      #clock { top: 330px; height: 300px; }
+      .tm { position: absolute; left: 0; right: 0; font-size: 260px; line-height: 300px; color: var(--white); opacity: 0; letter-spacing: 4px; }
+      .tm small { font-size: 70px; margin-left: 18px; letter-spacing: 2px; }
+      .tm.ff { color: rgba(255,255,255,.55); filter: blur(3px); }
+      #late { position: absolute; left: 0; right: 0; font-size: 260px; line-height: 300px; color: var(--red); opacity: 0; text-shadow: 0 0 60px rgba(255,45,85,.6); }
+      #late small { font-size: 70px; margin-left: 18px; }
+      #bell { top: 700px; font-size: 170px; }
+      #count { top: 920px; height: 110px; }
+      .cn { position: absolute; left: 50%; transform: translateX(-50%); font-family: "Bangers", sans-serif; font-size: 74px; letter-spacing: 3px; color: var(--ink);
+        background: var(--yellow); border: 6px solid var(--ink); border-radius: 999px; padding: 8px 40px 0; white-space: nowrap; opacity: 0; }
+      #btns { top: 1180px; display: flex; justify-content: center; gap: 60px; }
+      .b { width: 300px; height: 120px; line-height: 120px; border-radius: 999px; font-size: 56px; letter-spacing: 3px; color: var(--white); }
+      #snooze { background: rgba(255,255,255,.18); }
+      #stop { background: #ff9f1c; color: var(--ink); }
+      #zzz { top: 1450px; font-size: 200px; }
+      #stamp { top: 680px; }
+      #stamp span { display: inline-block; font-family: "Bangers", sans-serif; font-size: 190px; letter-spacing: 6px; color: var(--white); background: var(--red);
+        border: 10px solid var(--white); border-radius: 30px; padding: 10px 50px 0; transform: rotate(-8deg); opacity: 0; box-shadow: 0 20px 0 rgba(0,0,0,.5); }
+      #q { top: 1000px; font-size: 92px; letter-spacing: 4px; line-height: 1.15; color: var(--white); opacity: 0;
+        paint-order: stroke fill; -webkit-text-stroke: 12px var(--ink); }
+      #q b { color: var(--yellow); font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.4" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="4.4" data-track-index="0"></div>
+      <p id="date" class="clip" data-start="0" data-duration="4.4" data-track-index="1">ISNIN, 20</p>
+      <div id="clock" class="clip" data-start="0" data-duration="4.4" data-track-index="2">
+        <div class="tm" id="t0">5:00<small>AM</small></div>
+        <div class="tm" id="t1">5:05<small>AM</small></div>
+        <div class="tm" id="t2">5:10<small>AM</small></div>
+        <div class="tm" id="t3">5:15<small>AM</small></div>
+        <div class="tm" id="t4">5:20<small>AM</small></div>
+        <div class="tm" id="t5">5:25<small>AM</small></div>
+        <div class="tm" id="t6">5:30<small>AM</small></div>
+        <div class="tm" id="t7">5:35<small>AM</small></div>
+        <div class="tm" id="t8">5:40<small>AM</small></div>
+        <div class="tm" id="t9">5:45<small>AM</small></div>
+        <div class="tm ff" id="f0">6:30<small>AM</small></div>
+        <div class="tm ff" id="f1">7:45<small>AM</small></div>
+        <div class="tm ff" id="f2">8:50<small>AM</small></div>
+        <div id="late">9:20<small>AM</small></div>
+      </div>
+      <p id="bell" class="clip" data-layout-ignore data-start="0" data-duration="4.4" data-track-index="3">⏰</p>
+      <div id="count" class="clip" data-start="0" data-duration="4.4" data-track-index="4">
+        <span class="cn" id="c0">ALARM 1/10</span>
+        <span class="cn" id="c1">ALARM 2/10</span>
+        <span class="cn" id="c2">ALARM 3/10</span>
+        <span class="cn" id="c3">ALARM 4/10</span>
+        <span class="cn" id="c4">ALARM 5/10</span>
+        <span class="cn" id="c5">ALARM 6/10</span>
+        <span class="cn" id="c6">ALARM 7/10</span>
+        <span class="cn" id="c7">ALARM 8/10</span>
+        <span class="cn" id="c8">ALARM 9/10</span>
+        <span class="cn" id="c9">ALARM 10/10</span>
+      </div>
+      <div id="btns" class="clip" data-start="0" data-duration="4.4" data-track-index="5"><div class="b" id="snooze">SNOOZE</div><div class="b" id="stop">STOP</div></div>
+      <p id="zzz" class="clip" data-start="0" data-duration="4.4" data-track-index="8" data-layout-ignore>😴💤</p>
+      <p id="stamp" class="clip" data-start="0" data-duration="4.4" data-track-index="6"><span>LEWAT!</span></p>
+      <p id="q" class="clip" data-start="0" data-duration="4.4" data-track-index="7">10 alarm...<br><b>tetap lewat?</b> 🤔</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#t0, #c0", { opacity: 1 }, 0.25);
+      tl.fromTo("#t0", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.25);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0.25);
+      tl.set("#t1, #c1", { opacity: 1 }, 0.52);
+      tl.set("#t0, #c0", { opacity: 0 }, 0.52);
+      tl.fromTo("#t1", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.52);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0.52);
+      tl.set("#t2, #c2", { opacity: 1 }, 0.79);
+      tl.set("#t1, #c1", { opacity: 0 }, 0.79);
+      tl.fromTo("#t2", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.79);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0.79);
+      tl.set("#t3, #c3", { opacity: 1 }, 1.06);
+      tl.set("#t2, #c2", { opacity: 0 }, 1.06);
+      tl.fromTo("#t3", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.06);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 1.06);
+      tl.set("#t4, #c4", { opacity: 1 }, 1.33);
+      tl.set("#t3, #c3", { opacity: 0 }, 1.33);
+      tl.fromTo("#t4", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.33);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 1.33);
+      tl.set("#t5, #c5", { opacity: 1 }, 1.60);
+      tl.set("#t4, #c4", { opacity: 0 }, 1.60);
+      tl.fromTo("#t5", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.60);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 1.60);
+      tl.set("#t6, #c6", { opacity: 1 }, 1.87);
+      tl.set("#t5, #c5", { opacity: 0 }, 1.87);
+      tl.fromTo("#t6", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.87);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 1.87);
+      tl.set("#t7, #c7", { opacity: 1 }, 2.14);
+      tl.set("#t6, #c6", { opacity: 0 }, 2.14);
+      tl.fromTo("#t7", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.14);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 2.14);
+      tl.set("#t8, #c8", { opacity: 1 }, 2.41);
+      tl.set("#t7, #c7", { opacity: 0 }, 2.41);
+      tl.fromTo("#t8", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.41);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 2.41);
+      tl.set("#t9, #c9", { opacity: 1 }, 2.68);
+      tl.set("#t8, #c8", { opacity: 0 }, 2.68);
+      tl.fromTo("#t9", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.68);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 2.68);
+      tl.set("#t9, #c9", { opacity: 0 }, 2.95);
+      tl.set("#f0", { opacity: 1 }, 2.95);
+      tl.set("#f1", { opacity: 1 }, 3.09);
+      tl.set("#f0", { opacity: 0 }, 3.09);
+      tl.set("#f2", { opacity: 1 }, 3.23);
+      tl.set("#f1", { opacity: 0 }, 3.23);
+      tl.set("#f2", { opacity: 0 }, 3.37);
+      tl.to("#zzz", { y: -30, duration: 0.4, yoyo: true, repeat: 6, ease: "sine.inOut" }, 0);
+      tl.to("#bell, #count, #btns, #zzz", { opacity: 0, duration: 0.15 }, 2.95);
+      tl.fromTo("#late", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 3.38);
+      tl.fromTo("#stamp span", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 3.42);
+      tl.fromTo("#q", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 3.65);
+      tl.to("#root", { opacity: 0, duration: 0.12 }, 4.28);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

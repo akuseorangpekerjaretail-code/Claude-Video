@@ -7,12 +7,14 @@ import tour from '../story/tour.json';
 import kaunter from '../story/kaunter.json';
 import stor from '../story/stor.json';
 import lewat from '../story/lewat.json';
+import alarm from '../story/alarm.json';
 
 const BosVideo = makeComic(bos as ComicStory);
 const TourVideo = makeComic(tour as ComicStory);
 const KaunterVideo = makeComic(kaunter as ComicStory);
 const StorVideo = makeComic(stor as ComicStory);
 const LewatVideo = makeComic(lewat as ComicStory);
+const AlarmVideo = makeComic(alarm as ComicStory);
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
@@ -20,6 +22,7 @@ import { FPS, timeline } from './timeline';
 export const Root: React.FC = () => (
   <>
   <Composition id="BosScreenshot" component={BosVideo} durationInFrames={Math.round(bos.total * bos.fps)} fps={bos.fps} width={1080} height={1920} />
+  <Composition id="SepuluhAlarm" component={AlarmVideo} durationInFrames={Math.round(alarm.total * alarm.fps)} fps={alarm.fps} width={1080} height={1920} />
   <Composition id="TrafficDalamLif" component={LewatVideo} durationInFrames={Math.round(lewat.total * lewat.fps)} fps={lewat.fps} width={1080} height={1920} />
   <Composition id="KerjaNaikPangkat" component={StorVideo} durationInFrames={Math.round(stor.total * stor.fps)} fps={stor.fps} width={1080} height={1920} />
   <Composition id="SiapaJagaKaunter" component={KaunterVideo} durationInFrames={Math.round(kaunter.total * kaunter.fps)} fps={kaunter.fps} width={1080} height={1920} />
