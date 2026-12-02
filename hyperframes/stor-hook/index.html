@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Bangers"; src: url("assets/bangers-latin-400-normal.woff2") format("woff2"); }
+      :root { --ink: #0b0b0f; --white: #ffffff; --yellow: #ffe234; --red: #ff2d55; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; left: 0; right: 0; text-align: center; }
+      #q { top: 190px; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 1.12; letter-spacing: 5px; }
+      #q span { display: block; paint-order: stroke fill; -webkit-text-stroke: 12px var(--ink); filter: drop-shadow(0 10px 0 rgba(0,0,0,.55)); }
+      #q1 { font-size: 150px; color: var(--yellow); }
+      #q2 { font-size: 84px; color: var(--white); }
+      #q3 { font-size: 84px; color: var(--white); }
+      #opts { top: 680px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      .opt { width: 760px; display: flex; align-items: center; gap: 26px; font-family: "Anton", sans-serif; font-size: 64px; letter-spacing: 3px;
+        color: var(--ink); background: var(--white); border: 7px solid var(--ink); border-radius: 26px; padding: 10px 30px; box-shadow: 0 10px 0 rgba(0,0,0,.5); text-align: left; }
+      .opt b { display: inline-block; width: 86px; height: 86px; line-height: 86px; text-align: center; border-radius: 50%; background: var(--yellow); border: 5px solid var(--ink); font-weight: 400; }
+      #cta { top: 1290px; }
+      #cta span { display: inline-block; font-family: "Bangers", sans-serif; font-size: 72px; letter-spacing: 3px; color: var(--white);
+        background: var(--red); border: 7px solid var(--ink); border-radius: 999px; padding: 10px 40px 2px; box-shadow: 0 10px 0 rgba(0,0,0,.5); transform: rotate(-3deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="1080" data-height="1920">
+      <h1 id="q" class="clip" data-start="0" data-duration="3.2" data-track-index="0">
+        <span id="q1">Teka! 🤔</span>
+        <span id="q2">Siapa last angkat</span>
+        <span id="q3">kotak ni? 📦</span>
+      </h1>
+      <div id="opts" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+        <div class="opt"><b>A</b>AIMAN</div>
+        <div class="opt"><b>B</b>HANIS</div>
+        <div class="opt"><b>C</b>AMIRA</div>
+        <div class="opt"><b>D</b>MANAGER</div>
+      </div>
+      <p id="cta" class="clip" data-start="0" data-duration="3.2" data-track-index="2"><span>KOMEN JAWAPAN 👇</span></p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#q1", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.02);
+      tl.fromTo("#q2, #q3", { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2.5)", stagger: 0.12 }, 0.25);
+      tl.fromTo(".opt", { x: -1100 }, { x: 0, duration: 0.25, ease: "back.out(1.6)", stagger: 0.25 }, 0.7);
+      tl.fromTo("#cta span", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 2.15);
+      tl.to("#cta span", { scale: 1.08, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.5);
+      tl.to("#q, #opts, #cta", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 3.0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

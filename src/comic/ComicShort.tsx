@@ -15,11 +15,12 @@ const ASPECT = H / W;
 export type Shot = {
   t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
-  sfx?: (string | number)[][]; count?: number; stamps?: (string | number)[][];
+  sfx?: (string | number)[][]; count?: number; hop?: number; stamps?: (string | number)[][];
 };
 export type ComicStory = {
   title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
-  counter?: string; counterEnd?: number; panels: Record<string, number[]>; shots: Shot[];
+  counter?: string; counterEnd?: number; brand?: string; capBottom?: number;
+  tracker?: { title: string; nodes: string[]; start: number; end: number; done?: string }; panels: Record<string, number[]>; shots: Shot[];
 };
 
 const css = `
@@ -168,13 +169,60 @@ const Counter: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** Parcel-tracking style bar: a box icon travels node to node as the job gets handed on. */
+const Tracker: React.FC<{ t: number }> = ({ t }) => {
+  const tr = story.tracker;
+  if (!tr || t < tr.start || t >= tr.end) return null;
+  const hops = shots.filter((x) => x.hop !== undefined).map((x) => [x.t, x.hop as number]);
+  let pos = 0;
+  let lastAt = tr.start;
+  for (const [at, n] of hops) {
+    if (t < at) break;
+    const k = Easing.inOut(Easing.cubic)(Math.min(1, (t - at) / 0.5));
+    pos = pos + (n - pos) * k;
+    lastAt = at;
+  }
+  const cur = Math.round(pos);
+  const isLast = cur === tr.nodes.length - 1 && pos > tr.nodes.length - 1.01;
+  const enter = interpolate(t - tr.start, [0, 0.35], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2)) });
+  const exit = interpolate(t, [tr.end - 0.25, tr.end], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bump = interpolate(t - lastAt, [0.45, 0.55, 0.75], [1, 1.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const L = 70, R = W - 140 - 70, step = (R - L) / (tr.nodes.length - 1);
+  return (
+    <div style={{ position: 'absolute', left: 70, right: 70, bottom: 330, height: 220, borderRadius: 30, background: 'rgba(12,12,16,.86)',
+      border: '5px solid #ffe234', boxShadow: '0 12px 0 rgba(0,0,0,.45)', transform: `translateY(${(1 - enter) * 300}px)`, opacity: exit, fontFamily: 'Anton' }}>
+      <div style={{ position: 'absolute', top: 14, left: 28, right: 28, display: 'flex', justifyContent: 'space-between', fontSize: 40, color: '#fff', letterSpacing: 1 }}>
+        <span>{tr.title}</span>
+        <span style={{ color: isLast ? '#ff2d55' : '#25d366' }}>{isLast && tr.done ? tr.done : `DENGAN: ${tr.nodes[cur]}`}</span>
+      </div>
+      <div style={{ position: 'absolute', top: 118, left: L, width: R - L, height: 8, background: '#444', borderRadius: 4 }} />
+      <div style={{ position: 'absolute', top: 118, left: L, width: pos * step, height: 8, background: '#ffe234', borderRadius: 4 }} />
+      {tr.nodes.map((n, i) => {
+        const on = pos >= i - 0.02;
+        return (
+          <React.Fragment key={n}>
+            <div style={{ position: 'absolute', top: 104, left: L + i * step - 18, width: 36, height: 36, borderRadius: '50%', background: on ? (i === tr.nodes.length - 1 ? '#ff2d55' : '#ffe234') : '#555', border: '5px solid #0b0b0f' }} />
+            <div style={{ position: 'absolute', top: 150, left: L + i * step - 100, width: 200, textAlign: 'center', fontSize: 34, color: on ? '#fff' : '#888' }}>{n}</div>
+          </React.Fragment>
+        );
+      })}
+      <div style={{ position: 'absolute', top: 44, left: L + pos * step - 38, fontSize: 64, transform: `scale(${bump})` }}>📦</div>
+    </div>
+  );
+};
+
+const Brand: React.FC = () => story.brand ? (
+  <div style={{ position: 'absolute', top: 40, left: 40, fontFamily: 'Bangers', fontSize: 44, letterSpacing: 2, color: '#fff',
+    background: 'rgba(12,12,16,.75)', border: '4px solid #ffe234', borderRadius: 16, padding: '6px 18px 0' }}>{story.brand}</div>
+) : null;
+
 const Caption: React.FC<{ s: Shot; local: number }> = ({ s, local }) => {
   if (!s.cap) return null;
   const words = s.cap.split(' ');
   const hl = new Set(s.hl ?? []);
   const out = interpolate(local, [s.d - 0.12, s.d], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
-    <div style={{ position: 'absolute', ...(s.pos === 'bottom' ? { bottom: 430 } : { top: 250 }), left: 70, right: 70, textAlign: 'center', opacity: out }}>
+    <div style={{ position: 'absolute', ...(s.pos === 'bottom' ? { bottom: story.capBottom ?? 430 } : { top: 250 }), left: 70, right: 70, textAlign: 'center', opacity: out }}>
       <div style={{ display: 'inline-block', padding: '18px 28px 10px', borderRadius: 26, background: 'rgba(0,0,0,.55)', lineHeight: 1.15 }}>
         {words.map((w, i) => {
           const at = 0.06 + i * 0.07;
@@ -204,6 +252,8 @@ const Comic: React.FC = () => {
       <Panel s={s} t={t} local={local} />
       <Caption s={s} local={local} />
       <Counter t={t} />
+      <Tracker t={t} />
+      <Brand />
       {/* progress bar: keeps people watching to the end */}
       <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: (W * t) / story.total, background: '#ffe234', boxShadow: '0 0 16px #ffe234' }} />
       <Sequence from={0} durationInFrames={Math.round(story.hook * FPS)}>
