@@ -2,22 +2,34 @@ import React from 'react';
 import {
   AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame,
 } from 'remotion';
-import story from '../../story/bos.json';
 
-export const FPS = story.fps;
+/**
+ * Vertical comic short engine: camera moves over upscaled comic panels, impact effects,
+ * pop-in captions, progress bar, Hyperframes hook/end overlays and a pre-mixed soundtrack.
+ * Each video is a story JSON (see story/bos.json); assets live in public/<dir>/.
+ */
 export const W = 1080;
 export const H = 1920;
 const ASPECT = H / W;
 
-type Shot = (typeof story.shots)[number] & {
+export type Shot = {
+  t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
+  sfx?: (string | number)[][]; count?: number;
 };
-const shots = story.shots as Shot[];
-const panels = story.panels as Record<string, [number, number]>;
+export type ComicStory = {
+  title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
+  counter?: string; counterEnd?: number; panels: Record<string, number[]>; shots: Shot[];
+};
 
 const css = `
 @font-face { font-family: Anton; src: url(${staticFile('fonts/anton-latin-400-normal.woff2')}) format('woff2'); }
 @font-face { font-family: Bangers; src: url(${staticFile('fonts/bangers-latin-400-normal.woff2')}) format('woff2'); }`;
+
+export function makeComic(story: ComicStory) {
+const FPS = story.fps;
+const shots = story.shots;
+const panels = story.panels;
 
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
 
@@ -38,7 +50,7 @@ function camera(s: Shot, t: number) {
 const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local }) => {
   const fx = s.fx ?? [];
   const cam = camera(s, t);
-  const src = staticFile(`bos/panels/${s.p}.jpg`);
+  const src = staticFile(`${story.dir}/panels/${s.p}.jpg`);
 
   // impact effects
   const shakeAmt = fx.includes('shake') ? 34 * Math.exp(-local / 0.35) : 0;
@@ -49,6 +61,7 @@ const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local })
   const punch = fx.includes('punch') ? interpolate(local, [0, 0.22], [1.16, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2)) }) : 1;
   const flash = fx.includes('flash') ? interpolate(local, [0, 0.18], [0.85, 0], { extrapolateRight: 'clamp' }) : 0;
   const rewind = fx.includes('rewind');
+  const whip = fx.includes('whip') ? interpolate(local, [0, 0.2], [1, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) : 0;
   const dim = fx.includes('dim') ? interpolate(local, [0, 0.3], [0, 0.6], { extrapolateRight: 'clamp' }) : 0;
 
   const toScreen = (px: number, py: number) => ({ x: cam.x + px * cam.k, y: cam.y + py * cam.k });
@@ -57,7 +70,7 @@ const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local })
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       {/* blurred fill behind letterboxed wide shots */}
       <Img src={src} style={{ position: 'absolute', inset: -80, width: W + 160, height: H + 160, objectFit: 'cover', filter: 'blur(38px) brightness(0.45) saturate(1.3)' }} />
-      <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) rotate(${rot}deg) scale(${punch})` }}>
+      <AbsoluteFill style={{ transform: `translate(${sx + whip * 900}px, ${sy}px) rotate(${rot}deg) scale(${punch})`, filter: whip > 0.02 ? `blur(${whip * 24}px)` : undefined }}>
         <Img
           src={src}
           style={{
@@ -103,9 +116,47 @@ const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local })
       {rewind && (
         <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.10) 0 3px, transparent 3px 9px)', transform: `translateY(${(f * 37) % 40}px)` }} />
       )}
+      {fx.includes('confetti') && <Confetti local={local} seed={s.t} />}
       <AbsoluteFill style={{ background: '#000', opacity: dim }} />
       <AbsoluteFill style={{ background: '#fff', opacity: flash }} />
     </AbsoluteFill>
+  );
+};
+
+const Confetti: React.FC<{ local: number; seed: number }> = ({ local, seed }) => {
+  const colors = ['#ffe234', '#ff2d55', '#25d366', '#3aa0ff', '#ffffff', '#ff9f1c'];
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      {Array.from({ length: 160 }, (_, i) => {
+        const r = (k: string) => random(`${seed}-${i}-${k}`);
+        const x0 = W / 2 + (r('x') - 0.5) * 300;
+        const vx = (r('vx') - 0.5) * 2600;
+        const vy = -1700 - r('vy') * 1500;
+        const tt = Math.max(0, local - r('d') * 0.6);
+        const x = x0 + vx * tt;
+        const y = H * 0.62 + vy * tt + 0.5 * 1500 * tt * tt;
+        const spin = (r('s') - 0.5) * 1400 * tt;
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 22, height: 12 + r('h') * 18, background: colors[i % colors.length], transform: `rotate(${spin}deg) scaleX(${Math.cos(spin / 30)})`, opacity: tt > 0 ? 1 : 0 }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const Counter: React.FC<{ t: number }> = ({ t }) => {
+  const hits = shots.filter((x) => x.count !== undefined && t >= x.t);
+  if (!story.counter || !hits.length) return null;
+  const fade = story.counterEnd ? interpolate(t, [story.counterEnd - 0.2, story.counterEnd], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
+  if (fade <= 0) return null;
+  const last = hits[hits.length - 1];
+  const lt = t - last.t;
+  const pop = interpolate(lt, [0, 0.12, 0.3], [1.8, 0.9, 1], { extrapolateRight: 'clamp' });
+  const glow = interpolate(lt, [0, 0.6], [1, 0], { extrapolateRight: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', top: 150, right: 50, transform: `scale(${pop}) rotate(4deg)`, transformOrigin: 'top right', opacity: fade,
+      fontFamily: 'Bangers', fontSize: 70, letterSpacing: 2, color: '#0b0b0f', background: '#ffe234', padding: '10px 30px 2px',
+      border: '7px solid #0b0b0f', borderRadius: 22, boxShadow: `0 10px 0 rgba(0,0,0,.5), 0 0 ${60 * glow}px #ffe234` }}>
+      {story.counter}{last.count}
+    </div>
   );
 };
 
@@ -134,7 +185,7 @@ const Caption: React.FC<{ s: Shot; local: number }> = ({ s, local }) => {
   );
 };
 
-export const BosVideo: React.FC = () => {
+const Comic: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const s = [...shots].reverse().find((x) => t >= x.t) ?? shots[0];
@@ -144,15 +195,18 @@ export const BosVideo: React.FC = () => {
       <style>{css}</style>
       <Panel s={s} t={t} local={local} />
       <Caption s={s} local={local} />
+      <Counter t={t} />
       {/* progress bar: keeps people watching to the end */}
       <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: (W * t) / story.total, background: '#ffe234', boxShadow: '0 0 16px #ffe234' }} />
-      <Sequence from={0} durationInFrames={Math.round(2.6 * FPS)}>
-        <OffthreadVideo src={staticFile('bos/hook.webm')} transparent muted />
+      <Sequence from={0} durationInFrames={Math.round(story.hook * FPS)}>
+        <OffthreadVideo src={staticFile(`${story.dir}/hook.webm`)} transparent muted />
       </Sequence>
-      <Sequence from={Math.round(31.7 * FPS)}>
-        <OffthreadVideo src={staticFile('bos/end.webm')} transparent muted />
+      <Sequence from={Math.round(story.endAt * FPS)}>
+        <OffthreadVideo src={staticFile(`${story.dir}/end.webm`)} transparent muted />
       </Sequence>
-      <Audio src={staticFile('bos/audio.wav')} />
+      <Audio src={staticFile(`${story.dir}/audio.wav`)} />
     </AbsoluteFill>
   );
 };
+return Comic;
+}

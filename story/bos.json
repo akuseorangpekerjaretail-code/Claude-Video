@@ -1,7 +1,10 @@
 {
   "title": "Bos Dah Screenshot",
+  "dir": "bos",
   "fps": 30,
   "total": 34.5,
+  "hook": 2.6,
+  "endAt": 31.7,
   "panels": {
     "p1": [
       1676,

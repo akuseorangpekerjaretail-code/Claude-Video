@@ -1,0 +1,70 @@
+{
+  "title": "Tour De Butik",
+  "dir": "tour",
+  "fps": 30,
+  "total": 28.4,
+  "hook": 2.6,
+  "endAt": 25.6,
+  "counter": "🏃 PASS #",
+  "counterEnd": 21.6,
+  "panels": {
+    "p1": [1996, 2008], "p2": [1972, 2008], "p3": [1996, 1884],
+    "p4": [1972, 1884], "p5": [1996, 2080], "p6": [1972, 2080]
+  },
+  "shots": [
+    { "t": 0.0, "d": 1.9, "p": "p6", "from": [600, 900, 1300], "to": [560, 900, 1100], "fx": ["shake", "flash"],
+      "sfx": [["boom", 0.0], ["sting", 0.05]] },
+    { "t": 1.9, "d": 0.7, "p": "p6", "from": [986, 1040, 1972], "to": [986, 1040, 1972], "fx": ["rewind"],
+      "sfx": [["rewind", 1.9]] },
+
+    { "t": 2.6, "d": 2.4, "p": "p1", "from": [998, 1004, 1996], "to": [620, 700, 1250], "pos": "bottom",
+      "cap": "Customer masuk kedai... 🛍️", "hl": ["Customer"],
+      "sfx": [["bell", 2.65]] },
+    { "t": 5.0, "d": 1.4, "p": "p1", "from": [1480, 900, 1250], "to": [1480, 850, 1050], "fx": ["punch"], "pos": "bottom",
+      "cap": "Staff paling dekat: AIMAN 😳", "hl": ["AIMAN"],
+      "sfx": [["scratch", 5.0]] },
+    { "t": 6.4, "d": 2.2, "p": "p2", "from": [900, 900, 1500], "to": [1200, 800, 1250], "pos": "bottom",
+      "cap": "Dalam hati: \"Alamak...\" 😩", "hl": ["\"Alamak...\""],
+      "sfx": [["whoosh", 6.35]] },
+
+    { "t": 8.6, "d": 2.0, "p": "p3", "from": [800, 800, 1500], "to": [850, 650, 1250], "fx": ["whip", "punch"], "count": 1, "pos": "bottom",
+      "cap": "PASS PERTAMA 🏃‍♂️💨", "hl": ["PERTAMA"],
+      "sfx": [["whistle", 8.6], ["whoosh", 8.55]] },
+    { "t": 10.6, "d": 1.0, "p": "p3", "from": [1500, 700, 1200], "to": [1500, 650, 1000], "fx": ["shake"],
+      "sfx": [["pop", 10.65]] },
+    { "t": 11.6, "d": 1.8, "p": "p4", "from": [600, 800, 1400], "to": [550, 700, 1200], "pos": "bottom",
+      "cap": "Alasan level PRO 🧺", "hl": ["PRO"],
+      "sfx": [["pop", 11.7]] },
+    { "t": 13.4, "d": 1.4, "p": "p4", "from": [1500, 900, 1200], "to": [1500, 850, 1050], "pos": "bottom",
+      "cap": "Customer: 😐", "hl": ["Customer:"],
+      "sfx": [["crickets", 13.4]] },
+
+    { "t": 14.8, "d": 2.0, "p": "p5", "from": [800, 800, 1500], "to": [800, 700, 1250], "fx": ["whip", "punch"], "count": 2, "pos": "bottom",
+      "cap": "PASS KEDUA 🏃‍♀️💨", "hl": ["KEDUA"],
+      "sfx": [["whistle", 14.8], ["whoosh", 14.75]] },
+    { "t": 16.8, "d": 1.2, "p": "p5", "from": [1450, 800, 1150], "to": [1450, 750, 1000], "fx": ["shake"], "pos": "bottom",
+      "cap": "Amira pun... 🫣", "hl": ["Amira"],
+      "sfx": [["pop", 16.85]] },
+    { "t": 18.0, "d": 1.3, "p": "p5", "from": [998, 1040, 1996], "to": [998, 1040, 1800], "fx": ["whip", "flash"], "count": 3,
+      "cap": "PASS KETIGA... 💀", "hl": ["KETIGA..."],
+      "sfx": [["whistle", 18.0], ["whoosh", 17.95]] },
+
+    { "t": 19.3, "d": 2.3, "p": "p6", "from": [986, 1040, 1972], "to": [600, 900, 1300], "pos": "bottom",
+      "cap": "...sampai ke kaunter 🏁", "hl": ["kaunter"],
+      "sfx": [["sad", 19.8]] },
+    { "t": 21.6, "d": 2.2, "p": "p6", "from": [1400, 700, 1300], "to": [1420, 600, 1150], "fx": ["confetti"], "pos": "bottom",
+      "cap": "TAHNIAH! 🏅🎉", "hl": ["TAHNIAH!"],
+      "sfx": [["fanfare", 21.65]] },
+    { "t": 23.8, "d": 1.8, "p": "p6", "from": [1300, 1000, 1150], "to": [1300, 950, 950], "fx": ["punch"], "pos": "bottom",
+      "cap": "TOUR DE BUTIK: COMPLETE 🏁", "hl": ["COMPLETE"],
+      "sfx": [["drop", 23.85]] },
+    { "t": 25.6, "d": 2.8, "p": "p6", "from": [986, 1040, 1972], "to": [986, 1040, 1972], "fx": ["dim"],
+      "sfx": [["pop", 25.8]] }
+  ],
+  "music": [
+    { "kind": "sneaky", "t": 2.6, "end": 6.4 },
+    { "kind": "tension", "t": 6.4, "end": 8.6 },
+    { "kind": "race", "t": 8.6, "end": 19.3 },
+    { "kind": "swag", "t": 23.8, "end": 28.4 }
+  ]
+}

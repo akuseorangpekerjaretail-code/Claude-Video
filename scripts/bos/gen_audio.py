@@ -1,15 +1,17 @@
 """Original music beds + sound effects for "Bos Dah Screenshot", synthesised from scratch (no samples).
 
-Reads story/bos.json (shot sfx cues + music sections), writes public/bos/audio.wav (44.1 kHz stereo).
+Usage: python3 scripts/bos/gen_audio.py [story/<name>.json]   (default story/bos.json)
+Reads the story's shot sfx cues + music sections, writes public/<dir>/audio.wav (44.1 kHz stereo).
 """
 import json
 import pathlib
+import sys
 
 import numpy as np
 import soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-story = json.loads((ROOT / "story/bos.json").read_text())
+story = json.loads((ROOT / (sys.argv[1] if len(sys.argv) > 1 else "story/bos.json")).read_text())
 SR = 44100
 rng = np.random.default_rng(7)
 N = int(story["total"] * SR) + SR
@@ -233,10 +235,53 @@ def sfx_drop():
     return b + sfx_boom()[: len(b)] * 0.3
 
 
+def sfx_bell():
+    """Shop door bell: two bright bell strikes."""
+    out = np.zeros(int(1.4 * SR))
+    for at, f in ((0.0, 1568), (0.14, 2093)):
+        d = 1.2
+        b = (tone(f, d) + 0.5 * tone(f * 2.4, d) + 0.25 * tone(f * 3.9, d)) * env(int(d * SR), 0.001, d=0.35)
+        i = int(at * SR)
+        out[i: i + len(b)] += b
+    return out * 0.3
+
+
+def sfx_crickets():
+    """Awkward-silence crickets: chirp bursts of a 4.5 kHz tone."""
+    d = 1.4
+    out = np.zeros(int(d * SR))
+    for at in (0.05, 0.5, 0.95):
+        for k in range(4):
+            c = tone(4500, 0.025) * env(int(0.025 * SR), 0.002, d=0.008)
+            i = int((at + k * 0.035) * SR)
+            out[i: i + len(c)] += c
+    return out * 0.5
+
+
+def sfx_whistle():
+    """Referee whistle: trilled 2.8 kHz tone with a breathy edge."""
+    d = 0.5
+    t = t_(d)
+    trill = 1 + 0.03 * np.sign(np.sin(2 * np.pi * 28 * t))
+    s = np.sin(2 * np.pi * np.cumsum(2800 * trill) / SR) + 0.15 * lp(noise(d), 6000)
+    return s * env(int(d * SR), 0.01, r=0.08) * 0.5
+
+
+def sfx_fanfare():
+    """Victory fanfare: da-da-da-DAAA in C major brass."""
+    out = np.zeros(int(2.4 * SR))
+    for at, m, d in ((0.0, 60, 0.14), (0.16, 60, 0.14), (0.32, 60, 0.14), (0.5, 65, 0.5), (1.0, 64, 0.2), (1.22, 67, 1.0)):
+        b = brass(m, d) + 0.7 * brass(m + 4, d) + 0.6 * brass(m + 7, d)
+        i = int(at * SR)
+        out[i: i + len(b)] += b
+    return out * 0.35
+
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 SFX_GAIN = {"boom": 0.9, "sting": 0.5, "rewind": 0.6, "ping": 0.55, "pop": 0.5, "whoosh": 0.35, "type": 0.35,
             "send": 0.4, "scratch": 0.55, "tap": 0.7, "chime": 0.6, "tick": 0.5, "dundun": 0.6, "scream": 0.45,
-            "sad": 0.45, "shutter": 0.6, "drop": 0.85}
+            "sad": 0.45, "shutter": 0.6, "drop": 0.85,
+            "bell": 0.6, "crickets": 0.6, "whistle": 0.45, "fanfare": 0.7}
 cache = {}
 for shot in story["shots"]:
     for name, at in shot.get("sfx", []):
@@ -322,6 +367,21 @@ def bed_swag(t0, t1):
         k += 1
 
 
+def bed_race(t0, t1):
+    """Galloping oom-pah race beat that speeds up (150 to 190 BPM)."""
+    t = t0
+    k = 0
+    line = [48, 55, 52, 55, 53, 57, 55, 59]
+    while t < t1 - 0.05:
+        p = (t - t0) / (t1 - t0)
+        beat = 60 / (150 + 40 * p)
+        add(pluck(nf(line[k % 8] - 12), 0.3, 0.4), t, 0.4, -0.2)
+        add(pluck(nf(line[k % 8] + 12), 0.2, 0.5) * 0.6, t + beat / 2, 0.22, 0.3)
+        add(lp(noise(0.04), 7000) * env(int(0.04 * SR), 0.0005, d=0.008), t + beat / 2, 0.2, 0.2)
+        t += beat
+        k += 1
+
+
 for sec in story["music"]:
     globals()[f"bed_{sec['kind']}"](sec["t"], sec["end"])
 
@@ -329,7 +389,7 @@ for sec in story["music"]:
 mix = np.tanh(mix * 1.1)
 mix /= np.max(np.abs(mix)) + 1e-9
 mix *= 0.89
-out = ROOT / "public/bos/audio.wav"
+out = ROOT / f"public/{story['dir']}/audio.wav"
 out.parent.mkdir(parents=True, exist_ok=True)
 sf.write(out, mix[: int(story["total"] * SR)], SR)
 print("wrote", out)
