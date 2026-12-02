@@ -15,11 +15,12 @@ const ASPECT = H / W;
 export type Shot = {
   t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
-  sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; toggles?: number[][]; stamps?: (string | number)[][];
+  sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; toggles?: number[][]; likes?: number; stamps?: (string | number)[][];
 };
 export type ComicStory = {
   title: string; dir: string; fps: number; total: number; hook: number; endAt: number; hookStart?: number;
   counter?: string; counterEnd?: number; brand?: string; capBottom?: number;
+  likes?: { start: number; end: number };
   meter?: { title: string; start: number; end: number; labels: string[] };
   tracker?: { title: string; nodes: string[]; start: number; end: number; done?: string }; panels: Record<string, number[]>; shots: Shot[];
 };
@@ -269,6 +270,41 @@ const Meter: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+const fmtLikes = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K` : `${Math.round(n)}`);
+
+/** Social-post like counter that rolls up to each shot's value with hearts floating off it. */
+const Likes: React.FC<{ t: number }> = ({ t }) => {
+  const lk = story.likes;
+  if (!lk || t < lk.start || t >= lk.end) return null;
+  const pts = shots.filter((x) => x.likes !== undefined && t >= x.t);
+  if (!pts.length) return null;
+  let v = 0;
+  let prev = 0;
+  for (const x of pts) {
+    prev = v;
+    const k = Easing.out(Easing.cubic)(Math.min(1, (t - x.t) / 0.9));
+    v = prev + ((x.likes as number) - prev) * k;
+  }
+  const last = pts[pts.length - 1];
+  const lt = t - last.t;
+  const pop = interpolate(lt, [0, 0.12, 0.3], [1.5, 0.92, 1], { extrapolateRight: 'clamp' });
+  const exit = interpolate(t, [lk.end - 0.25, lk.end], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', top: 270, right: 50, opacity: exit }}>
+      {Array.from({ length: 6 }, (_, i) => {
+        const ht = lt - i * 0.08;
+        if (ht < 0 || ht > 1.1) return null;
+        const r = random(`h${last.t}-${i}`);
+        return <div key={i} style={{ position: 'absolute', right: 40 + (r - 0.5) * 120, top: -ht * 260, fontSize: 50, opacity: 1 - ht / 1.1, transform: `scale(${0.7 + r * 0.6})` }}>❤️</div>;
+      })}
+      <div style={{ transform: `scale(${pop})`, transformOrigin: 'top right', fontFamily: 'Anton', fontSize: 62, letterSpacing: 2, color: '#fff',
+        background: '#ff2d55', border: '6px solid #0b0b0f', borderRadius: 999, padding: '4px 30px', boxShadow: '0 8px 0 rgba(0,0,0,.45)' }}>
+        ❤️ {fmtLikes(v)}
+      </div>
+    </div>
+  );
+};
+
 const Brand: React.FC = () => story.brand ? (
   <div style={{ position: 'absolute', top: 40, left: 40, fontFamily: 'Bangers', fontSize: 44, letterSpacing: 2, color: '#fff',
     background: 'rgba(12,12,16,.75)', border: '4px solid #ffe234', borderRadius: 16, padding: '6px 18px 0' }}>{story.brand}</div>
@@ -312,6 +348,7 @@ const Comic: React.FC = () => {
       <Counter t={t} />
       <Tracker t={t} />
       <Meter t={t} />
+      <Likes t={t} />
       <Brand />
       {/* progress bar: keeps people watching to the end */}
       <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: (W * t) / story.total, background: '#ffe234', boxShadow: '0 0 16px #ffe234' }} />
