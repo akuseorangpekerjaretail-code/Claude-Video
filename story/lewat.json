@@ -1,0 +1,63 @@
+{
+  "title": "Traffic Dalam Lif",
+  "dir": "lewat",
+  "fps": 30,
+  "total": 28.4,
+  "hook": 2.6,
+  "endAt": 24.8,
+  "brand": "🏪 BUTIK SERIES • EP 5",
+  "capBottom": 620,
+  "meter": { "title": "🕵️ ALASAN METER", "start": 8.8, "end": 22.6, "labels": ["BENAR ✅", "SUS 🤨", "TIPU 🚨"] },
+  "panels": {
+    "p1": [1984, 2080], "p2": [2004, 2080], "p3": [1984, 1872],
+    "p4": [2004, 1872], "p5": [1984, 2028], "p6": [2004, 2028]
+  },
+  "shots": [
+    { "t": 0.0, "d": 1.9, "p": "p6", "from": [1600, 900, 1300], "to": [1620, 900, 1100], "fx": ["shake", "flash"],
+      "sfx": [["liftding", 0.0], ["boom", 0.1]] },
+    { "t": 1.9, "d": 0.7, "p": "p6", "from": [1002, 1014, 2004], "to": [1002, 1014, 2004], "fx": ["rewind"],
+      "sfx": [["rewind", 1.9]] },
+
+    { "t": 2.6, "d": 2.2, "p": "p1", "from": [800, 1500, 1500], "to": [1250, 1700, 1100], "pos": "bottom",
+      "cap": "Isnin. 9:03 pagi. ⏰", "hl": ["9:03"],
+      "sfx": [["tick", 2.7], ["tick", 3.2], ["tick", 3.7], ["tick", 4.2]] },
+    { "t": 4.8, "d": 1.8, "p": "p1", "from": [1000, 600, 1450], "to": [1100, 480, 1250],
+      "sfx": [["pop", 5.0]] },
+    { "t": 6.6, "d": 2.2, "p": "p2", "from": [1000, 900, 1750], "to": [1100, 650, 1300], "fx": ["whip"], "pos": "bottom",
+      "cap": "LEWAT 3 MINIT 🏃💨", "hl": ["3", "MINIT"],
+      "sfx": [["whoosh", 6.55], ["scratch", 6.7]] },
+
+    { "t": 8.8, "d": 2.0, "p": "p3", "from": [700, 650, 1500], "to": [800, 520, 1300], "meter": 0.15,
+      "sfx": [["dundun", 8.9]] },
+    { "t": 10.8, "d": 2.2, "p": "p4", "from": [800, 700, 1500], "to": [720, 620, 1250], "meter": 0.55, "wobble": true, "pos": "bottom",
+      "cap": "Alasan: TRAFFIC 🚗", "hl": ["TRAFFIC"],
+      "sfx": [["tick", 11.0], ["tick", 11.3], ["tick", 11.6], ["tick", 11.9]] },
+    { "t": 13.0, "d": 2.0, "p": "p5", "from": [700, 600, 1350], "to": [700, 480, 1200], "meter": 0.2,
+      "sfx": [["chime", 13.2]] },
+    { "t": 15.0, "d": 1.6, "p": "p5", "from": [1650, 750, 1200], "to": [1650, 700, 1050], "fx": ["punch"], "meter": 0.45, "wobble": true, "pos": "bottom",
+      "cap": "Aiman: 😅 (fuh... selamat)", "hl": ["selamat)"],
+      "sfx": [["pop", 15.1]] },
+    { "t": 16.6, "d": 2.2, "p": "p6", "from": [740, 1200, 1000], "to": [740, 1290, 880], "meter": 0.85,
+      "stamps": [[905, 1240, 17.0, "📍"]],
+      "cap": "FAKTA: rumah dia 1 BLOK je 📍", "hl": ["1", "BLOK"],
+      "sfx": [["ping", 17.0], ["sting", 17.05]] },
+    { "t": 18.8, "d": 2.0, "p": "p6", "from": [1500, 500, 1350], "to": [1550, 560, 1150], "fx": ["shake", "flash"], "meter": 0.93,
+      "stamps": [[1850, 230, 19.3, "🛗"]],
+      "sfx": [["liftding", 18.85], ["buzzer", 19.3]] },
+    { "t": 20.8, "d": 1.8, "p": "p6", "from": [1620, 1000, 1100], "to": [1620, 950, 950], "fx": ["punch"], "meter": 0.93, "wobble": true, "pos": "bottom",
+      "cap": "TRAFFIC... DALAM LIF 🛗💀", "hl": ["LIF"],
+      "sfx": [["sad", 21.0]] },
+    { "t": 22.6, "d": 2.2, "p": "p6", "from": [1002, 1014, 2004], "to": [1002, 1014, 1800], "fx": ["confetti"], "pos": "bottom",
+      "cap": "Alasan level: 🏆 PLATINUM", "hl": ["PLATINUM"],
+      "sfx": [["fanfare", 22.65]] },
+    { "t": 24.8, "d": 3.6, "p": "p6", "from": [1002, 1014, 2004], "to": [1002, 1014, 2004], "fx": ["dim"],
+      "sfx": [["pop", 25.0]] }
+  ],
+  "music": [
+    { "kind": "clock", "t": 2.6, "end": 6.6 },
+    { "kind": "sneaky", "t": 6.6, "end": 10.8 },
+    { "kind": "tension", "t": 10.8, "end": 13.0 },
+    { "kind": "heart", "t": 15.0, "end": 18.8 },
+    { "kind": "swag", "t": 22.6, "end": 28.4 }
+  ]
+}

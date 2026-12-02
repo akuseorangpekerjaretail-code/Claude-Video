@@ -15,11 +15,12 @@ const ASPECT = H / W;
 export type Shot = {
   t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
-  sfx?: (string | number)[][]; count?: number; hop?: number; stamps?: (string | number)[][];
+  sfx?: (string | number)[][]; count?: number; hop?: number; meter?: number; wobble?: boolean; stamps?: (string | number)[][];
 };
 export type ComicStory = {
   title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
   counter?: string; counterEnd?: number; brand?: string; capBottom?: number;
+  meter?: { title: string; start: number; end: number; labels: string[] };
   tracker?: { title: string; nodes: string[]; start: number; end: number; done?: string }; panels: Record<string, number[]>; shots: Shot[];
 };
 
@@ -211,6 +212,49 @@ const Tracker: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** Lie-detector gauge: needle eases to each shot's meter value (0 = true, 1 = lie), with nervous wobble. */
+const Meter: React.FC<{ t: number }> = ({ t }) => {
+  const m = story.meter;
+  if (!m || t < m.start || t >= m.end) return null;
+  const pts = shots.filter((x) => x.meter !== undefined);
+  let v = 0;
+  let wob = false;
+  let lastAt = m.start;
+  for (const x of pts) {
+    if (t < x.t) break;
+    const k = Easing.out(Easing.back(1.8))(Math.min(1, (t - x.t) / 0.6));
+    v = v + ((x.meter as number) - v) * k;
+    wob = !!x.wobble;
+    lastAt = x.t;
+  }
+  if (wob) v += Math.sin(t * 22) * 0.06 + Math.sin(t * 37) * 0.03;
+  v = Math.max(0, Math.min(1.02, v));
+  const zone = v < 0.36 ? 0 : v < 0.7 ? 1 : 2;
+  const colors = ['#25d366', '#ffe234', '#ff2d55'];
+  const enter = interpolate(t - m.start, [0, 0.35], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2)) });
+  const exit = interpolate(t, [m.end - 0.25, m.end], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const flash = zone === 2 ? 0.5 + 0.5 * Math.sin(t * 18) : 0;
+  const R = 150;
+  return (
+    <div style={{ position: 'absolute', left: W / 2 - 300, width: 600, bottom: 320, height: 270, borderRadius: 30, background: 'rgba(12,12,16,.88)',
+      border: `5px solid ${colors[zone]}`, boxShadow: `0 12px 0 rgba(0,0,0,.45), 0 0 ${50 * flash}px ${colors[2]}`,
+      transform: `translateY(${(1 - enter) * 340}px) scale(${interpolate(t - lastAt, [0, 0.1, 0.25], [1, 1.06, 1], { extrapolateRight: 'clamp' })})`, opacity: exit, fontFamily: 'Anton' }}>
+      <div style={{ position: 'absolute', top: 10, width: '100%', textAlign: 'center', fontSize: 38, color: '#fff', letterSpacing: 2 }}>{m.title}</div>
+      <div style={{ position: 'absolute', left: 300 - R, top: 66, width: R * 2, height: R, overflow: 'hidden' }}>
+        <div style={{ width: R * 2, height: R * 2, borderRadius: '50%',
+          background: 'conic-gradient(from 270deg, #25d366 0deg 65deg, #ffe234 65deg 126deg, #ff2d55 126deg 180deg, transparent 180deg)' }} />
+        <div style={{ position: 'absolute', left: 34, top: 34, width: R * 2 - 68, height: R * 2 - 68, borderRadius: '50%', background: '#101014' }} />
+      </div>
+      <div style={{ position: 'absolute', left: 297, top: 66 + R - (R - 12), width: 6, height: R - 12, background: '#fff', borderRadius: 3,
+        transformOrigin: '50% 100%', transform: `rotate(${-90 + v * 180}deg)`, boxShadow: '0 0 10px rgba(255,255,255,.7)' }} />
+      <div style={{ position: 'absolute', left: 284, top: 66 + R - 16, width: 32, height: 32, borderRadius: '50%', background: '#fff', border: '5px solid #0b0b0f' }} />
+      <div style={{ position: 'absolute', left: 20, right: 20, top: 220, display: 'flex', justifyContent: 'space-between', fontSize: 36, letterSpacing: 1 }}>
+        {m.labels.map((l, i) => <span key={l} style={{ color: i === zone ? colors[i] : '#666', transform: i === zone ? 'scale(1.15)' : undefined }}>{l}</span>)}
+      </div>
+    </div>
+  );
+};
+
 const Brand: React.FC = () => story.brand ? (
   <div style={{ position: 'absolute', top: 40, left: 40, fontFamily: 'Bangers', fontSize: 44, letterSpacing: 2, color: '#fff',
     background: 'rgba(12,12,16,.75)', border: '4px solid #ffe234', borderRadius: 16, padding: '6px 18px 0' }}>{story.brand}</div>
@@ -253,6 +297,7 @@ const Comic: React.FC = () => {
       <Caption s={s} local={local} />
       <Counter t={t} />
       <Tracker t={t} />
+      <Meter t={t} />
       <Brand />
       {/* progress bar: keeps people watching to the end */}
       <div style={{ position: 'absolute', top: 0, left: 0, height: 12, width: (W * t) / story.total, background: '#ffe234', boxShadow: '0 0 16px #ffe234' }} />

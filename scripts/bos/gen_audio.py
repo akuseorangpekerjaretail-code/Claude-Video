@@ -304,12 +304,23 @@ def sfx_drumroll():
     return out * 0.6
 
 
+def sfx_liftding():
+    """Lift arrival chime: two soft bell tones, high then low."""
+    out = np.zeros(int(1.6 * SR))
+    for at, f in ((0.0, 1318.5), (0.32, 1046.5)):
+        d = 1.2
+        b = (tone(f, d) + 0.35 * tone(f * 2, d) + 0.15 * tone(f * 3.01, d)) * env(int(d * SR), 0.002, d=0.45)
+        i = int(at * SR)
+        out[i: i + len(b)] += b
+    return out * 0.35
+
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 SFX_GAIN = {"boom": 0.9, "sting": 0.5, "rewind": 0.6, "ping": 0.55, "pop": 0.5, "whoosh": 0.35, "type": 0.35,
             "send": 0.4, "scratch": 0.55, "tap": 0.7, "chime": 0.6, "tick": 0.5, "dundun": 0.6, "scream": 0.45,
             "sad": 0.45, "shutter": 0.6, "drop": 0.85,
             "bell": 0.6, "crickets": 0.6, "whistle": 0.45, "fanfare": 0.7,
-            "buzzer": 0.6, "drumroll": 0.6}
+            "buzzer": 0.6, "drumroll": 0.6, "liftding": 0.7}
 cache = {}
 for shot in story["shots"]:
     for name, at in shot.get("sfx", []):
