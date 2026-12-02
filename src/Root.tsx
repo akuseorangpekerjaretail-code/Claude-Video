@@ -4,9 +4,11 @@ import { Story } from './Story';
 import { makeComic, type ComicStory } from './comic/ComicShort';
 import bos from '../story/bos.json';
 import tour from '../story/tour.json';
+import kaunter from '../story/kaunter.json';
 
 const BosVideo = makeComic(bos as ComicStory);
 const TourVideo = makeComic(tour as ComicStory);
+const KaunterVideo = makeComic(kaunter as ComicStory);
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
@@ -14,6 +16,7 @@ import { FPS, timeline } from './timeline';
 export const Root: React.FC = () => (
   <>
   <Composition id="BosScreenshot" component={BosVideo} durationInFrames={Math.round(bos.total * bos.fps)} fps={bos.fps} width={1080} height={1920} />
+  <Composition id="SiapaJagaKaunter" component={KaunterVideo} durationInFrames={Math.round(kaunter.total * kaunter.fps)} fps={kaunter.fps} width={1080} height={1920} />
   <Composition id="TourDeButik" component={TourVideo} durationInFrames={Math.round(tour.total * tour.fps)} fps={tour.fps} width={1080} height={1920} />
   <Composition
     id="MarsSong"

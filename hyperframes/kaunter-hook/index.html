@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Bangers"; src: url("assets/bangers-latin-400-normal.woff2") format("woff2"); }
+      :root { --ink: #0b0b0f; --white: #ffffff; --yellow: #ffe234; --red: #ff2d55; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; left: 0; right: 0; text-align: center; }
+      #hook { top: 210px; font-family: "Anton", sans-serif; line-height: 1.12; text-transform: uppercase; letter-spacing: 5px; }
+      .l { display: block; paint-order: stroke fill; -webkit-text-stroke: 12px var(--ink); filter: drop-shadow(0 10px 0 rgba(0,0,0,.55)); }
+      .l span { display: inline-block; }
+      #l1 { font-size: 112px; color: var(--white); }
+      #l2 { font-size: 124px; color: var(--yellow); }
+      #l3 { font-size: 84px; padding: 0 60px; color: var(--white); }
+      #skull { font-size: 130px; -webkit-text-stroke: 0; margin-top: 10px; }
+      #rew { top: 820px; }
+      #rew .box { display: inline-block; font-family: "Bangers", sans-serif; font-size: 96px; letter-spacing: 4px; color: var(--white);
+        background: var(--red); padding: 10px 44px 2px; border: 8px solid var(--ink); border-radius: 18px; transform: rotate(-3deg);
+        box-shadow: 0 12px 0 rgba(0,0,0,.5); }
+      #scan { inset: 0; top: 0; height: 1920px; background: repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 3px, transparent 3px 8px); opacity: 0; }
+      #rec { top: 70px; left: 70px; right: auto; font-family: "Anton", sans-serif; font-size: 58px; color: var(--white); paint-order: stroke fill; -webkit-text-stroke: 10px var(--ink); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.6" data-width="1080" data-height="1920">
+      <h1 id="hook" class="clip" data-start="0" data-duration="2.6" data-track-index="0">
+        <span class="l" id="l1">Siapa jaga</span>
+        <span class="l" id="l2">kaunter hari ni?</span>
+        <span class="l" id="l3">jawapan dia...</span>
+        <span class="l" id="skull">🤯</span>
+      </h1>
+      <div id="scan" class="clip" data-start="0" data-duration="2.6" data-track-index="1"></div>
+      <div id="rec" class="clip" data-start="0" data-duration="2.6" data-track-index="2">◀◀ REWIND</div>
+      <p id="rew" class="clip" data-start="0" data-duration="2.6" data-track-index="3"><span class="box">MULA DARI AWAL...</span></p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#l1", { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(3)" }, 0.02);
+      tl.fromTo("#l2", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 0.25);
+      tl.fromTo("#l3", { scale: 0, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.3, ease: "back.out(3)" }, 0.75);
+      tl.fromTo("#skull", { rotation: -30 }, { rotation: 30, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.0);
+      // glitch out into the rewind
+      tl.to("#hook", { x: 30, skewX: 12, duration: 0.05, yoyo: true, repeat: 5 }, 1.72);
+      tl.to("#hook", { opacity: 0, scaleY: 0.05, duration: 0.14, ease: "power2.in" }, 1.88);
+      tl.to("#scan", { opacity: 1, duration: 0.05 }, 1.88);
+      tl.to("#rec", { opacity: 1, duration: 0.05 }, 1.9);
+      tl.to("#rec", { opacity: 0.2, duration: 0.12, yoyo: true, repeat: 4 }, 2.0);
+      tl.fromTo("#rew .box", { scale: 0, rotation: 12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(3)" }, 1.95);
+      tl.to("#rew, #scan, #rec", { opacity: 0, duration: 0.12 }, 2.46);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

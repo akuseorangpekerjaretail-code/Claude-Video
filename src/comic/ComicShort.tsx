@@ -15,7 +15,7 @@ const ASPECT = H / W;
 export type Shot = {
   t: number; d: number; p: string; from: number[]; to: number[];
   cap?: string; hl?: string[]; pos?: string; fx?: string[]; tap?: number[]; pings?: number[][];
-  sfx?: (string | number)[][]; count?: number;
+  sfx?: (string | number)[][]; count?: number; stamps?: (string | number)[][];
 };
 export type ComicStory = {
   title: string; dir: string; fps: number; total: number; hook: number; endAt: number;
@@ -94,6 +94,14 @@ const Panel: React.FC<{ s: Shot; t: number; local: number }> = ({ s, t, local })
               <div style={{ position: 'absolute', left: x + 280 * cam.k, top: y - 120 * cam.k, fontSize: 80, transform: `scale(${interpolate(lt, [0, 0.2], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.back(3)) })})` }}>🔔</div>
             </React.Fragment>
           );
+        })}
+        {s.stamps?.map(([px, py, at, emoji], i) => {
+          const lt = t - (at as number);
+          if (lt < 0) return null;
+          const { x, y } = toScreen(px as number, py as number);
+          const sc = interpolate(lt, [0, 0.1, 0.22], [3, 0.85, 1], { extrapolateRight: 'clamp' });
+          const op = interpolate(lt, [0, 0.06], [0, 1], { extrapolateRight: 'clamp' });
+          return <div key={i} style={{ position: 'absolute', left: x - 60, top: y - 60, fontSize: 110, lineHeight: 1, opacity: op, transform: `scale(${sc}) rotate(-8deg)`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,.6))' }}>{emoji}</div>;
         })}
         {s.tap && (() => {
           const [px, py, at] = s.tap;

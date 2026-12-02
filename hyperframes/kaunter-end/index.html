@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Bangers"; src: url("assets/bangers-latin-400-normal.woff2") format("woff2"); }
+      :root { --ink: #0b0b0f; --white: #ffffff; --yellow: #ffe234; --red: #ff2d55; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; left: 0; right: 0; text-align: center; }
+      #q { top: 300px; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 1.12; letter-spacing: 5px; }
+      #q span { display: block; paint-order: stroke fill; -webkit-text-stroke: 12px var(--ink); filter: drop-shadow(0 10px 0 rgba(0,0,0,.55)); }
+      #q1 { font-size: 100px; color: var(--white); }
+      #q2 { font-size: 100px; color: var(--yellow); }
+      #cry { font-size: 120px; -webkit-text-stroke: 0 !important; }
+      #tag { top: 800px; }
+      .chip { display: inline-block; font-family: "Bangers", sans-serif; font-size: 62px; letter-spacing: 2px; color: var(--ink);
+        background: var(--wa); padding: 12px 40px 4px; border: 7px solid var(--ink); border-radius: 999px; box-shadow: 0 10px 0 rgba(0,0,0,.5); }
+      #hand { top: 980px; font-size: 140px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.8" data-width="1080" data-height="1920">
+      <h2 id="q" class="clip" data-start="0" data-duration="2.8" data-track-index="0">
+        <span id="q1">Kerja berpasukan</span>
+        <span id="q2">ke berkongsi beban?</span>
+        <span id="cry">🤔</span>
+      </h2>
+      <p id="tag" class="clip" data-start="0" data-duration="2.8" data-track-index="1"><span class="chip">KOMEN: PASUKAN 🤝 ATAU BEBAN 😩</span></p>
+      <p id="hand" class="clip" data-start="0" data-duration="2.8" data-track-index="3">👇</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#q1", { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.05);
+      tl.fromTo("#q2, #cry", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.3);
+      tl.fromTo("#tag .chip", { scale: 0, rotation: 8 }, { scale: 1, rotation: 2, duration: 0.35, ease: "back.out(3)" }, 0.7);
+      tl.fromTo("#hand", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2 }, 1.2);
+      tl.to("#hand", { y: 40, duration: 0.22, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.4);
+      tl.to("#q, #tag, #hand", { opacity: 0, duration: 0.15 }, 2.65);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

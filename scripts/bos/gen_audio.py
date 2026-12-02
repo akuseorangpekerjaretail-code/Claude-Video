@@ -277,11 +277,39 @@ def sfx_fanfare():
     return out * 0.35
 
 
+def sfx_buzzer():
+    """Game-show wrong-answer buzzer: two low square-wave honks."""
+    out = np.zeros(int(0.9 * SR))
+    for at in (0.0, 0.32):
+        d = 0.28
+        b = lp(tone(110, d, "sq") + 0.6 * tone(116.5, d, "sq"), 1400) * env(int(d * SR), 0.005, r=0.03)
+        i = int(at * SR)
+        out[i: i + len(b)] += b
+    return out * 0.45
+
+
+def sfx_drumroll():
+    """Snare drumroll that swells for 2 s, ending in a cymbal crash."""
+    d = 2.0
+    out = np.zeros(int(3.2 * SR))
+    t = 0.0
+    while t < d:
+        hit = lp(noise(0.05), 5000) * env(int(0.05 * SR), 0.0005, d=0.015)
+        i = int(t * SR)
+        out[i: i + len(hit)] += hit * (0.3 + 0.7 * t / d)
+        t += 0.045
+    crash = (lp(noise(1.2), 9000) - lp(noise(1.2), 2500)) * env(int(1.2 * SR), 0.001, d=0.4)
+    i = int(d * SR)
+    out[i: i + len(crash)] += crash * 1.2
+    return out * 0.6
+
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 SFX_GAIN = {"boom": 0.9, "sting": 0.5, "rewind": 0.6, "ping": 0.55, "pop": 0.5, "whoosh": 0.35, "type": 0.35,
             "send": 0.4, "scratch": 0.55, "tap": 0.7, "chime": 0.6, "tick": 0.5, "dundun": 0.6, "scream": 0.45,
             "sad": 0.45, "shutter": 0.6, "drop": 0.85,
-            "bell": 0.6, "crickets": 0.6, "whistle": 0.45, "fanfare": 0.7}
+            "bell": 0.6, "crickets": 0.6, "whistle": 0.45, "fanfare": 0.7,
+            "buzzer": 0.6, "drumroll": 0.6}
 cache = {}
 for shot in story["shots"]:
     for name, at in shot.get("sfx", []):
