@@ -20,9 +20,7 @@
       #tag { top: 800px; }
       .chip { display: inline-block; font-family: "Bangers", sans-serif; font-size: 70px; letter-spacing: 2px; color: var(--ink);
         background: var(--wa); padding: 12px 40px 4px; border: 7px solid var(--ink); border-radius: 999px; box-shadow: 0 10px 0 rgba(0,0,0,.5); }
-      #part { top: 980px; }
-      #part .chip { background: var(--red); color: var(--white); font-size: 84px; transform: rotate(-3deg); }
-      #hand { top: 1170px; font-size: 140px; }
+      #hand { top: 980px; font-size: 140px; }
     </style>
   </head>
   <body>
@@ -33,7 +31,6 @@
         <span id="cry">😂</span>
       </h2>
       <p id="tag" class="clip" data-start="0" data-duration="2.8" data-track-index="1"><span class="chip">TAG GENG KERJA RETAIL</span></p>
-      <p id="part" class="clip" data-start="0" data-duration="2.8" data-track-index="2"><span class="chip">FOLLOW UNTUK PART 3 🔥</span></p>
       <p id="hand" class="clip" data-start="0" data-duration="2.8" data-track-index="3">👇</p>
     </div>
     <script>
@@ -41,11 +38,9 @@
       tl.fromTo("#q1", { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.05);
       tl.fromTo("#q2, #cry", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.3);
       tl.fromTo("#tag .chip", { scale: 0, rotation: 8 }, { scale: 1, rotation: 2, duration: 0.35, ease: "back.out(3)" }, 0.7);
-      tl.fromTo("#part .chip", { scale: 0, rotation: -14 }, { scale: 1, rotation: -3, duration: 0.35, ease: "back.out(3)" }, 1.0);
-      tl.to("#part .chip", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.4);
       tl.fromTo("#hand", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2 }, 1.2);
       tl.to("#hand", { y: 40, duration: 0.22, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.4);
-      tl.to("#q, #tag, #part, #hand", { opacity: 0, duration: 0.15 }, 2.65);
+      tl.to("#q, #tag, #hand", { opacity: 0, duration: 0.15 }, 2.65);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
