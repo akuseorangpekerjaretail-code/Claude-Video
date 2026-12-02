@@ -77,9 +77,9 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.set("#t0, #c0", { opacity: 1 }, 0.25);
-      tl.fromTo("#t0", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.25);
-      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0.25);
+      tl.set("#t0, #c0", { opacity: 1 }, 0);
+      tl.fromTo("#t0", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0);
+      tl.fromTo("#bell", { rotation: -24 }, { rotation: 24, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0);
       tl.set("#t1, #c1", { opacity: 1 }, 0.52);
       tl.set("#t0, #c0", { opacity: 0 }, 0.52);
       tl.fromTo("#t1", { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.52);
