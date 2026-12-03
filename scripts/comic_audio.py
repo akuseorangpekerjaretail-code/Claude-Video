@@ -420,7 +420,21 @@ def sfx_whistle():
     return np.concatenate(out).astype(np.float32)
 
 
+def sfx_scribble():
+    x = tt(0.5)
+    n = noise(0.5)
+    n = lowpass(n, 6000) - lowpass(n, 1500)
+    return (n * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 9 * x))) * np.sin(np.pi * x / 0.5) * 1.2).astype(np.float32)
+
+
+def sfx_drip():
+    x = tt(0.18)
+    f = 900 + 1400 * (x / 0.18)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(x), 0.002, 0.04) * 0.6).astype(np.float32)
+
+
 FX = {
+    "scribble": sfx_scribble, "drip": sfx_drip,
     "spray": sfx_spray, "squeak": sfx_squeak, "harp": sfx_harp, "whistle": sfx_whistle,
     "cough": sfx_cough, "slap": sfx_slap, "trombone": sfx_trombone, "giggle": sfx_giggle, "sigh": sfx_sigh,
     "rustle": sfx_rustle, "boing": sfx_boing,
