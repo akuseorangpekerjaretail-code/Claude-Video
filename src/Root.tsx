@@ -4,8 +4,9 @@ import { Story } from './Story';
 import { FPS as CUTI_FPS, MotionComic, MotionComicThumb, TL } from './comic/MotionComic';
 import cutiTl from './cuti/timeline.json';
 import amiraTl from './amira/timeline.json';
+import cerminTl from './cermin/timeline.json';
 
-const comics: [string, TL][] = [['Cuti', cutiTl as TL], ['Amira', amiraTl as TL]];
+const comics: [string, TL][] = [['Cuti', cutiTl as TL], ['Amira', amiraTl as TL], ['Cermin', cerminTl as TL]];
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';

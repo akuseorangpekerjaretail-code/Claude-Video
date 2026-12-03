@@ -389,7 +389,39 @@ def sfx_boing():
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(x), 0.003, 0.25) * 0.7).astype(np.float32)
 
 
+def sfx_spray():
+    x = tt(0.3)
+    n = noise(0.3)
+    return ((n - lowpass(n, 5000)) * np.minimum(1, x / 0.01) * np.exp(-x * 9) * 1.6).astype(np.float32)
+
+
+def sfx_squeak():
+    x = tt(0.35)
+    f = 1700 + 500 * np.sin(np.pi * x / 0.35) + 60 * np.sin(2 * np.pi * 40 * x)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return (s * np.sin(np.pi * x / 0.35) ** 2 * 0.3).astype(np.float32)
+
+
+def sfx_harp():
+    out = np.zeros(int(1.8 * SR), np.float32)
+    for k, m in enumerate((72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96)):
+        b = pluck(m, 1.2, 0.998) * 0.3
+        i = int(k * 0.045 * SR)
+        out[i:i + len(b)] += b
+    return out
+
+
+def sfx_whistle():
+    out = []
+    for m, d in ((84, 0.18), (88, 0.18), (86, 0.3)):
+        x = tt(d)
+        f = hz(m) * (1 + 0.01 * np.sin(2 * np.pi * 6 * x))
+        out.append(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * x / d) ** 0.5 * 0.35)
+    return np.concatenate(out).astype(np.float32)
+
+
 FX = {
+    "spray": sfx_spray, "squeak": sfx_squeak, "harp": sfx_harp, "whistle": sfx_whistle,
     "cough": sfx_cough, "slap": sfx_slap, "trombone": sfx_trombone, "giggle": sfx_giggle, "sigh": sfx_sigh,
     "rustle": sfx_rustle, "boing": sfx_boing,
     "whoosh": lambda: sfx_whoosh(), "swish": lambda: sfx_whoosh(0.28, 800, 5000), "pop": sfx_pop, "bloop": sfx_bloop,
