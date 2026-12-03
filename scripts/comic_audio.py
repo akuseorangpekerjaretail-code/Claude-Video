@@ -1,10 +1,10 @@
-"""Original music + sound effects for "Kejujuran: Diluluskan" (9:16 motion comic).
+"""Original music + sound effects for the 9:16 motion comics (usage: gen_audio.py src/<dir>/timeline.json).
 
 Everything is synthesised here with numpy, so the track is copyright-clean for TikTok/Reels/Shorts:
   0-10 s  sneaky pizzicato + clarinet groove (friends whispering excuses)
   10-16.5 s  music cuts on the supervisor's BOOM; low drone + ticking clock (the honest answer)
   16.5-25 s  bright ukulele/xylophone groove (approved!), ending clean so the loop restarts
-Sound effects are placed from src/cuti/timeline.json. Writes public/cuti/mix.wav.
+Sound effects are placed from src/cuti/timeline.json. Writes public/<dir>/mix.wav.
 """
 import json
 import pathlib
@@ -12,8 +12,11 @@ import wave
 
 import numpy as np
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-tl = json.loads((ROOT / "src/cuti/timeline.json").read_text())
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+import sys
+
+TL_PATH = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "src/cuti/timeline.json")
+tl = json.loads(TL_PATH.read_text())
 SR = 44100
 TOTAL = tl["total"]
 N = int(TOTAL * SR)
@@ -149,8 +152,9 @@ def tense(t0, t1):
     drone = sum(np.sin(2 * np.pi * f * x + np.sin(2 * np.pi * 0.3 * x)) for f in (55, 58.27, 110.3))
     e = np.minimum(1, x / 1.2) * np.minimum(1, (t1 - t0 - x) / 0.25)
     put((drone * e * 0.12).astype(np.float32), t0 + 0.55)
-    for k in range(int((14.3 - 12.95) / 0.5) + 1):  # ticking clock under the pause
-        at = 12.95 + k * 0.5
+    c0, c1 = tl.get("clock", [12.95, 14.3])
+    for k in range(int((c1 - c0) / 0.5) + 1):  # ticking clock under the pause
+        at = c0 + k * 0.5
         put(xylo(96 if k % 2 == 0 else 91, 0.08), at, 0.22, 0.3)
 
 
@@ -329,7 +333,65 @@ def sfx_riser():
     return (lowpass(noise(0.5), 400 + 6000 * (x / 0.5) ** 2) * (x / 0.5) ** 2 * 1.4).astype(np.float32)
 
 
+def sfx_cough():
+    x = tt(0.28)
+    n = lowpass(noise(0.28), 1400) - lowpass(noise(0.28), 250)
+    tone = np.sin(2 * np.pi * np.cumsum(260 - 120 * x / 0.28) / SR) * 0.4
+    return np.tanh(2.5 * (n + tone) * env_ad(len(x), 0.004, 0.07)).astype(np.float32)
+
+
+def sfx_slap():
+    x = tt(0.25)
+    n = lowpass(noise(0.25), 4500) - lowpass(noise(0.25), 500) * 0.5
+    return np.tanh(3 * (n * env_ad(len(x), 0.0005, 0.03) + np.sin(2 * np.pi * 140 * x) * env_ad(len(x), 0.001, 0.04))).astype(np.float32)
+
+
+def sfx_trombone():
+    out = []
+    for m, d, g in ((58, 0.32, 0), (57, 0.32, 0), (56, 0.32, 0), (55, 0.9, -0.6)):
+        x = tt(d)
+        f = hz(m) * 2 ** (g * x / d / 12) * (1 + (0.012 * np.sin(2 * np.pi * 6 * x) if d > 0.5 else 0))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        s = lowpass(sum(np.sin(k * ph) / k for k in range(1, 8)), 1500)
+        out.append(s * np.minimum(1, x / 0.03) * np.minimum(1, (d - x) / 0.06))
+    return (np.concatenate(out) * 0.5).astype(np.float32)
+
+
+def sfx_giggle():
+    out = np.zeros(int(0.75 * SR), np.float32)
+    for k in range(4):
+        x = tt(0.11)
+        f = 520 - k * 25
+        ph = 2 * np.pi * f * x
+        s = (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph)) * np.sin(np.pi * x / 0.11) ** 2
+        s += lowpass(noise(0.11), 3000) * np.exp(-x * 60) * 0.6
+        i = int(k * 0.16 * SR)
+        out[i:i + len(s)] += s * 0.35
+    return out
+
+
+def sfx_sigh():
+    x = tt(0.9)
+    n = lowpass(noise(0.9), 900 + 600 * np.exp(-x * 3)) - lowpass(noise(0.9), 200)
+    return (n * np.sin(np.pi * x / 0.9) ** 1.5 * 1.2).astype(np.float32)
+
+
+def sfx_rustle():
+    x = tt(0.5)
+    n = noise(0.5)
+    n = n - lowpass(n, 2500)
+    return (n * (0.5 + 0.5 * np.sin(2 * np.pi * 14 * x)) * np.sin(np.pi * x / 0.5) * 0.9).astype(np.float32)
+
+
+def sfx_boing():
+    x = tt(0.6)
+    f = 300 + 180 * np.sin(2 * np.pi * 11 * x) * np.exp(-x * 5) + 200 * x
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(x), 0.003, 0.25) * 0.7).astype(np.float32)
+
+
 FX = {
+    "cough": sfx_cough, "slap": sfx_slap, "trombone": sfx_trombone, "giggle": sfx_giggle, "sigh": sfx_sigh,
+    "rustle": sfx_rustle, "boing": sfx_boing,
     "whoosh": lambda: sfx_whoosh(), "swish": lambda: sfx_whoosh(0.28, 800, 5000), "pop": sfx_pop, "bloop": sfx_bloop,
     "alert": sfx_alert, "hmm": sfx_hmm, "boom": sfx_boom, "scratch": sfx_scratch, "stab": sfx_stab, "heart": sfx_heart,
     "sting": sfx_sting, "crickets": sfx_crickets, "choir": sfx_choir, "sparkle": sfx_sparkle, "grr": sfx_grr,
@@ -343,7 +405,7 @@ for at, name, gain in tl["sfx"]:
 mix = np.stack([L, R], 1)
 mix = np.tanh(mix * 1.1)
 mix *= 0.89 / max(1e-6, np.abs(mix).max())
-out = ROOT / "public/cuti/mix.wav"
+out = ROOT / "public" / tl["dir"] / "mix.wav"
 out.parent.mkdir(parents=True, exist_ok=True)
 with wave.open(str(out), "wb") as w:
     w.setnchannels(2)
