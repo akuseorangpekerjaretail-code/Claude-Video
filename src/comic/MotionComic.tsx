@@ -143,7 +143,7 @@ const Captions: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   return (
     <div style={{
       position: 'absolute', top: cap.lines.length > 1 ? 165 : 215, left: 40, right: 40, textAlign: 'center', fontFamily: 'Bangers',
-      fontSize: cap.gold ? 170 : 104, lineHeight: 1.02, letterSpacing: 2, color, opacity: out,
+      fontSize: cap.gold ? (cap.lines.length > 1 ? 118 : 170) : 104, lineHeight: 1.02, letterSpacing: 2, color, opacity: out,
       transform: `scale(${0.6 + 0.4 * pop}) rotate(${cap.gold ? -3 : 0}deg)`, ...stroke(cap.gold ? 22 : 16),
     }}>
       {cap.lines.map((l) => <div key={l}>{l}</div>)}

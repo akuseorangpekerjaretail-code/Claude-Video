@@ -433,7 +433,42 @@ def sfx_drip():
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(x), 0.002, 0.04) * 0.6).astype(np.float32)
 
 
+def sfx_ring():
+    out = np.zeros(int(1.3 * SR), np.float32)
+    for k in range(2):
+        x = tt(0.45)
+        trill = (np.sin(2 * np.pi * 18 * x) > 0)
+        s = (np.sin(2 * np.pi * 1400 * x) + 0.5 * np.sin(2 * np.pi * 1750 * x)) * trill * 0.3
+        i = int(k * 0.55 * SR)
+        out[i:i + len(s)] += s * np.minimum(1, (0.45 - x) / 0.02)
+    return out
+
+
+def sfx_chaching():
+    x = tt(0.9)
+    bell = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, d in ((2100, 4), (3150, 6), (4400, 8)))
+    s = bell * (x > 0.12) * 0.35
+    s += (lowpass(noise(0.9), 6000) - lowpass(noise(0.9), 2000)) * np.exp(-x * 30) * 0.8
+    return s.astype(np.float32)
+
+
+def sfx_click():
+    x = tt(0.08)
+    return (np.sin(2 * np.pi * 2500 * x) * env_ad(len(x), 0.0003, 0.006) + noise(0.08) * env_ad(len(x), 0.0003, 0.003)).astype(np.float32)
+
+
+def sfx_hangup():
+    out = np.zeros(int(1.1 * SR), np.float32)
+    for k in range(3):
+        x = tt(0.2)
+        s = (np.sin(2 * np.pi * 480 * x) + np.sin(2 * np.pi * 620 * x)) * 0.25 * np.minimum(1, (0.2 - x) / 0.01)
+        i = int((0.08 + k * 0.35) * SR)
+        out[i:i + len(s)] += s
+    return out + np.pad(sfx_click(), (0, len(out) - int(0.08 * SR)))
+
+
 FX = {
+    "ring": sfx_ring, "chaching": sfx_chaching, "click": sfx_click, "hangup": sfx_hangup,
     "scribble": sfx_scribble, "drip": sfx_drip,
     "spray": sfx_spray, "squeak": sfx_squeak, "harp": sfx_harp, "whistle": sfx_whistle,
     "cough": sfx_cough, "slap": sfx_slap, "trombone": sfx_trombone, "giggle": sfx_giggle, "sigh": sfx_sigh,
