@@ -9,6 +9,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.81.0",
     "@fontsource/fredoka": "^5.3.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.547",
