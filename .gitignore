@@ -9,3 +9,6 @@ hyperframes/*/assets/bg.jpg
 hyperframes/*/renders/
 assets/kokoro/
 assets/raw/
+public/oos/comic4x.jpg
+public/oos/comic_clean.png
+assets/*.pth
