@@ -467,7 +467,17 @@ def sfx_hangup():
     return out + np.pad(sfx_click(), (0, len(out) - int(0.08 * SR)))
 
 
+def sfx_ding():
+    a = xylo(96, 0.5)
+    b = xylo(100, 0.6)
+    out = np.zeros(int(0.09 * SR) + len(b), np.float32)
+    out[:len(a)] += a * 0.5
+    out[int(0.09 * SR):] += b * 0.6
+    return out
+
+
 FX = {
+    "ding": sfx_ding,
     "ring": sfx_ring, "chaching": sfx_chaching, "click": sfx_click, "hangup": sfx_hangup,
     "scribble": sfx_scribble, "drip": sfx_drip,
     "spray": sfx_spray, "squeak": sfx_squeak, "harp": sfx_harp, "whistle": sfx_whistle,

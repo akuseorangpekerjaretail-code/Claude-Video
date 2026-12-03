@@ -7,8 +7,9 @@ import amiraTl from './amira/timeline.json';
 import cerminTl from './cermin/timeline.json';
 import managerTl from './manager/timeline.json';
 import scamTl from './scam/timeline.json';
+import scam2Tl from './scam2/timeline.json';
 
-const comics: [string, TL][] = [['Cuti', cutiTl as TL], ['Amira', amiraTl as TL], ['Cermin', cerminTl as TL], ['Manager', managerTl as TL], ['Scam', scamTl as TL]];
+const comics: [string, TL][] = [['Cuti', cutiTl as TL], ['Amira', amiraTl as TL], ['Cermin', cerminTl as TL], ['Manager', managerTl as TL], ['Scam', scamTl as TL], ['Scam2', scam2Tl as TL]];
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
