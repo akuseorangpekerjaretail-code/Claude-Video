@@ -32,8 +32,8 @@ const bob = (t: number, amp = 16): Move => ({ y: -amp * pulse(t), sy: 1 + 0.05 *
 const groove = (t: number, k: number, style: 'sway' | 'cheer' | 'wave' | 'hop' | 'clap' | 'stomp' | 'jump' | 'spin'): Move => {
   const s = sway(t + k * 0.12);
   switch (style) {
-    case 'cheer': return { armL: 150 + 22 * Math.sin(t * 9 + k), armR: 150 + 22 * Math.sin(t * 9 + k + 1.6), rot: 6 * s, legL: 10 * s, legR: -10 * s };
-    case 'wave': return { armL: 35, armR: 150 + 28 * Math.sin(t * 11 + k), rot: 5 * s };
+    case 'cheer': return { armL: 150 + 22 * Math.sin(t * 4.5 + k), armR: 150 + 22 * Math.sin(t * 4.5 + k + 1.6), rot: 6 * s, legL: 10 * s, legR: -10 * s };
+    case 'wave': return { armL: 35, armR: 150 + 28 * Math.sin(t * 5.5 + k), rot: 5 * s };
     case 'hop': return { armL: 120, armR: 120, legL: 25 * pulse(t), legR: 25 * pulse(t) };
     case 'spin': return { armL: 95, armR: 95, legL: 15, legR: 15 };
     default: return { armL: 55 + 35 * s, armR: 55 - 35 * s, rot: 9 * s, legL: 14 * Math.max(0, s), legR: 14 * Math.max(0, -s) };
@@ -41,14 +41,14 @@ const groove = (t: number, k: number, style: 'sway' | 'cheer' | 'wave' | 'hop' |
 };
 const kidGroove = (t: number, k: number, style: 'sway' | 'cheer' | 'wave' = 'sway'): Partial<AstroProps> => {
   const s = sway(t + k * 0.12);
-  if (style === 'cheer') return { armL: 155 + 18 * Math.sin(t * 9 + k), armR: 155 + 18 * Math.sin(t * 9 + k + 1.6), rot: 4 * s, legL: 8 * s, legR: -8 * s };
-  if (style === 'wave') return { armL: 20, armR: 145 + 30 * Math.sin(t * 11 + k), rot: 3 * s };
+  if (style === 'cheer') return { armL: 155 + 18 * Math.sin(t * 4.5 + k), armR: 155 + 18 * Math.sin(t * 4.5 + k + 1.6), rot: 4 * s, legL: 8 * s, legR: -8 * s };
+  if (style === 'wave') return { armL: 20, armR: 145 + 30 * Math.sin(t * 5.5 + k), rot: 3 * s };
   return { armL: 40 + 30 * s, armR: 40 - 30 * s, rot: 5 * s, legL: 10 * Math.max(0, s), legR: 10 * Math.max(0, -s) };
 };
 
 const PL = (kind: Kind, x: number, y: number, r: number, t: number, m: Move = {}) => {
   const { y: dy = 0, ...rest } = m;
-  return <Planet key={`${kind}${x | 0}`} kind={kind} x={x} y={y + dy} r={r} t={t} seed={ORDER.indexOf(kind) + 2} spin={t * 0.15} {...rest} />;
+  return <Planet key={`${kind}${x | 0}`} kind={kind} x={x} y={y + dy} r={r} t={t} seed={ORDER.indexOf(kind) + 2} spin={t * 0.075} {...rest} />;
 };
 const AS = (key: string, p: AstroProps) => <Astronaut key={key} {...p} />;
 
@@ -85,7 +85,7 @@ export const Big: React.FC<{ x: number; y: number; text: string; size: number; c
     </g>
   );
 /** Pop scale for something appearing at time a (and leaving at b). */
-const popAt = (t: number, a: number, b = 1e9) => prog(t, a - 0.05, a + 0.3, back) * (1 - prog(t, b - 0.2, b));
+const popAt = (t: number, a: number, b = 1e9) => prog(t, a - 0.1, a + 0.5, back) * (1 - prog(t, b - 0.35, b));
 
 /** Camera: zoom z about the focus point (fx, fy), which lands on screen point (sx, sy). */
 const Cam: React.FC<{ L: Lay; z: number; fx: number; fy: number; sx?: number; sy?: number; children: React.ReactNode }> = ({ L, z, fx, fy, sx, sy, children }) => (
@@ -109,14 +109,14 @@ const launchPad = (t: number, L: Lay) => {
   const clapH = hits(t, claps, 0.22);
   const stompH = hits(t, stomps, 0.3);
   const tapH = hits(t, taps, 0.3);
-  const shake = stompH * 8 * Math.sin(t * 60);
+  const shake = stompH * 3 * Math.sin(t * 30);
   const pose = (k: number): Partial<AstroProps> => {
     const g = kidGroove(t, k);
     if (t >= ls(3) - 0.1 && t < ls(4) - 0.1) return { ...g, armL: mix(g.armL!, 165, handsUp), armR: mix(g.armR!, 165, handsUp) };
     if (t >= ls(4) - 0.15 && t < ls(5) - 0.1) return { armL: mix(95, 60, clapH), armR: mix(95, 60, clapH), rot: 0, face: 'grin' };
     if (t >= ls(5) - 0.1 && t < ls(6) - 0.1) return { legL: stompH * 40 * (k % 2 ? 1 : 0), legR: stompH * 40 * (k % 2 ? 0 : 1), armL: 60, armR: 60, face: 'grin' };
     if (t >= ls(6) - 0.1 && t < ls(7)) return { legR: tapH * 45, armL: 30, armR: 30 };
-    if (t < ls(1)) return { armL: 20, armR: 150 + 25 * Math.sin(t * 10 + k) };
+    if (t < ls(1)) return { armL: 20, armR: 150 + 25 * Math.sin(t * 5 + k) };
     if (ready > 0) return { armL: 160, armR: 160, face: 'grin' };
     return g;
   };
@@ -155,10 +155,10 @@ const Title = (L: Lay, t: number) => {
     <g opacity={1 - out} transform={`translate(0,${-out * 80})`}>
       {words.map((w, i) => (
         <Big key={i} x={L.cx} y={y + i * size * 1.02} text={w} size={size} color={['#ffe066', '#7fe0ff', '#ff7ab8'][i % 3]}
-          pop={prog(t, 0.05 + i * 0.2, 0.55 + i * 0.2, back) * (1 + 0.04 * pulse(t))} rot={Math.sin(t * 3 + i) * 2} />
+          pop={prog(t, 0.05 + i * 0.2, 0.55 + i * 0.2, back) * (1 + 0.04 * pulse(t))} rot={Math.sin(t * 1.5 + i) * 2} />
       ))}
-      <Sparkle x={L.cx - (L.P ? 380 : 700)} y={y - 30} r={36 * p} rot={t * 90} />
-      <Sparkle x={L.cx + (L.P ? 380 : 700)} y={y + 50} r={30 * p} rot={-t * 90} color="#ff9ad0" />
+      <Sparkle x={L.cx - (L.P ? 380 : 700)} y={y - 30} r={36 * p} rot={t * 45} />
+      <Sparkle x={L.cx + (L.P ? 380 : 700)} y={y + 50} r={30 * p} rot={-t * 45} color="#ff9ad0" />
     </g>
   );
 };
@@ -168,7 +168,7 @@ const countdown = (t: number, L: Lay) => {
   const nums = [ws(7, 0), ws(7, 1), ws(7, 2)];
   const blast = ws(8, 0);
   const up = prog(t, blast, blast + 1.1, Easing.in(Easing.quad));
-  const rumble = t < blast ? 3 * Math.sin(t * 70) * prog(t, nums[0], nums[2]) : 0;
+  const rumble = t < blast ? 1.5 * Math.sin(t * 35) * prog(t, nums[0], nums[2]) : 0;
   const rx = L.P ? 540 : 960;
   const ry = groundY - 160 - up * (L.P ? 1500 : 1100);
   const camY = mix(L.H / 2, L.H / 2 - (L.P ? 500 : 350), prog(t, blast + 0.2, blast + 1.0));
@@ -200,9 +200,9 @@ const flying = (t: number, L: Lay) => {
   const p = prog(t, s0, ls(9), Easing.inOut(Easing.sin));
   return (
     <g>
-      {BG(L, SKIES.dusk, t, { drift: 40 })}
+      {BG(L, SKIES.dusk, t, { drift: 20 })}
       <Planet kind="sun" x={mix(L.W + 300, L.W * 0.82, p)} y={L.P ? 500 : 330} r={L.P ? 160 : 190} t={t} limbs={false} face="happy" />
-      <Rocket x={mix(L.W * 0.25, L.W * 0.4, p) + Math.sin(t * 5) * 10} y={L.cy + (L.P ? 200 : 60) + Math.sin(t * 3) * 20} s={L.P ? 0.9 : 0.8} rot={60} t={t} flame={1} />
+      <Rocket x={mix(L.W * 0.25, L.W * 0.4, p) + Math.sin(t * 2.5) * 10} y={L.cy + (L.P ? 200 : 60) + Math.sin(t * 1.5) * 20} s={L.P ? 0.9 : 0.8} rot={60} t={t} flame={1} />
     </g>
   );
 };
@@ -223,14 +223,14 @@ const spot = (kind: Kind, a: number, b: number, sky: Sky, extra: (t: number, L: 
           {PL(kind, at.x, at.y, at.r * enter, t, { ...groove(t, 0, 'sway'), ...bob(t, 14), face: 'grin', ...e.m })}
           {e.over}
         </Cam>
-        <Label x={at.x} y={L.P ? 230 : 70} text={NAME[kind]} color={PAL[kind].label} size={L.P ? 90 : 78} pop={popAt(t, nameT, b + 0.1) * (1 + 0.06 * pulse(t))} rot={Math.sin(t * 2) * 3} />
+        <Label x={at.x} y={L.P ? 230 : 70} text={NAME[kind]} color={PAL[kind].label} size={L.P ? 90 : 78} pop={popAt(t, nameT, b + 0.1) * (1 + 0.06 * pulse(t))} rot={Math.sin(t * 1) * 3} />
         {Singer(L, t)}
       </g>
     );
   };
 
 const mercury = spot('mercury', ls(9), le(10), SKIES.warm, (t, L, at) => {
-  const loop = t * 3.2;
+  const loop = t * 1.6;
   const sunX = L.P ? L.cx : 330, sunY = L.P ? 1120 : 300;
   const near = prog(t, ls(10), ls(10) + 0.5);
   const ox = mix(at.x, sunX + Math.cos(loop) * (L.P ? 360 : 420), near), oy = mix(at.y, sunY + Math.sin(loop) * (L.P ? 150 : 180), near);
@@ -243,7 +243,7 @@ const mercury = spot('mercury', ls(9), le(10), SKIES.warm, (t, L, at) => {
         {[1, 2, 3].map((k) => <line key={k} x1={ox - Math.cos(loop) * 0} y1={oy - 40 + k * 25} x2={ox - (120 + k * 30)} y2={oy - 40 + k * 25} stroke="#fff6c2" strokeWidth={8} strokeLinecap="round" opacity={0.6 * (t > wt(9, /fast/i)[0] ? 1 : 0)} transform={`rotate(${near * ((loop * 180) / Math.PI + 90)} ${ox} ${oy})`} />)}
       </>
     ),
-    m: { x: ox, y: oy - at.y, r: at.r * mix(1, 0.45, near) * (1 - 0.18 * small), legL: 40 * Math.sin(t * 22), legR: -40 * Math.sin(t * 22), armL: 100, armR: 100, face: near > 0.5 ? 'grin' : 'wow' } as Move,
+    m: { x: ox, y: oy - at.y, r: at.r * mix(1, 0.45, near) * (1 - 0.18 * small), legL: 40 * Math.sin(t * 11), legR: -40 * Math.sin(t * 11), armL: 100, armR: 100, face: near > 0.5 ? 'grin' : 'wow' } as Move,
   };
 });
 const venus = spot('venus', ls(11), le(12), SKIES.gold, (t, L, at) => {
@@ -251,10 +251,10 @@ const venus = spot('venus', ls(11), le(12), SKIES.gold, (t, L, at) => {
   return {
     under: (
       <>
-        {[0, 1, 2].map((k) => <circle key={k} cx={at.x} cy={at.y} r={at.r * (1.25 + 0.18 * k + 0.05 * Math.sin(t * 4 + k))} fill="none" stroke="#ffcf6e" strokeWidth={10} opacity={0.35 - k * 0.08} />)}
+        {[0, 1, 2].map((k) => <circle key={k} cx={at.x} cy={at.y} r={at.r * (1.25 + 0.18 * k + 0.05 * Math.sin(t * 2 + k))} fill="none" stroke="#ffcf6e" strokeWidth={10} opacity={0.35 - k * 0.08} />)}
         {shine > 0 && Array.from({ length: 8 }, (_, k) => {
-          const a = (k / 8) * Math.PI * 2 + t * 0.6;
-          return <Sparkle key={k} x={at.x + Math.cos(a) * at.r * 1.7} y={at.y + Math.sin(a) * at.r * 1.5} r={30 * shine * (0.7 + 0.3 * Math.sin(t * 6 + k))} rot={t * 60} />;
+          const a = (k / 8) * Math.PI * 2 + t * 0.3;
+          return <Sparkle key={k} x={at.x + Math.cos(a) * at.r * 1.7} y={at.y + Math.sin(a) * at.r * 1.5} r={30 * shine * (0.7 + 0.3 * Math.sin(t * 3 + k))} rot={t * 30} />;
         })}
       </>
     ),
@@ -273,7 +273,7 @@ const earth = spot('earth', ls(13), le(14), SKIES.teal, (t, L, at) => {
         })}
         {land > 0 && [-1, 1].map((s) => (
           <g key={s} transform={`translate(${at.x + s * at.r * 1.45},${at.y + at.r * 0.55}) scale(${land})`}>
-            <path d="M-60,30 Q-30,0 0,30 T60,30" stroke="#7fe0ff" strokeWidth={16} fill="none" strokeLinecap="round" transform={`translate(${Math.sin(t * 3) * 10},0)`} />
+            <path d="M-60,30 Q-30,0 0,30 T60,30" stroke="#7fe0ff" strokeWidth={16} fill="none" strokeLinecap="round" transform={`translate(${Math.sin(t * 1.5) * 10},0)`} />
             <rect x={-8} y={-60} width={16} height={60} fill="#8a5a3a" />
             <circle cx={0} cy={-70} r={38} fill="#6fd66b" />
           </g>
@@ -291,10 +291,10 @@ const mars = spot('mars', ls(15), le(16), SKIES.dusk, (t, L, at) => {
     z: mix(1, 0.85, prog(t, go - 0.3, go + 0.4)),
     over: land > 0 && (
       <g>
-        {AS('explorer', { x: fx, y: fy, s: 0.8 * land, kid: LEAD, t, talk: singing('lead', t), armL: 20, armR: 140 + 15 * Math.sin(t * 9), face: 'grin' })}
+        {AS('explorer', { x: fx, y: fy, s: 0.8 * land, kid: LEAD, t, talk: singing('lead', t), armL: 20, armR: 140 + 15 * Math.sin(t * 4.5), face: 'grin' })}
         <g transform={`translate(${fx - 70},${fy}) scale(${land})`}>
           <rect x={-4} y={-150} width={8} height={150} fill="#e8e3ff" />
-          <path d={`M4,-150 L${70 + Math.sin(t * 8) * 6},-128 L4,-104Z`} fill="#ffe066" />
+          <path d={`M4,-150 L${70 + Math.sin(t * 4) * 6},-128 L4,-104Z`} fill="#ffe066" />
         </g>
         <Burst x={fx} y={fy - 60} age={t - go} spread={200} />
       </g>
@@ -339,7 +339,7 @@ const preChorus = (t: number, L: Lay) => {
         const x = counting && L.P ? L.cx + (i % 2 ? 220 : -220) : p.x;
         let m: Move = { ...groove(t, i, 'sway'), ...bob(t) };
         if (t >= ws(17, 4)) m = { ...m, ...groove(t, i, 'hop') };
-        if (t >= waveT - 0.1 && t < toeT) m = { ...m, ...groove(t, i, 'wave'), armL: 150 + 25 * Math.sin(t * 11 + i), armR: 150 + 25 * Math.sin(t * 11 + i + 1) };
+        if (t >= waveT - 0.1 && t < toeT) m = { ...m, ...groove(t, i, 'wave'), armL: 150 + 25 * Math.sin(t * 5.5 + i), armR: 150 + 25 * Math.sin(t * 5.5 + i + 1) };
         if (toes > 0) m = { ...m, armL: mix(40, 0, toes), armR: mix(40, 0, toes), sy: 1 - 0.18 * toes, rot: 0, y: 30 * toes, legL: 0, legR: 0, face: 'happy' };
         if (counting && t >= nums[0] - 0.1) m = { ...m, ...groove(t, i, 'cheer') };
         return (
@@ -382,19 +382,19 @@ const chorus = (c: number, sky: Sky) => (t: number, L: Lay) => {
     // orbit position
     if (orbit > 0) {
       const R = L.P ? { rx: 150 + i * 46, ry: (150 + i * 46) * 1.25 } : { rx: 200 + i * 92, ry: (200 + i * 92) * 0.36 };
-      const th = (i * 2.4) + (t - orbitT) * (1.6 - i * 0.12);
+      const th = (i * 2.4) + (t - orbitT) * (0.7 - i * 0.05);
       const ox = sunX + Math.cos(th) * R.rx, oy = sunY + Math.sin(th) * R.ry;
       x = mix(x, ox, orbit); y = mix(y, oy, orbit); r = mix(r, (L.P ? 48 : 60) * SIZE[k], orbit); z = Math.sin(th) * orbit;
     }
     let m: Move = { ...groove(t, i, 'sway'), ...bob(t, 14) };
     if (t < spinT && t >= dances[0] - 0.1) m = { ...m, ...groove(t, i, 'hop'), y: -40 * hits(t, dances, 0.3) };
-    if (t >= spinT - 0.05 && t < waveT) m = { ...m, ...groove(t, i, 'spin'), rot: 360 * prog(t, spinT + i * 0.04, spinT + 0.7 + i * 0.04) };
+    if (t >= spinT - 0.05 && t < waveT) m = { ...m, ...groove(t, i, 'spin'), rot: 360 * prog(t, spinT, spinT + 1.6) };
     if (t >= waveT && t < orbitT) m = { ...m, ...groove(t, i, 'wave') };
     if (orbit > 0.5) m = { ...m, ...groove(t, i, 'cheer') };
     if (act) {
       if (actName === 'clap') m = { ...m, armL: mix(100, 55, clapH), armR: mix(100, 55, clapH), rot: 0, face: 'grin' };
       if (actName === 'stomp') m = { ...m, legL: stompH * 40 * (i % 2), legR: stompH * 40 * ((i + 1) % 2), y: 10 * stompH, sy: 1 - 0.08 * stompH, rot: 0, face: 'grin' };
-      if (actName === 'jump') m = { ...m, y: -110 * jumpH, armL: 160, armR: 160, legL: 30 * jumpH, legR: 30 * jumpH, sy: 1 + 0.08 * jumpH, face: 'wow' };
+      if (actName === 'jump') m = { ...m, y: -80 * jumpH, armL: 160, armR: 160, legL: 30 * jumpH, legR: 30 * jumpH, sy: 1 + 0.08 * jumpH, face: 'wow' };
     }
     if (t >= funT - 0.1) m = { ...m, ...groove(t, i, 'cheer'), face: 'grin' };
     nodes.push({ z, el: PL(k, x, y, r, t, { ...m, talk: singing('kids', t) * 0.7 }) });
@@ -408,12 +408,12 @@ const chorus = (c: number, sky: Sky) => (t: number, L: Lay) => {
     if (actName === 'stomp') return { legL: stompH * 40 * (k % 2), legR: stompH * 40 * ((k + 1) % 2), face: 'grin', armL: 50, armR: 50 };
     return { y: kidY - 140 * jumpH, armL: 165, armR: 165, face: 'wow' };
   };
-  const shake = actName === 'stomp' && act ? stompH * 7 * Math.sin(t * 60) : 0;
+  const shake = actName === 'stomp' && act ? stompH * 3 * Math.sin(t * 30) : 0;
   return (
     <g transform={`translate(${shake},0)`}>
       {BG(L, sky, t)}
       {party && Array.from({ length: 6 }, (_, k) => (
-        <path key={k} d={`M${L.cx + (k - 2.5) * 260},-20 L${L.cx + (k - 2.5) * 260 + Math.sin(t * 1.5 + k) * 500 - 160},${L.H} L${L.cx + (k - 2.5) * 260 + Math.sin(t * 1.5 + k) * 500 + 160},${L.H}Z`} fill={['#ff7ab8', '#ffe066', '#7fe0ff'][k % 3]} opacity={0.12} />
+        <path key={k} d={`M${L.cx + (k - 2.5) * 260},-20 L${L.cx + (k - 2.5) * 260 + Math.sin(t * 0.75 + k) * 500 - 160},${L.H} L${L.cx + (k - 2.5) * 260 + Math.sin(t * 0.75 + k) * 500 + 160},${L.H}Z`} fill={['#ff7ab8', '#ffe066', '#7fe0ff'][k % 3]} opacity={0.12} />
       ))}
       {orbit > 0.05 && ORDER.map((k, i) => <Orbit key={k} cx={sunX} cy={sunY} rx={L.P ? 150 + i * 46 : 200 + i * 92} ry={L.P ? (150 + i * 46) * 1.25 : (200 + i * 92) * 0.36} opacity={0.35 * orbit} />)}
       {nodes.map((n) => n.el)}
@@ -428,8 +428,8 @@ const chorus = (c: number, sky: Sky) => (t: number, L: Lay) => {
       {t >= funT - 0.1 && <Confetti W={L.W} H={L.H} t={t - funT} amount={1} />}
       {t >= funT - 0.1 && <Burst x={L.cx} y={L.cy} age={t - funT} spread={500} count={24} size={26} />}
       {orbit > 0.5 && Array.from({ length: 5 }, (_, k) => {
-        const age = (t * 0.4 + k / 5) % 1;
-        return <Note key={k} x={80 + rnd(k * 9) * (L.W - 160)} y={L.H * 0.85 - age * L.H * 0.7} s={50} color={['#ffe066', '#ff9ad0', '#7fe0ff'][k % 3]} opacity={Math.sin(age * Math.PI)} rot={Math.sin(t * 3 + k) * 20} double={k % 2 === 0} />;
+        const age = (t * 0.2 + k / 5) % 1;
+        return <Note key={k} x={80 + rnd(k * 9) * (L.W - 160)} y={L.H * 0.85 - age * L.H * 0.7} s={50} color={['#ffe066', '#ff9ad0', '#7fe0ff'][k % 3]} opacity={Math.sin(age * Math.PI)} rot={Math.sin(t * 1.5 + k) * 20} double={k % 2 === 0} />;
       })}
     </g>
   );
@@ -440,7 +440,7 @@ const transitionToOuter = (t: number, L: Lay) => {
   const p = prog(t, a, ls(33), Easing.inOut(Easing.cubic));
   return (
     <g>
-      {BG(L, SKIES.deep, t, { drift: 10 + 40 * Math.sin(p * Math.PI) })}
+      {BG(L, SKIES.deep, t, { drift: 10 + 15 * Math.sin(p * Math.PI) })}
       <Rocket x={mix(-200, L.W + 300, p)} y={L.cy + Math.sin(p * 6) * 60} s={0.7} rot={90} t={t} flame={1} />
       <Big x={L.cx} y={L.cy} text="Let's fly on!" size={L.P ? 110 : 120} color="#7fe0ff" pop={win(t, a + 0.2, ls(33) - 0.2, 0.25)} rot={-3} />
     </g>
@@ -466,10 +466,10 @@ const saturn = spot('saturn', ls(35), le(36), SKIES.gold, (t, L, at) => {
   const sp = prog(t, spinT, le(36), Easing.inOut(Easing.quad));
   return {
     under: Array.from({ length: 10 }, (_, k) => {
-      const a = (k / 10) * Math.PI * 2 + t * 0.8;
-      return <Sparkle key={k} x={at.x + Math.cos(a) * at.r * 2.0} y={at.y + Math.sin(a) * at.r * 0.6} r={18 + 10 * Math.sin(t * 5 + k)} rot={t * 90} color={k % 2 ? '#fff2c4' : '#ffe066'} />;
+      const a = (k / 10) * Math.PI * 2 + t * 0.4;
+      return <Sparkle key={k} x={at.x + Math.cos(a) * at.r * 2.0} y={at.y + Math.sin(a) * at.r * 0.6} r={18 + 10 * Math.sin(t * 2.5 + k)} rot={t * 45} color={k % 2 ? '#fff2c4' : '#ffe066'} />;
     }),
-    m: { rot: 360 * 2 * sp, armL: sp > 0 ? 100 : 150, armR: sp > 0 ? 100 : 150, face: sp > 0 ? 'happy' : 'grin' } as Move,
+    m: { rot: 360 * sp, armL: sp > 0 ? 100 : 150, armR: sp > 0 ? 100 : 150, face: sp > 0 ? 'happy' : 'grin' } as Move,
   };
 });
 const uranus = spot('uranus', ls(37), le(38), SKIES.teal, (t, L, at) => {
@@ -487,16 +487,16 @@ const neptune = spot('neptune', ls(39), le(40), SKIES.deep, (t, L, at) => {
       <>
         <Planet kind="sun" x={L.P ? 960 : 1820} y={L.P ? 330 : 90} r={26} t={t} limbs={false} face="smile" />
         {[0, 1, 2].map((k) => (
-          <path key={k} d={`M-200,${seaY + k * 50} ${Array.from({ length: 30 }, (_, i) => `Q${-200 + i * 120 + 30},${seaY + k * 50 - 30 + Math.sin(t * 2 + k) * 6} ${-200 + i * 120 + 60},${seaY + k * 50} T${-200 + i * 120 + 120},${seaY + k * 50}`).join(' ')} L${L.W + 400},${L.H + 600} L-200,${L.H + 600}Z`}
-            fill={['#3a55cc', '#2f46b0', '#24378f'][k]} transform={`translate(${Math.sin(t * 1.5 + k) * 40},0)`} />
+          <path key={k} d={`M-200,${seaY + k * 50} ${Array.from({ length: 30 }, (_, i) => `Q${-200 + i * 120 + 30},${seaY + k * 50 - 30 + Math.sin(t * 1 + k) * 6} ${-200 + i * 120 + 60},${seaY + k * 50} T${-200 + i * 120 + 120},${seaY + k * 50}`).join(' ')} L${L.W + 400},${L.H + 600} L-200,${L.H + 600}Z`}
+            fill={['#3a55cc', '#2f46b0', '#24378f'][k]} transform={`translate(${Math.sin(t * 0.75 + k) * 40},0)`} />
         ))}
         {Array.from({ length: 8 }, (_, k) => {
-          const age = (t * 0.5 + k / 8) % 1;
+          const age = (t * 0.25 + k / 8) % 1;
           return <circle key={k} cx={at.x + (rnd(k) - 0.5) * at.r * 3} cy={seaY + 200 - age * 400} r={10 + rnd(k * 3) * 14} fill="none" stroke="#bfe0ff" strokeWidth={4} opacity={Math.sin(age * Math.PI)} />;
         })}
       </>
     ),
-    m: { y: Math.sin(t * 2) * 12, armL: 30, armR: come ? 140 + 30 * Math.sin(t * 9) : 50, face: come ? 'grin' : 'smile' } as Move,
+    m: { y: Math.sin(t * 1) * 12, armL: 30, armR: come ? 140 + 30 * Math.sin(t * 4.5) : 50, face: come ? 'grin' : 'smile' } as Move,
   };
 });
 
@@ -526,16 +526,16 @@ const actionBreak = (t: number, L: Lay) => {
   let m: Move = { ...bob(t), face: 'grin' };
   let k: (n: number) => Partial<AstroProps> = () => ({});
   const kc = { x: L.P ? L.cx : 1400, y: L.P ? L.bot + 10 : 760, s: L.P ? 0.85 : 1.0, gap: L.P ? 290 : 230 };
-  const run = Math.sin(t * 24);
+  const run = Math.sin(t * 12);
   switch (i) {
     case 0: m = { ...m, legL: 45 * run, legR: -45 * run, armL: 60 - 50 * run, armR: 60 + 50 * run, y: -12 * Math.abs(run) }; k = () => ({ legL: 40 * run, legR: -40 * run, armL: 60 - 40 * run, armR: 60 + 40 * run }); break;
     case 1: m = { ...m, face: 'grin', armL: 130, armR: 130, sx: 1 + 0.05 * pulse(t), sy: 1 + 0.05 * pulse(t) }; k = () => ({ face: 'grin', armL: 120, armR: 120 }); break;
-    case 2: m = { ...m, rot: 360 * ((u / (BEAT * 4)) % 1), armL: 95, armR: 95 }; k = (n) => ({ flip: Math.floor(u / (BEAT * 1)) % 2 === 1, armL: 95, armR: 95 }); break;
+    case 2: m = { ...m, rot: 360 * ((u / (BEAT * 8)) % 1), armL: 95, armR: 95 }; k = (n) => ({ flip: Math.floor(u / (BEAT * 2)) % 2 === 1, armL: 95, armR: 95 }); break;
     case 3: m = { ...m, ...groove(t, 0, 'cheer') }; k = (n) => kidGroove(t, n, 'cheer'); break;
     case 4: { const st = prog(t, a, a + 0.6, back); m = { ...m, armL: mix(30, 175, st), armR: mix(30, 175, st), sy: 1 + 0.15 * st, sx: 1 - 0.06 * st, face: 'happy' }; k = () => ({ armL: mix(20, 178, st), armR: mix(20, 178, st), legL: 0, legR: 0 }); break; }
     case 5: m = { ...m, armL: 165, armR: 165, face: 'happy' }; k = () => ({ armL: 172, armR: 172 }); break;
     case 6: m = { ...m, rot: 22 * Math.sign(s) * Math.min(1, Math.abs(s) * 2.5), armL: 90, armR: 90 }; k = () => ({ rot: 16 * Math.sign(s) * Math.min(1, Math.abs(s) * 2.5), armL: 80, armR: 80 }); break;
-    case 7: m = { ...m, armL: 30, armR: 145 + 30 * Math.sin(t * 11) }; k = (n) => kidGroove(t, n, 'wave'); break;
+    case 7: m = { ...m, armL: 30, armR: 145 + 30 * Math.sin(t * 5.5) }; k = (n) => kidGroove(t, n, 'wave'); break;
   }
   const sky = [SKIES.warm, SKIES.gold, SKIES.teal, SKIES.dusk, SKIES.warm, SKIES.gold, SKIES.teal, SKIES.deep][i];
   const badgeX = L.P ? L.cx - 190 : 1400, badgeY = L.P ? 1060 : 190;
@@ -547,10 +547,10 @@ const actionBreak = (t: number, L: Lay) => {
         {PL(kind, pl.x, pl.y, pl.r, t, m)}
         {i === 3 && <Confetti W={L.W} H={L.H} t={u} amount={0.7} />}
         {i === 3 && <Burst x={pl.x} y={pl.y - pl.r} age={u} spread={300} count={20} />}
-        {i === 5 && <circle cx={pl.x} cy={pl.y - pl.r * 1.45} r={pl.r * 0.55} fill="none" stroke="#ffe066" strokeWidth={14} strokeDasharray="20 14" transform={`rotate(${t * 90} ${pl.x} ${pl.y - pl.r * 1.45})`} />}
+        {i === 5 && <circle cx={pl.x} cy={pl.y - pl.r * 1.45} r={pl.r * 0.55} fill="none" stroke="#ffe066" strokeWidth={14} strokeDasharray="20 14" transform={`rotate(${t * 45} ${pl.x} ${pl.y - pl.r * 1.45})`} />}
       </g>
       <Label x={pl.x} y={L.P ? 230 : 70} text={NAME[kind]} color={PAL[kind].label} size={L.P ? 88 : 76} pop={enter * (1 + 0.06 * pulse(t))} />
-      <g transform={`translate(${badgeX},${badgeY}) scale(${prog(t, a, a + 0.3, back) * (1 + 0.07 * pulse(t))}) rotate(${Math.sin(t * 6) * 6})`}>
+      <g transform={`translate(${badgeX},${badgeY}) scale(${prog(t, a, a + 0.3, back) * (1 + 0.07 * pulse(t))}) rotate(${Math.sin(t * 3) * 6})`}>
         <circle r={L.P ? 95 : 110} fill={PAL[kind].label} />
         <circle r={L.P ? 95 : 110} fill="none" stroke="#ffffff" strokeWidth={12} />
         <text y={L.P ? 34 : 40} textAnchor="middle" fontSize={L.P ? 100 : 115} style={{ fontFamily: 'Noto Color Emoji' }}>{ACTIONS[i].icon}</text>
@@ -582,10 +582,10 @@ const quiz = (t: number, L: Lay) => {
       {!counting && (
         <g transform={`translate(${cardX},${cardY}) scale(${popAt(t, 107.1) * (L.P ? 1.45 : 1.2)})`}>
           <rect x={L.P ? -330 : -360} y={L.P ? -200 : -190} width={L.P ? 660 : 720} height={L.P ? 400 : 380} rx={60} fill="#ffffff" opacity={0.12} />
-          {qi === 0 && t < ansT[0] - 0.05 && <Big x={0} y={10} text="?" size={260} color="#ffe066" rot={Math.sin(t * 4) * 8} />}
+          {qi === 0 && t < ansT[0] - 0.05 && <Big x={0} y={10} text="?" size={260} color="#ffe066" rot={Math.sin(t * 2) * 8} />}
           {qi === 0 && t >= ansT[0] - 0.05 && PL('mercury', 0, -10, 120 * prog(t, ansT[0] - 0.05, ansT[0] + 0.3, back), t, { ...groove(t, 0, 'cheer'), ...bob(t), face: 'grin' })}
           {qi === 1 && t < ansT[1] - 0.05 && (
-            <g transform={`rotate(${t * 40})`}>
+            <g transform={`rotate(${t * 20})`}>
               <ellipse rx={170} ry={50} fill="none" stroke="#ffe066" strokeWidth={22} />
               <Big x={0} y={10} text="?" size={200} color="#ffe066" />
             </g>
@@ -657,25 +657,25 @@ const finale = (t: number, L: Lay) => {
     const c = calls[k];
     const inP = prog(t, c - 0.15, c + 0.35, back);
     const R = L.P ? { rx: 150 + i * 46, ry: (150 + i * 46) * 1.25 } : { rx: 210 + i * 92, ry: (210 + i * 92) * 0.36 };
-    const th = i * 2.4 + (t - allT) * (1.3 - i * 0.1);
+    const th = i * 2.4 + (t - allT) * (0.6 - i * 0.045);
     const ox = sunX + Math.cos(th) * R.rx, oy = sunY + Math.sin(th) * R.ry;
     const lx = p.x, ly = p.y + (L.P ? -40 : -20);
     const x = mix(lx, ox, gather), y = mix(ly, oy, gather);
     const r = mix(p.r * (0.85 + 0.3 * (SIZE[k] - 0.7)) * 1.25, (L.P ? 50 : 62) * SIZE[k], gather);
     let m: Move = { ...groove(t, i, gather > 0.5 ? 'cheer' : 'sway'), ...bob(t, 14), face: 'grin' };
-    if (t >= spinT && t < ls(73)) m = { ...m, rot: 360 * prog(t, spinT + i * 0.05, spinT + 0.8 + i * 0.05) };
+    if (t >= spinT && t < ls(73)) m = { ...m, rot: 360 * prog(t, spinT, spinT + 1.7) };
     if (t >= happyT) m = { ...m, ...groove(t, i, 'cheer'), face: 'happy' };
     nodes.push({ z: Math.sin(th) * gather, el: <g key={k} transform={`translate(${(1 - inP) * (i % 2 ? 1 : -1) * 1200},0)`}>{PL(k, x, y, r, t, { ...m, talk: singing('kids', t) * 0.7, opacity: Math.min(1, inP * 3) })}</g> });
     if (gather < 0.5) nodes.push({ z: 5, el: <Label key={`l${k}`} x={lx} y={ly - p.r * 2.0} text={NAME[k]} color={PAL[k].label} size={44} pop={popAt(t, c, allT)} /> });
   });
-  nodes.push({ z: 0, el: <Planet key="sun" kind="sun" x={sunX} y={sunY} r={(L.P ? 100 : 100) * gather} t={t} limbs={gather > 0.9} face="grin" armL={150 + 20 * Math.sin(t * 9)} armR={150 + 20 * Math.sin(t * 9 + 1)} talk={singing('kids', t) * 0.6} /> });
+  nodes.push({ z: 0, el: <Planet key="sun" kind="sun" x={sunX} y={sunY} r={(L.P ? 100 : 100) * gather} t={t} limbs={gather > 0.9} face="grin" armL={150 + 20 * Math.sin(t * 4.5)} armR={150 + 20 * Math.sin(t * 4.5 + 1)} talk={singing('kids', t) * 0.6} /> });
   nodes.sort((a, b) => a.z - b.z);
   const fw = gather > 0 ? Array.from({ length: 14 }, (_, k) => allT + 0.4 + k * BEAT * 2) : [];
   return (
     <g>
       {BG(L, gather > 0.5 ? SKIES.party : SKIES.night, t)}
       {fw.map((s, k) => <Burst key={k} x={120 + rnd(k * 3) * (L.W - 240)} y={L.P ? 250 + rnd(k * 5) * 300 : 80 + rnd(k * 5) * 200} age={t - s} spread={160} count={16} seed={k * 11} color={['#ffe066', '#ff7ab8', '#7fe0ff'][k % 3]} />)}
-      {t >= stars && t < allT && Array.from({ length: 10 }, (_, k) => <Sparkle key={k} x={rnd(k * 7) * L.W} y={rnd(k * 9) * L.H * 0.8} r={(20 + rnd(k) * 20) * win(t, stars, allT - 0.2, 0.2)} rot={t * 120} />)}
+      {t >= stars && t < allT && Array.from({ length: 10 }, (_, k) => <Sparkle key={k} x={rnd(k * 7) * L.W} y={rnd(k * 9) * L.H * 0.8} r={(20 + rnd(k) * 20) * win(t, stars, allT - 0.2, 0.2)} rot={t * 60} />)}
       {gather > 0.05 && ORDER.map((k, i) => <Orbit key={k} cx={sunX} cy={sunY} rx={L.P ? 150 + i * 46 : 210 + i * 92} ry={L.P ? (150 + i * 46) * 1.25 : (210 + i * 92) * 0.36} opacity={0.35 * gather} />)}
       {nodes.map((n) => n.el)}
       {t >= allT && <Confetti W={L.W} H={L.H} t={t - allT} amount={0.8} />}
@@ -704,13 +704,13 @@ const goodbye = (t: number, L: Lay) => {
   return (
     <g>
       {BG(L, SKIES.dusk, t)}
-      <Planet kind="sun" x={L.P ? L.cx : 960} y={L.P ? 560 : 300} r={L.P ? 100 : 100} t={t} limbs face="grin" armL={30} armR={150 + 25 * Math.sin(t * 10)} />
+      <Planet kind="sun" x={L.P ? L.cx : 960} y={L.P ? 560 : 300} r={L.P ? 100 : 100} t={t} limbs face="grin" armL={30} armR={150 + 25 * Math.sin(t * 5)} />
       {nodes}
       {KIDS.map((kid, k) => AS(`gk${k}`, { x: L.P ? L.cx + (k - 1) * 260 + 90 : [390, 1540, 1730][k], y: L.bot + (L.P ? 120 : 210), s: L.P ? 0.85 : 0.85, kid, t, seed: k, ...kidGroove(t, k, 'wave') }))}
       {AS('gl', { x: L.P ? 140 : 200, y: L.bot + (L.P ? 120 : 210), s: L.P ? 0.9 : 0.85, kid: LEAD, t, ...kidGroove(t, 3, 'wave') })}
       <Big x={L.cx} y={L.P ? 230 : 110} text={L.P ? 'THE EIGHT' : 'THE EIGHT PLANETS DANCE!'} size={L.P ? 96 : 92} color="#ffe066" pop={p} />
       {L.P && <Big x={L.cx} y={330} text="PLANETS DANCE!" size={96} color="#7fe0ff" pop={prog(t, a + 0.15, a + 0.95, back)} />}
-      <Big x={L.cx} y={L.P ? 1700 : 850} text="Bye-bye! 👋" size={L.P ? 140 : 120} color="#ff7ab8" pop={prog(t, a + 1.2, a + 1.8, back) * (1 + 0.05 * pulse(t))} rot={Math.sin(t * 3) * 3} />
+      <Big x={L.cx} y={L.P ? 1700 : 850} text="Bye-bye! 👋" size={L.P ? 140 : 120} color="#ff7ab8" pop={prog(t, a + 1.2, a + 1.8, back) * (1 + 0.05 * pulse(t))} rot={Math.sin(t * 1.5) * 3} />
       <Big x={L.cx} y={L.P ? 1840 : 1010} text="See you on our next adventure!" size={L.P ? 54 : 60} color="#ffffff" pop={prog(t, a + 2.4, a + 3.0, back)} />
       <Rocket x={mix(L.P ? 900 : 1700, L.W + 400, rocketP)} y={mix(L.P ? 470 : 200, -300, rocketP)} s={0.45} rot={45} t={t} flame={u > 5 ? 1 : 0.3} />
       <rect width={L.W} height={L.H} fill="#000" opacity={prog(t, 149.0, 150)} />

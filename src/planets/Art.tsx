@@ -246,9 +246,9 @@ export const Planet: React.FC<PlanetProps> = (p) => {
 };
 
 const SunRays: React.FC<{ r: number; t: number }> = ({ r, t }) => (
-  <g transform={`rotate(${t * 20})`}>
+  <g transform={`rotate(${t * 10})`}>
     {Array.from({ length: 12 }, (_, i) => (
-      <path key={i} transform={`rotate(${i * 30})`} d={`M${-r * 0.2},${-r * 0.92} Q0,${-r * (1.5 + 0.08 * Math.sin(t * 4 + i))} ${r * 0.2},${-r * 0.92}Z`} fill={i % 2 ? '#ffb21e' : '#ffc93a'} />
+      <path key={i} transform={`rotate(${i * 30})`} d={`M${-r * 0.2},${-r * 0.92} Q0,${-r * (1.5 + 0.08 * Math.sin(t * 2 + i))} ${r * 0.2},${-r * 0.92}Z`} fill={i % 2 ? '#ffb21e' : '#ffc93a'} />
     ))}
     <circle r={r * 1.08} fill="#ffe58a" opacity={0.5} />
   </g>
@@ -343,7 +343,7 @@ export const Astronaut: React.FC<AstroProps> = (a) => {
 
 // ---------------------------------------------------------------- rocket
 export const Rocket: React.FC<{ x: number; y: number; s: number; rot?: number; flame?: number; t: number }> = ({ x, y, s, rot = 0, flame = 0, t }) => {
-  const f = flame * (0.85 + 0.15 * Math.sin(t * 40));
+  const f = flame * (0.85 + 0.15 * Math.sin(t * 20));
   return (
     <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
       {f > 0.01 && (
@@ -399,9 +399,9 @@ export const Background: React.FC<{ W: number; H: number; sky: Sky; t: number; d
       <circle cx={W * 0.92} cy={H * 0.12} r={Math.max(W, H) * 0.22} fill={sky.blob2} opacity={0.45} />
       <circle cx={W * 0.75} cy={H * 0.95} r={Math.max(W, H) * 0.16} fill={sky.blob} opacity={0.22} />
       {Array.from({ length: stars }, (_, i) => {
-        const sx = (((rnd(i * 3 + 1) * W - t * 18 * drift * (0.4 + rnd(i) * 0.8)) % W) + W) % W;
+        const sx = (((rnd(i * 3 + 1) * W - t * 9 * drift * (0.4 + rnd(i) * 0.8)) % W) + W) % W;
         const sy = (rnd(i * 7 + 2) * H + t * streak * 900 * (0.5 + rnd(i * 5))) % H;
-        const tw = 0.55 + 0.45 * Math.sin(t * (1.5 + rnd(i) * 3) + i);
+        const tw = 0.6 + 0.4 * Math.sin(t * (0.7 + rnd(i) * 1.2) + i);
         const big = rnd(i * 11) > 0.82;
         if (drift > 12) {
           return <line key={i} x1={sx} y1={sy} x2={sx + drift * 4 * (0.5 + rnd(i))} y2={sy} stroke="#ffffff" strokeWidth={big ? 5 : 3} strokeLinecap="round" opacity={0.6} />;
@@ -410,7 +410,7 @@ export const Background: React.FC<{ W: number; H: number; sky: Sky; t: number; d
           return <line key={i} x1={sx} y1={sy} x2={sx} y2={sy - 120 * streak * (0.5 + rnd(i))} stroke="#ffffff" strokeWidth={big ? 5 : 3} strokeLinecap="round" opacity={0.45} />;
         }
         return big
-          ? <Sparkle key={i} x={sx} y={sy} r={10 + rnd(i * 13) * 10} opacity={tw} color={i % 3 ? '#fff6c2' : '#ffd0f0'} rot={t * 20} />
+          ? <Sparkle key={i} x={sx} y={sy} r={10 + rnd(i * 13) * 10} opacity={tw} color={i % 3 ? '#fff6c2' : '#ffd0f0'} rot={t * 10} />
           : <circle key={i} cx={sx} cy={sy} r={2 + rnd(i * 17) * 2.5} fill="#ffffff" opacity={tw * 0.8} />;
       })}
     </g>
@@ -419,9 +419,9 @@ export const Background: React.FC<{ W: number; H: number; sky: Sky; t: number; d
 
 /** Burst of dots and sparkles from a point, age in seconds since it fired. */
 export const Burst: React.FC<{ x: number; y: number; age: number; color?: string; spread?: number; count?: number; seed?: number; size?: number }> = ({ x, y, age, color = '#ffe066', spread = 220, count = 14, seed = 1, size = 16 }) => {
-  if (age < 0 || age > 0.9) return null;
-  const p = 1 - Math.pow(1 - age / 0.9, 3);
-  const o = 1 - age / 0.9;
+  if (age < 0 || age > 1.5) return null;
+  const p = 1 - Math.pow(1 - age / 1.5, 3);
+  const o = 1 - age / 1.5;
   const cols = [color, '#ffffff', '#ff7ab8', '#7fe0ff'];
   return (
     <g opacity={o}>
@@ -443,10 +443,10 @@ export const Confetti: React.FC<{ W: number; H: number; t: number; amount?: numb
   return (
     <g>
       {Array.from({ length: n }, (_, i) => {
-        const speed = 160 + rnd(i * 3) * 220;
+        const speed = 70 + rnd(i * 3) * 100;
         const y = ((rnd(i * 5) * H + t * speed) % (H + 60)) - 30;
-        const x = rnd(i * 7) * W + Math.sin(t * 2 + i) * 30;
-        const rot = t * (100 + rnd(i) * 200) + i * 40;
+        const x = rnd(i * 7) * W + Math.sin(t * 1 + i) * 30;
+        const rot = t * (40 + rnd(i) * 80) + i * 40;
         return <rect key={i} x={-9} y={-5} width={18} height={10} rx={3} fill={cols[i % cols.length]} transform={`translate(${x},${y}) rotate(${rot})`} />;
       })}
     </g>

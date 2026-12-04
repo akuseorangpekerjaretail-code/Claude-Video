@@ -37,13 +37,14 @@ export const outC = Easing.out(Easing.cubic);
 /** Beat index at time t (fractional), on the song's 126 BPM grid. */
 export const beatAt = (t: number) => (t - tl.beat0) / BEAT;
 /** 1 on each beat, decaying: drives bounces in time with the music. */
-export const pulse = (t: number, every = 1) => {
+export const pulse = (t: number, every = 2) => {
+  // gentle half-time bounce: a smooth hump every two beats (toddler pace)
   const b = beatAt(t) / every;
   const ph = b - Math.floor(b);
-  return Math.exp(-ph * 5);
+  return 0.5 + 0.5 * Math.cos(ph * Math.PI * 2);
 };
 /** Smooth side-to-side sway, one swing per beat pair. */
-export const sway = (t: number, every = 2) => Math.sin((beatAt(t) / every) * Math.PI * 2);
+export const sway = (t: number, every = 4) => Math.sin((beatAt(t) / every) * Math.PI * 2);
 /** Short decaying hit after each listed time. */
 export const hits = (t: number, times: number[], len = 0.35) =>
   times.reduce((v, s) => (t >= s && t < s + len ? Math.max(v, Math.sin(((t - s) / len) * Math.PI)) : v), 0);

@@ -17,10 +17,13 @@ const nameCol = (w: string) => {
 
 /** Karaoke captions: big rounded words, the sung word bounces and lights up. */
 const Captions: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) => {
-  const l = [...tl.lines].reverse().find((x) => t >= x.start - 0.25 && t < x.end + 0.45);
+  // a line stays up until the next one starts (max 1.4 s after it ends), so little ones have time to look
+  const idx = tl.lines.findIndex((x, i) => t >= x.start - 0.4 && t < Math.min(tl.lines[i + 1]?.start ?? 999, x.end + 1.4) - 0.05);
+  const l = tl.lines[idx];
   if (!l || t > 141.6) return null;
-  const inP = prog(t, l.start - 0.25, l.start);
-  const outP = prog(t, l.end + 0.25, l.end + 0.45);
+  const until = Math.min(tl.lines[idx + 1]?.start ?? 999, l.end + 1.4) - 0.05;
+  const inP = prog(t, l.start - 0.4, l.start);
+  const outP = prog(t, until - 0.3, until);
   const col = SINGER_COL[l.singer];
   const words = l.text.split(' ').filter((w) => w !== '–' && w !== '...');
   const fs = portrait ? (l.text.length > 30 ? 66 : 78) : l.text.length > 34 ? 62 : 72;
@@ -28,7 +31,7 @@ const Captions: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) =
     <div style={{
       position: 'absolute', left: portrait ? 40 : 80, right: portrait ? 40 : 80,
       ...(portrait ? { top: 1490 } : { bottom: 34 }),
-      display: 'flex', justifyContent: 'center', opacity: inP * (1 - outP), transform: `translateY(${(1 - inP) * 24}px)`,
+      display: 'flex', justifyContent: 'center', opacity: inP * (1 - outP), transform: `translateY(${(1 - inP) * 14}px)`,
     }}>
       <div style={{
         background: 'rgba(26,18,64,0.72)', borderRadius: 46, padding: portrait ? '20px 34px' : '14px 40px', textAlign: 'center',
@@ -38,14 +41,14 @@ const Captions: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) =
           const tw = l.words[i];
           const now = tw && t >= tw.s && t < tw.e + 0.08;
           const said = tw && t >= tw.s;
-          const k = now ? Math.sin(prog(t, tw.s, tw.s + 0.24) * Math.PI) : 0;
+          const k = now ? Math.sin(prog(t, tw.s, tw.s + 0.4) * Math.PI) : 0;
           const nc = nameCol(w);
           return (
             <span key={i} style={{
               display: 'inline-block', marginRight: '0.26em',
               color: said ? (nc ?? (now ? col : '#ffffff')) : 'rgba(255,255,255,0.55)',
               WebkitTextStroke: `${portrait ? 9 : 8}px #1d1046`, paintOrder: 'stroke fill',
-              transform: `translateY(${-16 * k}px) scale(${1 + 0.16 * k})`,
+              transform: `translateY(${-8 * k}px) scale(${1 + 0.08 * k})`,
             }}>{w}</span>
           );
         })}
@@ -72,7 +75,7 @@ const ActionBadge: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }
       position: 'absolute', ...(portrait ? { top: 180, left: 0, right: 0 } : { top: 30, right: 60 }), display: 'flex', flexDirection: 'column', alignItems: 'center',
       transform: `scale(${(0.4 + 0.6 * p) * (1 + 0.08 * pulse(t))})`, opacity: p,
     }}>
-      <div style={{ width: size, height: size, borderRadius: '50%', background: col, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.56, boxShadow: '0 0 0 12px #fff', transform: `rotate(${Math.sin(t * 6) * 8}deg)` }}>{icon}</div>
+      <div style={{ width: size, height: size, borderRadius: '50%', background: col, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.56, boxShadow: '0 0 0 12px #fff', transform: `rotate(${Math.sin(t * 3) * 8}deg)` }}>{icon}</div>
       <div style={{ marginTop: 18, fontSize: portrait ? 84 : 74, fontWeight: 700, color: '#fff', WebkitTextStroke: '11px #1d1046', paintOrder: 'stroke fill' }}>{word}</div>
     </div>
   );
@@ -95,15 +98,17 @@ export const PlanetsDance: React.FC = () => {
   const t = frame / FPS;
   const L = lay(width, height);
   const shot = shotAt(t);
-  // every cut "pops" in: a small zoom settle in time with the beat
-  const pop = 1 + 0.05 * (1 - prog(t, shot.from, shot.from + 0.35));
+  // soft cuts: the previous shot fades out over the new one (no flashes, gentle for toddlers)
+  const si = SHOTS.indexOf(shot);
+  const prev = si > 0 ? SHOTS[si - 1] : null;
+  const fade = prev ? 1 - prog(t, shot.from, shot.from + 0.6) : 0;
   return (
     <AbsoluteFill style={{ background: '#1a1446', fontFamily: 'Fredoka, "Noto Color Emoji", sans-serif' }}>
       <style>{fontFace}</style>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(${width / 2},${height / 2}) scale(${pop}) translate(${-width / 2},${-height / 2})`}>{shot.draw(t, L)}</g>
+        <g>{shot.draw(t, L)}</g>
+        {prev && fade > 0 && <g opacity={fade}>{prev.draw(Math.min(t, prev.to - 0.001), L)}</g>}
       </svg>
-      <CutFlash t={t} />
       <ActionBadge t={t} portrait={L.P} />
       <Captions t={t} portrait={L.P} />
       <Audio src={staticFile('planets/song.wav')} />
