@@ -28,3 +28,23 @@ timing (listed in `public/PLACEHOLDERS.txt`). Preview interactively with `npm ru
 
 After generating new art, check Little Comet's head position in `src/choreo.ts`
 (`COMET_HEAD`) so her hula-hoop rings sit around her tummy.
+
+# Around the Sun We Go!
+
+A 2½-minute flat vector sing-along about the eight planets for ages 2–5, synced word-by-word to the
+supplied song, rendered in **16:9** and **9:16** from one choreography. Shot list: `story/sun/SHOTLIST.md`.
+
+| Layer | File |
+|---|---|
+| Lyric sheet | `story/sun/lyrics.json` |
+| Sung word timings (Whisper medium.en, per section) | `scripts/sun/transcribe.py` → `story/sun/words.json` |
+| Lyrics aligned to the timings | `scripts/sun/build_timeline.py` → `src/sun/timeline.json` |
+| Flat vector cast (planets, Sun, rocket, FX) | `src/sun/Art.tsx` |
+| Layout per format | `src/sun/layout.ts` |
+| Choreography keyed to sung words | `src/sun/scenes.tsx` |
+| Background, karaoke lyrics, compositions | `src/sun/SunSong.tsx` |
+
+```bash
+npm install
+bash scripts/sun/render.sh   # → out/around-the-sun-wide.mp4 (1920x1080), out/around-the-sun-tall.mp4 (1080x1920) + thumbnails
+```

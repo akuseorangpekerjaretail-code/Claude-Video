@@ -1,0 +1,75 @@
+{
+  "title": "Around the Sun We Go!",
+  "bpm": 118.25,
+  "beatPhase": 0.48,
+  "sections": [
+    { "id": "title", "name": "Title", "lines": [] },
+    { "id": "intro", "name": "Intro", "lines": [
+      ["i1", "Hello, hello, what do you see?"],
+      ["i2", "Eight little planets, come with me!"],
+      ["i3", "Around the Sun, round and round,"],
+      ["i4", "Let's count the planets, shout out loud!"],
+      ["i5", "Three, two, one... BLAST OFF!"]
+    ]},
+    { "id": "verse1", "name": "Verse 1", "lines": [
+      ["v1", "One! Mercury, small and bright,"],
+      ["v2", "Two! Venus, shining with light!"],
+      ["v3", "Three! Earth, our home so blue,"],
+      ["v4", "Four! Mars, red and cool too!"]
+    ]},
+    { "id": "chorus1", "name": "Chorus", "lines": [
+      ["c1a", "Around the Sun we go, go, go!"],
+      ["c1b", "Round and round, nice and slow!"],
+      ["c1c", "One, two, three, four, five, six, seven, eight!"],
+      ["c1d", "Eight planets dancing, isn't it great?"],
+      ["c1e", "Clap your hands! Clap, clap, clap!"],
+      ["c1f", "Spin around! Round, round, round!"],
+      ["c1g", "Around the Sun we go, go, go!"],
+      ["c1h", "Planet friends, let's say hello!"]
+    ]},
+    { "id": "verse2", "name": "Verse 2", "lines": [
+      ["v5", "Five! Jupiter, big and wide,"],
+      ["v6", "Six! Saturn has rings on its side!"],
+      ["v7", "Seven! Uranus rolls around,"],
+      ["v8", "Eight! Neptune, blue and far out!"]
+    ]},
+    { "id": "chorus2", "name": "Chorus", "lines": [
+      ["c2a", "Around the Sun we go, go, go!"],
+      ["c2b", "Round and round, nice and slow!"],
+      ["c2c", "One, two, three, four, five, six, seven, eight!"],
+      ["c2d", "Eight planets dancing, isn't it great?"],
+      ["c2e", "Clap your hands! Clap, clap, clap!"],
+      ["c2f", "Spin around! Round, round, round!"],
+      ["c2g", "Around the Sun we go, go, go!"],
+      ["c2h", "Planet friends, let's say hello!"]
+    ]},
+    { "id": "bridge", "name": "Learning Time", "lines": [
+      ["q1", "Which planet is our home?"],
+      ["a1", "Earth!"],
+      ["q2", "Which planet has lovely rings?"],
+      ["a2", "Saturn!"],
+      ["q3", "Which planet is very big?"],
+      ["a3", "Jupiter!"],
+      ["q4", "Which planet is red?"],
+      ["a4", "Mars!"],
+      ["b5", "Eight planets, we know their names,"],
+      ["b6", "Learning space is such a game!"]
+    ]},
+    { "id": "final", "name": "Final Chorus", "lines": [
+      ["f1", "Mercury, Venus, Earth and Mars!"],
+      ["f2", "Jupiter, Saturn, shining stars!"],
+      ["f3", "Uranus, Neptune, way out there!"],
+      ["f4", "Eight little planets everywhere!"],
+      ["f5", "Around the Sun we go, go, go!"],
+      ["f6", "We love learning as we grow!"],
+      ["f7", "Eight planets, hooray, hooray!"],
+      ["f8", "Let's explore the stars today!"]
+    ]},
+    { "id": "outro", "name": "Outro", "lines": [
+      ["o1", "Goodbye, planets, bye-bye Sun!"],
+      ["o2", "Learning space is so much fun!"],
+      ["o3", "Wave your hands and smile today,"],
+      ["o4", "We'll explore again someday!"]
+    ]}
+  ]
+}
