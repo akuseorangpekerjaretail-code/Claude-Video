@@ -1,5 +1,5 @@
 """Cut Hanis out of the character sheet: crop → Real-ESRGAN anime 4x (free, CPU) → remove white bg
-→ face-swap expression faces onto the body poses. Writes RGBA PNGs to public/hanis/.
+(each drawing kept exactly as drawn) + background plates cut from the comic panels. Writes RGBA PNGs to public/hanis/.
 Usage: python3 scripts/hanis/prep.py"""
 import pathlib
 import cv2
@@ -15,10 +15,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 sheet = Image.open(ROOT / "assets/hanis/sheet.jpg").convert("RGB")
 model = ModelLoader().load_from_file(str(ROOT / "assets/esrgan/anime6B.pth")).eval()
 
-CROPS = {  # sheet pixel boxes
-    "pose": (106, 810, 224, 1024),      # holding folded clothes
-    "half": (730, 14, 995, 210),        # half body
-}
 EXPR = {"happy": (0, 0), "sweet": (1, 0), "laugh": (2, 0), "surprised": (6, 0), "relieved": (2, 1)}
 
 
@@ -77,18 +73,32 @@ def swap(body, face_src, body_face_frac):
     return out
 
 
-exprs = {}
+def up16(img):
+    """two Real-ESRGAN passes (4x → 16x) then downscale by 2: crisp lines for big close-ups."""
+    a = up4(img)
+    b = up4(Image.fromarray(a))
+    return cv2.resize(b, (b.shape[1] // 2, b.shape[0] // 2), interpolation=cv2.INTER_AREA)
+
+
+# Hanis exactly as drawn on the sheet (no face swap): two poses + expression cells
+SHEET = {
+    "pose-rack": (232, 812, 372, 1024),   # organizing clothing rack
+    "pose-fold": (106, 810, 224, 1024),   # holding folded clothes
+}
 for k, (c, row) in EXPR.items():
+    if k == "surprised":
+        continue
     cx = 70 + c * 111
     y0 = 478 if row == 0 else 634
-    exprs[k] = up4(sheet.crop((cx - 52, y0, cx + 52, y0 + 126)))
-    Image.fromarray(exprs[k]).save(OUT / f"expr-{k}.png")
-
-for name, box in CROPS.items():
-    base = up4(sheet.crop(box))
-    rgba = cutout(base)
-    frac = 0.3 if name == "pose" else 0.75
+    SHEET[f"cell-{k}"] = (cx - 48, y0 - 3, cx + 48, y0 + 124)
+for name, box in SHEET.items():
+    rgba = cutout(up16(sheet.crop(box)))
+    if name == "pose-rack":  # drop the neighbouring pose's arm at the right edge
+        rgba[:, int(rgba.shape[1] * 0.87):, 3] = 0
     Image.fromarray(rgba).save(OUT / f"{name}.png")
-    for k, e in exprs.items():
-        Image.fromarray(swap(rgba, e, frac)).save(OUT / f"{name}-{k}.png")
     print(name, rgba.shape)
+
+# background plates from the Butik Series comic art ("Traffic Dalam Lif" panel 1: shirt rack + jeans shelf)
+panel = Image.open(ROOT / "public/lewat/panels/p1.jpg").convert("RGB")
+panel.crop((1130, 720, 1984, 1200)).save(OUT / "bg-wide.jpg", quality=92)
+panel.crop((1190, 700, 1580, 1394)).save(OUT / "bg-tall.jpg", quality=92)

@@ -68,16 +68,19 @@ def sparkle(at):
         add(0.05 * np.sin(2 * np.pi * f * x) * env(n, 0.002, 0.18), at + i * 0.05)
 
 
-for start, land in [(6, 46), (50, 82)]:
-    fold_end = land - start - 12
-    for k in (0, 8, 16):
-        fwip((start + k * fold_end / 26) / FPS)
-    whoosh((land - 12) / FPS)
-    pop(land / FPS)
-    sparkle(land / FPS + 0.02)
-whoosh(44 / FPS)
-whoosh(83 / FPS)
-sparkle(118 / FPS); sparkle(124 / FPS)
+def clink(at):  # hanger on rail
+    for f in (2400, 3150):
+        n = int(0.25 * SR); x = np.arange(n) / SR
+        add(0.06 * np.sin(2 * np.pi * f * x) * env(n, 0.001, 0.06), at)
+
+
+clink(10 / FPS); fwip(14 / FPS); clink(26 / FPS); fwip(32 / FPS)
+whoosh(46 / FPS)                                  # cut to shot 2
+for k in range(3):
+    fwip((50 + k * 4.6) / FPS, 0.07)              # footsteps / cloth rustle while walking in
+whoosh(94 / FPS)                                  # cut to close-up
+pop(108 / FPS); sparkle(108 / FPS)                # giggle
+sparkle(136 / FPS)
 out = out / np.max(np.abs(out)) * 0.85
 sf.write(ROOT / "public/hanis/audio.wav", np.stack([out, out], 1), SR)
 print("ok")
