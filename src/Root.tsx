@@ -17,12 +17,15 @@ const StorVideo = makeComic(stor as ComicStory);
 const LewatVideo = makeComic(lewat as ComicStory);
 const AlarmVideo = makeComic(alarm as ComicStory);
 const CheckinVideo = makeComic(checkin as ComicStory);
+import { HanisFold } from './hanis/HanisFold';
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
 
 export const Root: React.FC = () => (
   <>
+  <Composition id="HanisLipatBaju169" component={HanisFold} durationInFrames={150} fps={30} width={1920} height={1080} />
+  <Composition id="HanisLipatBaju916" component={HanisFold} durationInFrames={150} fps={30} width={1080} height={1920} />
   <Composition id="BosScreenshot" component={BosVideo} durationInFrames={Math.round(bos.total * bos.fps)} fps={bos.fps} width={1080} height={1920} />
   <Composition id="CheckInBergambar" component={CheckinVideo} durationInFrames={Math.round(checkin.total * checkin.fps)} fps={checkin.fps} width={1080} height={1920} />
   <Composition id="SepuluhAlarm" component={AlarmVideo} durationInFrames={Math.round(alarm.total * alarm.fps)} fps={alarm.fps} width={1080} height={1920} />
