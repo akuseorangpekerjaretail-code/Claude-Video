@@ -1,0 +1,2918 @@
+{
+ "title": "WHERE ARE THE PLANETS?",
+ "audio": "planets/song.wav",
+ "bpm": 118,
+ "beat0": 0.22,
+ "total": 146,
+ "lines": [
+  {
+   "id": "L00",
+   "sec": "intro",
+   "who": "lead",
+   "text": "Hello, little astronauts!",
+   "words": [
+    {
+     "w": "Hello,",
+     "d": "Hello,",
+     "j": false,
+     "s": 0.0,
+     "e": 0.88
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 1.0,
+     "e": 1.16
+    },
+    {
+     "w": "astronauts!",
+     "d": "astronauts!",
+     "j": false,
+     "s": 1.16,
+     "e": 1.72
+    }
+   ],
+   "sung": true,
+   "start": 0.0,
+   "end": 1.72
+  },
+  {
+   "id": "L01",
+   "sec": "intro",
+   "who": "lead",
+   "text": "Can you find the planets?",
+   "words": [
+    {
+     "w": "Can",
+     "d": "Can",
+     "j": false,
+     "s": 2.52,
+     "e": 2.64
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 2.6,
+     "e": 2.72
+    },
+    {
+     "w": "find",
+     "d": "find",
+     "j": false,
+     "s": 2.72,
+     "e": 2.98
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 2.98,
+     "e": 3.16
+    },
+    {
+     "w": "planets?",
+     "d": "planets?",
+     "j": false,
+     "s": 3.16,
+     "e": 3.54
+    }
+   ],
+   "sung": true,
+   "start": 2.52,
+   "end": 3.54
+  },
+  {
+   "id": "L02",
+   "sec": "intro",
+   "who": "lead",
+   "text": "They're hiding in space!",
+   "words": [
+    {
+     "w": "They're",
+     "d": "They're",
+     "j": false,
+     "s": 4.26,
+     "e": 4.54
+    },
+    {
+     "w": "hiding",
+     "d": "hiding",
+     "j": false,
+     "s": 4.54,
+     "e": 4.84
+    },
+    {
+     "w": "in",
+     "d": "in",
+     "j": false,
+     "s": 4.84,
+     "e": 5.12
+    },
+    {
+     "w": "space!",
+     "d": "space!",
+     "j": false,
+     "s": 5.12,
+     "e": 5.46
+    }
+   ],
+   "sung": true,
+   "start": 4.26,
+   "end": 5.46
+  },
+  {
+   "id": "L03",
+   "sec": "intro",
+   "who": "lead",
+   "text": "Let's find them together!",
+   "words": [
+    {
+     "w": "Let's",
+     "d": "Let's",
+     "j": false,
+     "s": 6.52,
+     "e": 6.8
+    },
+    {
+     "w": "find",
+     "d": "find",
+     "j": false,
+     "s": 6.8,
+     "e": 7.0
+    },
+    {
+     "w": "them",
+     "d": "them",
+     "j": false,
+     "s": 7.0,
+     "e": 7.22
+    },
+    {
+     "w": "together!",
+     "d": "together!",
+     "j": false,
+     "s": 7.22,
+     "e": 7.68
+    }
+   ],
+   "sung": true,
+   "start": 6.52,
+   "end": 7.68
+  },
+  {
+   "id": "L04",
+   "sec": "intro",
+   "who": "lead",
+   "text": "Ready?",
+   "words": [
+    {
+     "w": "Ready?",
+     "d": "Ready?",
+     "j": false,
+     "s": 8.38,
+     "e": 8.56
+    }
+   ],
+   "sung": true,
+   "start": 8.38,
+   "end": 8.56
+  },
+  {
+   "id": "L05",
+   "sec": "intro",
+   "who": "lead",
+   "text": "One, two, three...",
+   "words": [
+    {
+     "w": "One,",
+     "d": "One,",
+     "j": false,
+     "s": 9.4,
+     "e": 9.58
+    },
+    {
+     "w": "two,",
+     "d": "two,",
+     "j": false,
+     "s": 10.1,
+     "e": 10.54
+    },
+    {
+     "w": "three",
+     "d": "three...",
+     "j": false,
+     "s": 11.1,
+     "e": 11.58
+    }
+   ],
+   "sung": true,
+   "start": 9.4,
+   "end": 11.58
+  },
+  {
+   "id": "L06",
+   "sec": "intro",
+   "who": "lead",
+   "text": "Let's go!",
+   "words": [
+    {
+     "w": "Let's",
+     "d": "Let's",
+     "j": false,
+     "s": 12.06,
+     "e": 12.38
+    },
+    {
+     "w": "go!",
+     "d": "go!",
+     "j": false,
+     "s": 12.38,
+     "e": 12.68
+    }
+   ],
+   "sung": true,
+   "start": 12.06,
+   "end": 12.68
+  },
+  {
+   "id": "L07",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Where is Mercury? Peek-a-boo!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 15.5,
+     "e": 15.64
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 15.64,
+     "e": 15.86
+    },
+    {
+     "w": "Mercury?",
+     "d": "Mercury?",
+     "j": false,
+     "s": 15.86,
+     "e": 16.24
+    },
+    {
+     "w": "Peek",
+     "d": "Peek-",
+     "j": true,
+     "s": 16.52,
+     "e": 16.72
+    },
+    {
+     "w": "a",
+     "d": "a-",
+     "j": true,
+     "s": 16.72,
+     "e": 16.84
+    },
+    {
+     "w": "boo!",
+     "d": "boo!",
+     "j": false,
+     "s": 16.82,
+     "e": 17.12
+    }
+   ],
+   "sung": true,
+   "start": 15.5,
+   "end": 17.12
+  },
+  {
+   "id": "L08",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Tiny little planet, I found you!",
+   "words": [
+    {
+     "w": "Tiny",
+     "d": "Tiny",
+     "j": false,
+     "s": 17.32,
+     "e": 17.62
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 17.62,
+     "e": 17.86
+    },
+    {
+     "w": "planet,",
+     "d": "planet,",
+     "j": false,
+     "s": 17.86,
+     "e": 18.26
+    },
+    {
+     "w": "I",
+     "d": "I",
+     "j": false,
+     "s": 18.5,
+     "e": 18.62
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 18.62,
+     "e": 18.9
+    },
+    {
+     "w": "you!",
+     "d": "you!",
+     "j": false,
+     "s": 18.9,
+     "e": 19.2
+    }
+   ],
+   "sung": true,
+   "start": 17.32,
+   "end": 19.2
+  },
+  {
+   "id": "L09",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Where is Venus? Where can you be?",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 19.54,
+     "e": 19.68
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 19.68,
+     "e": 19.9
+    },
+    {
+     "w": "Venus?",
+     "d": "Venus?",
+     "j": false,
+     "s": 19.9,
+     "e": 20.22
+    },
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 22.1,
+     "e": 22.48
+    },
+    {
+     "w": "can",
+     "d": "can",
+     "j": false,
+     "s": 22.48,
+     "e": 22.78
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 22.78,
+     "e": 22.96
+    },
+    {
+     "w": "be?",
+     "d": "be?",
+     "j": false,
+     "s": 22.96,
+     "e": 23.26
+    }
+   ],
+   "sung": true,
+   "start": 19.54,
+   "end": 23.26
+  },
+  {
+   "id": "L10",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Shining so bright, come dance with me!",
+   "words": [
+    {
+     "w": "Shining",
+     "d": "Shining",
+     "j": false,
+     "s": 23.68,
+     "e": 23.8
+    },
+    {
+     "w": "so",
+     "d": "so",
+     "j": false,
+     "s": 23.72,
+     "e": 24.02
+    },
+    {
+     "w": "bright,",
+     "d": "bright,",
+     "j": false,
+     "s": 24.02,
+     "e": 24.32
+    },
+    {
+     "w": "come",
+     "d": "come",
+     "j": false,
+     "s": 25.32,
+     "e": 25.5
+    },
+    {
+     "w": "dance",
+     "d": "dance",
+     "j": false,
+     "s": 25.5,
+     "e": 25.86
+    },
+    {
+     "w": "with",
+     "d": "with",
+     "j": false,
+     "s": 25.86,
+     "e": 26.16
+    },
+    {
+     "w": "me!",
+     "d": "me!",
+     "j": false,
+     "s": 26.16,
+     "e": 26.58
+    }
+   ],
+   "sung": true,
+   "start": 23.68,
+   "end": 26.58
+  },
+  {
+   "id": "L11",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Where is Earth? Blue and green!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 27.34,
+     "e": 27.82
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 27.82,
+     "e": 28.04
+    },
+    {
+     "w": "Earth?",
+     "d": "Earth?",
+     "j": false,
+     "s": 28.04,
+     "e": 28.36
+    },
+    {
+     "w": "Blue",
+     "d": "Blue",
+     "j": false,
+     "s": 28.84,
+     "e": 28.96
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 28.9,
+     "e": 29.06
+    },
+    {
+     "w": "green!",
+     "d": "green!",
+     "j": false,
+     "s": 29.06,
+     "e": 29.34
+    }
+   ],
+   "sung": true,
+   "start": 27.34,
+   "end": 29.34
+  },
+  {
+   "id": "L12",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "The prettiest home I've ever seen!",
+   "words": [
+    {
+     "w": "The",
+     "d": "The",
+     "j": false,
+     "s": 29.6,
+     "e": 29.72
+    },
+    {
+     "w": "prettiest",
+     "d": "prettiest",
+     "j": false,
+     "s": 29.64,
+     "e": 30.08
+    },
+    {
+     "w": "home",
+     "d": "home",
+     "j": false,
+     "s": 30.08,
+     "e": 30.42
+    },
+    {
+     "w": "I've",
+     "d": "I've",
+     "j": false,
+     "s": 30.42,
+     "e": 30.68
+    },
+    {
+     "w": "ever",
+     "d": "ever",
+     "j": false,
+     "s": 30.68,
+     "e": 30.94
+    },
+    {
+     "w": "seen!",
+     "d": "seen!",
+     "j": false,
+     "s": 30.94,
+     "e": 31.36
+    }
+   ],
+   "sung": true,
+   "start": 29.6,
+   "end": 31.36
+  },
+  {
+   "id": "L13",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "Where is Mars? Red, red, red!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 31.88,
+     "e": 32.0
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 31.9,
+     "e": 32.1
+    },
+    {
+     "w": "Mars?",
+     "d": "Mars?",
+     "j": false,
+     "s": 32.1,
+     "e": 32.48
+    },
+    {
+     "w": "Red,",
+     "d": "Red,",
+     "j": false,
+     "s": 32.92,
+     "e": 33.04
+    },
+    {
+     "w": "red,",
+     "d": "red,",
+     "j": false,
+     "s": 32.96,
+     "e": 33.14
+    },
+    {
+     "w": "red!",
+     "d": "red!",
+     "j": false,
+     "s": 33.14,
+     "e": 33.5
+    }
+   ],
+   "sung": true,
+   "start": 31.88,
+   "end": 33.5
+  },
+  {
+   "id": "L14",
+   "sec": "verse1",
+   "who": "lead",
+   "text": "There you are, my little friend!",
+   "words": [
+    {
+     "w": "There",
+     "d": "There",
+     "j": false,
+     "s": 33.72,
+     "e": 33.9
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 33.9,
+     "e": 34.08
+    },
+    {
+     "w": "are,",
+     "d": "are,",
+     "j": false,
+     "s": 34.08,
+     "e": 34.36
+    },
+    {
+     "w": "my",
+     "d": "my",
+     "j": false,
+     "s": 34.5,
+     "e": 34.64
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 34.64,
+     "e": 34.98
+    },
+    {
+     "w": "friend!",
+     "d": "friend!",
+     "j": false,
+     "s": 34.98,
+     "e": 35.42
+    }
+   ],
+   "sung": true,
+   "start": 33.72,
+   "end": 35.42
+  },
+  {
+   "id": "L15",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Where, where, where are the planets?",
+   "words": [
+    {
+     "w": "Where,",
+     "d": "Where,",
+     "j": false,
+     "s": 36.76,
+     "e": 37.16
+    },
+    {
+     "w": "where,",
+     "d": "where,",
+     "j": false,
+     "s": 37.52,
+     "e": 37.64
+    },
+    {
+     "w": "where",
+     "d": "where",
+     "j": false,
+     "s": 37.8,
+     "e": 38.22
+    },
+    {
+     "w": "are",
+     "d": "are",
+     "j": false,
+     "s": 38.22,
+     "e": 38.56
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 38.56,
+     "e": 38.78
+    },
+    {
+     "w": "planets?",
+     "d": "planets?",
+     "j": false,
+     "s": 38.78,
+     "e": 39.5
+    }
+   ],
+   "sung": true,
+   "start": 36.76,
+   "end": 39.5
+  },
+  {
+   "id": "L16",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Can you find them? Can you guess?",
+   "words": [
+    {
+     "w": "Can",
+     "d": "Can",
+     "j": false,
+     "s": 40.6,
+     "e": 41.08
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 41.08,
+     "e": 41.24
+    },
+    {
+     "w": "find",
+     "d": "find",
+     "j": false,
+     "s": 41.24,
+     "e": 41.54
+    },
+    {
+     "w": "them?",
+     "d": "them?",
+     "j": false,
+     "s": 41.54,
+     "e": 41.8
+    },
+    {
+     "w": "Can",
+     "d": "Can",
+     "j": false,
+     "s": 42.04,
+     "e": 42.16
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 42.08,
+     "e": 42.28
+    },
+    {
+     "w": "guess?",
+     "d": "guess?",
+     "j": false,
+     "s": 42.28,
+     "e": 42.6
+    }
+   ],
+   "sung": true,
+   "start": 40.6,
+   "end": 42.6
+  },
+  {
+   "id": "L17",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Look up high! Look down low!",
+   "words": [
+    {
+     "w": "Look",
+     "d": "Look",
+     "j": false,
+     "s": 42.98,
+     "e": 43.12
+    },
+    {
+     "w": "up",
+     "d": "up",
+     "j": false,
+     "s": 43.12,
+     "e": 43.3
+    },
+    {
+     "w": "high!",
+     "d": "high!",
+     "j": false,
+     "s": 43.3,
+     "e": 43.66
+    },
+    {
+     "w": "Look",
+     "d": "Look",
+     "j": false,
+     "s": 43.8,
+     "e": 44.04
+    },
+    {
+     "w": "down",
+     "d": "down",
+     "j": false,
+     "s": 44.04,
+     "e": 44.38
+    },
+    {
+     "w": "low!",
+     "d": "low!",
+     "j": false,
+     "s": 44.38,
+     "e": 44.68
+    }
+   ],
+   "sung": true,
+   "start": 42.98,
+   "end": 44.68
+  },
+  {
+   "id": "L18",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Find the planets, here we go!",
+   "words": [
+    {
+     "w": "Find",
+     "d": "Find",
+     "j": false,
+     "s": 45.06,
+     "e": 45.18
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 45.14,
+     "e": 45.34
+    },
+    {
+     "w": "planets,",
+     "d": "planets,",
+     "j": false,
+     "s": 45.34,
+     "e": 45.8
+    },
+    {
+     "w": "here",
+     "d": "here",
+     "j": false,
+     "s": 45.96,
+     "e": 46.16
+    },
+    {
+     "w": "we",
+     "d": "we",
+     "j": false,
+     "s": 46.16,
+     "e": 46.42
+    },
+    {
+     "w": "go!",
+     "d": "go!",
+     "j": false,
+     "s": 46.42,
+     "e": 46.7
+    }
+   ],
+   "sung": true,
+   "start": 45.06,
+   "end": 46.7
+  },
+  {
+   "id": "L19",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Peek-a-boo! We found you!",
+   "words": [
+    {
+     "w": "Peek",
+     "d": "Peek-",
+     "j": true,
+     "s": 47.12,
+     "e": 47.24
+    },
+    {
+     "w": "a",
+     "d": "a-",
+     "j": true,
+     "s": 47.18,
+     "e": 47.36
+    },
+    {
+     "w": "boo!",
+     "d": "boo!",
+     "j": false,
+     "s": 47.36,
+     "e": 47.92
+    },
+    {
+     "w": "We",
+     "d": "We",
+     "j": false,
+     "s": 47.92,
+     "e": 48.14
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 48.14,
+     "e": 48.42
+    },
+    {
+     "w": "you!",
+     "d": "you!",
+     "j": false,
+     "s": 48.42,
+     "e": 48.74
+    }
+   ],
+   "sung": true,
+   "start": 47.12,
+   "end": 48.74
+  },
+  {
+   "id": "L20",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Wave your hands and shout, \"Yahoo!\"",
+   "words": [
+    {
+     "w": "Wave",
+     "d": "Wave",
+     "j": false,
+     "s": 48.98,
+     "e": 49.22
+    },
+    {
+     "w": "your",
+     "d": "your",
+     "j": false,
+     "s": 49.22,
+     "e": 49.44
+    },
+    {
+     "w": "hands",
+     "d": "hands",
+     "j": false,
+     "s": 49.44,
+     "e": 49.72
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 49.72,
+     "e": 49.96
+    },
+    {
+     "w": "shout,",
+     "d": "shout,",
+     "j": false,
+     "s": 49.96,
+     "e": 50.2
+    },
+    {
+     "w": "\"Yahoo!\"",
+     "d": "\"Yahoo!\"",
+     "j": false,
+     "s": 50.3,
+     "e": 50.54
+    }
+   ],
+   "sung": true,
+   "start": 48.98,
+   "end": 50.54
+  },
+  {
+   "id": "L21",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Round and round, let's dance today!",
+   "words": [
+    {
+     "w": "Round",
+     "d": "Round",
+     "j": false,
+     "s": 51.22,
+     "e": 51.34
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 51.28,
+     "e": 51.5
+    },
+    {
+     "w": "round,",
+     "d": "round,",
+     "j": false,
+     "s": 51.5,
+     "e": 51.72
+    },
+    {
+     "w": "let's",
+     "d": "let's",
+     "j": false,
+     "s": 51.9,
+     "e": 52.06
+    },
+    {
+     "w": "dance",
+     "d": "dance",
+     "j": false,
+     "s": 52.06,
+     "e": 52.22
+    },
+    {
+     "w": "today!",
+     "d": "today!",
+     "j": false,
+     "s": 52.22,
+     "e": 52.72
+    }
+   ],
+   "sung": true,
+   "start": 51.22,
+   "end": 52.72
+  },
+  {
+   "id": "L22",
+   "sec": "chorus",
+   "who": "all",
+   "text": "Eight little planets, hip-hip-hooray!",
+   "words": [
+    {
+     "w": "Eight",
+     "d": "Eight",
+     "j": false,
+     "s": 53.1,
+     "e": 53.46
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 53.46,
+     "e": 53.98
+    },
+    {
+     "w": "planets,",
+     "d": "planets,",
+     "j": false,
+     "s": 53.98,
+     "e": 55.16
+    },
+    {
+     "w": "hip",
+     "d": "hip-",
+     "j": true,
+     "s": 55.16,
+     "e": 56.0
+    },
+    {
+     "w": "hip",
+     "d": "hip-",
+     "j": true,
+     "s": 56.0,
+     "e": 56.6
+    },
+    {
+     "w": "hooray!",
+     "d": "hooray!",
+     "j": false,
+     "s": 56.6,
+     "e": 57.2
+    }
+   ],
+   "sung": true,
+   "start": 53.1,
+   "end": 57.2
+  },
+  {
+   "id": "L23",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Where is Jupiter? Big and round!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 60.84,
+     "e": 61.4
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 61.4,
+     "e": 61.68
+    },
+    {
+     "w": "Jupiter?",
+     "d": "Jupiter?",
+     "j": false,
+     "s": 61.68,
+     "e": 62.02
+    },
+    {
+     "w": "Big",
+     "d": "Big",
+     "j": false,
+     "s": 62.18,
+     "e": 62.36
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 62.36,
+     "e": 62.54
+    },
+    {
+     "w": "round!",
+     "d": "round!",
+     "j": false,
+     "s": 62.54,
+     "e": 62.86
+    }
+   ],
+   "sung": true,
+   "start": 60.84,
+   "end": 62.86
+  },
+  {
+   "id": "L24",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "The biggest planet can be found!",
+   "words": [
+    {
+     "w": "The",
+     "d": "The",
+     "j": false,
+     "s": 62.86,
+     "e": 63.22
+    },
+    {
+     "w": "biggest",
+     "d": "biggest",
+     "j": false,
+     "s": 63.22,
+     "e": 63.54
+    },
+    {
+     "w": "planet",
+     "d": "planet",
+     "j": false,
+     "s": 63.54,
+     "e": 63.98
+    },
+    {
+     "w": "can",
+     "d": "can",
+     "j": false,
+     "s": 63.98,
+     "e": 64.44
+    },
+    {
+     "w": "be",
+     "d": "be",
+     "j": false,
+     "s": 64.44,
+     "e": 64.64
+    },
+    {
+     "w": "found!",
+     "d": "found!",
+     "j": false,
+     "s": 64.64,
+     "e": 65.06
+    }
+   ],
+   "sung": true,
+   "start": 62.86,
+   "end": 65.06
+  },
+  {
+   "id": "L25",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Where is Saturn? Look and see!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 65.06,
+     "e": 65.46
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 65.46,
+     "e": 65.66
+    },
+    {
+     "w": "Saturn?",
+     "d": "Saturn?",
+     "j": false,
+     "s": 65.66,
+     "e": 65.98
+    },
+    {
+     "w": "Look",
+     "d": "Look",
+     "j": false,
+     "s": 66.26,
+     "e": 66.38
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 66.38,
+     "e": 66.56
+    },
+    {
+     "w": "see!",
+     "d": "see!",
+     "j": false,
+     "s": 66.56,
+     "e": 66.96
+    }
+   ],
+   "sung": true,
+   "start": 65.06,
+   "end": 66.96
+  },
+  {
+   "id": "L26",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Beautiful rings, one, two, three!",
+   "words": [
+    {
+     "w": "Beautiful",
+     "d": "Beautiful",
+     "j": false,
+     "s": 66.96,
+     "e": 67.54
+    },
+    {
+     "w": "rings,",
+     "d": "rings,",
+     "j": false,
+     "s": 67.54,
+     "e": 68.12
+    },
+    {
+     "w": "one,",
+     "d": "one,",
+     "j": false,
+     "s": 68.36,
+     "e": 68.48
+    },
+    {
+     "w": "two,",
+     "d": "two,",
+     "j": false,
+     "s": 68.68,
+     "e": 68.8
+    },
+    {
+     "w": "three!",
+     "d": "three!",
+     "j": false,
+     "s": 68.76,
+     "e": 69.02
+    }
+   ],
+   "sung": true,
+   "start": 66.96,
+   "end": 69.02
+  },
+  {
+   "id": "L27",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Where is Uranus? Tilt to the side!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 69.02,
+     "e": 69.5
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 69.5,
+     "e": 69.7
+    },
+    {
+     "w": "Uranus?",
+     "d": "Uranus?",
+     "j": false,
+     "s": 69.7,
+     "e": 70.22
+    },
+    {
+     "w": "Tilt",
+     "d": "Tilt",
+     "j": false,
+     "s": 70.42,
+     "e": 70.54
+    },
+    {
+     "w": "to",
+     "d": "to",
+     "j": false,
+     "s": 70.44,
+     "e": 70.62
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 70.62,
+     "e": 70.74
+    },
+    {
+     "w": "side!",
+     "d": "side!",
+     "j": false,
+     "s": 70.72,
+     "e": 71.1
+    }
+   ],
+   "sung": true,
+   "start": 69.02,
+   "end": 71.1
+  },
+  {
+   "id": "L28",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Rolling around on a funny ride!",
+   "words": [
+    {
+     "w": "Rolling",
+     "d": "Rolling",
+     "j": false,
+     "s": 71.1,
+     "e": 71.56
+    },
+    {
+     "w": "around",
+     "d": "around",
+     "j": false,
+     "s": 71.56,
+     "e": 71.98
+    },
+    {
+     "w": "on",
+     "d": "on",
+     "j": false,
+     "s": 71.98,
+     "e": 72.18
+    },
+    {
+     "w": "a",
+     "d": "a",
+     "j": false,
+     "s": 72.18,
+     "e": 72.34
+    },
+    {
+     "w": "funny",
+     "d": "funny",
+     "j": false,
+     "s": 72.34,
+     "e": 72.6
+    },
+    {
+     "w": "ride!",
+     "d": "ride!",
+     "j": false,
+     "s": 72.6,
+     "e": 72.98
+    }
+   ],
+   "sung": true,
+   "start": 71.1,
+   "end": 72.98
+  },
+  {
+   "id": "L29",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Where is Neptune? Blue and far!",
+   "words": [
+    {
+     "w": "Where",
+     "d": "Where",
+     "j": false,
+     "s": 72.98,
+     "e": 73.62
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 73.62,
+     "e": 73.88
+    },
+    {
+     "w": "Neptune?",
+     "d": "Neptune?",
+     "j": false,
+     "s": 73.88,
+     "e": 74.26
+    },
+    {
+     "w": "Blue",
+     "d": "Blue",
+     "j": false,
+     "s": 74.5,
+     "e": 74.62
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 74.56,
+     "e": 74.74
+    },
+    {
+     "w": "far!",
+     "d": "far!",
+     "j": false,
+     "s": 74.74,
+     "e": 75.12
+    }
+   ],
+   "sung": true,
+   "start": 72.98,
+   "end": 75.12
+  },
+  {
+   "id": "L30",
+   "sec": "verse2",
+   "who": "lead",
+   "text": "Hiding behind a twinkling star!",
+   "words": [
+    {
+     "w": "Hiding",
+     "d": "Hiding",
+     "j": false,
+     "s": 75.12,
+     "e": 75.74
+    },
+    {
+     "w": "behind",
+     "d": "behind",
+     "j": false,
+     "s": 75.74,
+     "e": 76.16
+    },
+    {
+     "w": "a",
+     "d": "a",
+     "j": false,
+     "s": 76.16,
+     "e": 76.36
+    },
+    {
+     "w": "twinkling",
+     "d": "twinkling",
+     "j": false,
+     "s": 76.36,
+     "e": 76.78
+    },
+    {
+     "w": "star!",
+     "d": "star!",
+     "j": false,
+     "s": 76.78,
+     "e": 77.36
+    }
+   ],
+   "sung": true,
+   "start": 75.12,
+   "end": 77.36
+  },
+  {
+   "id": "L31",
+   "sec": "game",
+   "who": "lead",
+   "text": "Find the smallest planet!",
+   "words": [
+    {
+     "w": "Find",
+     "d": "Find",
+     "j": false,
+     "s": 82.74,
+     "e": 82.86
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 82.76,
+     "e": 82.98
+    },
+    {
+     "w": "smallest",
+     "d": "smallest",
+     "j": false,
+     "s": 82.98,
+     "e": 83.36
+    },
+    {
+     "w": "planet!",
+     "d": "planet!",
+     "j": false,
+     "s": 83.36,
+     "e": 83.66
+    }
+   ],
+   "sung": true,
+   "start": 82.74,
+   "end": 83.66
+  },
+  {
+   "id": "L32",
+   "sec": "game",
+   "who": "kids",
+   "text": "MERCURY!",
+   "words": [
+    {
+     "w": "MERCURY!",
+     "d": "MERCURY!",
+     "j": false,
+     "s": 83.98,
+     "e": 84.9
+    }
+   ],
+   "sung": true,
+   "start": 83.98,
+   "end": 84.9
+  },
+  {
+   "id": "L33",
+   "sec": "game",
+   "who": "lead",
+   "text": "Find our home!",
+   "words": [
+    {
+     "w": "Find",
+     "d": "Find",
+     "j": false,
+     "s": 86.6,
+     "e": 86.82
+    },
+    {
+     "w": "our",
+     "d": "our",
+     "j": false,
+     "s": 86.82,
+     "e": 87.1
+    },
+    {
+     "w": "home!",
+     "d": "home!",
+     "j": false,
+     "s": 87.1,
+     "e": 87.4
+    }
+   ],
+   "sung": true,
+   "start": 86.6,
+   "end": 87.4
+  },
+  {
+   "id": "L34",
+   "sec": "game",
+   "who": "kids",
+   "text": "EARTH!",
+   "words": [
+    {
+     "w": "EARTH!",
+     "d": "EARTH!",
+     "j": false,
+     "s": 87.46,
+     "e": 87.85
+    }
+   ],
+   "sung": true,
+   "start": 87.46,
+   "end": 87.85
+  },
+  {
+   "id": "L35",
+   "sec": "game",
+   "who": "lead",
+   "text": "Find the planet with rings!",
+   "words": [
+    {
+     "w": "Find",
+     "d": "Find",
+     "j": false,
+     "s": 87.88,
+     "e": 88.36
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 88.36,
+     "e": 88.56
+    },
+    {
+     "w": "planet",
+     "d": "planet",
+     "j": false,
+     "s": 88.56,
+     "e": 88.84
+    },
+    {
+     "w": "with",
+     "d": "with",
+     "j": false,
+     "s": 88.84,
+     "e": 89.08
+    },
+    {
+     "w": "rings!",
+     "d": "rings!",
+     "j": false,
+     "s": 89.08,
+     "e": 89.38
+    }
+   ],
+   "sung": true,
+   "start": 87.88,
+   "end": 89.38
+  },
+  {
+   "id": "L36",
+   "sec": "game",
+   "who": "kids",
+   "text": "SATURN!",
+   "words": [
+    {
+     "w": "SATURN!",
+     "d": "SATURN!",
+     "j": false,
+     "s": 89.45,
+     "e": 90.3
+    }
+   ],
+   "sung": true,
+   "start": 89.45,
+   "end": 90.3
+  },
+  {
+   "id": "L37",
+   "sec": "game",
+   "who": "lead",
+   "text": "Find the biggest planet!",
+   "words": [
+    {
+     "w": "Find",
+     "d": "Find",
+     "j": false,
+     "s": 90.84,
+     "e": 90.96
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 90.92,
+     "e": 91.14
+    },
+    {
+     "w": "biggest",
+     "d": "biggest",
+     "j": false,
+     "s": 91.14,
+     "e": 91.5
+    },
+    {
+     "w": "planet!",
+     "d": "planet!",
+     "j": false,
+     "s": 91.5,
+     "e": 91.9
+    }
+   ],
+   "sung": true,
+   "start": 90.84,
+   "end": 91.9
+  },
+  {
+   "id": "L38",
+   "sec": "game",
+   "who": "kids",
+   "text": "JUPITER!",
+   "words": [
+    {
+     "w": "JUPITER!",
+     "d": "JUPITER!",
+     "j": false,
+     "s": 92.68,
+     "e": 93.5
+    }
+   ],
+   "sung": true,
+   "start": 92.68,
+   "end": 93.5
+  },
+  {
+   "id": "L39",
+   "sec": "game",
+   "who": "lead",
+   "text": "How many planets?",
+   "words": [
+    {
+     "w": "How",
+     "d": "How",
+     "j": false,
+     "s": 94.74,
+     "e": 94.9
+    },
+    {
+     "w": "many",
+     "d": "many",
+     "j": false,
+     "s": 94.9,
+     "e": 95.04
+    },
+    {
+     "w": "planets?",
+     "d": "planets?",
+     "j": false,
+     "s": 95.04,
+     "e": 95.4
+    }
+   ],
+   "sung": true,
+   "start": 94.74,
+   "end": 95.4
+  },
+  {
+   "id": "L40",
+   "sec": "game",
+   "who": "kids",
+   "text": "EIGHT!",
+   "words": [
+    {
+     "w": "EIGHT!",
+     "d": "EIGHT!",
+     "j": false,
+     "s": 95.94,
+     "e": 96.24
+    }
+   ],
+   "sung": true,
+   "start": 95.94,
+   "end": 96.24
+  },
+  {
+   "id": "L41",
+   "sec": "game",
+   "who": "lead",
+   "text": "One, two, three... let's dance!",
+   "words": [
+    {
+     "w": "One,",
+     "d": "One,",
+     "j": false,
+     "s": 96.16,
+     "e": 96.6
+    },
+    {
+     "w": "two,",
+     "d": "two,",
+     "j": false,
+     "s": 96.6,
+     "e": 97.12
+    },
+    {
+     "w": "three",
+     "d": "three...",
+     "j": false,
+     "s": 97.12,
+     "e": 97.3
+    },
+    {
+     "w": "let's",
+     "d": "let's",
+     "j": false,
+     "s": 97.3,
+     "e": 97.42
+    },
+    {
+     "w": "dance!",
+     "d": "dance!",
+     "j": false,
+     "s": 97.4,
+     "e": 97.7
+    }
+   ],
+   "sung": true,
+   "start": 96.16,
+   "end": 97.7
+  },
+  {
+   "id": "L42",
+   "sec": "action",
+   "who": "kids",
+   "text": "Jump, jump, jump like Mars!",
+   "words": [
+    {
+     "w": "Jump,",
+     "d": "Jump,",
+     "j": false,
+     "s": 97.54,
+     "e": 98.3
+    },
+    {
+     "w": "jump,",
+     "d": "jump,",
+     "j": false,
+     "s": 98.3,
+     "e": 98.84
+    },
+    {
+     "w": "jump",
+     "d": "jump",
+     "j": false,
+     "s": 98.84,
+     "e": 99.0
+    },
+    {
+     "w": "like",
+     "d": "like",
+     "j": false,
+     "s": 99.0,
+     "e": 99.24
+    },
+    {
+     "w": "Mars!",
+     "d": "Mars!",
+     "j": false,
+     "s": 99.24,
+     "e": 99.6
+    }
+   ],
+   "sung": true,
+   "start": 97.54,
+   "end": 99.6
+  },
+  {
+   "id": "L43",
+   "sec": "action",
+   "who": "kids",
+   "text": "Stretch up high like Jupiter!",
+   "words": [
+    {
+     "w": "Stretch",
+     "d": "Stretch",
+     "j": false,
+     "s": 99.68,
+     "e": 100.0
+    },
+    {
+     "w": "up",
+     "d": "up",
+     "j": false,
+     "s": 100.0,
+     "e": 100.26
+    },
+    {
+     "w": "high",
+     "d": "high",
+     "j": false,
+     "s": 100.26,
+     "e": 100.54
+    },
+    {
+     "w": "like",
+     "d": "like",
+     "j": false,
+     "s": 100.54,
+     "e": 100.78
+    },
+    {
+     "w": "Jupiter!",
+     "d": "Jupiter!",
+     "j": false,
+     "s": 100.78,
+     "e": 101.3
+    }
+   ],
+   "sung": true,
+   "start": 99.68,
+   "end": 101.3
+  },
+  {
+   "id": "L44",
+   "sec": "action",
+   "who": "kids",
+   "text": "Spin, spin like Saturn's rings!",
+   "words": [
+    {
+     "w": "Spin,",
+     "d": "Spin,",
+     "j": false,
+     "s": 101.3,
+     "e": 102.1
+    },
+    {
+     "w": "spin",
+     "d": "spin",
+     "j": false,
+     "s": 102.38,
+     "e": 102.52
+    },
+    {
+     "w": "like",
+     "d": "like",
+     "j": false,
+     "s": 102.52,
+     "e": 102.82
+    },
+    {
+     "w": "Saturn's",
+     "d": "Saturn's",
+     "j": false,
+     "s": 102.82,
+     "e": 103.72
+    },
+    {
+     "w": "rings!",
+     "d": "rings!",
+     "j": false,
+     "s": 103.72,
+     "e": 103.84
+    }
+   ],
+   "sung": true,
+   "start": 101.3,
+   "end": 103.84
+  },
+  {
+   "id": "L45",
+   "sec": "action",
+   "who": "kids",
+   "text": "Wave hello to everything!",
+   "words": [
+    {
+     "w": "Wave",
+     "d": "Wave",
+     "j": false,
+     "s": 103.72,
+     "e": 104.12
+    },
+    {
+     "w": "hello",
+     "d": "hello",
+     "j": false,
+     "s": 104.12,
+     "e": 104.52
+    },
+    {
+     "w": "to",
+     "d": "to",
+     "j": false,
+     "s": 104.52,
+     "e": 104.88
+    },
+    {
+     "w": "everything!",
+     "d": "everything!",
+     "j": false,
+     "s": 104.88,
+     "e": 105.6
+    }
+   ],
+   "sung": true,
+   "start": 103.72,
+   "end": 105.6
+  },
+  {
+   "id": "L46",
+   "sec": "action",
+   "who": "kids",
+   "text": "Tilt left, tilt right!",
+   "words": [
+    {
+     "w": "Tilt",
+     "d": "Tilt",
+     "j": false,
+     "s": 105.6,
+     "e": 106.22
+    },
+    {
+     "w": "left,",
+     "d": "left,",
+     "j": false,
+     "s": 106.36,
+     "e": 106.66
+    },
+    {
+     "w": "tilt",
+     "d": "tilt",
+     "j": false,
+     "s": 107.04,
+     "e": 107.2
+    },
+    {
+     "w": "right!",
+     "d": "right!",
+     "j": false,
+     "s": 107.3,
+     "e": 107.7
+    }
+   ],
+   "sung": true,
+   "start": 105.6,
+   "end": 107.7
+  },
+  {
+   "id": "L47",
+   "sec": "action",
+   "who": "kids",
+   "text": "Neptune blue, shining bright!",
+   "words": [
+    {
+     "w": "Neptune",
+     "d": "Neptune",
+     "j": false,
+     "s": 107.7,
+     "e": 108.3
+    },
+    {
+     "w": "blue,",
+     "d": "blue,",
+     "j": false,
+     "s": 108.3,
+     "e": 108.74
+    },
+    {
+     "w": "shining",
+     "d": "shining",
+     "j": false,
+     "s": 108.94,
+     "e": 109.28
+    },
+    {
+     "w": "bright!",
+     "d": "bright!",
+     "j": false,
+     "s": 109.28,
+     "e": 109.74
+    }
+   ],
+   "sung": true,
+   "start": 107.7,
+   "end": 109.74
+  },
+  {
+   "id": "L48",
+   "sec": "action",
+   "who": "kids",
+   "text": "Clap your hands, one, two, three!",
+   "words": [
+    {
+     "w": "Clap",
+     "d": "Clap",
+     "j": false,
+     "s": 109.74,
+     "e": 110.2
+    },
+    {
+     "w": "your",
+     "d": "your",
+     "j": false,
+     "s": 110.2,
+     "e": 110.46
+    },
+    {
+     "w": "hands,",
+     "d": "hands,",
+     "j": false,
+     "s": 110.46,
+     "e": 110.8
+    },
+    {
+     "w": "one,",
+     "d": "one,",
+     "j": false,
+     "s": 110.8,
+     "e": 111.05
+    },
+    {
+     "w": "two,",
+     "d": "two,",
+     "j": false,
+     "s": 111.05,
+     "e": 111.3
+    },
+    {
+     "w": "three!",
+     "d": "three!",
+     "j": false,
+     "s": 111.3,
+     "e": 111.55
+    }
+   ],
+   "sung": true,
+   "start": 109.74,
+   "end": 111.55
+  },
+  {
+   "id": "L49",
+   "sec": "action",
+   "who": "kids",
+   "text": "Space is fun for you and me!",
+   "words": [
+    {
+     "w": "Space",
+     "d": "Space",
+     "j": false,
+     "s": 111.8,
+     "e": 112.18
+    },
+    {
+     "w": "is",
+     "d": "is",
+     "j": false,
+     "s": 112.18,
+     "e": 112.46
+    },
+    {
+     "w": "fun",
+     "d": "fun",
+     "j": false,
+     "s": 112.46,
+     "e": 112.72
+    },
+    {
+     "w": "for",
+     "d": "for",
+     "j": false,
+     "s": 112.72,
+     "e": 112.98
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 112.98,
+     "e": 113.24
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 113.24,
+     "e": 113.5
+    },
+    {
+     "w": "me!",
+     "d": "me!",
+     "j": false,
+     "s": 113.5,
+     "e": 113.9
+    }
+   ],
+   "sung": true,
+   "start": 111.8,
+   "end": 113.9
+  },
+  {
+   "id": "L50",
+   "sec": "final",
+   "who": "all",
+   "text": "Where, where, where are the planets?",
+   "words": [
+    {
+     "w": "Where,",
+     "d": "Where,",
+     "j": false,
+     "s": 113.9,
+     "e": 114.36
+    },
+    {
+     "w": "where,",
+     "d": "where,",
+     "j": false,
+     "s": 114.56,
+     "e": 114.86
+    },
+    {
+     "w": "where",
+     "d": "where",
+     "j": false,
+     "s": 114.88,
+     "e": 115.14
+    },
+    {
+     "w": "are",
+     "d": "are",
+     "j": false,
+     "s": 115.14,
+     "e": 115.36
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 115.36,
+     "e": 115.52
+    },
+    {
+     "w": "planets?",
+     "d": "planets?",
+     "j": false,
+     "s": 115.52,
+     "e": 115.92
+    }
+   ],
+   "sung": true,
+   "start": 113.9,
+   "end": 115.92
+  },
+  {
+   "id": "L51",
+   "sec": "final",
+   "who": "all",
+   "text": "Now we know them, yes we do!",
+   "words": [
+    {
+     "w": "Now",
+     "d": "Now",
+     "j": false,
+     "s": 115.92,
+     "e": 116.32
+    },
+    {
+     "w": "we",
+     "d": "we",
+     "j": false,
+     "s": 116.32,
+     "e": 116.54
+    },
+    {
+     "w": "know",
+     "d": "know",
+     "j": false,
+     "s": 116.54,
+     "e": 116.8
+    },
+    {
+     "w": "them,",
+     "d": "them,",
+     "j": false,
+     "s": 116.8,
+     "e": 117.08
+    },
+    {
+     "w": "yes",
+     "d": "yes",
+     "j": false,
+     "s": 117.14,
+     "e": 117.28
+    },
+    {
+     "w": "we",
+     "d": "we",
+     "j": false,
+     "s": 117.28,
+     "e": 117.58
+    },
+    {
+     "w": "do!",
+     "d": "do!",
+     "j": false,
+     "s": 117.58,
+     "e": 117.9
+    }
+   ],
+   "sung": true,
+   "start": 115.92,
+   "end": 117.9
+  },
+  {
+   "id": "L52",
+   "sec": "final",
+   "who": "all",
+   "text": "Mercury, Venus, Earth and Mars!",
+   "words": [
+    {
+     "w": "Mercury,",
+     "d": "Mercury,",
+     "j": false,
+     "s": 117.9,
+     "e": 118.38
+    },
+    {
+     "w": "Venus,",
+     "d": "Venus,",
+     "j": false,
+     "s": 118.68,
+     "e": 119.02
+    },
+    {
+     "w": "Earth",
+     "d": "Earth",
+     "j": false,
+     "s": 119.2,
+     "e": 119.36
+    },
+    {
+     "w": "and",
+     "d": "and",
+     "j": false,
+     "s": 119.36,
+     "e": 119.62
+    },
+    {
+     "w": "Mars!",
+     "d": "Mars!",
+     "j": false,
+     "s": 119.62,
+     "e": 119.96
+    }
+   ],
+   "sung": true,
+   "start": 117.9,
+   "end": 119.96
+  },
+  {
+   "id": "L53",
+   "sec": "final",
+   "who": "all",
+   "text": "Jupiter, Saturn, shining stars!",
+   "words": [
+    {
+     "w": "Jupiter,",
+     "d": "Jupiter,",
+     "j": false,
+     "s": 119.96,
+     "e": 120.44
+    },
+    {
+     "w": "Saturn,",
+     "d": "Saturn,",
+     "j": false,
+     "s": 120.76,
+     "e": 121.02
+    },
+    {
+     "w": "shining",
+     "d": "shining",
+     "j": false,
+     "s": 121.18,
+     "e": 121.52
+    },
+    {
+     "w": "stars!",
+     "d": "stars!",
+     "j": false,
+     "s": 121.52,
+     "e": 122.0
+    }
+   ],
+   "sung": true,
+   "start": 119.96,
+   "end": 122.0
+  },
+  {
+   "id": "L54",
+   "sec": "final",
+   "who": "all",
+   "text": "Uranus, Neptune, way out there!",
+   "words": [
+    {
+     "w": "Uranus,",
+     "d": "Uranus,",
+     "j": false,
+     "s": 122.0,
+     "e": 122.64
+    },
+    {
+     "w": "Neptune,",
+     "d": "Neptune,",
+     "j": false,
+     "s": 122.82,
+     "e": 123.06
+    },
+    {
+     "w": "way",
+     "d": "way",
+     "j": false,
+     "s": 123.08,
+     "e": 123.44
+    },
+    {
+     "w": "out",
+     "d": "out",
+     "j": false,
+     "s": 123.44,
+     "e": 123.68
+    },
+    {
+     "w": "there!",
+     "d": "there!",
+     "j": false,
+     "s": 123.68,
+     "e": 124.02
+    }
+   ],
+   "sung": true,
+   "start": 122.0,
+   "end": 124.02
+  },
+  {
+   "id": "L55",
+   "sec": "final",
+   "who": "all",
+   "text": "Eight happy planets everywhere!",
+   "words": [
+    {
+     "w": "Eight",
+     "d": "Eight",
+     "j": false,
+     "s": 124.02,
+     "e": 124.44
+    },
+    {
+     "w": "happy",
+     "d": "happy",
+     "j": false,
+     "s": 124.44,
+     "e": 124.72
+    },
+    {
+     "w": "planets",
+     "d": "planets",
+     "j": false,
+     "s": 124.72,
+     "e": 125.12
+    },
+    {
+     "w": "everywhere!",
+     "d": "everywhere!",
+     "j": false,
+     "s": 125.12,
+     "e": 125.92
+    }
+   ],
+   "sung": true,
+   "start": 124.02,
+   "end": 125.92
+  },
+  {
+   "id": "L56",
+   "sec": "final",
+   "who": "all",
+   "text": "Peek-a-boo! We found you!",
+   "words": [
+    {
+     "w": "Peek",
+     "d": "Peek-",
+     "j": true,
+     "s": 125.92,
+     "e": 126.54
+    },
+    {
+     "w": "a",
+     "d": "a-",
+     "j": true,
+     "s": 126.54,
+     "e": 126.74
+    },
+    {
+     "w": "boo!",
+     "d": "boo!",
+     "j": false,
+     "s": 126.74,
+     "e": 127.06
+    },
+    {
+     "w": "We",
+     "d": "We",
+     "j": false,
+     "s": 127.24,
+     "e": 127.44
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 127.44,
+     "e": 127.74
+    },
+    {
+     "w": "you!",
+     "d": "you!",
+     "j": false,
+     "s": 127.74,
+     "e": 128.08
+    }
+   ],
+   "sung": true,
+   "start": 125.92,
+   "end": 128.08
+  },
+  {
+   "id": "L57",
+   "sec": "final",
+   "who": "all",
+   "text": "Eight little planets, we love you!",
+   "words": [
+    {
+     "w": "Eight",
+     "d": "Eight",
+     "j": false,
+     "s": 128.08,
+     "e": 128.48
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 128.48,
+     "e": 128.8
+    },
+    {
+     "w": "planets,",
+     "d": "planets,",
+     "j": false,
+     "s": 128.8,
+     "e": 129.2
+    },
+    {
+     "w": "we",
+     "d": "we",
+     "j": false,
+     "s": 129.28,
+     "e": 129.5
+    },
+    {
+     "w": "love",
+     "d": "love",
+     "j": false,
+     "s": 129.5,
+     "e": 129.76
+    },
+    {
+     "w": "you!",
+     "d": "you!",
+     "j": false,
+     "s": 129.76,
+     "e": 130.16
+    }
+   ],
+   "sung": true,
+   "start": 128.08,
+   "end": 130.16
+  },
+  {
+   "id": "L58",
+   "sec": "outro",
+   "who": "lead",
+   "text": "We found Mercury! We found Venus!",
+   "words": [
+    {
+     "w": "We",
+     "d": "We",
+     "j": false,
+     "s": 131.0,
+     "e": 131.3
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 131.3,
+     "e": 131.6
+    },
+    {
+     "w": "Mercury!",
+     "d": "Mercury!",
+     "j": false,
+     "s": 131.6,
+     "e": 132.2
+    },
+    {
+     "w": "We",
+     "d": "We",
+     "j": false,
+     "s": 132.2,
+     "e": 132.5
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 132.5,
+     "e": 132.8
+    },
+    {
+     "w": "Venus!",
+     "d": "Venus!",
+     "j": false,
+     "s": 132.8,
+     "e": 133.4
+    }
+   ],
+   "sung": false,
+   "start": 131.0,
+   "end": 133.4
+  },
+  {
+   "id": "L59",
+   "sec": "outro",
+   "who": "lead",
+   "text": "We found Earth! And all our friends!",
+   "words": [
+    {
+     "w": "We",
+     "d": "We",
+     "j": false,
+     "s": 133.6,
+     "e": 133.9
+    },
+    {
+     "w": "found",
+     "d": "found",
+     "j": false,
+     "s": 133.9,
+     "e": 134.2
+    },
+    {
+     "w": "Earth!",
+     "d": "Earth!",
+     "j": false,
+     "s": 134.2,
+     "e": 134.8
+    },
+    {
+     "w": "And",
+     "d": "And",
+     "j": false,
+     "s": 134.8,
+     "e": 135.0
+    },
+    {
+     "w": "all",
+     "d": "all",
+     "j": false,
+     "s": 135.0,
+     "e": 135.2
+    },
+    {
+     "w": "our",
+     "d": "our",
+     "j": false,
+     "s": 135.2,
+     "e": 135.5
+    },
+    {
+     "w": "friends!",
+     "d": "friends!",
+     "j": false,
+     "s": 135.5,
+     "e": 135.9
+    }
+   ],
+   "sung": false,
+   "start": 133.6,
+   "end": 135.9
+  },
+  {
+   "id": "L60",
+   "sec": "outro",
+   "who": "lead",
+   "text": "Eight little planets, now we know,",
+   "words": [
+    {
+     "w": "Eight",
+     "d": "Eight",
+     "j": false,
+     "s": 136.0,
+     "e": 136.3
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 136.3,
+     "e": 136.6
+    },
+    {
+     "w": "planets,",
+     "d": "planets,",
+     "j": false,
+     "s": 136.6,
+     "e": 137.0
+    },
+    {
+     "w": "now",
+     "d": "now",
+     "j": false,
+     "s": 137.0,
+     "e": 137.2
+    },
+    {
+     "w": "we",
+     "d": "we",
+     "j": false,
+     "s": 137.2,
+     "e": 137.4
+    },
+    {
+     "w": "know,",
+     "d": "know,",
+     "j": false,
+     "s": 137.4,
+     "e": 137.7
+    }
+   ],
+   "sung": false,
+   "start": 136.0,
+   "end": 137.7
+  },
+  {
+   "id": "L61",
+   "sec": "outro",
+   "who": "lead",
+   "text": "Around the Sun they go, go, go!",
+   "words": [
+    {
+     "w": "Around",
+     "d": "Around",
+     "j": false,
+     "s": 137.7,
+     "e": 138.0
+    },
+    {
+     "w": "the",
+     "d": "the",
+     "j": false,
+     "s": 138.0,
+     "e": 138.2
+    },
+    {
+     "w": "Sun",
+     "d": "Sun",
+     "j": false,
+     "s": 138.2,
+     "e": 138.5
+    },
+    {
+     "w": "they",
+     "d": "they",
+     "j": false,
+     "s": 138.5,
+     "e": 138.8
+    },
+    {
+     "w": "go,",
+     "d": "go,",
+     "j": false,
+     "s": 138.8,
+     "e": 139.05
+    },
+    {
+     "w": "go,",
+     "d": "go,",
+     "j": false,
+     "s": 139.05,
+     "e": 139.3
+    },
+    {
+     "w": "go!",
+     "d": "go!",
+     "j": false,
+     "s": 139.3,
+     "e": 139.6
+    }
+   ],
+   "sung": false,
+   "start": 137.7,
+   "end": 139.6
+  },
+  {
+   "id": "L62",
+   "sec": "outro",
+   "who": "lead",
+   "text": "Goodbye, little astronauts!",
+   "words": [
+    {
+     "w": "Goodbye,",
+     "d": "Goodbye,",
+     "j": false,
+     "s": 139.8,
+     "e": 140.4
+    },
+    {
+     "w": "little",
+     "d": "little",
+     "j": false,
+     "s": 140.4,
+     "e": 140.7
+    },
+    {
+     "w": "astronauts!",
+     "d": "astronauts!",
+     "j": false,
+     "s": 140.7,
+     "e": 141.4
+    }
+   ],
+   "sung": false,
+   "start": 139.8,
+   "end": 141.4
+  },
+  {
+   "id": "L63",
+   "sec": "outro",
+   "who": "lead",
+   "text": "See you next time! Bye-bye!",
+   "words": [
+    {
+     "w": "See",
+     "d": "See",
+     "j": false,
+     "s": 141.6,
+     "e": 141.85
+    },
+    {
+     "w": "you",
+     "d": "you",
+     "j": false,
+     "s": 141.85,
+     "e": 142.1
+    },
+    {
+     "w": "next",
+     "d": "next",
+     "j": false,
+     "s": 142.1,
+     "e": 142.4
+    },
+    {
+     "w": "time!",
+     "d": "time!",
+     "j": false,
+     "s": 142.4,
+     "e": 143.2
+    },
+    {
+     "w": "Bye",
+     "d": "Bye-",
+     "j": true,
+     "s": 143.2,
+     "e": 143.9
+    },
+    {
+     "w": "bye!",
+     "d": "bye!",
+     "j": false,
+     "s": 143.9,
+     "e": 144.6
+    }
+   ],
+   "sung": false,
+   "start": 141.6,
+   "end": 144.6
+  }
+ ]
+}
