@@ -1,0 +1,2482 @@
+{
+ "title": "THE EIGHT PLANETS DANCE!",
+ "bpm": 126.0,
+ "beat": 0.47619047619047616,
+ "beat0": 0.45,
+ "fps": 30,
+ "total": 150.0,
+ "lines": [
+  {
+   "id": "l00",
+   "singer": "lead",
+   "text": "Hello, little astronauts!",
+   "section": "intro",
+   "start": 1.6,
+   "end": 2.94,
+   "words": [
+    {
+     "w": "Hello,",
+     "s": 1.6,
+     "e": 2.08
+    },
+    {
+     "w": "little",
+     "s": 2.18,
+     "e": 2.44
+    },
+    {
+     "w": "astronauts!",
+     "s": 2.44,
+     "e": 2.94
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "singer": "lead",
+   "text": "Are you ready? Let's go!",
+   "section": "intro",
+   "start": 3.34,
+   "end": 4.98,
+   "words": [
+    {
+     "w": "Are",
+     "s": 3.34,
+     "e": 3.54
+    },
+    {
+     "w": "you",
+     "s": 3.54,
+     "e": 3.7
+    },
+    {
+     "w": "ready?",
+     "s": 3.7,
+     "e": 3.98
+    },
+    {
+     "w": "Let's",
+     "s": 4.42,
+     "e": 4.72
+    },
+    {
+     "w": "go!",
+     "s": 4.72,
+     "e": 4.98
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "singer": "lead",
+   "text": "We're going on a space adventure!",
+   "section": "intro",
+   "start": 5.52,
+   "end": 7.46,
+   "words": [
+    {
+     "w": "We're",
+     "s": 5.52,
+     "e": 5.72
+    },
+    {
+     "w": "going",
+     "s": 5.72,
+     "e": 5.94
+    },
+    {
+     "w": "on",
+     "s": 5.94,
+     "e": 6.42
+    },
+    {
+     "w": "a",
+     "s": 6.42,
+     "e": 6.62
+    },
+    {
+     "w": "space",
+     "s": 6.62,
+     "e": 6.9
+    },
+    {
+     "w": "adventure!",
+     "s": 6.9,
+     "e": 7.46
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "singer": "lead",
+   "text": "Put your hands up!",
+   "section": "intro",
+   "start": 7.66,
+   "end": 8.96,
+   "words": [
+    {
+     "w": "Put",
+     "s": 7.66,
+     "e": 7.8
+    },
+    {
+     "w": "your",
+     "s": 7.8,
+     "e": 8.0
+    },
+    {
+     "w": "hands",
+     "s": 8.0,
+     "e": 8.28
+    },
+    {
+     "w": "up!",
+     "s": 8.28,
+     "e": 8.96
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "singer": "all",
+   "text": "Clap, clap, clap!",
+   "section": "intro",
+   "start": 9.54,
+   "end": 10.26,
+   "words": [
+    {
+     "w": "Clap,",
+     "s": 9.54,
+     "e": 9.7
+    },
+    {
+     "w": "clap,",
+     "s": 9.8,
+     "e": 9.92
+    },
+    {
+     "w": "clap!",
+     "s": 10.04,
+     "e": 10.26
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "singer": "lead",
+   "text": "Stomp your feet!",
+   "section": "intro",
+   "start": 10.48,
+   "end": 11.16,
+   "words": [
+    {
+     "w": "Stomp",
+     "s": 10.48,
+     "e": 10.68
+    },
+    {
+     "w": "your",
+     "s": 10.68,
+     "e": 10.86
+    },
+    {
+     "w": "feet!",
+     "s": 10.86,
+     "e": 11.16
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "singer": "all",
+   "text": "Tap, tap, tap!",
+   "section": "intro",
+   "start": 11.5,
+   "end": 12.62,
+   "words": [
+    {
+     "w": "Tap,",
+     "s": 11.5,
+     "e": 11.64
+    },
+    {
+     "w": "tap,",
+     "s": 11.92,
+     "e": 12.1
+    },
+    {
+     "w": "tap!",
+     "s": 12.34,
+     "e": 12.62
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "singer": "all",
+   "text": "Three, two, one...",
+   "section": "intro",
+   "start": 13.34,
+   "end": 14.64,
+   "words": [
+    {
+     "w": "Three,",
+     "s": 13.34,
+     "e": 13.56
+    },
+    {
+     "w": "two,",
+     "s": 13.88,
+     "e": 14.06
+    },
+    {
+     "w": "one...",
+     "s": 14.32,
+     "e": 14.64
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "singer": "all",
+   "text": "BLAST OFF!",
+   "section": "intro",
+   "start": 14.74,
+   "end": 15.76,
+   "words": [
+    {
+     "w": "BLAST",
+     "s": 14.74,
+     "e": 15.08
+    },
+    {
+     "w": "OFF!",
+     "s": 15.08,
+     "e": 15.76
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "singer": "lead",
+   "text": "Mercury, Mercury, small and fast,",
+   "section": "verse1",
+   "start": 17.1,
+   "end": 18.82,
+   "words": [
+    {
+     "w": "Mercury,",
+     "s": 17.1,
+     "e": 17.46
+    },
+    {
+     "w": "Mercury,",
+     "s": 17.68,
+     "e": 17.9
+    },
+    {
+     "w": "small",
+     "s": 17.98,
+     "e": 18.24
+    },
+    {
+     "w": "and",
+     "s": 18.24,
+     "e": 18.46
+    },
+    {
+     "w": "fast,",
+     "s": 18.46,
+     "e": 18.82
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "singer": "lead",
+   "text": "Closest to the Sun, zooming past!",
+   "section": "verse1",
+   "start": 19.08,
+   "end": 20.72,
+   "words": [
+    {
+     "w": "Closest",
+     "s": 19.08,
+     "e": 19.38
+    },
+    {
+     "w": "to",
+     "s": 19.38,
+     "e": 19.64
+    },
+    {
+     "w": "the",
+     "s": 19.64,
+     "e": 19.78
+    },
+    {
+     "w": "Sun,",
+     "s": 19.78,
+     "e": 20.04
+    },
+    {
+     "w": "zooming",
+     "s": 20.04,
+     "e": 20.3
+    },
+    {
+     "w": "past!",
+     "s": 20.3,
+     "e": 20.72
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "singer": "lead",
+   "text": "Venus, Venus, hot and bright,",
+   "section": "verse1",
+   "start": 21.02,
+   "end": 22.54,
+   "words": [
+    {
+     "w": "Venus,",
+     "s": 21.02,
+     "e": 21.3
+    },
+    {
+     "w": "Venus,",
+     "s": 21.52,
+     "e": 21.7
+    },
+    {
+     "w": "hot",
+     "s": 21.96,
+     "e": 22.08
+    },
+    {
+     "w": "and",
+     "s": 22.08,
+     "e": 22.26
+    },
+    {
+     "w": "bright,",
+     "s": 22.26,
+     "e": 22.54
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "singer": "lead",
+   "text": "Shining like a star tonight!",
+   "section": "verse1",
+   "start": 22.86,
+   "end": 24.36,
+   "words": [
+    {
+     "w": "Shining",
+     "s": 22.86,
+     "e": 23.14
+    },
+    {
+     "w": "like",
+     "s": 23.14,
+     "e": 23.5
+    },
+    {
+     "w": "a",
+     "s": 23.5,
+     "e": 23.8
+    },
+    {
+     "w": "star",
+     "s": 23.8,
+     "e": 24.0
+    },
+    {
+     "w": "tonight!",
+     "s": 24.0,
+     "e": 24.36
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "singer": "lead",
+   "text": "Earth, sweet Earth, our home so blue,",
+   "section": "verse1",
+   "start": 24.78,
+   "end": 26.36,
+   "words": [
+    {
+     "w": "Earth,",
+     "s": 24.78,
+     "e": 24.9
+    },
+    {
+     "w": "sweet",
+     "s": 25.04,
+     "e": 25.18
+    },
+    {
+     "w": "Earth,",
+     "s": 25.18,
+     "e": 25.42
+    },
+    {
+     "w": "our",
+     "s": 25.54,
+     "e": 25.68
+    },
+    {
+     "w": "home",
+     "s": 25.68,
+     "e": 25.84
+    },
+    {
+     "w": "so",
+     "s": 25.84,
+     "e": 26.08
+    },
+    {
+     "w": "blue,",
+     "s": 26.08,
+     "e": 26.36
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "singer": "lead",
+   "text": "With land and oceans, just for you!",
+   "section": "verse1",
+   "start": 26.44,
+   "end": 28.26,
+   "words": [
+    {
+     "w": "With",
+     "s": 26.44,
+     "e": 26.66
+    },
+    {
+     "w": "land",
+     "s": 26.66,
+     "e": 26.9
+    },
+    {
+     "w": "and",
+     "s": 26.9,
+     "e": 27.18
+    },
+    {
+     "w": "oceans,",
+     "s": 27.18,
+     "e": 27.42
+    },
+    {
+     "w": "just",
+     "s": 27.42,
+     "e": 27.76
+    },
+    {
+     "w": "for",
+     "s": 27.76,
+     "e": 28.0
+    },
+    {
+     "w": "you!",
+     "s": 28.0,
+     "e": 28.26
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "singer": "lead",
+   "text": "Mars, red Mars, so red and bright,",
+   "section": "verse1",
+   "start": 28.58,
+   "end": 30.0,
+   "words": [
+    {
+     "w": "Mars,",
+     "s": 28.58,
+     "e": 28.78
+    },
+    {
+     "w": "red",
+     "s": 28.86,
+     "e": 28.98
+    },
+    {
+     "w": "Mars,",
+     "s": 29.04,
+     "e": 29.2
+    },
+    {
+     "w": "so",
+     "s": 29.38,
+     "e": 29.5
+    },
+    {
+     "w": "red",
+     "s": 29.46,
+     "e": 29.74
+    },
+    {
+     "w": "and",
+     "s": 29.74,
+     "e": 29.88
+    },
+    {
+     "w": "bright,",
+     "s": 29.88,
+     "e": 30.0
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "singer": "lead",
+   "text": "Let's explore it, what a sight!",
+   "section": "verse1",
+   "start": 29.98,
+   "end": 32.16,
+   "words": [
+    {
+     "w": "Let's",
+     "s": 29.98,
+     "e": 30.76
+    },
+    {
+     "w": "explore",
+     "s": 30.76,
+     "e": 31.12
+    },
+    {
+     "w": "it,",
+     "s": 31.12,
+     "e": 31.42
+    },
+    {
+     "w": "what",
+     "s": 31.44,
+     "e": 31.6
+    },
+    {
+     "w": "a",
+     "s": 31.6,
+     "e": 31.84
+    },
+    {
+     "w": "sight!",
+     "s": 31.84,
+     "e": 32.16
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "singer": "kids",
+   "text": "Four little planets, here we go!",
+   "section": "pre",
+   "start": 33.96,
+   "end": 35.9,
+   "words": [
+    {
+     "w": "Four",
+     "s": 33.96,
+     "e": 34.44
+    },
+    {
+     "w": "little",
+     "s": 34.44,
+     "e": 34.72
+    },
+    {
+     "w": "planets,",
+     "s": 34.72,
+     "e": 35.12
+    },
+    {
+     "w": "here",
+     "s": 35.3,
+     "e": 35.42
+    },
+    {
+     "w": "we",
+     "s": 35.4,
+     "e": 35.56
+    },
+    {
+     "w": "go!",
+     "s": 35.56,
+     "e": 35.9
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "singer": "kids",
+   "text": "Wave your hands and touch your toes!",
+   "section": "pre",
+   "start": 36.26,
+   "end": 37.84,
+   "words": [
+    {
+     "w": "Wave",
+     "s": 36.26,
+     "e": 36.38
+    },
+    {
+     "w": "your",
+     "s": 36.36,
+     "e": 36.58
+    },
+    {
+     "w": "hands",
+     "s": 36.58,
+     "e": 36.88
+    },
+    {
+     "w": "and",
+     "s": 36.88,
+     "e": 37.1
+    },
+    {
+     "w": "touch",
+     "s": 37.1,
+     "e": 37.32
+    },
+    {
+     "w": "your",
+     "s": 37.32,
+     "e": 37.52
+    },
+    {
+     "w": "toes!",
+     "s": 37.52,
+     "e": 37.84
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "singer": "kids",
+   "text": "Ready? Ready! Count with me,",
+   "section": "pre",
+   "start": 38.14,
+   "end": 39.62,
+   "words": [
+    {
+     "w": "Ready?",
+     "s": 38.14,
+     "e": 38.3
+    },
+    {
+     "w": "Ready!",
+     "s": 38.6,
+     "e": 38.76
+    },
+    {
+     "w": "Count",
+     "s": 39.02,
+     "e": 39.2
+    },
+    {
+     "w": "with",
+     "s": 39.2,
+     "e": 39.38
+    },
+    {
+     "w": "me,",
+     "s": 39.38,
+     "e": 39.62
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "singer": "kids",
+   "text": "More planets are waiting!",
+   "section": "pre",
+   "start": 39.7,
+   "end": 40.8,
+   "words": [
+    {
+     "w": "More",
+     "s": 39.7,
+     "e": 39.9
+    },
+    {
+     "w": "planets",
+     "s": 39.9,
+     "e": 40.28
+    },
+    {
+     "w": "are",
+     "s": 40.28,
+     "e": 40.46
+    },
+    {
+     "w": "waiting!",
+     "s": 40.46,
+     "e": 40.8
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "singer": "kids",
+   "text": "One, two, three!",
+   "section": "pre",
+   "start": 40.98,
+   "end": 42.18,
+   "words": [
+    {
+     "w": "One,",
+     "s": 40.98,
+     "e": 41.22
+    },
+    {
+     "w": "two,",
+     "s": 41.54,
+     "e": 41.68
+    },
+    {
+     "w": "three!",
+     "s": 41.92,
+     "e": 42.18
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "singer": "all",
+   "text": "Eight planets, dance, dance, dance!",
+   "section": "chorus1",
+   "start": 43.72,
+   "end": 45.6,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 43.72,
+     "e": 44.1
+    },
+    {
+     "w": "planets,",
+     "s": 44.1,
+     "e": 44.66
+    },
+    {
+     "w": "dance,",
+     "s": 44.7,
+     "e": 44.95
+    },
+    {
+     "w": "dance,",
+     "s": 44.98,
+     "e": 45.22
+    },
+    {
+     "w": "dance!",
+     "s": 45.24,
+     "e": 45.6
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "singer": "all",
+   "text": "Spin around and wave your hands!",
+   "section": "chorus1",
+   "start": 45.8,
+   "end": 47.4,
+   "words": [
+    {
+     "w": "Spin",
+     "s": 45.8,
+     "e": 46.06
+    },
+    {
+     "w": "around",
+     "s": 46.06,
+     "e": 46.38
+    },
+    {
+     "w": "and",
+     "s": 46.38,
+     "e": 46.62
+    },
+    {
+     "w": "wave",
+     "s": 46.62,
+     "e": 46.84
+    },
+    {
+     "w": "your",
+     "s": 46.84,
+     "e": 47.06
+    },
+    {
+     "w": "hands!",
+     "s": 47.06,
+     "e": 47.4
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "singer": "all",
+   "text": "Around the Sun, round and round,",
+   "section": "chorus1",
+   "start": 47.5,
+   "end": 49.26,
+   "words": [
+    {
+     "w": "Around",
+     "s": 47.5,
+     "e": 47.8
+    },
+    {
+     "w": "the",
+     "s": 47.8,
+     "e": 48.04
+    },
+    {
+     "w": "Sun,",
+     "s": 48.04,
+     "e": 48.3
+    },
+    {
+     "w": "round",
+     "s": 48.62,
+     "e": 48.76
+    },
+    {
+     "w": "and",
+     "s": 48.76,
+     "e": 48.94
+    },
+    {
+     "w": "round,",
+     "s": 48.94,
+     "e": 49.26
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "singer": "all",
+   "text": "Happy little planets dancing around!",
+   "section": "chorus1",
+   "start": 49.52,
+   "end": 51.14,
+   "words": [
+    {
+     "w": "Happy",
+     "s": 49.52,
+     "e": 49.72
+    },
+    {
+     "w": "little",
+     "s": 49.72,
+     "e": 49.98
+    },
+    {
+     "w": "planets",
+     "s": 49.98,
+     "e": 50.34
+    },
+    {
+     "w": "dancing",
+     "s": 50.34,
+     "e": 50.7
+    },
+    {
+     "w": "around!",
+     "s": 50.7,
+     "e": 51.14
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "singer": "lead",
+   "text": "Clap your hands!",
+   "section": "chorus1",
+   "start": 51.52,
+   "end": 52.3,
+   "words": [
+    {
+     "w": "Clap",
+     "s": 51.52,
+     "e": 51.64
+    },
+    {
+     "w": "your",
+     "s": 51.6,
+     "e": 51.82
+    },
+    {
+     "w": "hands!",
+     "s": 51.82,
+     "e": 52.3
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "singer": "kids",
+   "text": "Clap, clap, clap!",
+   "section": "chorus1",
+   "start": 52.56,
+   "end": 53.08,
+   "words": [
+    {
+     "w": "Clap,",
+     "s": 52.56,
+     "e": 52.68
+    },
+    {
+     "w": "clap,",
+     "s": 52.8,
+     "e": 52.92
+    },
+    {
+     "w": "clap!",
+     "s": 52.86,
+     "e": 53.08
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "singer": "lead",
+   "text": "Stomp your feet!",
+   "section": "chorus1",
+   "start": 53.38,
+   "end": 54.02,
+   "words": [
+    {
+     "w": "Stomp",
+     "s": 53.38,
+     "e": 53.52
+    },
+    {
+     "w": "your",
+     "s": 53.52,
+     "e": 53.7
+    },
+    {
+     "w": "feet!",
+     "s": 53.7,
+     "e": 54.02
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "singer": "kids",
+   "text": "Stomp, stomp, stomp!",
+   "section": "chorus1",
+   "start": 54.34,
+   "end": 54.98,
+   "words": [
+    {
+     "w": "Stomp,",
+     "s": 54.34,
+     "e": 54.46
+    },
+    {
+     "w": "stomp,",
+     "s": 54.62,
+     "e": 54.74
+    },
+    {
+     "w": "stomp!",
+     "s": 54.8,
+     "e": 54.98
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "singer": "lead",
+   "text": "Jump up high!",
+   "section": "chorus1",
+   "start": 55.26,
+   "end": 56.06,
+   "words": [
+    {
+     "w": "Jump",
+     "s": 55.26,
+     "e": 55.42
+    },
+    {
+     "w": "up",
+     "s": 55.42,
+     "e": 55.7
+    },
+    {
+     "w": "high!",
+     "s": 55.7,
+     "e": 56.06
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "singer": "kids",
+   "text": "Jump, jump, jump!",
+   "section": "chorus1",
+   "start": 56.18,
+   "end": 56.92,
+   "words": [
+    {
+     "w": "Jump,",
+     "s": 56.18,
+     "e": 56.36
+    },
+    {
+     "w": "jump,",
+     "s": 56.48,
+     "e": 56.6
+    },
+    {
+     "w": "jump!",
+     "s": 56.72,
+     "e": 56.92
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "singer": "all",
+   "text": "Eight planets, let's have fun!",
+   "section": "chorus1",
+   "start": 57.16,
+   "end": 58.84,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 57.16,
+     "e": 57.4
+    },
+    {
+     "w": "planets,",
+     "s": 57.4,
+     "e": 57.94
+    },
+    {
+     "w": "let's",
+     "s": 58.12,
+     "e": 58.32
+    },
+    {
+     "w": "have",
+     "s": 58.32,
+     "e": 58.5
+    },
+    {
+     "w": "fun!",
+     "s": 58.5,
+     "e": 58.84
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "singer": "lead",
+   "text": "Jupiter, Jupiter, big and wide,",
+   "section": "verse2",
+   "start": 60.68,
+   "end": 62.52,
+   "words": [
+    {
+     "w": "Jupiter,",
+     "s": 60.68,
+     "e": 61.24
+    },
+    {
+     "w": "Jupiter,",
+     "s": 61.4,
+     "e": 61.74
+    },
+    {
+     "w": "big",
+     "s": 61.74,
+     "e": 62.06
+    },
+    {
+     "w": "and",
+     "s": 62.06,
+     "e": 62.3
+    },
+    {
+     "w": "wide,",
+     "s": 62.3,
+     "e": 62.52
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "singer": "lead",
+   "text": "The biggest planet, full of pride!",
+   "section": "verse2",
+   "start": 62.52,
+   "end": 64.46,
+   "words": [
+    {
+     "w": "The",
+     "s": 62.52,
+     "e": 62.8
+    },
+    {
+     "w": "biggest",
+     "s": 62.8,
+     "e": 63.18
+    },
+    {
+     "w": "planet,",
+     "s": 63.18,
+     "e": 63.64
+    },
+    {
+     "w": "full",
+     "s": 63.64,
+     "e": 63.94
+    },
+    {
+     "w": "of",
+     "s": 63.94,
+     "e": 64.16
+    },
+    {
+     "w": "pride!",
+     "s": 64.16,
+     "e": 64.46
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "singer": "lead",
+   "text": "Saturn, Saturn, rings so bright,",
+   "section": "verse2",
+   "start": 64.46,
+   "end": 66.4,
+   "words": [
+    {
+     "w": "Saturn,",
+     "s": 64.46,
+     "e": 65.04
+    },
+    {
+     "w": "Saturn,",
+     "s": 65.28,
+     "e": 65.54
+    },
+    {
+     "w": "rings",
+     "s": 65.54,
+     "e": 65.82
+    },
+    {
+     "w": "so",
+     "s": 65.82,
+     "e": 66.1
+    },
+    {
+     "w": "bright,",
+     "s": 66.1,
+     "e": 66.4
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "singer": "lead",
+   "text": "Spinning around, what a lovely sight!",
+   "section": "verse2",
+   "start": 66.4,
+   "end": 68.26,
+   "words": [
+    {
+     "w": "Spinning",
+     "s": 66.4,
+     "e": 66.86
+    },
+    {
+     "w": "around,",
+     "s": 66.86,
+     "e": 67.28
+    },
+    {
+     "w": "what",
+     "s": 67.38,
+     "e": 67.5
+    },
+    {
+     "w": "a",
+     "s": 67.5,
+     "e": 67.66
+    },
+    {
+     "w": "lovely",
+     "s": 67.66,
+     "e": 67.88
+    },
+    {
+     "w": "sight!",
+     "s": 67.88,
+     "e": 68.26
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "singer": "lead",
+   "text": "Uranus, Uranus, tilt and roll,",
+   "section": "verse2",
+   "start": 68.26,
+   "end": 70.22,
+   "words": [
+    {
+     "w": "Uranus,",
+     "s": 68.26,
+     "e": 68.92
+    },
+    {
+     "w": "Uranus,",
+     "s": 69.06,
+     "e": 69.46
+    },
+    {
+     "w": "tilt",
+     "s": 69.46,
+     "e": 69.66
+    },
+    {
+     "w": "and",
+     "s": 69.66,
+     "e": 69.94
+    },
+    {
+     "w": "roll,",
+     "s": 69.94,
+     "e": 70.22
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "singer": "lead",
+   "text": "Spinning sideways, that's your role!",
+   "section": "verse2",
+   "start": 70.22,
+   "end": 72.08,
+   "words": [
+    {
+     "w": "Spinning",
+     "s": 70.22,
+     "e": 70.72
+    },
+    {
+     "w": "sideways,",
+     "s": 70.72,
+     "e": 71.18
+    },
+    {
+     "w": "that's",
+     "s": 71.42,
+     "e": 71.66
+    },
+    {
+     "w": "your",
+     "s": 71.66,
+     "e": 71.8
+    },
+    {
+     "w": "role!",
+     "s": 71.8,
+     "e": 72.08
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "singer": "lead",
+   "text": "Neptune, Neptune, deep blue sea,",
+   "section": "verse2",
+   "start": 72.08,
+   "end": 74.0,
+   "words": [
+    {
+     "w": "Neptune,",
+     "s": 72.08,
+     "e": 72.72
+    },
+    {
+     "w": "Neptune,",
+     "s": 72.9,
+     "e": 73.22
+    },
+    {
+     "w": "deep",
+     "s": 73.22,
+     "e": 73.48
+    },
+    {
+     "w": "blue",
+     "s": 73.48,
+     "e": 73.7
+    },
+    {
+     "w": "sea,",
+     "s": 73.7,
+     "e": 74.0
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "singer": "lead",
+   "text": "Far from the Sun, come dance with me!",
+   "section": "verse2",
+   "start": 74.0,
+   "end": 75.9,
+   "words": [
+    {
+     "w": "Far",
+     "s": 74.0,
+     "e": 74.42
+    },
+    {
+     "w": "from",
+     "s": 74.42,
+     "e": 74.64
+    },
+    {
+     "w": "the",
+     "s": 74.64,
+     "e": 74.78
+    },
+    {
+     "w": "Sun,",
+     "s": 74.78,
+     "e": 74.9
+    },
+    {
+     "w": "come",
+     "s": 74.96,
+     "e": 75.2
+    },
+    {
+     "w": "dance",
+     "s": 75.2,
+     "e": 75.42
+    },
+    {
+     "w": "with",
+     "s": 75.42,
+     "e": 75.6
+    },
+    {
+     "w": "me!",
+     "s": 75.6,
+     "e": 75.9
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "singer": "kids",
+   "text": "Mercury \u2013 run in place!",
+   "section": "action",
+   "start": 75.9,
+   "end": 77.9,
+   "words": [
+    {
+     "w": "Mercury",
+     "s": 75.9,
+     "e": 76.68
+    },
+    {
+     "w": "run",
+     "s": 77.04,
+     "e": 77.36
+    },
+    {
+     "w": "in",
+     "s": 77.36,
+     "e": 77.56
+    },
+    {
+     "w": "place!",
+     "s": 77.56,
+     "e": 77.9
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "singer": "kids",
+   "text": "Venus \u2013 make a happy face!",
+   "section": "action",
+   "start": 77.9,
+   "end": 79.8,
+   "words": [
+    {
+     "w": "Venus",
+     "s": 77.9,
+     "e": 78.38
+    },
+    {
+     "w": "make",
+     "s": 78.76,
+     "e": 78.92
+    },
+    {
+     "w": "a",
+     "s": 78.92,
+     "e": 79.04
+    },
+    {
+     "w": "happy",
+     "s": 79.04,
+     "e": 79.38
+    },
+    {
+     "w": "face!",
+     "s": 79.38,
+     "e": 79.8
+    }
+   ]
+  },
+  {
+   "id": "l43",
+   "singer": "kids",
+   "text": "Earth \u2013 give a little spin!",
+   "section": "action",
+   "start": 79.8,
+   "end": 81.64,
+   "words": [
+    {
+     "w": "Earth",
+     "s": 79.8,
+     "e": 80.34
+    },
+    {
+     "w": "give",
+     "s": 80.84,
+     "e": 81.06
+    },
+    {
+     "w": "a",
+     "s": 81.06,
+     "e": 81.22
+    },
+    {
+     "w": "little",
+     "s": 81.22,
+     "e": 81.34
+    },
+    {
+     "w": "spin!",
+     "s": 81.34,
+     "e": 81.64
+    }
+   ]
+  },
+  {
+   "id": "l44",
+   "singer": "kids",
+   "text": "Mars \u2013 let the fun begin!",
+   "section": "action",
+   "start": 81.64,
+   "end": 83.56,
+   "words": [
+    {
+     "w": "Mars",
+     "s": 81.64,
+     "e": 82.28
+    },
+    {
+     "w": "let",
+     "s": 82.58,
+     "e": 82.72
+    },
+    {
+     "w": "the",
+     "s": 82.72,
+     "e": 82.84
+    },
+    {
+     "w": "fun",
+     "s": 82.84,
+     "e": 83.02
+    },
+    {
+     "w": "begin!",
+     "s": 83.02,
+     "e": 83.56
+    }
+   ]
+  },
+  {
+   "id": "l45",
+   "singer": "kids",
+   "text": "Jupiter \u2013 stretch up high!",
+   "section": "action",
+   "start": 83.56,
+   "end": 85.52,
+   "words": [
+    {
+     "w": "Jupiter",
+     "s": 83.56,
+     "e": 84.36
+    },
+    {
+     "w": "stretch",
+     "s": 84.68,
+     "e": 84.96
+    },
+    {
+     "w": "up",
+     "s": 84.96,
+     "e": 85.22
+    },
+    {
+     "w": "high!",
+     "s": 85.22,
+     "e": 85.52
+    }
+   ]
+  },
+  {
+   "id": "l46",
+   "singer": "kids",
+   "text": "Saturn \u2013 make a ring up in the sky!",
+   "section": "action",
+   "start": 85.52,
+   "end": 87.42,
+   "words": [
+    {
+     "w": "Saturn",
+     "s": 85.52,
+     "e": 86.08
+    },
+    {
+     "w": "make",
+     "s": 86.28,
+     "e": 86.56
+    },
+    {
+     "w": "a",
+     "s": 86.56,
+     "e": 86.68
+    },
+    {
+     "w": "ring",
+     "s": 86.68,
+     "e": 86.8
+    },
+    {
+     "w": "up",
+     "s": 86.78,
+     "e": 86.9
+    },
+    {
+     "w": "in",
+     "s": 86.9,
+     "e": 87.02
+    },
+    {
+     "w": "the",
+     "s": 87.02,
+     "e": 87.14
+    },
+    {
+     "w": "sky!",
+     "s": 87.14,
+     "e": 87.42
+    }
+   ]
+  },
+  {
+   "id": "l47",
+   "singer": "kids",
+   "text": "Uranus \u2013 tilt left and right!",
+   "section": "action",
+   "start": 87.42,
+   "end": 89.32,
+   "words": [
+    {
+     "w": "Uranus",
+     "s": 87.42,
+     "e": 88.3
+    },
+    {
+     "w": "tilt",
+     "s": 88.3,
+     "e": 88.5
+    },
+    {
+     "w": "left",
+     "s": 88.5,
+     "e": 88.72
+    },
+    {
+     "w": "and",
+     "s": 88.72,
+     "e": 89.04
+    },
+    {
+     "w": "right!",
+     "s": 89.04,
+     "e": 89.32
+    }
+   ]
+  },
+  {
+   "id": "l48",
+   "singer": "kids",
+   "text": "Neptune \u2013 wave goodbye!",
+   "section": "action",
+   "start": 89.32,
+   "end": 91.62,
+   "words": [
+    {
+     "w": "Neptune",
+     "s": 89.32,
+     "e": 90.2
+    },
+    {
+     "w": "wave",
+     "s": 90.2,
+     "e": 90.78
+    },
+    {
+     "w": "goodbye!",
+     "s": 90.78,
+     "e": 91.62
+    }
+   ]
+  },
+  {
+   "id": "l49",
+   "singer": "all",
+   "text": "Eight planets, dance, dance, dance!",
+   "section": "chorus2",
+   "start": 91.62,
+   "end": 93.28,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 91.62,
+     "e": 91.95
+    },
+    {
+     "w": "planets,",
+     "s": 91.95,
+     "e": 92.4
+    },
+    {
+     "w": "dance,",
+     "s": 92.44,
+     "e": 92.56
+    },
+    {
+     "w": "dance,",
+     "s": 92.78,
+     "e": 92.9
+    },
+    {
+     "w": "dance!",
+     "s": 92.92,
+     "e": 93.28
+    }
+   ]
+  },
+  {
+   "id": "l50",
+   "singer": "all",
+   "text": "Spin around and wave your hands!",
+   "section": "chorus2",
+   "start": 93.28,
+   "end": 95.04,
+   "words": [
+    {
+     "w": "Spin",
+     "s": 93.28,
+     "e": 93.7
+    },
+    {
+     "w": "around",
+     "s": 93.7,
+     "e": 94.02
+    },
+    {
+     "w": "and",
+     "s": 94.02,
+     "e": 94.24
+    },
+    {
+     "w": "wave",
+     "s": 94.24,
+     "e": 94.44
+    },
+    {
+     "w": "your",
+     "s": 94.44,
+     "e": 94.68
+    },
+    {
+     "w": "hands!",
+     "s": 94.68,
+     "e": 95.04
+    }
+   ]
+  },
+  {
+   "id": "l51",
+   "singer": "all",
+   "text": "Around the Sun, round and round,",
+   "section": "chorus2",
+   "start": 95.04,
+   "end": 96.9,
+   "words": [
+    {
+     "w": "Around",
+     "s": 95.04,
+     "e": 95.38
+    },
+    {
+     "w": "the",
+     "s": 95.38,
+     "e": 95.68
+    },
+    {
+     "w": "Sun,",
+     "s": 95.68,
+     "e": 95.96
+    },
+    {
+     "w": "round",
+     "s": 96.02,
+     "e": 96.38
+    },
+    {
+     "w": "and",
+     "s": 96.38,
+     "e": 96.54
+    },
+    {
+     "w": "round,",
+     "s": 96.54,
+     "e": 96.9
+    }
+   ]
+  },
+  {
+   "id": "l52",
+   "singer": "all",
+   "text": "Happy little planets dancing around!",
+   "section": "chorus2",
+   "start": 96.9,
+   "end": 98.82,
+   "words": [
+    {
+     "w": "Happy",
+     "s": 96.9,
+     "e": 97.32
+    },
+    {
+     "w": "little",
+     "s": 97.32,
+     "e": 97.6
+    },
+    {
+     "w": "planets",
+     "s": 97.6,
+     "e": 97.96
+    },
+    {
+     "w": "dancing",
+     "s": 97.96,
+     "e": 98.32
+    },
+    {
+     "w": "around!",
+     "s": 98.32,
+     "e": 98.82
+    }
+   ]
+  },
+  {
+   "id": "l53",
+   "singer": "lead",
+   "text": "Clap your hands!",
+   "section": "chorus2",
+   "start": 98.82,
+   "end": 99.96,
+   "words": [
+    {
+     "w": "Clap",
+     "s": 98.82,
+     "e": 99.22
+    },
+    {
+     "w": "your",
+     "s": 99.22,
+     "e": 99.44
+    },
+    {
+     "w": "hands!",
+     "s": 99.44,
+     "e": 99.96
+    }
+   ]
+  },
+  {
+   "id": "l54",
+   "singer": "kids",
+   "text": "Clap, clap, clap!",
+   "section": "chorus2",
+   "start": 99.96,
+   "end": 100.74,
+   "words": [
+    {
+     "w": "Clap,",
+     "s": 99.96,
+     "e": 100.2
+    },
+    {
+     "w": "clap,",
+     "s": 100.46,
+     "e": 100.58
+    },
+    {
+     "w": "clap!",
+     "s": 100.52,
+     "e": 100.74
+    }
+   ]
+  },
+  {
+   "id": "l55",
+   "singer": "lead",
+   "text": "Stomp your feet!",
+   "section": "chorus2",
+   "start": 100.74,
+   "end": 101.7,
+   "words": [
+    {
+     "w": "Stomp",
+     "s": 100.74,
+     "e": 101.12
+    },
+    {
+     "w": "your",
+     "s": 101.12,
+     "e": 101.32
+    },
+    {
+     "w": "feet!",
+     "s": 101.32,
+     "e": 101.7
+    }
+   ]
+  },
+  {
+   "id": "l56",
+   "singer": "kids",
+   "text": "Stomp, stomp, stomp!",
+   "section": "chorus2",
+   "start": 101.7,
+   "end": 102.64,
+   "words": [
+    {
+     "w": "Stomp,",
+     "s": 101.7,
+     "e": 102.04
+    },
+    {
+     "w": "stomp,",
+     "s": 102.22,
+     "e": 102.34
+    },
+    {
+     "w": "stomp!",
+     "s": 102.48,
+     "e": 102.64
+    }
+   ]
+  },
+  {
+   "id": "l57",
+   "singer": "lead",
+   "text": "Jump up high!",
+   "section": "chorus2",
+   "start": 102.64,
+   "end": 103.7,
+   "words": [
+    {
+     "w": "Jump",
+     "s": 102.64,
+     "e": 103.04
+    },
+    {
+     "w": "up",
+     "s": 103.04,
+     "e": 103.28
+    },
+    {
+     "w": "high!",
+     "s": 103.28,
+     "e": 103.7
+    }
+   ]
+  },
+  {
+   "id": "l58",
+   "singer": "kids",
+   "text": "Jump, jump, jump!",
+   "section": "chorus2",
+   "start": 103.7,
+   "end": 104.56,
+   "words": [
+    {
+     "w": "Jump,",
+     "s": 103.7,
+     "e": 103.96
+    },
+    {
+     "w": "jump,",
+     "s": 104.1,
+     "e": 104.22
+    },
+    {
+     "w": "jump!",
+     "s": 104.36,
+     "e": 104.56
+    }
+   ]
+  },
+  {
+   "id": "l59",
+   "singer": "all",
+   "text": "Eight planets, let's have fun!",
+   "section": "chorus2",
+   "start": 104.56,
+   "end": 106.68,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 104.56,
+     "e": 105.04
+    },
+    {
+     "w": "planets,",
+     "s": 105.04,
+     "e": 105.6
+    },
+    {
+     "w": "let's",
+     "s": 105.8,
+     "e": 105.94
+    },
+    {
+     "w": "have",
+     "s": 105.94,
+     "e": 106.14
+    },
+    {
+     "w": "fun!",
+     "s": 106.14,
+     "e": 106.68
+    }
+   ]
+  },
+  {
+   "id": "l60",
+   "singer": "lead",
+   "text": "What's the first planet?",
+   "section": "bridge",
+   "start": 111.16,
+   "end": 112.2,
+   "words": [
+    {
+     "w": "What's",
+     "s": 111.16,
+     "e": 111.54
+    },
+    {
+     "w": "the",
+     "s": 111.54,
+     "e": 111.66
+    },
+    {
+     "w": "first",
+     "s": 111.64,
+     "e": 111.84
+    },
+    {
+     "w": "planet?",
+     "s": 111.84,
+     "e": 112.2
+    }
+   ]
+  },
+  {
+   "id": "l61",
+   "singer": "kids",
+   "text": "MERCURY!",
+   "section": "bridge",
+   "start": 112.72,
+   "end": 113.82,
+   "words": [
+    {
+     "w": "MERCURY!",
+     "s": 112.72,
+     "e": 113.82
+    }
+   ]
+  },
+  {
+   "id": "l62",
+   "singer": "lead",
+   "text": "Which planet has rings?",
+   "section": "bridge",
+   "start": 114.9,
+   "end": 115.96,
+   "words": [
+    {
+     "w": "Which",
+     "s": 114.9,
+     "e": 115.16
+    },
+    {
+     "w": "planet",
+     "s": 115.16,
+     "e": 115.4
+    },
+    {
+     "w": "has",
+     "s": 115.4,
+     "e": 115.64
+    },
+    {
+     "w": "rings?",
+     "s": 115.64,
+     "e": 115.96
+    }
+   ]
+  },
+  {
+   "id": "l63",
+   "singer": "kids",
+   "text": "JUPITER!",
+   "section": "bridge",
+   "start": 116.58,
+   "end": 117.64,
+   "words": [
+    {
+     "w": "JUPITER!",
+     "s": 116.58,
+     "e": 117.64
+    }
+   ]
+  },
+  {
+   "id": "l64",
+   "singer": "lead",
+   "text": "How many planets?",
+   "section": "bridge",
+   "start": 118.96,
+   "end": 119.88,
+   "words": [
+    {
+     "w": "How",
+     "s": 118.96,
+     "e": 119.16
+    },
+    {
+     "w": "many",
+     "s": 119.16,
+     "e": 119.4
+    },
+    {
+     "w": "planets?",
+     "s": 119.4,
+     "e": 119.88
+    }
+   ]
+  },
+  {
+   "id": "l65",
+   "singer": "lead",
+   "text": "Let's count together!",
+   "section": "bridge",
+   "start": 120.98,
+   "end": 121.66,
+   "words": [
+    {
+     "w": "Let's",
+     "s": 120.98,
+     "e": 121.14
+    },
+    {
+     "w": "count",
+     "s": 121.14,
+     "e": 121.28
+    },
+    {
+     "w": "together!",
+     "s": 121.28,
+     "e": 121.66
+    }
+   ]
+  },
+  {
+   "id": "l66",
+   "singer": "kids",
+   "text": "One, two, three, four, five, six, seven...",
+   "section": "bridge",
+   "start": 121.66,
+   "end": 125.0,
+   "words": [
+    {
+     "w": "One,",
+     "s": 121.66,
+     "e": 122.16
+    },
+    {
+     "w": "two,",
+     "s": 122.44,
+     "e": 122.58
+    },
+    {
+     "w": "three,",
+     "s": 122.64,
+     "e": 123.1
+    },
+    {
+     "w": "four,",
+     "s": 123.42,
+     "e": 123.56
+    },
+    {
+     "w": "five,",
+     "s": 123.88,
+     "e": 124.12
+    },
+    {
+     "w": "six,",
+     "s": 124.12,
+     "e": 124.54
+    },
+    {
+     "w": "seven...",
+     "s": 124.6,
+     "e": 125.0
+    }
+   ]
+  },
+  {
+   "id": "l67",
+   "singer": "all",
+   "text": "Mercury, Venus, Earth and Mars!",
+   "section": "final",
+   "start": 125.0,
+   "end": 127.48,
+   "words": [
+    {
+     "w": "Mercury,",
+     "s": 125.0,
+     "e": 126.08
+    },
+    {
+     "w": "Venus,",
+     "s": 126.2,
+     "e": 126.54
+    },
+    {
+     "w": "Earth",
+     "s": 126.68,
+     "e": 126.84
+    },
+    {
+     "w": "and",
+     "s": 126.84,
+     "e": 127.12
+    },
+    {
+     "w": "Mars!",
+     "s": 127.12,
+     "e": 127.48
+    }
+   ]
+  },
+  {
+   "id": "l68",
+   "singer": "all",
+   "text": "Jupiter, Saturn, shining stars!",
+   "section": "final",
+   "start": 127.48,
+   "end": 129.42,
+   "words": [
+    {
+     "w": "Jupiter,",
+     "s": 127.48,
+     "e": 127.86
+    },
+    {
+     "w": "Saturn,",
+     "s": 128.12,
+     "e": 128.4
+    },
+    {
+     "w": "shining",
+     "s": 128.64,
+     "e": 128.9
+    },
+    {
+     "w": "stars!",
+     "s": 128.9,
+     "e": 129.42
+    }
+   ]
+  },
+  {
+   "id": "l69",
+   "singer": "all",
+   "text": "Uranus, Neptune, way out there!",
+   "section": "final",
+   "start": 129.42,
+   "end": 131.28,
+   "words": [
+    {
+     "w": "Uranus,",
+     "s": 129.42,
+     "e": 129.96
+    },
+    {
+     "w": "Neptune,",
+     "s": 130.04,
+     "e": 130.38
+    },
+    {
+     "w": "way",
+     "s": 130.5,
+     "e": 130.64
+    },
+    {
+     "w": "out",
+     "s": 130.64,
+     "e": 130.88
+    },
+    {
+     "w": "there!",
+     "s": 130.88,
+     "e": 131.28
+    }
+   ]
+  },
+  {
+   "id": "l70",
+   "singer": "all",
+   "text": "Eight amazing planets everywhere!",
+   "section": "final",
+   "start": 131.28,
+   "end": 133.42,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 131.28,
+     "e": 131.68
+    },
+    {
+     "w": "amazing",
+     "s": 131.68,
+     "e": 132.24
+    },
+    {
+     "w": "planets",
+     "s": 132.24,
+     "e": 132.74
+    },
+    {
+     "w": "everywhere!",
+     "s": 132.74,
+     "e": 133.42
+    }
+   ]
+  },
+  {
+   "id": "l71",
+   "singer": "all",
+   "text": "Eight planets, dance, dance, dance!",
+   "section": "final",
+   "start": 133.42,
+   "end": 135.1,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 133.42,
+     "e": 133.8
+    },
+    {
+     "w": "planets,",
+     "s": 133.8,
+     "e": 134.16
+    },
+    {
+     "w": "dance,",
+     "s": 134.36,
+     "e": 134.62
+    },
+    {
+     "w": "dance,",
+     "s": 134.66,
+     "e": 134.9
+    },
+    {
+     "w": "dance!",
+     "s": 134.94,
+     "e": 135.1
+    }
+   ]
+  },
+  {
+   "id": "l72",
+   "singer": "all",
+   "text": "Spin around and wave your hands!",
+   "section": "final",
+   "start": 135.12,
+   "end": 137.0,
+   "words": [
+    {
+     "w": "Spin",
+     "s": 135.12,
+     "e": 135.44
+    },
+    {
+     "w": "around",
+     "s": 135.44,
+     "e": 135.9
+    },
+    {
+     "w": "and",
+     "s": 135.9,
+     "e": 136.16
+    },
+    {
+     "w": "wave",
+     "s": 136.16,
+     "e": 136.36
+    },
+    {
+     "w": "your",
+     "s": 136.36,
+     "e": 136.64
+    },
+    {
+     "w": "hands!",
+     "s": 136.64,
+     "e": 137.0
+    }
+   ]
+  },
+  {
+   "id": "l73",
+   "singer": "all",
+   "text": "Around the Sun, round and round,",
+   "section": "final",
+   "start": 137.0,
+   "end": 138.88,
+   "words": [
+    {
+     "w": "Around",
+     "s": 137.0,
+     "e": 137.3
+    },
+    {
+     "w": "the",
+     "s": 137.3,
+     "e": 137.6
+    },
+    {
+     "w": "Sun,",
+     "s": 137.6,
+     "e": 137.92
+    },
+    {
+     "w": "round",
+     "s": 138.2,
+     "e": 138.32
+    },
+    {
+     "w": "and",
+     "s": 138.28,
+     "e": 138.52
+    },
+    {
+     "w": "round,",
+     "s": 138.52,
+     "e": 138.88
+    }
+   ]
+  },
+  {
+   "id": "l74",
+   "singer": "all",
+   "text": "We're the happiest planets around!",
+   "section": "final",
+   "start": 138.88,
+   "end": 141.2,
+   "words": [
+    {
+     "w": "We're",
+     "s": 138.88,
+     "e": 139.28
+    },
+    {
+     "w": "the",
+     "s": 139.28,
+     "e": 139.5
+    },
+    {
+     "w": "happiest",
+     "s": 139.5,
+     "e": 139.88
+    },
+    {
+     "w": "planets",
+     "s": 139.92,
+     "e": 140.35
+    },
+    {
+     "w": "around!",
+     "s": 140.35,
+     "e": 141.2
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "leadTags": [
+   110.18,
+   113.82,
+   118.1,
+   120.04
+  ],
+  "kidsTags": [
+   112.42,
+   116.2
+  ]
+ }
+}
