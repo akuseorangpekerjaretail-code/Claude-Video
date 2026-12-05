@@ -8,6 +8,7 @@ python3 scripts/planets/shotlist.py
 mkdir -p out
 for f in 16x9 9x16; do
   npx remotion still src/index.ts PlanetsThumb$f out/the-eight-planets-dance-thumb-$f.png
+  ffmpeg -loglevel error -y -i out/the-eight-planets-dance-thumb-$f.png -q:v 2 out/the-eight-planets-dance-thumb-$f.jpg
   npx remotion render src/index.ts PlanetsDance$f out/the-eight-planets-dance-$f.mp4 --crf=18 --audio-bitrate=192k
 done
 echo Done.

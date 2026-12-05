@@ -3,7 +3,8 @@ import { Composition } from 'remotion';
 import { Story } from './Story';
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
-import { PlanetsDance, PlanetsThumb } from './planets/PlanetsDance';
+import { PlanetsDance } from './planets/PlanetsDance';
+import { PlanetsThumbArt as PlanetsThumb } from './planets/Thumb';
 import { FPS, timeline } from './timeline';
 
 export const Root: React.FC = () => (
