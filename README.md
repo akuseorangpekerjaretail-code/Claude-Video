@@ -28,3 +28,24 @@ timing (listed in `public/PLACEHOLDERS.txt`). Preview interactively with `npm ru
 
 After generating new art, check Little Comet's head position in `src/choreo.ts`
 (`COMET_HEAD`) so her hula-hoop rings sit around her tummy.
+
+## Moon Phases Song (Lulu Moon) — 16:9 sing-along
+
+Free and local, no API keys. Plan and lyrics: `story/moon-plan.md`; bar grid, melody and voices:
+`story/moon.json`; upload text: `story/moon-youtube.md`.
+
+| Layer | Tool |
+|---|---|
+| Sung vocals | Kokoro speaks each word, then the WORLD vocoder (`pyworld`) places every syllable on the beat and pitches it to the written melody (`scripts/moon/gen_vocals.py`) |
+| Spoken lines (Lulu, Earth, the whisper) | Kokoro, pitch/formant-shifted; Whisper word timings |
+| Music + sound effects | synthesized in `scripts/moon/gen_music.py` (instruments from the Mars song) |
+| Characters | SVG 2.5D: Lulu Moon with the real phase terminator, Sun, Earth, banana (`src/moon/Characters.tsx`) |
+| Starfield, nebula, sparkles | three.js via `@remotion/three` (`src/moon/Stars3D.tsx`) |
+| Scenes, lyrics, thumbnail | Remotion (`src/moon/MoonSong.tsx`, compositions `MoonSong`, `MoonThumb`) |
+
+```bash
+pip install kokoro-onnx soundfile pyworld scipy openai-whisper "setuptools<81"
+bash scripts/moon/render.sh --draft   # half resolution
+bash scripts/moon/render.sh           # final → out/moon-phases-song.mp4 + out/moon-phases-thumbnail.png
+```
+`gen_vocals.py` without `--no-check` prints a Whisper intelligibility check for every sung line.

@@ -3,7 +3,8 @@
 Hero: **Lulu Moon** — sleepy, round, pale-lemon moon with rosy cheeks, droopy eyelids, a tiny
 nightcap tassel of stardust. Reusable for future videos. Cameos: Sun (warm, beaming) and Earth.
 
-Tempo 96 BPM, 4/4, bar = 2.5 s. 68 bars = 2:50. 1920x1080, 30 fps.
+Tempo 100 BPM, 4/4, bar = 2.4 s. 68 bars = 2:43. 1920x1080, 30 fps.
+Final bar grid, melody and voices: `story/moon.json` (times in the table below are approximate).
 
 Phase look: one Lulu sprite; Remotion draws the real lit/shadow terminator over her, so every
 phase is astronomically shaped. Her face stays faintly visible in the dark part (needed for the
