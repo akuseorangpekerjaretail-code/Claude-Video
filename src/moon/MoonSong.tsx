@@ -208,7 +208,7 @@ function stateAt(t: number): St {
     const xs = (k: number) => 210 + k * 214;
     const hop = Math.sin(Math.min(1, f / 0.35) * Math.PI);
     const x = f < 0.35 && i > 0 ? mix(xs(i - 1), xs(i), Easing.inOut(Easing.quad)(f / 0.35)) : xs(i);
-    st.lulu = { ...base, x, y: 560 - hop * 120, R: 165, phase: PHASES[i].p === 0 ? 0.02 : PHASES[i].p, mouth: 'grin', eyeGlow: PHASES[i].p === 0 ? 0.8 : 0 };
+    st.lulu = { ...base, x, y: 700 - hop * 110, R: 150, phase: PHASES[i].p === 0 ? 0.02 : PHASES[i].p, mouth: 'grin', eyeGlow: PHASES[i].p === 0 ? 0.8 : 0 };
     st.strip = { a: 1, cur: PHASES[i].p };
     return st;
   }
