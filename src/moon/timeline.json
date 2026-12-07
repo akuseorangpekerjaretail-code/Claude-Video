@@ -1,10 +1,28 @@
 {
  "title": "Moon Phases Song",
- "bpm": 100,
- "beat": 0.6,
- "bar": 2.4,
- "total": 163.2,
+ "bpm": 80,
+ "beat": 0.75,
+ "bar": 3.0,
+ "total": 180.0,
  "fps": 30,
+ "oldToNew": [
+  [
+   0,
+   0
+  ],
+  [
+   37,
+   37
+  ],
+  [
+   45,
+   37
+  ],
+  [
+   68,
+   60
+  ]
+ ],
  "sections": [
   {
    "name": "hook",
@@ -12,96 +30,88 @@
    "to": 2,
    "style": "hook",
    "start": 0.0,
-   "end": 4.8
+   "end": 6.0
   },
   {
    "name": "intro",
    "from": 2,
    "to": 4,
    "style": "intro",
-   "start": 4.8,
-   "end": 9.6
+   "start": 6.0,
+   "end": 12.0
   },
   {
    "name": "verse",
    "from": 4,
    "to": 14,
    "style": "verse",
-   "start": 9.6,
-   "end": 33.6
+   "start": 12.0,
+   "end": 42.0
   },
   {
    "name": "chorus",
    "from": 14,
    "to": 22,
    "style": "chorus",
-   "start": 33.6,
-   "end": 52.8
+   "start": 42.0,
+   "end": 66.0
   },
   {
    "name": "newmoon",
    "from": 22,
    "to": 27,
    "style": "dark",
-   "start": 52.8,
-   "end": 64.8
+   "start": 66.0,
+   "end": 81.0
   },
   {
    "name": "waxing",
    "from": 27,
    "to": 37,
    "style": "bouncy",
-   "start": 64.8,
-   "end": 88.8
-  },
-  {
-   "name": "chorus",
-   "from": 37,
-   "to": 45,
-   "style": "chorus",
-   "start": 88.8,
-   "end": 108.0
+   "start": 81.0,
+   "end": 111.0
   },
   {
    "name": "bridge",
-   "from": 45,
-   "to": 49,
+   "from": 37,
+   "to": 41,
    "style": "chant",
-   "start": 108.0,
-   "end": 117.6
+   "start": 111.0,
+   "end": 123.0
   },
   {
    "name": "waning",
-   "from": 49,
-   "to": 53,
+   "from": 41,
+   "to": 45,
    "style": "soft",
-   "start": 117.6,
-   "end": 127.2
+   "start": 123.0,
+   "end": 135.0
   },
   {
    "name": "riser",
-   "from": 53,
-   "to": 54,
+   "from": 45,
+   "to": 46,
    "style": "riser",
-   "start": 127.2,
-   "end": 129.6
+   "start": 135.0,
+   "end": 138.0
   },
   {
    "name": "final",
-   "from": 54,
-   "to": 62,
+   "from": 46,
+   "to": 54,
    "style": "final",
    "transpose": 2,
-   "start": 129.6,
-   "end": 148.8
+   "start": 138.0,
+   "end": 162.0
   },
   {
    "name": "outro",
-   "from": 62,
-   "to": 68,
+   "from": 54,
+   "to": 60,
    "style": "outro",
-   "start": 148.8,
-   "end": 163.2
+   "start": 162.0,
+   "end": 180.0
   }
  ],
  "lines": [
@@ -112,756 +122,761 @@
    "speaker": "lulu",
    "text": "Peek-a-boo! I'm Lulu Moon!",
    "bar": 0.45,
-   "start": 1.08,
-   "end": 2.54,
+   "start": 1.35,
+   "end": 2.81,
    "words": [
     {
      "w": "Peek-a-boo!",
-     "s": 1.08,
-     "e": 1.52
+     "s": 1.35,
+     "e": 1.79
     },
     {
      "w": "I'm",
-     "s": 1.8,
-     "e": 2.08
+     "s": 2.07,
+     "e": 2.35
     },
     {
      "w": "Lulu",
-     "s": 2.08,
-     "e": 2.3
+     "s": 2.35,
+     "e": 2.57
     },
     {
      "w": "Moon!",
-     "s": 2.3,
-     "e": 2.54
+     "s": 2.57,
+     "e": 2.81
     }
    ]
   },
   {
-   "id": "verse0@4",
+   "id": "verse0@4.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "When the sun goes down and the stars come out,",
-   "bar": 4,
-   "start": 9.6,
-   "end": 12.0,
+   "bar": 4.0,
+   "start": 12.0,
+   "end": 15.0,
    "words": [
     {
      "w": "When",
-     "s": 9.6,
-     "e": 9.75
+     "s": 12.0,
+     "e": 12.188
     },
     {
      "w": "the",
-     "s": 9.75,
-     "e": 9.9
+     "s": 12.188,
+     "e": 12.375
     },
     {
      "w": "sun",
-     "s": 9.9,
-     "e": 10.2
+     "s": 12.375,
+     "e": 12.75
     },
     {
      "w": "goes",
-     "s": 10.2,
-     "e": 10.5
+     "s": 12.75,
+     "e": 13.125
     },
     {
      "w": "down",
-     "s": 10.5,
-     "e": 10.8
+     "s": 13.125,
+     "e": 13.5
     },
     {
      "w": "and",
-     "s": 10.8,
-     "e": 10.95
+     "s": 13.5,
+     "e": 13.688
     },
     {
      "w": "the",
-     "s": 10.95,
-     "e": 11.1
+     "s": 13.688,
+     "e": 13.875
     },
     {
      "w": "stars",
-     "s": 11.1,
-     "e": 11.4
+     "s": 13.875,
+     "e": 14.25
     },
     {
      "w": "come",
-     "s": 11.4,
-     "e": 11.7
+     "s": 14.25,
+     "e": 14.625
     },
     {
      "w": "out,",
-     "s": 11.7,
-     "e": 12.0
+     "s": 14.625,
+     "e": 15.0
     }
    ]
   },
   {
-   "id": "verse1@5",
+   "id": "verse1@5.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Lulu Moon is floating about!",
-   "bar": 5,
-   "start": 12.0,
-   "end": 14.4,
+   "bar": 5.0,
+   "start": 15.0,
+   "end": 18.0,
    "words": [
     {
      "w": "Lulu",
-     "s": 12.0,
-     "e": 12.6
+     "s": 15.0,
+     "e": 15.75
     },
     {
      "w": "Moon",
-     "s": 12.6,
-     "e": 12.9
+     "s": 15.75,
+     "e": 16.125
     },
     {
      "w": "is",
-     "s": 12.9,
-     "e": 13.2
+     "s": 16.125,
+     "e": 16.5
     },
     {
      "w": "floating",
-     "s": 13.2,
-     "e": 13.8
+     "s": 16.5,
+     "e": 17.25
     },
     {
      "w": "about!",
-     "s": 13.8,
-     "e": 14.4
+     "s": 17.25,
+     "e": 18.0
     }
    ]
   },
   {
-   "id": "verse2@6",
+   "id": "verse2@6.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Lulu circles round the Earth,",
-   "bar": 6,
-   "start": 14.4,
-   "end": 16.8,
+   "bar": 6.0,
+   "start": 18.0,
+   "end": 21.0,
    "words": [
     {
      "w": "Lulu",
-     "s": 14.4,
-     "e": 15.0
+     "s": 18.0,
+     "e": 18.75
     },
     {
      "w": "circles",
-     "s": 15.0,
-     "e": 15.6
+     "s": 18.75,
+     "e": 19.5
     },
     {
      "w": "round",
-     "s": 15.6,
-     "e": 15.9
+     "s": 19.5,
+     "e": 19.875
     },
     {
      "w": "the",
-     "s": 15.9,
-     "e": 16.2
+     "s": 19.875,
+     "e": 20.25
     },
     {
      "w": "Earth,",
-     "s": 16.2,
-     "e": 16.8
+     "s": 20.25,
+     "e": 21.0
     }
    ]
   },
   {
-   "id": "verse3@7",
+   "id": "verse3@7.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Round and round for all she's worth!",
-   "bar": 7,
-   "start": 16.8,
-   "end": 19.2,
-   "words": [
-    {
-     "w": "Round",
-     "s": 16.8,
-     "e": 17.1
-    },
-    {
-     "w": "and",
-     "s": 17.1,
-     "e": 17.4
-    },
-    {
-     "w": "round",
-     "s": 17.4,
-     "e": 17.7
-    },
-    {
-     "w": "for",
-     "s": 17.7,
-     "e": 18.0
-    },
-    {
-     "w": "all",
-     "s": 18.0,
-     "e": 18.3
-    },
-    {
-     "w": "she's",
-     "s": 18.3,
-     "e": 18.6
-    },
-    {
-     "w": "worth!",
-     "s": 18.6,
-     "e": 19.2
-    }
-   ]
-  },
-  {
-   "id": "verse4@8",
-   "group": "verse",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": false,
-   "text": "The Sun shines bright on Lulu's face,",
-   "bar": 8,
-   "start": 19.2,
-   "end": 21.6,
-   "words": [
-    {
-     "w": "The",
-     "s": 19.2,
-     "e": 19.5
-    },
-    {
-     "w": "Sun",
-     "s": 19.5,
-     "e": 19.8
-    },
-    {
-     "w": "shines",
-     "s": 19.8,
-     "e": 20.1
-    },
-    {
-     "w": "bright",
-     "s": 20.1,
-     "e": 20.4
-    },
-    {
-     "w": "on",
-     "s": 20.4,
-     "e": 20.7
-    },
-    {
-     "w": "Lulu's",
-     "s": 20.7,
-     "e": 21.3
-    },
-    {
-     "w": "face,",
-     "s": 21.3,
-     "e": 21.6
-    }
-   ]
-  },
-  {
-   "id": "verse5@9",
-   "group": "verse",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": false,
-   "text": "Lighting her up in outer space!",
-   "bar": 9,
-   "start": 21.6,
+   "bar": 7.0,
+   "start": 21.0,
    "end": 24.0,
    "words": [
     {
-     "w": "Lighting",
-     "s": 21.6,
-     "e": 22.2
+     "w": "Round",
+     "s": 21.0,
+     "e": 21.375
     },
     {
-     "w": "her",
-     "s": 22.2,
+     "w": "and",
+     "s": 21.375,
+     "e": 21.75
+    },
+    {
+     "w": "round",
+     "s": 21.75,
+     "e": 22.125
+    },
+    {
+     "w": "for",
+     "s": 22.125,
      "e": 22.5
     },
     {
-     "w": "up",
+     "w": "all",
      "s": 22.5,
-     "e": 22.8
+     "e": 22.875
     },
     {
-     "w": "in",
-     "s": 22.8,
-     "e": 23.1
+     "w": "she's",
+     "s": 22.875,
+     "e": 23.25
     },
     {
-     "w": "outer",
-     "s": 23.1,
-     "e": 23.7
-    },
-    {
-     "w": "space!",
-     "s": 23.7,
+     "w": "worth!",
+     "s": 23.25,
      "e": 24.0
     }
    ]
   },
   {
-   "id": "verse6@10",
+   "id": "verse4@8.0",
+   "group": "verse",
+   "kind": "sung",
+   "speaker": "singer",
+   "kids": false,
+   "text": "The Sun shines bright on Lulu's face,",
+   "bar": 8.0,
+   "start": 24.0,
+   "end": 27.0,
+   "words": [
+    {
+     "w": "The",
+     "s": 24.0,
+     "e": 24.375
+    },
+    {
+     "w": "Sun",
+     "s": 24.375,
+     "e": 24.75
+    },
+    {
+     "w": "shines",
+     "s": 24.75,
+     "e": 25.125
+    },
+    {
+     "w": "bright",
+     "s": 25.125,
+     "e": 25.5
+    },
+    {
+     "w": "on",
+     "s": 25.5,
+     "e": 25.875
+    },
+    {
+     "w": "Lulu's",
+     "s": 25.875,
+     "e": 26.625
+    },
+    {
+     "w": "face,",
+     "s": 26.625,
+     "e": 27.0
+    }
+   ]
+  },
+  {
+   "id": "verse5@9.0",
+   "group": "verse",
+   "kind": "sung",
+   "speaker": "singer",
+   "kids": false,
+   "text": "Lighting her up in outer space!",
+   "bar": 9.0,
+   "start": 27.0,
+   "end": 30.0,
+   "words": [
+    {
+     "w": "Lighting",
+     "s": 27.0,
+     "e": 27.75
+    },
+    {
+     "w": "her",
+     "s": 27.75,
+     "e": 28.125
+    },
+    {
+     "w": "up",
+     "s": 28.125,
+     "e": 28.5
+    },
+    {
+     "w": "in",
+     "s": 28.5,
+     "e": 28.875
+    },
+    {
+     "w": "outer",
+     "s": 28.875,
+     "e": 29.625
+    },
+    {
+     "w": "space!",
+     "s": 29.625,
+     "e": 30.0
+    }
+   ]
+  },
+  {
+   "id": "verse6@10.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Lulu doesn't change at all,",
-   "bar": 10,
-   "start": 24.0,
-   "end": 26.4,
+   "bar": 10.0,
+   "start": 30.0,
+   "end": 33.0,
    "words": [
     {
      "w": "Lulu",
-     "s": 24.0,
-     "e": 24.6
+     "s": 30.0,
+     "e": 30.75
     },
     {
      "w": "doesn't",
-     "s": 24.6,
-     "e": 25.2
+     "s": 30.75,
+     "e": 31.5
     },
     {
      "w": "change",
-     "s": 25.2,
-     "e": 25.8
+     "s": 31.5,
+     "e": 32.25
     },
     {
      "w": "at",
-     "s": 25.8,
-     "e": 26.1
+     "s": 32.25,
+     "e": 32.625
     },
     {
      "w": "all,",
-     "s": 26.1,
-     "e": 26.4
+     "s": 32.625,
+     "e": 33.0
     }
    ]
   },
   {
-   "id": "verse7@11",
+   "id": "verse7@11.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "She's always round, just like a ball!",
-   "bar": 11,
-   "start": 26.4,
-   "end": 28.8,
+   "bar": 11.0,
+   "start": 33.0,
+   "end": 36.0,
    "words": [
     {
      "w": "She's",
-     "s": 26.4,
-     "e": 26.7
+     "s": 33.0,
+     "e": 33.375
     },
     {
      "w": "always",
-     "s": 26.7,
-     "e": 27.3
+     "s": 33.375,
+     "e": 34.125
     },
     {
      "w": "round,",
-     "s": 27.3,
-     "e": 27.6
+     "s": 34.125,
+     "e": 34.5
     },
     {
      "w": "just",
-     "s": 27.6,
-     "e": 27.9
+     "s": 34.5,
+     "e": 34.875
     },
     {
      "w": "like",
-     "s": 27.9,
-     "e": 28.2
+     "s": 34.875,
+     "e": 35.25
     },
     {
      "w": "a",
-     "s": 28.2,
-     "e": 28.5
+     "s": 35.25,
+     "e": 35.625
     },
     {
      "w": "ball!",
-     "s": 28.5,
-     "e": 28.8
+     "s": 35.625,
+     "e": 36.0
     }
    ]
   },
   {
-   "id": "verse8@12",
+   "id": "verse8@12.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "The Sun lights up the part we see,",
-   "bar": 12,
-   "start": 28.8,
-   "end": 31.2,
+   "bar": 12.0,
+   "start": 36.0,
+   "end": 39.0,
    "words": [
     {
      "w": "The",
-     "s": 28.8,
-     "e": 29.1
+     "s": 36.0,
+     "e": 36.375
     },
     {
      "w": "Sun",
-     "s": 29.1,
-     "e": 29.4
+     "s": 36.375,
+     "e": 36.75
     },
     {
      "w": "lights",
-     "s": 29.4,
-     "e": 29.7
+     "s": 36.75,
+     "e": 37.125
     },
     {
      "w": "up",
-     "s": 29.7,
-     "e": 30.0
+     "s": 37.125,
+     "e": 37.5
     },
     {
      "w": "the",
-     "s": 30.0,
-     "e": 30.3
+     "s": 37.5,
+     "e": 37.875
     },
     {
      "w": "part",
-     "s": 30.3,
-     "e": 30.6
+     "s": 37.875,
+     "e": 38.25
     },
     {
      "w": "we",
-     "s": 30.6,
-     "e": 30.9
+     "s": 38.25,
+     "e": 38.625
     },
     {
      "w": "see,",
-     "s": 30.9,
-     "e": 31.2
+     "s": 38.625,
+     "e": 39.0
     }
    ]
   },
   {
-   "id": "verse9@13",
+   "id": "verse9@13.0",
    "group": "verse",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Let's count her shapes, one, two, three!",
-   "bar": 13,
-   "start": 31.2,
-   "end": 33.6,
-   "words": [
-    {
-     "w": "Let's",
-     "s": 31.2,
-     "e": 31.5
-    },
-    {
-     "w": "count",
-     "s": 31.5,
-     "e": 31.8
-    },
-    {
-     "w": "her",
-     "s": 31.8,
-     "e": 32.1
-    },
-    {
-     "w": "shapes,",
-     "s": 32.1,
-     "e": 32.4
-    },
-    {
-     "w": "one,",
-     "s": 32.4,
-     "e": 32.7
-    },
-    {
-     "w": "two,",
-     "s": 32.7,
-     "e": 33.0
-    },
-    {
-     "w": "three!",
-     "s": 33.0,
-     "e": 33.6
-    }
-   ]
-  },
-  {
-   "id": "chorus0@14",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Moon phases, moon phases,",
-   "bar": 14,
-   "start": 33.6,
-   "end": 38.1,
-   "words": [
-    {
-     "w": "Moon",
-     "s": 33.6,
-     "e": 34.2
-    },
-    {
-     "w": "phases,",
-     "s": 34.2,
-     "e": 35.7
-    },
-    {
-     "w": "moon",
-     "s": 36.0,
-     "e": 36.6
-    },
-    {
-     "w": "phases,",
-     "s": 36.6,
-     "e": 38.1
-    }
-   ]
-  },
-  {
-   "id": "chorus1@16",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Lulu Moon has lots of faces!",
-   "bar": 16,
-   "start": 38.4,
+   "bar": 13.0,
+   "start": 39.0,
    "end": 42.0,
    "words": [
     {
-     "w": "Lulu",
-     "s": 38.4,
-     "e": 39.0
-    },
-    {
-     "w": "Moon",
+     "w": "Let's",
      "s": 39.0,
-     "e": 39.6
+     "e": 39.375
     },
     {
-     "w": "has",
-     "s": 39.6,
-     "e": 39.9
+     "w": "count",
+     "s": 39.375,
+     "e": 39.75
     },
     {
-     "w": "lots",
-     "s": 39.9,
-     "e": 40.2
+     "w": "her",
+     "s": 39.75,
+     "e": 40.125
     },
     {
-     "w": "of",
-     "s": 40.2,
+     "w": "shapes,",
+     "s": 40.125,
      "e": 40.5
     },
     {
-     "w": "faces!",
+     "w": "one,",
      "s": 40.5,
+     "e": 40.875
+    },
+    {
+     "w": "two,",
+     "s": 40.875,
+     "e": 41.25
+    },
+    {
+     "w": "three!",
+     "s": 41.25,
      "e": 42.0
     }
    ]
   },
   {
-   "id": "chorus2@18",
+   "id": "chorus0@14.0",
+   "group": "chorus",
+   "kind": "sung",
+   "speaker": "singer",
+   "kids": true,
+   "text": "Moon phases, moon phases,",
+   "bar": 14.0,
+   "start": 42.0,
+   "end": 47.625,
+   "words": [
+    {
+     "w": "Moon",
+     "s": 42.0,
+     "e": 42.75
+    },
+    {
+     "w": "phases,",
+     "s": 42.75,
+     "e": 44.625
+    },
+    {
+     "w": "moon",
+     "s": 45.0,
+     "e": 45.75
+    },
+    {
+     "w": "phases,",
+     "s": 45.75,
+     "e": 47.625
+    }
+   ]
+  },
+  {
+   "id": "chorus1@16.0",
+   "group": "chorus",
+   "kind": "sung",
+   "speaker": "singer",
+   "kids": true,
+   "text": "Lulu Moon has lots of faces!",
+   "bar": 16.0,
+   "start": 48.0,
+   "end": 52.5,
+   "words": [
+    {
+     "w": "Lulu",
+     "s": 48.0,
+     "e": 48.75
+    },
+    {
+     "w": "Moon",
+     "s": 48.75,
+     "e": 49.5
+    },
+    {
+     "w": "has",
+     "s": 49.5,
+     "e": 49.875
+    },
+    {
+     "w": "lots",
+     "s": 49.875,
+     "e": 50.25
+    },
+    {
+     "w": "of",
+     "s": 50.25,
+     "e": 50.625
+    },
+    {
+     "w": "faces!",
+     "s": 50.625,
+     "e": 52.5
+    }
+   ]
+  },
+  {
+   "id": "chorus2@18.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Thin and half and round and bright,",
-   "bar": 18,
-   "start": 43.2,
-   "end": 47.4,
+   "bar": 18.0,
+   "start": 54.0,
+   "end": 59.25,
    "words": [
     {
      "w": "Thin",
-     "s": 43.2,
-     "e": 43.8
+     "s": 54.0,
+     "e": 54.75
     },
     {
      "w": "and",
-     "s": 43.8,
-     "e": 44.1
+     "s": 54.75,
+     "e": 55.125
     },
     {
      "w": "half",
-     "s": 44.1,
-     "e": 45.0
+     "s": 55.125,
+     "e": 56.25
     },
     {
      "w": "and",
-     "s": 45.0,
-     "e": 45.3
+     "s": 56.25,
+     "e": 56.625
     },
     {
      "w": "round",
-     "s": 45.3,
-     "e": 45.9
+     "s": 56.625,
+     "e": 57.375
     },
     {
      "w": "and",
-     "s": 45.9,
-     "e": 46.2
+     "s": 57.375,
+     "e": 57.75
     },
     {
      "w": "bright,",
-     "s": 46.2,
-     "e": 47.4
+     "s": 57.75,
+     "e": 59.25
     }
    ]
   },
   {
-   "id": "chorus3@20",
+   "id": "chorus3@20.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
-   "text": "Lulu changes every night!",
-   "bar": 20,
-   "start": 48.0,
-   "end": 51.6,
+   "text": "Lulu's new shape every night!",
+   "bar": 20.0,
+   "start": 60.0,
+   "end": 64.5,
    "words": [
     {
-     "w": "Lulu",
-     "s": 48.0,
-     "e": 48.6
+     "w": "Lulu's",
+     "s": 60.0,
+     "e": 60.75
     },
     {
-     "w": "changes",
-     "s": 48.6,
-     "e": 49.5
+     "w": "new",
+     "s": 60.75,
+     "e": 61.5
+    },
+    {
+     "w": "shape",
+     "s": 61.5,
+     "e": 61.875
     },
     {
      "w": "every",
-     "s": 49.5,
-     "e": 50.1
+     "s": 61.875,
+     "e": 62.625
     },
     {
      "w": "night!",
-     "s": 50.1,
-     "e": 51.6
+     "s": 62.625,
+     "e": 64.5
     }
    ]
   },
   {
-   "id": "newmoon0@22",
+   "id": "newmoon0@22.0",
    "group": "newmoon",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "New moon, new moon, where did Lulu go?",
-   "bar": 22,
-   "start": 52.8,
-   "end": 55.2,
+   "bar": 22.0,
+   "start": 66.0,
+   "end": 69.0,
    "words": [
     {
      "w": "New",
-     "s": 52.8,
-     "e": 53.1
+     "s": 66.0,
+     "e": 66.375
     },
     {
      "w": "moon,",
-     "s": 53.1,
-     "e": 53.4
+     "s": 66.375,
+     "e": 66.75
     },
     {
      "w": "new",
-     "s": 53.4,
-     "e": 53.7
+     "s": 66.75,
+     "e": 67.125
     },
     {
      "w": "moon,",
-     "s": 53.7,
-     "e": 54.0
+     "s": 67.125,
+     "e": 67.5
     },
     {
      "w": "where",
-     "s": 54.0,
-     "e": 54.3
+     "s": 67.5,
+     "e": 67.875
     },
     {
      "w": "did",
-     "s": 54.3,
-     "e": 54.6
+     "s": 67.875,
+     "e": 68.25
     },
     {
      "w": "Lulu",
-     "s": 54.6,
-     "e": 54.9
+     "s": 68.25,
+     "e": 68.625
     },
     {
      "w": "go?",
-     "s": 54.9,
-     "e": 55.2
+     "s": 68.625,
+     "e": 69.0
     }
    ]
   },
   {
-   "id": "newmoon1@23",
+   "id": "newmoon1@23.0",
    "group": "newmoon",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "The sky is dark, so dark, oh no!",
-   "bar": 23,
-   "start": 55.2,
-   "end": 57.6,
+   "bar": 23.0,
+   "start": 69.0,
+   "end": 72.0,
    "words": [
     {
      "w": "The",
-     "s": 55.2,
-     "e": 55.5
+     "s": 69.0,
+     "e": 69.375
     },
     {
      "w": "sky",
-     "s": 55.5,
-     "e": 55.8
+     "s": 69.375,
+     "e": 69.75
     },
     {
      "w": "is",
-     "s": 55.8,
-     "e": 56.1
+     "s": 69.75,
+     "e": 70.125
     },
     {
      "w": "dark,",
-     "s": 56.1,
-     "e": 56.4
+     "s": 70.125,
+     "e": 70.5
     },
     {
      "w": "so",
-     "s": 56.4,
-     "e": 56.7
+     "s": 70.5,
+     "e": 70.875
     },
     {
      "w": "dark,",
-     "s": 56.7,
-     "e": 57.0
+     "s": 70.875,
+     "e": 71.25
     },
     {
      "w": "oh",
-     "s": 57.0,
-     "e": 57.3
+     "s": 71.25,
+     "e": 71.625
     },
     {
      "w": "no!",
-     "s": 57.3,
-     "e": 57.6
+     "s": 71.625,
+     "e": 72.0
     }
    ]
   },
@@ -872,38 +887,38 @@
    "speaker": "whisper",
    "text": "Lulu? ... Lulu? Where are you?",
    "bar": 24.1,
-   "start": 57.84,
-   "end": 59.98,
+   "start": 72.3,
+   "end": 74.44,
    "words": [
     {
      "w": "Lulu?",
-     "s": 57.84,
-     "e": 58.245
+     "s": 72.3,
+     "e": 72.705
     },
     {
      "w": "...",
-     "s": 58.245,
-     "e": 58.534
+     "s": 72.705,
+     "e": 72.994
     },
     {
      "w": "Lulu?",
-     "s": 58.534,
-     "e": 58.939
+     "s": 72.994,
+     "e": 73.399
     },
     {
      "w": "Where",
-     "s": 58.939,
-     "e": 59.344
+     "s": 73.399,
+     "e": 73.804
     },
     {
      "w": "are",
-     "s": 59.344,
-     "e": 59.633
+     "s": 73.804,
+     "e": 74.093
     },
     {
      "w": "you?",
-     "s": 59.633,
-     "e": 59.98
+     "s": 74.093,
+     "e": 74.44
     }
    ]
   },
@@ -914,28 +929,28 @@
    "speaker": "lulu",
    "text": "Peek-a-boo! I'm still here!",
    "bar": 25.0,
-   "start": 60.0,
-   "end": 61.5,
+   "start": 75.0,
+   "end": 76.5,
    "words": [
     {
      "w": "Peek-a-boo!",
-     "s": 60.0,
-     "e": 60.46
+     "s": 75.0,
+     "e": 75.46
     },
     {
      "w": "I'm",
-     "s": 60.76,
-     "e": 61.0
+     "s": 75.76,
+     "e": 76.0
     },
     {
      "w": "still",
-     "s": 61.0,
-     "e": 61.18
+     "s": 76.0,
+     "e": 76.18
     },
     {
      "w": "here!",
-     "s": 61.18,
-     "e": 61.5
+     "s": 76.18,
+     "e": 76.5
     }
    ]
   },
@@ -946,129 +961,129 @@
    "speaker": "lulu",
    "text": "The Sun is shining on my back!",
    "bar": 25.9,
-   "start": 62.16,
-   "end": 63.52,
+   "start": 77.7,
+   "end": 79.06,
    "words": [
     {
      "w": "The",
-     "s": 62.16,
-     "e": 62.24
+     "s": 77.7,
+     "e": 77.78
     },
     {
      "w": "Sun",
-     "s": 62.24,
-     "e": 62.42
+     "s": 77.78,
+     "e": 77.96
     },
     {
      "w": "is",
-     "s": 62.42,
-     "e": 62.64
+     "s": 77.96,
+     "e": 78.18
     },
     {
      "w": "shining",
-     "s": 62.64,
-     "e": 62.88
+     "s": 78.18,
+     "e": 78.42
     },
     {
      "w": "on",
-     "s": 62.88,
-     "e": 63.16
+     "s": 78.42,
+     "e": 78.7
     },
     {
      "w": "my",
-     "s": 63.16,
-     "e": 63.3
+     "s": 78.7,
+     "e": 78.84
     },
     {
      "w": "back!",
-     "s": 63.3,
-     "e": 63.52
+     "s": 78.84,
+     "e": 79.06
     }
    ]
   },
   {
-   "id": "waxing0@27",
+   "id": "waxing0@27.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Waxing crescent, a little sliver,",
-   "bar": 27,
-   "start": 64.8,
-   "end": 67.2,
+   "bar": 27.0,
+   "start": 81.0,
+   "end": 84.0,
    "words": [
     {
      "w": "Waxing",
-     "s": 64.8,
-     "e": 65.4
+     "s": 81.0,
+     "e": 81.75
     },
     {
      "w": "crescent,",
-     "s": 65.4,
-     "e": 66.0
+     "s": 81.75,
+     "e": 82.5
     },
     {
      "w": "a",
-     "s": 66.0,
-     "e": 66.15
+     "s": 82.5,
+     "e": 82.688
     },
     {
      "w": "little",
-     "s": 66.15,
-     "e": 66.6
+     "s": 82.688,
+     "e": 83.25
     },
     {
      "w": "sliver,",
-     "s": 66.6,
-     "e": 67.2
+     "s": 83.25,
+     "e": 84.0
     }
    ]
   },
   {
-   "id": "waxing1@28",
+   "id": "waxing1@28.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Thin as a banana, what a shiver!",
-   "bar": 28,
-   "start": 67.2,
-   "end": 69.6,
+   "bar": 28.0,
+   "start": 84.0,
+   "end": 87.0,
    "words": [
     {
      "w": "Thin",
-     "s": 67.2,
-     "e": 67.5
+     "s": 84.0,
+     "e": 84.375
     },
     {
      "w": "as",
-     "s": 67.5,
-     "e": 67.65
+     "s": 84.375,
+     "e": 84.562
     },
     {
      "w": "a",
-     "s": 67.65,
-     "e": 67.8
+     "s": 84.562,
+     "e": 84.75
     },
     {
      "w": "banana,",
-     "s": 67.8,
-     "e": 68.4
+     "s": 84.75,
+     "e": 85.5
     },
     {
      "w": "what",
-     "s": 68.4,
-     "e": 68.7
+     "s": 85.5,
+     "e": 85.875
     },
     {
      "w": "a",
-     "s": 68.7,
-     "e": 69.0
+     "s": 85.875,
+     "e": 86.25
     },
     {
      "w": "shiver!",
-     "s": 69.0,
-     "e": 69.6
+     "s": 86.25,
+     "e": 87.0
     }
    ]
   },
@@ -1079,286 +1094,286 @@
    "speaker": "lulu",
    "text": "Hey! I'm not a banana!",
    "bar": 29.1,
-   "start": 69.84,
-   "end": 71.04,
+   "start": 87.3,
+   "end": 88.5,
    "words": [
     {
      "w": "Hey!",
-     "s": 69.84,
-     "e": 70.06
+     "s": 87.3,
+     "e": 87.52
     },
     {
      "w": "I'm",
-     "s": 70.4,
-     "e": 70.62
+     "s": 87.86,
+     "e": 88.08
     },
     {
      "w": "not",
-     "s": 70.62,
-     "e": 70.74
+     "s": 88.08,
+     "e": 88.2
     },
     {
      "w": "a",
-     "s": 70.74,
-     "e": 70.84
+     "s": 88.2,
+     "e": 88.3
     },
     {
      "w": "banana!",
-     "s": 70.84,
-     "e": 71.04
+     "s": 88.3,
+     "e": 88.5
     }
    ]
   },
   {
-   "id": "waxing2@30",
+   "id": "waxing2@30.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "First quarter, half is bright,",
-   "bar": 30,
-   "start": 72.0,
-   "end": 74.4,
+   "bar": 30.0,
+   "start": 90.0,
+   "end": 93.0,
    "words": [
     {
      "w": "First",
-     "s": 72.0,
-     "e": 72.3
+     "s": 90.0,
+     "e": 90.375
     },
     {
      "w": "quarter,",
-     "s": 72.3,
-     "e": 73.2
+     "s": 90.375,
+     "e": 91.5
     },
     {
      "w": "half",
-     "s": 73.2,
-     "e": 73.5
+     "s": 91.5,
+     "e": 91.875
     },
     {
      "w": "is",
-     "s": 73.5,
-     "e": 73.8
+     "s": 91.875,
+     "e": 92.25
     },
     {
      "w": "bright,",
-     "s": 73.8,
-     "e": 74.4
+     "s": 92.25,
+     "e": 93.0
     }
    ]
   },
   {
-   "id": "waxing3@31",
+   "id": "waxing3@31.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Half in the dark and half in the light!",
-   "bar": 31,
-   "start": 74.4,
-   "end": 76.8,
+   "bar": 31.0,
+   "start": 93.0,
+   "end": 96.0,
    "words": [
     {
      "w": "Half",
-     "s": 74.4,
-     "e": 74.7
+     "s": 93.0,
+     "e": 93.375
     },
     {
      "w": "in",
-     "s": 74.7,
-     "e": 74.85
+     "s": 93.375,
+     "e": 93.562
     },
     {
      "w": "the",
-     "s": 74.85,
-     "e": 75.0
+     "s": 93.562,
+     "e": 93.75
     },
     {
      "w": "dark",
-     "s": 75.0,
-     "e": 75.3
+     "s": 93.75,
+     "e": 94.125
     },
     {
      "w": "and",
-     "s": 75.3,
-     "e": 75.6
+     "s": 94.125,
+     "e": 94.5
     },
     {
      "w": "half",
-     "s": 75.6,
-     "e": 75.9
+     "s": 94.5,
+     "e": 94.875
     },
     {
      "w": "in",
-     "s": 75.9,
-     "e": 76.05
+     "s": 94.875,
+     "e": 95.062
     },
     {
      "w": "the",
-     "s": 76.05,
-     "e": 76.2
+     "s": 95.062,
+     "e": 95.25
     },
     {
      "w": "light!",
-     "s": 76.2,
-     "e": 76.8
+     "s": 95.25,
+     "e": 96.0
     }
    ]
   },
   {
-   "id": "waxing4@32",
+   "id": "waxing4@32.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Waxing gibbous, almost full,",
-   "bar": 32,
-   "start": 76.8,
-   "end": 79.2,
+   "bar": 32.0,
+   "start": 96.0,
+   "end": 99.0,
    "words": [
     {
      "w": "Waxing",
-     "s": 76.8,
-     "e": 77.4
+     "s": 96.0,
+     "e": 96.75
     },
     {
      "w": "gibbous,",
-     "s": 77.4,
-     "e": 78.0
+     "s": 96.75,
+     "e": 97.5
     },
     {
      "w": "almost",
-     "s": 78.0,
-     "e": 78.6
+     "s": 97.5,
+     "e": 98.25
     },
     {
      "w": "full,",
-     "s": 78.6,
-     "e": 79.2
+     "s": 98.25,
+     "e": 99.0
     }
    ]
   },
   {
-   "id": "waxing5@33",
+   "id": "waxing5@33.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Growing bigger, wonderful!",
-   "bar": 33,
-   "start": 79.2,
-   "end": 81.6,
+   "bar": 33.0,
+   "start": 99.0,
+   "end": 102.0,
    "words": [
     {
      "w": "Growing",
-     "s": 79.2,
-     "e": 79.8
+     "s": 99.0,
+     "e": 99.75
     },
     {
      "w": "bigger,",
-     "s": 79.8,
-     "e": 80.4
+     "s": 99.75,
+     "e": 100.5
     },
     {
      "w": "wonderful!",
-     "s": 80.4,
-     "e": 81.6
+     "s": 100.5,
+     "e": 102.0
     }
    ]
   },
   {
-   "id": "waxing6@34",
+   "id": "waxing6@34.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Full moon, full moon, big and round,",
-   "bar": 34,
-   "start": 81.6,
-   "end": 84.0,
+   "bar": 34.0,
+   "start": 102.0,
+   "end": 105.0,
    "words": [
     {
      "w": "Full",
-     "s": 81.6,
-     "e": 81.9
+     "s": 102.0,
+     "e": 102.375
     },
     {
      "w": "moon,",
-     "s": 81.9,
-     "e": 82.2
+     "s": 102.375,
+     "e": 102.75
     },
     {
      "w": "full",
-     "s": 82.2,
-     "e": 82.5
+     "s": 102.75,
+     "e": 103.125
     },
     {
      "w": "moon,",
-     "s": 82.5,
-     "e": 82.8
+     "s": 103.125,
+     "e": 103.5
     },
     {
      "w": "big",
-     "s": 82.8,
-     "e": 83.1
+     "s": 103.5,
+     "e": 103.875
     },
     {
      "w": "and",
-     "s": 83.1,
-     "e": 83.4
+     "s": 103.875,
+     "e": 104.25
     },
     {
      "w": "round,",
-     "s": 83.4,
-     "e": 84.0
+     "s": 104.25,
+     "e": 105.0
     }
    ]
   },
   {
-   "id": "waxing7@35",
+   "id": "waxing7@35.0",
    "group": "waxing",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "The brightest light that can be found!",
-   "bar": 35,
-   "start": 84.0,
-   "end": 86.7,
+   "bar": 35.0,
+   "start": 105.0,
+   "end": 108.375,
    "words": [
     {
      "w": "The",
-     "s": 84.0,
-     "e": 84.3
+     "s": 105.0,
+     "e": 105.375
     },
     {
      "w": "brightest",
-     "s": 84.3,
-     "e": 84.9
+     "s": 105.375,
+     "e": 106.125
     },
     {
      "w": "light",
-     "s": 84.9,
-     "e": 85.2
+     "s": 106.125,
+     "e": 106.5
     },
     {
      "w": "that",
-     "s": 85.2,
-     "e": 85.5
+     "s": 106.5,
+     "e": 106.875
     },
     {
      "w": "can",
-     "s": 85.5,
-     "e": 85.8
+     "s": 106.875,
+     "e": 107.25
     },
     {
      "w": "be",
-     "s": 85.8,
-     "e": 86.1
+     "s": 107.25,
+     "e": 107.625
     },
     {
      "w": "found!",
-     "s": 86.1,
-     "e": 86.7
+     "s": 107.625,
+     "e": 108.375
     }
    ]
   },
@@ -1369,603 +1384,451 @@
    "speaker": "earth",
    "text": "Wooow! So bright!",
    "bar": 36.35,
-   "start": 87.24,
-   "end": 87.98,
+   "start": 109.05,
+   "end": 109.79,
    "words": [
     {
      "w": "Wooow!",
-     "s": 87.24,
-     "e": 87.522
+     "s": 109.05,
+     "e": 109.332
     },
     {
      "w": "So",
-     "s": 87.522,
-     "e": 87.663
+     "s": 109.332,
+     "e": 109.473
     },
     {
      "w": "bright!",
-     "s": 87.663,
-     "e": 87.98
+     "s": 109.473,
+     "e": 109.79
     }
    ]
   },
   {
-   "id": "chorus0@37",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Moon phases, moon phases,",
-   "bar": 37,
-   "start": 88.8,
-   "end": 93.3,
-   "words": [
-    {
-     "w": "Moon",
-     "s": 88.8,
-     "e": 89.4
-    },
-    {
-     "w": "phases,",
-     "s": 89.4,
-     "e": 90.9
-    },
-    {
-     "w": "moon",
-     "s": 91.2,
-     "e": 91.8
-    },
-    {
-     "w": "phases,",
-     "s": 91.8,
-     "e": 93.3
-    }
-   ]
-  },
-  {
-   "id": "chorus1@39",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Lulu Moon has lots of faces!",
-   "bar": 39,
-   "start": 93.6,
-   "end": 97.2,
-   "words": [
-    {
-     "w": "Lulu",
-     "s": 93.6,
-     "e": 94.2
-    },
-    {
-     "w": "Moon",
-     "s": 94.2,
-     "e": 94.8
-    },
-    {
-     "w": "has",
-     "s": 94.8,
-     "e": 95.1
-    },
-    {
-     "w": "lots",
-     "s": 95.1,
-     "e": 95.4
-    },
-    {
-     "w": "of",
-     "s": 95.4,
-     "e": 95.7
-    },
-    {
-     "w": "faces!",
-     "s": 95.7,
-     "e": 97.2
-    }
-   ]
-  },
-  {
-   "id": "chorus2@41",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Thin and half and round and bright,",
-   "bar": 41,
-   "start": 98.4,
-   "end": 102.6,
-   "words": [
-    {
-     "w": "Thin",
-     "s": 98.4,
-     "e": 99.0
-    },
-    {
-     "w": "and",
-     "s": 99.0,
-     "e": 99.3
-    },
-    {
-     "w": "half",
-     "s": 99.3,
-     "e": 100.2
-    },
-    {
-     "w": "and",
-     "s": 100.2,
-     "e": 100.5
-    },
-    {
-     "w": "round",
-     "s": 100.5,
-     "e": 101.1
-    },
-    {
-     "w": "and",
-     "s": 101.1,
-     "e": 101.4
-    },
-    {
-     "w": "bright,",
-     "s": 101.4,
-     "e": 102.6
-    }
-   ]
-  },
-  {
-   "id": "chorus3@43",
-   "group": "chorus",
-   "kind": "sung",
-   "speaker": "singer",
-   "kids": true,
-   "text": "Lulu changes every night!",
-   "bar": 43,
-   "start": 103.2,
-   "end": 106.8,
-   "words": [
-    {
-     "w": "Lulu",
-     "s": 103.2,
-     "e": 103.8
-    },
-    {
-     "w": "changes",
-     "s": 103.8,
-     "e": 104.7
-    },
-    {
-     "w": "every",
-     "s": 104.7,
-     "e": 105.3
-    },
-    {
-     "w": "night!",
-     "s": 105.3,
-     "e": 106.8
-    }
-   ]
-  },
-  {
-   "id": "bridge0@45",
+   "id": "bridge0@37.0",
    "group": "bridge",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Waxing means it's growing, growing, growing!",
-   "bar": 45,
-   "start": 108.0,
-   "end": 112.8,
+   "bar": 37.0,
+   "start": 111.0,
+   "end": 117.0,
    "words": [
     {
      "w": "Waxing",
-     "s": 108.0,
-     "e": 108.6
+     "s": 111.0,
+     "e": 111.75
     },
     {
      "w": "means",
-     "s": 108.6,
-     "e": 108.9
+     "s": 111.75,
+     "e": 112.125
     },
     {
      "w": "it's",
-     "s": 108.9,
-     "e": 109.2
+     "s": 112.125,
+     "e": 112.5
     },
     {
      "w": "growing,",
-     "s": 109.2,
-     "e": 110.4
+     "s": 112.5,
+     "e": 114.0
     },
     {
      "w": "growing,",
-     "s": 110.4,
-     "e": 111.6
+     "s": 114.0,
+     "e": 115.5
     },
     {
      "w": "growing!",
-     "s": 111.6,
-     "e": 112.8
+     "s": 115.5,
+     "e": 117.0
     }
    ]
   },
   {
-   "id": "bridge1@47",
+   "id": "bridge1@39.0",
    "group": "bridge",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Waning means it's going, going, going!",
-   "bar": 47,
-   "start": 112.8,
-   "end": 117.6,
+   "bar": 39.0,
+   "start": 117.0,
+   "end": 123.0,
    "words": [
     {
      "w": "Waning",
-     "s": 112.8,
-     "e": 113.4
+     "s": 117.0,
+     "e": 117.75
     },
     {
      "w": "means",
-     "s": 113.4,
-     "e": 113.7
+     "s": 117.75,
+     "e": 118.125
     },
     {
      "w": "it's",
-     "s": 113.7,
-     "e": 114.0
+     "s": 118.125,
+     "e": 118.5
     },
     {
      "w": "going,",
-     "s": 114.0,
-     "e": 115.2
+     "s": 118.5,
+     "e": 120.0
     },
     {
      "w": "going,",
-     "s": 115.2,
-     "e": 116.4
+     "s": 120.0,
+     "e": 121.5
     },
     {
      "w": "going!",
-     "s": 116.4,
-     "e": 117.6
+     "s": 121.5,
+     "e": 123.0
     }
    ]
   },
   {
-   "id": "waning0@49",
+   "id": "waning0@41.0",
    "group": "waning",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Waning gibbous, shrinking slow,",
-   "bar": 49,
-   "start": 117.6,
-   "end": 120.0,
+   "bar": 41.0,
+   "start": 123.0,
+   "end": 126.0,
    "words": [
     {
      "w": "Waning",
-     "s": 117.6,
-     "e": 118.2
+     "s": 123.0,
+     "e": 123.75
     },
     {
      "w": "gibbous,",
-     "s": 118.2,
-     "e": 118.8
+     "s": 123.75,
+     "e": 124.5
     },
     {
      "w": "shrinking",
-     "s": 118.8,
-     "e": 119.4
+     "s": 124.5,
+     "e": 125.25
     },
     {
      "w": "slow,",
-     "s": 119.4,
-     "e": 120.0
+     "s": 125.25,
+     "e": 126.0
     }
    ]
   },
   {
-   "id": "waning1@50",
+   "id": "waning1@42.0",
    "group": "waning",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Last quarter, half aglow,",
-   "bar": 50,
-   "start": 120.0,
-   "end": 122.4,
+   "bar": 42.0,
+   "start": 126.0,
+   "end": 129.0,
    "words": [
     {
      "w": "Last",
-     "s": 120.0,
-     "e": 120.3
+     "s": 126.0,
+     "e": 126.375
     },
     {
      "w": "quarter,",
-     "s": 120.3,
-     "e": 121.2
+     "s": 126.375,
+     "e": 127.5
     },
     {
      "w": "half",
-     "s": 121.2,
-     "e": 121.5
+     "s": 127.5,
+     "e": 127.875
     },
     {
      "w": "aglow,",
-     "s": 121.5,
-     "e": 122.4
+     "s": 127.875,
+     "e": 129.0
     }
    ]
   },
   {
-   "id": "waning2@51",
+   "id": "waning2@43.0",
    "group": "waning",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Waning crescent, thin and small,",
-   "bar": 51,
-   "start": 122.4,
-   "end": 124.8,
+   "bar": 43.0,
+   "start": 129.0,
+   "end": 132.0,
    "words": [
     {
      "w": "Waning",
-     "s": 122.4,
-     "e": 123.0
+     "s": 129.0,
+     "e": 129.75
     },
     {
      "w": "crescent,",
-     "s": 123.0,
-     "e": 123.6
+     "s": 129.75,
+     "e": 130.5
     },
     {
      "w": "thin",
-     "s": 123.6,
-     "e": 123.9
+     "s": 130.5,
+     "e": 130.875
     },
     {
      "w": "and",
-     "s": 123.9,
-     "e": 124.2
+     "s": 130.875,
+     "e": 131.25
     },
     {
      "w": "small,",
-     "s": 124.2,
-     "e": 124.8
+     "s": 131.25,
+     "e": 132.0
     }
    ]
   },
   {
-   "id": "waning3@52",
+   "id": "waning3@44.0",
    "group": "waning",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Then new moon, no moon at all!",
-   "bar": 52,
-   "start": 124.8,
-   "end": 127.5,
+   "bar": 44.0,
+   "start": 132.0,
+   "end": 135.375,
    "words": [
     {
      "w": "Then",
-     "s": 124.8,
-     "e": 125.1
+     "s": 132.0,
+     "e": 132.375
     },
     {
      "w": "new",
-     "s": 125.1,
-     "e": 125.4
+     "s": 132.375,
+     "e": 132.75
     },
     {
      "w": "moon,",
-     "s": 125.4,
-     "e": 125.7
+     "s": 132.75,
+     "e": 133.125
     },
     {
      "w": "no",
-     "s": 125.7,
-     "e": 126.0
+     "s": 133.125,
+     "e": 133.5
     },
     {
      "w": "moon",
-     "s": 126.0,
-     "e": 126.3
+     "s": 133.5,
+     "e": 133.875
     },
     {
      "w": "at",
-     "s": 126.3,
-     "e": 126.6
+     "s": 133.875,
+     "e": 134.25
     },
     {
      "w": "all!",
-     "s": 126.6,
-     "e": 127.5
+     "s": 134.25,
+     "e": 135.375
     }
    ]
   },
   {
-   "id": "chorus0@54",
+   "id": "chorus0@46.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Moon phases, moon phases,",
-   "bar": 54,
-   "start": 129.6,
-   "end": 134.1,
+   "bar": 46.0,
+   "start": 138.0,
+   "end": 143.625,
    "words": [
     {
      "w": "Moon",
-     "s": 129.6,
-     "e": 130.2
+     "s": 138.0,
+     "e": 138.75
     },
     {
      "w": "phases,",
-     "s": 130.2,
-     "e": 131.7
+     "s": 138.75,
+     "e": 140.625
     },
     {
      "w": "moon",
-     "s": 132.0,
-     "e": 132.6
+     "s": 141.0,
+     "e": 141.75
     },
     {
      "w": "phases,",
-     "s": 132.6,
-     "e": 134.1
+     "s": 141.75,
+     "e": 143.625
     }
    ]
   },
   {
-   "id": "chorus1@56",
+   "id": "chorus1@48.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Lulu Moon has lots of faces!",
-   "bar": 56,
-   "start": 134.4,
-   "end": 138.0,
+   "bar": 48.0,
+   "start": 144.0,
+   "end": 148.5,
    "words": [
     {
      "w": "Lulu",
-     "s": 134.4,
-     "e": 135.0
+     "s": 144.0,
+     "e": 144.75
     },
     {
      "w": "Moon",
-     "s": 135.0,
-     "e": 135.6
+     "s": 144.75,
+     "e": 145.5
     },
     {
      "w": "has",
-     "s": 135.6,
-     "e": 135.9
+     "s": 145.5,
+     "e": 145.875
     },
     {
      "w": "lots",
-     "s": 135.9,
-     "e": 136.2
+     "s": 145.875,
+     "e": 146.25
     },
     {
      "w": "of",
-     "s": 136.2,
-     "e": 136.5
+     "s": 146.25,
+     "e": 146.625
     },
     {
      "w": "faces!",
-     "s": 136.5,
-     "e": 138.0
+     "s": 146.625,
+     "e": 148.5
     }
    ]
   },
   {
-   "id": "chorus2@58",
+   "id": "chorus2@50.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
    "text": "Thin and half and round and bright,",
-   "bar": 58,
-   "start": 139.2,
-   "end": 143.4,
+   "bar": 50.0,
+   "start": 150.0,
+   "end": 155.25,
    "words": [
     {
      "w": "Thin",
-     "s": 139.2,
-     "e": 139.8
+     "s": 150.0,
+     "e": 150.75
     },
     {
      "w": "and",
-     "s": 139.8,
-     "e": 140.1
+     "s": 150.75,
+     "e": 151.125
     },
     {
      "w": "half",
-     "s": 140.1,
-     "e": 141.0
+     "s": 151.125,
+     "e": 152.25
     },
     {
      "w": "and",
-     "s": 141.0,
-     "e": 141.3
+     "s": 152.25,
+     "e": 152.625
     },
     {
      "w": "round",
-     "s": 141.3,
-     "e": 141.9
+     "s": 152.625,
+     "e": 153.375
     },
     {
      "w": "and",
-     "s": 141.9,
-     "e": 142.2
+     "s": 153.375,
+     "e": 153.75
     },
     {
      "w": "bright,",
-     "s": 142.2,
-     "e": 143.4
+     "s": 153.75,
+     "e": 155.25
     }
    ]
   },
   {
-   "id": "chorus3@60",
+   "id": "chorus3@52.0",
    "group": "chorus",
    "kind": "sung",
    "speaker": "singer",
    "kids": true,
-   "text": "Lulu changes every night!",
-   "bar": 60,
-   "start": 144.0,
-   "end": 147.6,
+   "text": "Lulu's new shape every night!",
+   "bar": 52.0,
+   "start": 156.0,
+   "end": 160.5,
    "words": [
     {
-     "w": "Lulu",
-     "s": 144.0,
-     "e": 144.6
+     "w": "Lulu's",
+     "s": 156.0,
+     "e": 156.75
     },
     {
-     "w": "changes",
-     "s": 144.6,
-     "e": 145.5
+     "w": "new",
+     "s": 156.75,
+     "e": 157.5
+    },
+    {
+     "w": "shape",
+     "s": 157.5,
+     "e": 157.875
     },
     {
      "w": "every",
-     "s": 145.5,
-     "e": 146.1
+     "s": 157.875,
+     "e": 158.625
     },
     {
      "w": "night!",
-     "s": 146.1,
-     "e": 147.6
+     "s": 158.625,
+     "e": 160.5
     }
    ]
   },
   {
-   "id": "outro0@62",
+   "id": "outro0@54.0",
    "group": "outro",
    "kind": "sung",
    "speaker": "singer",
    "kids": false,
    "text": "Goodnight, Lulu, goodnight.",
-   "bar": 62,
-   "start": 148.8,
-   "end": 153.9,
+   "bar": 54.0,
+   "start": 162.0,
+   "end": 168.375,
    "words": [
     {
      "w": "Goodnight,",
-     "s": 148.8,
-     "e": 150.6
+     "s": 162.0,
+     "e": 164.25
     },
     {
      "w": "Lulu,",
-     "s": 150.6,
-     "e": 151.8
+     "s": 164.25,
+     "e": 165.75
     },
     {
      "w": "goodnight.",
-     "s": 151.8,
-     "e": 153.9
+     "s": 165.75,
+     "e": 168.375
     }
    ]
   },
@@ -1975,44 +1838,44 @@
    "kind": "spoken",
    "speaker": "lulu",
    "text": "Night night... Peek-a-boo... See you next month!",
-   "bar": 64.1,
-   "start": 153.84,
-   "end": 156.28,
+   "bar": 56.1,
+   "start": 168.3,
+   "end": 170.74,
    "words": [
     {
      "w": "Night",
-     "s": 153.84,
-     "e": 154.1
+     "s": 168.3,
+     "e": 168.56
     },
     {
      "w": "night...",
-     "s": 154.1,
-     "e": 154.28
+     "s": 168.56,
+     "e": 168.74
     },
     {
      "w": "Peek-a-boo...",
-     "s": 154.74,
-     "e": 155.24
+     "s": 169.2,
+     "e": 169.7
     },
     {
      "w": "See",
-     "s": 155.48,
-     "e": 155.66
+     "s": 169.94,
+     "e": 170.12
     },
     {
      "w": "you",
-     "s": 155.66,
-     "e": 155.78
+     "s": 170.12,
+     "e": 170.24
     },
     {
      "w": "next",
-     "s": 155.78,
-     "e": 155.92
+     "s": 170.24,
+     "e": 170.38
     },
     {
      "w": "month!",
-     "s": 155.92,
-     "e": 156.28
+     "s": 170.38,
+     "e": 170.74
     }
    ]
   }

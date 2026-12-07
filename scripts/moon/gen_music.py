@@ -264,32 +264,43 @@ for g in song["groups"]:
                     put(celesta(m + 12, min(1.2, float(d) * BEAT + 0.3)), bar * BAR + beat * BEAT, 0.07 if g["id"] in ("chorus", "bridge") else 0.045, 0.2)
                 beat += float(d)
 
+_PTS = song.get("old_to_new_bars", [[0, 0], [1000, 1000]])
+
+
+def M(b):
+    """Story-beat bar numbers below are from the first 100 BPM layout; map them to the current bars."""
+    for (a0, n0), (a1, n1) in zip(_PTS, _PTS[1:]):
+        if a0 <= b <= a1:
+            return n0 + (b - a0) * (n1 - n0) / (a1 - a0)
+    return b
+
+
 # ---------------------------------------------------------------- sound effects
 spoken = {l["id"]: l for l in tl["lines"] if l["kind"] == "spoken"}
 put(snore(), 0.0, 0.18)                                   # frame 1: Lulu snoring
 put(pop(), 0.95, 0.35)                                    # snore bubble pops
 put(boing(), 1.0, 0.35)                                   # eyes snap open
 put(sparkle(86), 1.1, 0.2)
-put(whoosh(1.1), 2 * BAR - 0.5, 0.12)                      # pull back to title
-put(sparkle(84), 2 * BAR + 0.2, 0.16)
+put(whoosh(1.1), M(2) * BAR - 0.5, 0.12)                      # pull back to title
+put(sparkle(84), M(2) * BAR + 0.2, 0.16)
 for k in range(6):                                        # stars dim for new moon
-    put(xylo(91 - k * 3, 0.5), 22 * BAR + 0.2 + k * 0.4, 0.05, 0.5 - k * 0.2)
-put(whoosh(1.4), 24 * BAR, 0.07)                          # searching spotlight
+    put(xylo(91 - k * 3, 0.5), M(22) * BAR + 0.2 + k * 0.4, 0.05, 0.5 - k * 0.2)
+put(whoosh(1.4), M(24) * BAR, 0.07)                          # searching spotlight
 put(boing(), spoken["peekaboo"]["start"] - 0.05, 0.4)     # PEEK-A-BOO!
 put(sparkle(88), spoken["peekaboo"]["start"], 0.28)
 put(slide(900, 500, 0.5), spoken["banana"]["start"] - 0.1, 0.12)  # banana honk
 put(pop(), spoken["banana"]["start"] + 0.9, 0.2)
-put(pad([60, 64, 67, 72, 76], BAR * 2, 0.6), 34 * BAR, 0.12)  # full moon glow
-put(sparkle(91), 34 * BAR + 0.1, 0.25)
+put(pad([60, 64, 67, 72, 76], BAR * 2, 0.6), M(34) * BAR, 0.12)  # full moon glow
+put(sparkle(91), M(34) * BAR + 0.1, 0.25)
 put(sparkle(84), spoken["wow"]["start"], 0.2)
-put(slide(300, 900, 4 * BEAT * 1.5), 45 * BAR + 4 * BEAT, 0.05, -0.4)  # growing ↑
-put(slide(900, 300, 4 * BEAT * 1.5), 47 * BAR + 4 * BEAT, 0.05, 0.4)   # going ↓
+put(slide(300, 900, 4 * BEAT * 1.5), M(45) * BAR + 4 * BEAT, 0.05, -0.4)  # growing ↑
+put(slide(900, 300, 4 * BEAT * 1.5), M(47) * BAR + 4 * BEAT, 0.05, 0.4)   # going ↓
 x = tt(BAR)
-put(np.sin(2 * np.pi * np.cumsum(300 + 900 * (x / x[-1]) ** 2) / SR) * (x / x[-1]) ** 2, 53 * BAR, 0.1)
-put(sparkle(91), 54 * BAR, 0.3)                           # key change
-put(snore(), 65.6 * BAR, 0.15)
-put(bell(84, 2.5), 66 * BAR + 0.2, 0.2)
-put(sparkle(88), 66 * BAR + 0.4, 0.15)
+put(np.sin(2 * np.pi * np.cumsum(300 + 900 * (x / x[-1]) ** 2) / SR) * (x / x[-1]) ** 2, M(53) * BAR, 0.1)
+put(sparkle(91), M(54) * BAR, 0.3)                           # key change
+put(snore(), M(65.6) * BAR, 0.15)
+put(bell(84, 2.5), M(66) * BAR + 0.2, 0.2)
+put(sparkle(88), M(66) * BAR + 0.4, 0.15)
 
 # ---------------------------------------------------------------- duck under vocals, master
 voc, vsr = sf.read(ROOT / "public/moon/vocals.wav")
@@ -309,9 +320,18 @@ for d, g in ((0.043, 0.2), (0.071, 0.15), (0.113, 0.1), (0.167, 0.07)):
 fade = np.minimum(1, (N - np.arange(N)) / (2.0 * SR))
 mix = np.stack([L * fade, R * fade], axis=1)
 mix = mix / np.max(np.abs(mix)) * 0.8
-with wave.open(str(ROOT / "public/moon/music.wav"), "wb") as w:
+raw = ROOT / "public/moon/music_raw.wav"
+with wave.open(str(raw), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes((mix * 32767).astype("<i2").tobytes())
+# softer top end (less shrill synth), a warm room, limiter
+import subprocess  # noqa: E402
+
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                "equalizer=f=5500:t=q:w=1.2:g=-4,highshelf=f=9000:g=-4,equalizer=f=180:t=q:w=1:g=1.5,"
+                "aecho=0.85:0.6:45|90|140:0.18|0.12|0.08,alimiter=limit=0.85",
+                "-c:a", "pcm_s16le", str(ROOT / "public/moon/music.wav")], check=True)
+raw.unlink()
 print(f"music written ({N / SR:.1f}s)")

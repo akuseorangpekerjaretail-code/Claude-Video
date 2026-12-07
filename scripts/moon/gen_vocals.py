@@ -377,11 +377,22 @@ mix = np.nan_to_num(lead_bus + wet + fx_bus + fxw)
 assert np.sqrt(np.mean(mix ** 2)) < 0.5 * np.max(np.abs(mix)), 'vocal mix looks like noise'
 mix = mix / max(np.max(np.abs(mix)), 1e-6) * 0.9
 (ROOT / "public/moon").mkdir(parents=True, exist_ok=True)
-sf.write(ROOT / "public/moon/vocals.wav", mix[: int((TOTAL + 1) * SR)].astype(np.float32), SR, subtype="PCM_16")
+raw = ROOT / "public/moon/vocals_raw.wav"
+sf.write(raw, mix[: int((TOTAL + 1) * SR)].astype(np.float32), SR, subtype="FLOAT")
+# vocal polish: low cut, less boxiness, presence, gentle de-ess and compression, light doubling, limiter
+import subprocess  # noqa: E402
+
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                "highpass=f=120,equalizer=f=280:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=2,"
+                "deesser=i=0.35,acompressor=threshold=0.12:ratio=2.5:attack=10:release=140:makeup=1.4,"
+                "chorus=0.8:0.85:28|41:0.22|0.18:0.25|0.33:1.2|1.8,alimiter=limit=0.9",
+                "-c:a", "pcm_s16le", str(ROOT / "public/moon/vocals.wav")], check=True)
+raw.unlink()
 
 lines.sort(key=lambda l: l["start"])
 timeline = {
     "title": song["title"], "bpm": song["bpm"], "beat": BEAT, "bar": BAR, "total": round(TOTAL, 3), "fps": 30,
+    "oldToNew": song.get("old_to_new_bars"),
     "sections": [{**s, "start": round(s["from"] * BAR, 3), "end": round(s["to"] * BAR, 3)} for s in song["sections"]],
     "lines": lines,
 }

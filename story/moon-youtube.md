@@ -19,15 +19,15 @@ the part we see. Can you find Lulu when she plays peek-a-boo at the new moon?
 
 ⏱️ Chapters
 0:00 Peek-a-boo! Meet Lulu Moon
-0:10 Why does the Moon change?
-0:34 Chorus: Moon phases!
-0:53 New Moon (peek-a-boo!)
-1:05 Waxing crescent, first quarter, waxing gibbous
-1:22 Full Moon
-1:48 Waxing = growing, waning = going
-1:58 Waning gibbous, last quarter, waning crescent
-2:10 All 8 moon phases
-2:29 Goodnight, Lulu
+0:12 Why does the Moon change?
+0:42 Chorus: Moon phases!
+1:06 New Moon (peek-a-boo!)
+1:21 Waxing crescent, first quarter, waxing gibbous
+1:42 Full Moon
+1:51 Waxing = growing, waning = going
+2:03 Waning gibbous, last quarter, waning crescent
+2:18 All 8 moon phases
+2:42 Goodnight, Lulu
 
 🎵 More space songs from Little Star Songs:
 Planet Family Song · Five Little Dwarf Planets · Planets Song (8 Planets Dance) · Saturn Lost His Ring

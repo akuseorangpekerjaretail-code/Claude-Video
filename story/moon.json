@@ -1,8 +1,8 @@
 {
  "title": "Moon Phases Song",
  "hero": "Lulu Moon",
- "bpm": 100,
- "bars": 68,
+ "bpm": 80,
+ "bars": 60,
  "note": "notes: 'syllable:pitch:beats' tokens; a syllable ending in '-' joins the next into one word; 'R' pitch = rest. Bars are 0-based on a 4/4 grid.",
  "voices": {
   "singer": {
@@ -49,12 +49,11 @@
   "30": "F C",
   "32": "Am G",
   "34": "F G C",
-  "37": "F G C Am F G C C",
-  "45": "F G F G",
-  "49": "Am G F G",
-  "53": "G",
-  "54": "F G C Am F G C C",
-  "62": "F C C C C C"
+  "37": "F G F G",
+  "41": "Am G F G",
+  "45": "G",
+  "46": "F G C Am F G C C",
+  "54": "F C C C C C"
  },
  "sections": [
   {
@@ -94,40 +93,34 @@
    "style": "bouncy"
   },
   {
-   "name": "chorus",
-   "from": 37,
-   "to": 45,
-   "style": "chorus"
-  },
-  {
    "name": "bridge",
-   "from": 45,
-   "to": 49,
+   "from": 37,
+   "to": 41,
    "style": "chant"
   },
   {
    "name": "waning",
-   "from": 49,
-   "to": 53,
+   "from": 41,
+   "to": 45,
    "style": "soft"
   },
   {
    "name": "riser",
-   "from": 53,
-   "to": 54,
+   "from": 45,
+   "to": 46,
    "style": "riser"
   },
   {
    "name": "final",
-   "from": 54,
-   "to": 62,
+   "from": 46,
+   "to": 54,
    "style": "final",
    "transpose": 2
   },
   {
    "name": "outro",
-   "from": 62,
-   "to": 68,
+   "from": 54,
+   "to": 60,
    "style": "outro"
   }
  ],
@@ -137,43 +130,43 @@
    "singer": "singer",
    "lines": [
     {
-     "bar": 4,
+     "bar": 4.0,
      "notes": "When:G4:.25 the:G4:.25 sun:C5:.5 goes:C5:.5 down:A4:.5 and:G4:.25 the:G4:.25 stars:E4:.5 come:E4:.5 out,:G4:.5"
     },
     {
-     "bar": 5,
+     "bar": 5.0,
      "notes": "Lu-:G4:.5 lu:G4:.5 Moon:B4:.5 is:A4:.5 float-:G4:.5 ing:F4:.5 a-:E4:.5 bout!:D4:.5"
     },
     {
-     "bar": 6,
+     "bar": 6.0,
      "notes": "Lu-:A4:.5 lu:A4:.5 cir-:C5:.5 cles:B4:.5 round:A4:.5 the:G4:.5 Earth,:E4:1"
     },
     {
-     "bar": 7,
+     "bar": 7.0,
      "notes": "Round:F4:.5 and:F4:.5 round:A4:.5 for:G4:.5 all:F4:.5 she's:E4:.5 worth!:D4:1"
     },
     {
-     "bar": 8,
+     "bar": 8.0,
      "notes": "The:G4:.5 Sun:C5:.5 shines:C5:.5 bright:A4:.5 on:G4:.5 Lu-:E4:.5 lu's:G4:.5 face,:E4:.5"
     },
     {
-     "bar": 9,
+     "bar": 9.0,
      "notes": "Light-:G4:.5 ing:G4:.5 her:B4:.5 up:A4:.5 in:G4:.5 out-:F4:.5 er:E4:.5 space!:D4:.5"
     },
     {
-     "bar": 10,
+     "bar": 10.0,
      "notes": "Lu-:A4:.5 lu:A4:.5 does-:C5:.5 n't:B4:.5 change:A4:1 at:G4:.5 all,:E4:.5"
     },
     {
-     "bar": 11,
+     "bar": 11.0,
      "notes": "She's:F4:.5 al-:F4:.5 ways:A4:.5 round,:G4:.5 just:F4:.5 like:E4:.5 a:D4:.5 ball!:G4:.5"
     },
     {
-     "bar": 12,
+     "bar": 12.0,
      "notes": "The:E4:.5 Sun:G4:.5 lights:C5:.5 up:C5:.5 the:A4:.5 part:G4:.5 we:E4:.5 see,:G4:.5"
     },
     {
-     "bar": 13,
+     "bar": 13.0,
      "notes": "Let's:G4:.5 count:A4:.5 her:B4:.5 shapes,:C5:.5 one,:G4:.5 two,:A4:.5 three!:B4:1"
     }
    ]
@@ -187,25 +180,24 @@
    ],
    "repeat": [
     14,
-    37,
-    54
+    46
    ],
    "lines": [
     {
-     "bar": 0,
-     "notes": "Moon:C5:1 pha-:A4:1 ses,:F4:1.5 _:R:.5 moon:D5:1 pha-:B4:1 ses,:G4:1.5"
+     "bar": 0.0,
+     "notes": "Moon:C5:1 pha-:A4:1 ses,:F4:1.5 _:R:0.5 moon:D5:1 pha-:B4:1 ses,:G4:1.5"
     },
     {
-     "bar": 2,
-     "notes": "Lu-:E4:.5 lu:G4:.5 Moon:C5:1 has:C5:.5 lots:B4:.5 of:A4:.5 fa-:A4:.5 ces!:E4:2"
+     "bar": 2.0,
+     "notes": "Lu-:E4:0.5 lu:G4:0.5 Moon:C5:1 has:C5:0.5 lots:B4:0.5 of:A4:0.5 fa-:A4:0.5 ces!:E4:2"
     },
     {
-     "bar": 4,
-     "notes": "Thin:F4:1 and:F4:.5 half:A4:1.5 and:A4:.5 round:G4:1 and:G4:.5 bright,:D5:2"
+     "bar": 4.0,
+     "notes": "Thin:F4:1 and:F4:0.5 half:A4:1.5 and:A4:0.5 round:G4:1 and:G4:0.5 bright,:D5:2"
     },
     {
-     "bar": 6,
-     "notes": "Lu-:E4:.5 lu:G4:.5 chan-:C5:1 ges:B4:.5 ev-:A4:.5 ery:G4:.5 night!:C5:2.5"
+     "bar": 6.0,
+     "notes": "Lu-:E4:.5 lu's:G4:.5 new:C5:1 shape:B4:.5 ev-:A4:.5 ery:G4:.5 night!:C5:2.5"
     }
    ]
   },
@@ -214,11 +206,11 @@
    "singer": "singer",
    "lines": [
     {
-     "bar": 22,
+     "bar": 22.0,
      "notes": "New:A4:.5 moon,:A4:.5 new:E4:.5 moon,:E4:.5 where:A4:.5 did:B4:.5 Lu-:C5:.25 lu:B4:.25 go?:A4:.5"
     },
     {
-     "bar": 23,
+     "bar": 23.0,
      "notes": "The:E4:.5 sky:G4:.5 is:F4:.5 dark,:E4:.5 so:D4:.5 dark,:E4:.5 oh:G4:.5 no!:E4:.5"
     }
    ]
@@ -228,35 +220,35 @@
    "singer": "singer",
    "lines": [
     {
-     "bar": 27,
+     "bar": 27.0,
      "notes": "Wax-:E4:.5 ing:G4:.5 cres-:C5:.5 cent,:G4:.5 a:A4:.25 lit-:A4:.25 tle:G4:.5 sliv-:E4:.5 er,:D4:.5"
     },
     {
-     "bar": 28,
+     "bar": 28.0,
      "notes": "Thin:D4:.5 as:D4:.25 a:D4:.25 ba-:G4:.25 na-:A4:.5 na,:G4:.25 what:B4:.5 a:A4:.5 shiv-:G4:.5 er!:G4:.5"
     },
     {
-     "bar": 30,
+     "bar": 30.0,
      "notes": "First:F4:.5 quar-:A4:.5 ter,:A4:1 half:C5:.5 is:A4:.5 bright,:F4:1"
     },
     {
-     "bar": 31,
+     "bar": 31.0,
      "notes": "Half:G4:.5 in:G4:.25 the:G4:.25 dark:D4:.5 and:E4:.5 half:G4:.5 in:G4:.25 the:F4:.25 light!:E4:1"
     },
     {
-     "bar": 32,
+     "bar": 32.0,
      "notes": "Wax-:A4:.5 ing:A4:.5 gib-:C5:.5 bous,:A4:.5 al-:G4:.5 most:E4:.5 full,:A4:1"
     },
     {
-     "bar": 33,
+     "bar": 33.0,
      "notes": "Grow-:G4:.5 ing:G4:.5 big-:B4:.5 ger,:A4:.5 won-:G4:.5 der-:A4:.5 ful!:C5:1"
     },
     {
-     "bar": 34,
+     "bar": 34.0,
      "notes": "Full:C5:.5 moon,:C5:.5 full:A4:.5 moon,:A4:.5 big:G4:.5 and:A4:.5 round,:B4:1"
     },
     {
-     "bar": 35,
+     "bar": 35.0,
      "notes": "The:G4:.5 bright-:C5:.5 est:C5:.5 light:B4:.5 that:A4:.5 can:G4:.5 be:D4:.5 found!:E4:1"
     }
    ]
@@ -270,11 +262,11 @@
    ],
    "lines": [
     {
-     "bar": 45,
+     "bar": 37.0,
      "notes": "Wax-:C4:.5 ing:C4:.5 means:D4:.5 it's:D4:.5 grow-:E4:1 ing,:F4:1 grow-:G4:1 ing,:A4:1 grow-:B4:1 ing!:C5:1"
     },
     {
-     "bar": 47,
+     "bar": 39.0,
      "notes": "Wan-:C5:.5 ing:C5:.5 means:B4:.5 it's:B4:.5 go-:A4:1 ing,:G4:1 go-:F4:1 ing,:E4:1 go-:D4:1 ing!:C4:1"
     }
    ]
@@ -284,19 +276,19 @@
    "singer": "singer",
    "lines": [
     {
-     "bar": 49,
+     "bar": 41.0,
      "notes": "Wan-:A4:.5 ing:A4:.5 gib-:C5:.5 bous,:A4:.5 shrink-:G4:.5 ing:E4:.5 slow,:E4:1"
     },
     {
-     "bar": 50,
+     "bar": 42.0,
      "notes": "Last:G4:.5 quar-:G4:.5 ter,:G4:1 half:B4:.5 a-:A4:.5 glow,:G4:1"
     },
     {
-     "bar": 51,
+     "bar": 43.0,
      "notes": "Wan-:F4:.5 ing:F4:.5 cres-:A4:.5 cent,:F4:.5 thin:E4:.5 and:D4:.5 small,:C4:1"
     },
     {
-     "bar": 52,
+     "bar": 44.0,
      "notes": "Then:D4:.5 new:E4:.5 moon,:F4:.5 no:G4:.5 moon:A4:.5 at:B4:.5 all!:G4:1.5"
     }
    ]
@@ -306,7 +298,7 @@
    "singer": "singer",
    "lines": [
     {
-     "bar": 62,
+     "bar": 54.0,
      "notes": "Good-:G4:1 night,:E4:2 Lu-:F4:.5 lu,:D4:1.5 good-:D4:1 night.:C4:2.5"
     }
    ]
@@ -352,9 +344,27 @@
   {
    "id": "night",
    "speaker": "lulu",
-   "bar": 64.1,
+   "bar": 56.1,
    "text": "Night night... Peek-a-boo... See you next month!"
   }
  ],
- "key": -5
+ "key": -5,
+ "old_to_new_bars": [
+  [
+   0,
+   0
+  ],
+  [
+   37,
+   37
+  ],
+  [
+   45,
+   37
+  ],
+  [
+   68,
+   60
+  ]
+ ]
 }

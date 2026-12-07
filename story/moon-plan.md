@@ -3,7 +3,7 @@
 Hero: **Lulu Moon** — sleepy, round, pale-lemon moon with rosy cheeks, droopy eyelids, a tiny
 nightcap tassel of stardust. Reusable for future videos. Cameos: Sun (warm, beaming) and Earth.
 
-Tempo 100 BPM, 4/4, bar = 2.4 s. 68 bars = 2:43. 1920x1080, 30 fps.
+Tempo 80 BPM, 4/4, bar = 3.0 s. 60 bars = 3:00 (chorus twice: after the verse and, a step higher, at the end). 1920x1080, 30 fps.
 Final bar grid, melody and voices: `story/moon.json` (times in the table below are approximate).
 
 Phase look: one Lulu sprite; Remotion draws the real lit/shadow terminator over her, so every
@@ -15,7 +15,7 @@ peek-a-boo gag).
 | 0–2 | 0:00 | Hook | *(snore, snort)* "Peek-a-boo! I'm Lulu Moon!" | Frame 1: Lulu's face fills screen, snoring bubble pops, eyes snap open, boing + sparkle burst, camera pulls back through parallax stars |
 | 2–6 | 0:05 | Title | "When the sun goes down and the stars come out, / Lulu Moon is floating about!" | Title "MOON PHASES SONG" bounces in; Lulu yawns and floats up over a purple sky |
 | 6–14 | 0:15 | Verse 1 | "Lulu circles round the Earth, / Round and round for all she's worth! / The Sun shines bright on Lulu's face, / Lighting her up in outer space! / Lulu doesn't change at all, / She's always round, just like a ball! / The Sun lights up the part we see, / Let's count her shapes — one, two, three!" | Sun beams, Earth waves, Lulu circles Earth (top-down orbit diagram, kid-simple), light beam arrows |
-| 14–20 | 0:35 | Chorus 1 | "Moon phases, moon phases, / Lulu Moon has lots of faces! / Thin and half and round and bright, / Lulu changes every night!" ×1.5 | Lulu dances; phase icons pop in a row under her |
+| 14–20 | 0:35 | Chorus 1 | "Moon phases, moon phases, / Lulu Moon has lots of faces! / Thin and half and round and bright, / Lulu's new shape every night!" ×1.5 | Lulu dances; phase icons pop in a row under her |
 | 20–26 | 0:50 | New moon + gag | "New moon, new moon, where did Lulu go? / The sky is dark, so dark, oh no!" *(spoken, whisper)* "Lulu? ... Lulu?" → **"PEEK-A-BOO!"** "I'm still here! The Sun is shining on my back!" | Lulu goes dark; only two blinking eyes; a spotlight searches; she pops out with a giggle, Sun behind her lights her back. **Character moment** |
 | 26–30 | 1:05 | Waxing crescent | "Waxing crescent, a little sliver, / Thin as a banana — what a shiver!" *(spoken)* "Hey, I'm not a banana!" | Crescent Lulu next to a banana that winks; she pouts, then laughs |
 | 30–34 | 1:15 | First quarter | "First quarter, half is bright, / Half in the dark and half in the light!" | Half-lit Lulu, one eye in shadow, peeking, light/dark split wipe |

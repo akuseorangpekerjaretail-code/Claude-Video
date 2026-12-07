@@ -16,7 +16,23 @@ export const PHASES: { p: number; name: string }[] = [
   { p: 0, name: 'New Moon' }, { p: 0.125, name: 'Waxing Crescent' }, { p: 0.25, name: 'First Quarter' }, { p: 0.375, name: 'Waxing Gibbous' },
   { p: 0.5, name: 'Full Moon' }, { p: 0.625, name: 'Waning Gibbous' }, { p: 0.75, name: 'Last Quarter' }, { p: 0.875, name: 'Waning Crescent' },
 ];
-const B = (b: number) => b * BAR;
+// Scene beats are written in the first layout's bar numbers; M maps them onto the current song bars.
+const PTS = tl.oldToNew ?? [[0, 0], [1000, 1000]];
+const M = (b: number) => {
+  for (let k = 0; k < PTS.length - 1; k++) {
+    const [a0, n0] = PTS[k], [a1, n1] = PTS[k + 1];
+    if (b >= a0 && b <= a1) return n0 + ((b - a0) * (n1 - n0)) / (a1 - a0);
+  }
+  return b;
+};
+const Minv = (n: number) => {
+  for (let k = 0; k < PTS.length - 1; k++) {
+    const [a0, n0] = PTS[k], [a1, n1] = PTS[k + 1];
+    if (n >= n0 && n <= n1) return a0 + ((n - n0) * (a1 - a0)) / (n1 - n0);
+  }
+  return n;
+};
+const B = (b: number) => M(b) * BAR;
 const ease = Easing.out(Easing.back(1.6));
 
 type St = {
@@ -47,7 +63,7 @@ const step = (t: number, b0: number, values: number[], per = 1, glide = 0.35) =>
 };
 
 function stateAt(t: number): St {
-  const b = t / BAR;
+  const b = Minv(t / BAR);
   const bob = Math.sin(t * 1.8) * 10;
   const bp = beatPulse(t);
   const talk = talkOf('lulu', t);
@@ -111,13 +127,13 @@ function stateAt(t: number): St {
   const chorusAt = [14, 37, 54].find((c) => b >= c && b < c + 8);
   if (chorusAt !== undefined && chorusAt !== 54) {
     // CHORUS: dancing Lulu, phases change with the words; icon row underneath
-    const local = t - B(chorusAt);
+    const lb = b - chorusAt; // old-layout bars into the chorus (8 per chorus)
     let phase: number;
-    if (local < 4 * BAR) phase = PHASES[Math.floor(local / (BAR / 2)) % 8].p;
-    else if (local < 6 * BAR) {
+    if (lb < 4) phase = PHASES[Math.floor(lb / 0.5) % 8].p;
+    else if (lb < 6) {
       const thin = wordTime(/^Thin/i, B(chorusAt + 4) - 0.3), half = wordTime(/^half/i, thin), round = wordTime(/^round/i, half);
-      phase = local < thin - B(chorusAt) ? 0.0 : t < half ? 0.125 : t < round ? 0.25 : 0.5;
-    } else phase = PHASES[Math.floor((local - 6 * BAR) / (BAR / 4)) % 8].p;
+      phase = t < thin ? 0.0 : t < half ? 0.125 : t < round ? 0.25 : 0.5;
+    } else phase = PHASES[Math.floor((lb - 6) / 0.25) % 8].p;
     const hop = Math.abs(Math.sin((t / BEAT) * Math.PI));
     st.lulu = { ...base, y: 430 - hop * 30, R: 230, phase, rot: Math.sin((t / BEAT) * Math.PI) * 0.1, mouth: 'grin' };
     st.strip = { a: win(t, B(chorusAt), B(chorusAt + 8), 0.3), cur: phase };

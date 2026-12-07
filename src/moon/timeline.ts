@@ -7,7 +7,7 @@ export type Line = {
   text: string; bar: number; start: number; end: number; words: Word[];
 };
 export type Section = { name: string; from: number; to: number; style: string; start: number; end: number };
-export type Timeline = { title: string; bpm: number; beat: number; bar: number; total: number; fps: number; sections: Section[]; lines: Line[] };
+export type Timeline = { title: string; bpm: number; beat: number; bar: number; total: number; fps: number; sections: Section[]; lines: Line[]; oldToNew?: number[][] };
 
 export const tl = raw as unknown as Timeline;
 export const FPS = tl.fps;
