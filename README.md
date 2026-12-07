@@ -39,7 +39,7 @@ Free and local, no API keys. Plan and lyrics: `story/moon-plan.md`; bar grid, me
 | Sung vocals | Kokoro speaks each word, then the WORLD vocoder (`pyworld`) places every syllable on the beat and pitches it to the written melody (`scripts/moon/gen_vocals.py`) |
 | Spoken lines (Lulu, Earth, the whisper) | Kokoro, pitch/formant-shifted; Whisper word timings |
 | Music + sound effects | synthesized in `scripts/moon/gen_music.py` (instruments from the Mars song) |
-| Characters | SVG 2.5D: Lulu Moon with the real phase terminator, Sun, Earth, banana (`src/moon/Characters.tsx`) |
+| Characters | three.js toon cast: Lulu Moon lit by a real sun direction (true phase shading), banana, cloud, arrows (`src/moon/Cast3D.tsx`); Sun and Earth from the Mars cast |
 | Starfield, nebula, sparkles | three.js via `@remotion/three` (`src/moon/Stars3D.tsx`) |
 | Scenes, lyrics, thumbnail | Remotion (`src/moon/MoonSong.tsx`, compositions `MoonSong`, `MoonThumb`) |
 
