@@ -1,7 +1,8 @@
-// "Moon Phases Song" (16:9): Lulu Moon teaches the phases. SVG 2.5D cast over a three.js starfield.
+// "Moon Phases Song" (16:9): Lulu Moon teaches the phases. three.js cast and starfield, Remotion edit.
+import { ThreeCanvas } from '@remotion/three';
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, staticFile, useCurrentFrame } from 'remotion';
-import { Banana, Cloud, Earth, Lulu, LuluState, PhaseIcon, Sun, star } from './Characters';
+import { Arrow3D, Banana3D, Beams, Cloud3D, Earth3D, Lulu, LuluState, OrbitPath, PhaseBall, RayBurst, SnoreBubble, Spot, Sun3D } from './Cast3D';
 import { Burst, Stars3D } from './Stars3D';
 import { BAR, BEAT, FPS, beatPulse, bump, mix, prog, rnd, spoken, talkOf, tl, win, wordTime } from './timeline';
 
@@ -215,9 +216,9 @@ function stateAt(t: number): St {
   // OUTRO + END CARD
   const sleepy = prog(t, B(64.5), B(65.6));
   st.cloud = prog(t, B(62), B(62.8), ease);
-  st.lulu = { ...base, y: 430 + bob * 0.5, R: 230, phase: 0.15, open: t > B(65.5) ? 0 : mix(1, 0.4, sleepy), mouth: t > B(65.5) ? 'o' : 'smile', rot: -0.12 };
+  st.lulu = { ...base, y: 430 + bob * 0.5, R: 230, phase: 0.15, open: t > B(65.5) ? 0 : mix(1, 0.4, sleepy), mouth: t > B(65.5) ? 'sleep' : 'smile', rot: -0.12 };
   st.sun = { x: mix(-200, 260, prog(t, B(62), B(63), ease)), y: 300, R: 110, wave: 1 };
-  st.earth = { x: mix(2200, 1660, prog(t, B(62.3), B(63.3), ease)), y: 760, R: 110, wave: 1 };
+  st.earth = { x: mix(2200, 1580, prog(t, B(62.3), B(63.3), ease)), y: 760, R: 110, wave: 1 };
   st.zzz = t > B(65.5) ? 1 : 0;
   st.dark = 0.15;
   st.endcard = prog(t, B(66), B(66.6), ease);
@@ -226,11 +227,8 @@ function stateAt(t: number): St {
 
 // ---------------------------------------------------------------- overlays
 const Label: React.FC<{ l: NonNullable<St['label']> }> = ({ l }) => (
-  <div style={{ position: 'absolute', top: 52, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: l.a, transform: `scale(${0.7 + 0.3 * l.a})` }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: 'rgba(40,20,100,0.72)', border: `5px solid ${l.color}`, borderRadius: 60, padding: '10px 40px 10px 16px', boxShadow: '0 8px 30px rgba(0,0,0,0.35)' }}>
-      <svg width={84} height={84} viewBox="-42 -42 84 84"><PhaseIcon x={0} y={0} R={36} phase={l.phase} id="lbl" /></svg>
-      <span style={{ fontFamily: 'Fredoka', fontWeight: 700, fontSize: 70, color: l.color, WebkitTextStroke: '3px #2a1460', paintOrder: 'stroke', letterSpacing: 1 }}>{l.text}</span>
-    </div>
+  <div style={{ position: 'absolute', top: 46, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: l.a, transform: `scale(${0.7 + 0.3 * l.a})` }}>
+    <div style={{ background: 'rgba(40,20,100,0.72)', border: `5px solid ${l.color}`, borderRadius: 60, padding: '8px 44px', boxShadow: '0 8px 30px rgba(0,0,0,0.35)', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 74, color: l.color, WebkitTextStroke: '3px #2a1460', paintOrder: 'stroke', letterSpacing: 1 }}>{l.text}</div>
   </div>
 );
 
@@ -294,6 +292,40 @@ const EndCard: React.FC<{ a: number; t: number }> = ({ a, t }) => (
 );
 
 // ---------------------------------------------------------------- scene
+const orbitBehind = (t: number) => Math.sin(((t - B(4)) / (6 * BAR)) * Math.PI * 2 + Math.PI / 2) < 0;
+const finalStrip = (t: number) => t >= B(54) && t < B(62);
+const stripPos = (k: number, t: number) => (finalStrip(t) ? { x: 210 + k * 214, y: 190, R: 58 } : { x: 960 + (k - 3.5) * 150, y: 800, R: 46 });
+
+const Stage: React.FC<{ t: number; st: St; width?: number; height?: number }> = ({ t, st, width = W, height = H }) => {
+  const L = st.lulu;
+  return (
+    <ThreeCanvas width={width} height={height} orthographic camera={{ position: [0, 0, 3000], near: 1, far: 7000, zoom: width / W }} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} style={{ position: 'absolute', inset: 0 }}>
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[-700, 900, 1200]} intensity={2.3} />
+      {st.rays !== undefined && st.rays > 0 && !st.orbit && <RayBurst x={L.x} y={L.y} R={L.R} t={t} a={st.rays} />}
+      {st.orbit && <OrbitPath x={st.orbit.x} y={st.orbit.y} rx={st.orbit.rx} ry={st.orbit.ry} t={t} a={st.orbit.a} />}
+      {st.orbit && st.sun && <Beams x0={st.sun.x + 170} x1={1800} ys={[380, 470, 560, 650]} t={t} a={st.rays ?? 0} />}
+      {st.sun && <Sun3D {...st.sun} t={t} />}
+      {st.earth && <Earth3D {...st.earth} t={t} />}
+      <Lulu s={{ ...L, z: st.orbit ? (orbitBehind(t) ? -400 : 400) : 0, armWave: st.strip || st.arrow ? 1 : 0.3 }} t={t} />
+      {st.cloud !== undefined && st.cloud > 0 && <Cloud3D x={L.x + 20} y={L.y + L.R * 1.2} w={L.R * 2.0 * st.cloud} />}
+      {st.bubble !== undefined && st.bubble > 0 && <SnoreBubble x={L.x + L.R * 0.2} y={L.y + L.R * 0.42} R={20 + 90 * st.bubble} t={t} z={L.R} />}
+      {st.banana && <Banana3D {...st.banana} rot={(st.banana.rot * Math.PI) / 180} t={t} />}
+      {st.arrow && st.arrow.a > 0 && <Arrow3D x={st.arrow.up ? 360 : 1560} y={560} up={st.arrow.up} t={t} a={st.arrow.a} />}
+      {st.spot && st.spot.a > 0 && <Spot x={st.spot.x} y={st.spot.y} a={st.spot.a} />}
+      {st.strip && st.strip.a > 0 && PHASES.map((ph, k) => {
+        const hi = Math.abs(((st.strip!.cur - ph.p + 1.5) % 1) - 0.5) < 0.03 ? 1 : 0;
+        const pos = stripPos(k, t);
+        return <PhaseBall key={k} x={pos.x} y={pos.y} R={pos.R * st.strip!.a} phase={ph.p} hi={hi} />;
+      })}
+    </ThreeCanvas>
+  );
+};
+
+const Txt: React.FC<{ x: number; y: number; size: number; color: string; children: React.ReactNode; opacity?: number; rot?: number }> = ({ x, y, size, color, children, opacity = 1, rot = 0 }) => (
+  <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) rotate(${rot}deg)`, fontFamily: 'Fredoka', fontWeight: 700, fontSize: size, color, WebkitTextStroke: `${Math.max(4, size / 16)}px #2a1460`, paintOrder: 'stroke', opacity, whiteSpace: 'nowrap' }}>{children}</div>
+);
+
 export const MoonScene: React.FC<{ t: number }> = ({ t }) => {
   const st = stateAt(t);
   const L = st.lulu;
@@ -302,85 +334,30 @@ export const MoonScene: React.FC<{ t: number }> = ({ t }) => {
       <style>{fontFace}</style>
       <Stars3D t={t} dim={1 - st.dark * 1.3} camZ={st.camZ} drift={0} bursts={st.bursts} />
       <AbsoluteFill style={{ background: '#0b0626', opacity: st.dark }} />
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }}>
-        {st.rays !== undefined && st.rays > 0 && !st.orbit && (
-          <g transform={`translate(${L.x} ${L.y}) rotate(${t * 15})`} opacity={st.rays * 0.5}>
-            {Array.from({ length: 16 }, (_, k) => <path key={k} transform={`rotate(${k * 22.5})`} d={`M -30 0 L 30 0 L 0 ${-L.R * 2.4} Z`} fill="#fff3b0" opacity={0.35} />)}
-          </g>
-        )}
-        {st.orbit && (
-          <g opacity={st.orbit.a}>
-            <ellipse cx={st.orbit.x} cy={st.orbit.y} rx={st.orbit.rx} ry={st.orbit.ry} fill="none" stroke="#d9ccff" strokeWidth={5} strokeDasharray="18 16" strokeDashoffset={-t * 40} opacity={0.6} />
-            {st.rays! > 0 && Array.from({ length: 5 }, (_, k) => (
-              <line key={k} x1={st.sun!.x + 170} y1={340 + k * 90} x2={1700} y2={340 + k * 90} stroke="#ffe680" strokeWidth={8} strokeDasharray="30 40" strokeDashoffset={-t * 160} strokeLinecap="round" opacity={0.35 * st.rays!} />
-            ))}
-          </g>
-        )}
-        {st.sun && <Sun {...st.sun} t={t} />}
-        {st.cloud !== undefined && st.cloud > 0 && <Cloud x={L.x + 20} y={L.y + L.R * 0.95} w={L.R * 2.4 * st.cloud} />}
-        {st.orbit && Math.sin(((t - B(4)) / (6 * BAR)) * Math.PI * 2 + Math.PI / 2) < 0 && <Lulu s={L} t={t} />}
-        {st.earth && <Earth {...st.earth} t={t} />}
-        {!(st.orbit && Math.sin(((t - B(4)) / (6 * BAR)) * Math.PI * 2 + Math.PI / 2) < 0) && <Lulu s={L} t={t} />}
-        {st.outline !== undefined && st.outline > 0 && (
-          <circle cx={L.x} cy={L.y} r={L.R * 1.12} fill="none" stroke="#ffffff" strokeWidth={8} strokeDasharray="26 20" strokeDashoffset={t * 60} opacity={st.outline * 0.85} />
-        )}
-        {st.bubble !== undefined && st.bubble > 0 && (
-          <g transform={`translate(${L.x + L.R * 0.18} ${L.y + L.R * 0.52})`}>
-            <circle r={20 + 90 * st.bubble} fill="#cdeaff" opacity={0.45} stroke="#ffffff" strokeWidth={5} />
-            <ellipse cx={-25 * st.bubble} cy={-35 * st.bubble} rx={16 * st.bubble} ry={9 * st.bubble} fill="#fff" opacity={0.8} />
-          </g>
-        )}
-        {(st.zzz ?? 0) > 0 && ['Z', 'z', 'z'].map((z, k) => {
-          const ph = (t * 0.6 + k / 3) % 1;
-          return <text key={k} x={L.x + L.R * 0.8 + ph * 120} y={L.y - L.R * 0.6 - ph * 160} fontFamily="Fredoka" fontWeight={700} fontSize={(90 - k * 18) * (0.6 + ph)} fill="#d9ccff" opacity={Math.sin(ph * Math.PI)} stroke="#2a1460" strokeWidth={4} paintOrder="stroke">{z}</text>;
-        })}
-        {st.banana && <Banana {...st.banana} />}
-        {(st.count ?? []).map((c, k) => {
-          const a = prog(t, c.t0 - 0.05, c.t0 + 0.25, ease);
-          return a > 0 ? <text key={k} x={560 + k * 400} y={890} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={170 * a} fill={['#ff9fd1', '#8fe3ff', '#b6ff8f'][k]} stroke="#2a1460" strokeWidth={10} paintOrder="stroke">{c.n}</text> : null;
-        })}
-        {st.strip && st.strip.a > 0 && (
-          <g opacity={st.strip.a}>
-            {PHASES.map((ph, k) => {
-              const final = t >= B(54) && t < B(62);
-              const x = final ? 210 + k * 214 : 960 + (k - 3.5) * 150;
-              const y = final ? 190 : 790;
-              const hi = Math.abs(((st.strip!.cur - ph.p + 1.5) % 1) - 0.5) < 0.03 ? 1 : 0;
-              return (
-                <g key={k}>
-                  <PhaseIcon x={x} y={y} R={final ? 62 : 48} phase={ph.p} hi={hi} id={`s${k}`} />
-                  {final && ph.name.split(' ').map((wd, j) => (
-                    <text key={j} x={x} y={y + 105 + j * 44} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={40} fill={hi ? '#ffe14d' : '#ffffff'} stroke="#2a1460" strokeWidth={7} paintOrder="stroke">{wd}</text>
-                  ))}
-                </g>
-              );
-            })}
-          </g>
-        )}
-        {st.arrow && st.arrow.a > 0 && (
-          <g opacity={st.arrow.a} transform={`translate(${st.arrow.up ? 360 : 1560} ${540 + Math.sin(t * 6) * 16})`}>
-            <path d={st.arrow.up ? 'M 0 -170 L 110 -40 L 45 -40 L 45 160 L -45 160 L -45 -40 L -110 -40 Z' : 'M 0 170 L 110 40 L 45 40 L 45 -160 L -45 -160 L -45 40 L -110 40 Z'} fill={st.arrow.up ? '#7dff9a' : '#ff9fd1'} stroke="#2a1460" strokeWidth={9} strokeLinejoin="round" />
-          </g>
-        )}
-        {st.spot && st.spot.a > 0 && (
-          <g opacity={st.spot.a}>
-            <defs><radialGradient id="spot"><stop offset="0%" stopColor="#fffbe0" stopOpacity={0.5} /><stop offset="100%" stopColor="#fffbe0" stopOpacity={0} /></radialGradient></defs>
-            <circle cx={st.spot.x} cy={st.spot.y} r={220} fill="url(#spot)" />
-          </g>
-        )}
-        {st.endcard === undefined && t < B(2) && (
-          <g opacity={1 - prog(t, 0.2, 0.9)}>
-            <path transform={`translate(1700 160) rotate(${t * 90})`} d={star(60, 26)} fill="#fff3a0" />
-          </g>
-        )}
-      </svg>
+      <Stage t={t} st={st} />
+      {(st.zzz ?? 0) > 0 && ['Z', 'z', 'z'].map((z, k) => {
+        const ph = (t * 0.6 + k / 3) % 1;
+        return <Txt key={k} x={L.x + L.R * 0.85 + ph * 120} y={L.y - L.R * 0.7 - ph * 160} size={(90 - k * 18) * (0.6 + ph)} color="#d9ccff" opacity={Math.sin(ph * Math.PI)}>{z}</Txt>;
+      })}
+      {(st.count ?? []).map((c, k) => {
+        const a = prog(t, c.t0 - 0.05, c.t0 + 0.25, ease);
+        return a > 0 ? <Txt key={k} x={560 + k * 400} y={860} size={170 * a} color={['#ff9fd1', '#8fe3ff', '#b6ff8f'][k]}>{c.n}</Txt> : null;
+      })}
+      {finalStrip(t) && PHASES.map((ph, k) => {
+        const hi = Math.abs(((st.strip!.cur - ph.p + 1.5) % 1) - 0.5) < 0.03;
+        const pos = stripPos(k, t);
+        return ph.name.split(' ').map((wd, j) => <Txt key={`${k}${j}`} x={pos.x} y={pos.y + 92 + j * 42} size={38} color={hi ? '#ffe14d' : '#ffffff'}>{wd}</Txt>);
+      })}
       {st.arrow && st.arrow.a > 0 && (
         <div style={{ position: 'absolute', top: 60, left: 0, right: 0, textAlign: 'center', opacity: st.arrow.a, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 96, color: st.arrow.up ? '#7dff9a' : '#ff9fd1', WebkitTextStroke: '8px #2a1460', paintOrder: 'stroke' }}>{st.arrow.text}</div>
       )}
       {st.title !== undefined && <Title p={st.title} t={t} />}
       {st.label && st.label.a > 0 && <Label l={st.label} />}
-      {t >= B(54) && t < B(62) && (
+      {finalStrip(t) && (
         <div style={{ position: 'absolute', top: 18, left: 0, right: 0, textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 64, color: '#ffe14d', WebkitTextStroke: '6px #2a1460', paintOrder: 'stroke', opacity: prog(t, B(54), B(54.4)) }}>The Moon's 8 faces!</div>
+      )}
+      {st.outline !== undefined && st.outline > 0 && (
+        <div style={{ position: 'absolute', left: L.x - L.R * 1.15, top: L.y - L.R * 1.15, width: L.R * 2.3, height: L.R * 2.3, borderRadius: '50%', border: '8px dashed rgba(255,255,255,0.85)', opacity: st.outline, transform: `rotate(${t * 20}deg)` }} />
       )}
       <Bubble t={t} />
       <Lyrics t={t} />
@@ -401,19 +378,21 @@ export const MoonSong: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- thumbnail (1280x720)
-export const MoonThumb: React.FC = () => (
-  <AbsoluteFill style={{ background: 'radial-gradient(circle at 70% 50%, #5a3ad0 0%, #34188f 45%, #1c1460 100%)', overflow: 'hidden' }}>
-    <style>{fontFace}</style>
-    <Stars3D t={3.3} dim={1.2} camZ={1000} drift={0} bursts={[]} width={1280} height={720} />
-    <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', inset: 0 }}>
-      {Array.from({ length: 14 }, (_, k) => <path key={k} transform={`translate(${60 + rnd(k) * 1160} ${40 + rnd(k * 3) * 640}) rotate(${rnd(k * 5) * 70})`} d={star(10 + rnd(k * 7) * 16, 5 + rnd(k * 7) * 6)} fill="#fff3a0" opacity={0.85} />)}
-      <Lulu s={{ x: 900, y: 400, R: 280, phase: 0.31, open: 1, mouth: 'grin', look: [-0.6, 0], glow: 1.4, eyeGlow: 0 }} t={1} id="thumb" />
-      {PHASES.map((ph, k) => <PhaseIcon key={k} x={70 + k * 62} y={655} R={25} phase={ph.p} id={`th${k}`} />)}
-    </svg>
-    <div style={{ position: 'absolute', left: 44, top: 30, fontFamily: 'Fredoka', fontWeight: 700, lineHeight: 0.92, transform: 'rotate(-4deg)' }}>
-      <div style={{ fontSize: 190, color: '#ffe14d', WebkitTextStroke: '14px #2a1460', paintOrder: 'stroke', textShadow: '0 10px 0 #2a1460' }}>MOON</div>
-      <div style={{ fontSize: 190, color: '#ff8fd0', WebkitTextStroke: '14px #2a1460', paintOrder: 'stroke', textShadow: '0 10px 0 #2a1460' }}>SONG!</div>
-      <div style={{ fontSize: 64, color: '#ffffff', WebkitTextStroke: '8px #2a1460', paintOrder: 'stroke', marginTop: 16 }}>8 Phases ✨</div>
-    </div>
-  </AbsoluteFill>
-);
+export const MoonThumb: React.FC = () => {
+  const st: St = { lulu: { x: 1330, y: 560, R: 410, phase: 0.31, open: 1, mouth: 'grin', look: [-0.6, 0], glow: 1.4, arms: 1 }, dark: 0, camZ: 1000, bursts: [] };
+  return (
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 70% 50%, #5a3ad0 0%, #34188f 45%, #1c1460 100%)', overflow: 'hidden' }}>
+      <style>{fontFace}</style>
+      <Stars3D t={3.3} dim={1.2} camZ={1000} drift={0} bursts={[]} width={1280} height={720} />
+      <Stage t={1.2} st={st} width={1280} height={720} />
+      <ThreeCanvas width={1280} height={720} orthographic camera={{ position: [0, 0, 3000], near: 1, far: 7000, zoom: 1280 / W }} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} style={{ position: 'absolute', inset: 0 }}>
+        {PHASES.map((ph, k) => <PhaseBall key={k} x={100 + k * 92} y={985} R={36} phase={ph.p} />)}
+      </ThreeCanvas>
+      <div style={{ position: 'absolute', left: 44, top: 30, fontFamily: 'Fredoka', fontWeight: 700, lineHeight: 0.92, transform: 'rotate(-4deg)' }}>
+        <div style={{ fontSize: 190, color: '#ffe14d', WebkitTextStroke: '14px #2a1460', paintOrder: 'stroke', textShadow: '0 10px 0 #2a1460' }}>MOON</div>
+        <div style={{ fontSize: 190, color: '#ff8fd0', WebkitTextStroke: '14px #2a1460', paintOrder: 'stroke', textShadow: '0 10px 0 #2a1460' }}>SONG!</div>
+        <div style={{ fontSize: 64, color: '#ffffff', WebkitTextStroke: '8px #2a1460', paintOrder: 'stroke', marginTop: 16 }}>8 Phases ✨</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

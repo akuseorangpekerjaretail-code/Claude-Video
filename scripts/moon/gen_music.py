@@ -198,7 +198,7 @@ style_at, tr_at = {}, {}
 for s in song["sections"]:
     for b in range(s["from"], s["to"]):
         style_at[b] = s["style"]
-        tr_at[b] = s.get("transpose", 0)
+        tr_at[b] = s.get("transpose", 0) + song.get("key", 0)
 
 STRUM = [0, 1, 1.5, 2.5, 3, 3.5]
 XYLO_PAT = [(0, 3), (0.5, 2), (1, 1), (2, 2), (2.5, 3), (3, 4)]
@@ -240,9 +240,9 @@ for b in range(song["bars"]):
         for kb in kicks:
             put(kick(), t0 + kb * BEAT, 0.5 if big else 0.4)
         for cb in (1, 3):
-            put(CLAP, t0 + cb * BEAT, 0.3 if big else 0.18, 0.15)
+            put(CLAP, t0 + cb * BEAT, 0.24 if big else 0.12, 0.15)
         for sb in np.arange(0, 4, 0.5):
-            put(SHAKER, t0 + sb * BEAT, 0.06 if sb % 1 else 0.035, 0.5)
+            put(SHAKER, t0 + sb * BEAT, (0.04 if sb % 1 else 0.025) if big else 0.015, 0.5)
     xg = 0.09 if big else 0.05
     for bt, ti in XYLO_PAT:
         put(xylo(notes[(ti + b) % 4] + 12), t0 + bt * BEAT, xg, 0.35)
@@ -260,21 +260,21 @@ for g in song["groups"]:
                 _, p, d = tok.split(":")
                 if p != "R":
                     mm = re.fullmatch(r"([A-G])(\d)", p)
-                    m = 12 * (int(mm.group(2)) + 1) + NAMES[mm.group(1)] + tr_at.get(int(bar), 0)
+                    m = 12 * (int(mm.group(2)) + 1) + NAMES[mm.group(1)] + tr_at.get(int(bar), song.get("key", 0))
                     put(celesta(m + 12, min(1.2, float(d) * BEAT + 0.3)), bar * BAR + beat * BEAT, 0.07 if g["id"] in ("chorus", "bridge") else 0.045, 0.2)
                 beat += float(d)
 
 # ---------------------------------------------------------------- sound effects
 spoken = {l["id"]: l for l in tl["lines"] if l["kind"] == "spoken"}
-put(snore(), 0.0, 0.35)                                   # frame 1: Lulu snoring
+put(snore(), 0.0, 0.18)                                   # frame 1: Lulu snoring
 put(pop(), 0.95, 0.35)                                    # snore bubble pops
 put(boing(), 1.0, 0.35)                                   # eyes snap open
 put(sparkle(86), 1.1, 0.2)
-put(whoosh(1.1), 2 * BAR - 0.5, 0.3)                      # pull back to title
+put(whoosh(1.1), 2 * BAR - 0.5, 0.12)                      # pull back to title
 put(sparkle(84), 2 * BAR + 0.2, 0.16)
 for k in range(6):                                        # stars dim for new moon
     put(xylo(91 - k * 3, 0.5), 22 * BAR + 0.2 + k * 0.4, 0.05, 0.5 - k * 0.2)
-put(whoosh(1.4), 24 * BAR, 0.16)                          # searching spotlight
+put(whoosh(1.4), 24 * BAR, 0.07)                          # searching spotlight
 put(boing(), spoken["peekaboo"]["start"] - 0.05, 0.4)     # PEEK-A-BOO!
 put(sparkle(88), spoken["peekaboo"]["start"], 0.28)
 put(slide(900, 500, 0.5), spoken["banana"]["start"] - 0.1, 0.12)  # banana honk
@@ -287,7 +287,7 @@ put(slide(900, 300, 4 * BEAT * 1.5), 47 * BAR + 4 * BEAT, 0.05, 0.4)   # going â
 x = tt(BAR)
 put(np.sin(2 * np.pi * np.cumsum(300 + 900 * (x / x[-1]) ** 2) / SR) * (x / x[-1]) ** 2, 53 * BAR, 0.1)
 put(sparkle(91), 54 * BAR, 0.3)                           # key change
-put(snore(), 65.6 * BAR, 0.3)
+put(snore(), 65.6 * BAR, 0.15)
 put(bell(84, 2.5), 66 * BAR + 0.2, 0.2)
 put(sparkle(88), 66 * BAR + 0.4, 0.15)
 

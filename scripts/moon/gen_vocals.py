@@ -206,9 +206,11 @@ def sing(text_notes, vcfg, transpose=0):
     note = np.zeros(nout)
     since = np.zeros(nout)
     gain = np.zeros(nout)
-    for s in syls:
+    for k, s in enumerate(syls):
         T0, T1 = s["b0"] * BEAT + PRE, (s["b0"] + s["beats"]) * BEAT + PRE
         dur = T1 - T0
+        nxt = syls[k + 1] if k + 1 < len(syls) else None
+        legato = nxt is not None and abs(nxt["b0"] - (s["b0"] + s["beats"])) < 1e-6
         a, b = s["a"], s["b"]
         fa, fb = int(a * FPS_F), min(nsrc - 1, int(b * FPS_F))
         v = np.where(voiced[fa:fb + 1])[0]
@@ -216,36 +218,36 @@ def sing(text_notes, vcfg, transpose=0):
         c, d = va - a, b - vb
         lead = min(c, 0.08)
         cdur = min(c, lead + 0.3 * dur)
-        rel = min(0.05, 0.15 * dur)
-        ddur = min(d, 0.25 * dur)
+        # legato: the vowel holds right up to the next syllable; only phrase ends breathe
+        rel = 0.0 if legato else min(0.06, 0.15 * dur)
+        ddur = min(d, 0.2 * dur)
         segs = [(T0 - lead, T0 - lead + cdur, a, va),
                 (T0 - lead + cdur, max(T0 - lead + cdur + 0.02, T1 - rel - ddur), va, vb),
-                (max(T0 - lead + cdur + 0.02, T1 - rel - ddur), T1 - rel, vb, b)]
+                (max(T0 - lead + cdur + 0.02, T1 - rel - ddur), T1 - rel + (0.03 if legato else 0), vb, b)]
         for t0, t1, s0, s1 in segs:
             if t1 <= t0:
                 continue
-            i0, i1 = int(t0 * FPS_F), min(nout, int(t1 * FPS_F))
+            i0, i1 = max(0, int(t0 * FPS_F)), min(nout, int(t1 * FPS_F))
             tt = (np.arange(i0, i1) / FPS_F - t0) / (t1 - t0)
             src_t[i0:i1] = s0 + (s1 - s0) * tt
             note[i0:i1] = s["m"] + transpose
             since[i0:i1] = np.arange(i0, i1) / FPS_F - T0
-            g = np.ones(i1 - i0)
-            gain[i0:i1] = g
-        # syllable envelope: quick attack, soft release
-        i0, i1 = int((T0 - lead) * FPS_F), min(nout, int((T1 - rel) * FPS_F))
+        # syllable envelope: soft attack; release only at phrase ends
+        i0, i1 = max(0, int((T0 - lead) * FPS_F)), min(nout, int((T1 - rel + (0.03 if legato else 0)) * FPS_F))
         n = i1 - i0
         if n > 0:
             env = np.ones(n)
-            k = min(n, 2)
-            env[:k] = np.linspace(0.4, 1, k)
-            k = min(n, 8)
-            env[-k:] *= np.linspace(1, 0.25, k)
+            kk = min(n, 3)
+            env[:kk] = np.linspace(0.7 if k else 0.3, 1, kk)
+            if not legato:
+                kk = min(n, 14)
+                env[-kk:] *= np.linspace(1, 0.0, kk) ** 1.5
             gain[i0:i1] = env
     active = src_t >= 0
     si = np.clip(np.round(src_t * FPS_F).astype(int), 0, nsrc - 1)
     out_sp = np.full((nout, sp.shape[1]), 1e-14)
     out_ap = np.ones((nout, ap.shape[1]))
-    out_sp[active] = sp[si[active]] * (gain[active, None] ** 2)
+    out_sp[active] = sp[si[active]] * (np.maximum(gain[active, None], 0.03) ** 2)
     out_ap[active] = ap[si[active]]
     out_sp = warp_formants(out_sp, vcfg.get("formant", 1.0))
     v_out = active & voiced[si]
@@ -253,12 +255,13 @@ def sing(text_notes, vcfg, transpose=0):
     m = note.copy()
     for i in range(1, nout):  # one-pole glide (~35 ms) through active frames
         if active[i] and active[i - 1]:
-            m[i] = m[i - 1] + (note[i] - m[i - 1]) * 0.14
-    vib_amt = np.clip((since - 0.28) / 0.25, 0, 1) * 0.32
+            m[i] = m[i - 1] + (note[i] - m[i - 1]) * 0.2
+    vib_amt = np.clip((since - 0.3) / 0.3, 0, 1) * 0.25
     tsec = np.arange(nout) / FPS_F
     m = m + vib_amt * np.sin(2 * np.pi * 5.4 * tsec) + 0.04 * np.sin(2 * np.pi * 1.3 * tsec + 1)
     f0 = np.where(v_out, 440.0 * 2 ** ((m - 69) / 12), 0.0)
     y = pw.synthesize(f0, np.ascontiguousarray(out_sp), np.ascontiguousarray(out_ap), KSR, FP)
+    y = np.nan_to_num(y, nan=0.0, posinf=0.0, neginf=0.0)
     word_t = []
     for w in words:
         s0, s1 = syls[w["syl"][0]], syls[w["syl"][-1]]
@@ -314,6 +317,7 @@ def rms_norm(y, target=0.12):
 
 lines, checks = [], []
 section_tr = {s["from"]: s.get("transpose", 0) for s in song["sections"]}
+KEY = song.get("key", 0)
 V = song["voices"]
 for g in song["groups"]:
     starts = g.get("repeat", [0])
@@ -321,7 +325,7 @@ for g in song["groups"]:
         renders = {}
         for rep in starts:
             bar = rep + line["bar"]
-            tr = section_tr.get(rep, 0) if "repeat" in g else 0
+            tr = KEY + (section_tr.get(rep, 0) if "repeat" in g else 0)
             if tr not in renders:
                 lead, words, text = sing(line["notes"], V[g["singer"]], tr)
                 kids = [(k, sing(line["notes"], V[k], tr)[0]) for k in g.get("kids", [])]
@@ -357,16 +361,20 @@ for s in song["spoken"]:
     })
     print(f"spoken   bar {s['bar']:5.2f}  [{s['speaker']}] {s['text']}", flush=True)
 
-# light plate reverb on the sung bus
+# tame vocoder hiss above ~7 kHz, then light plate reverb on the sung bus
+from scipy.signal import butter, sosfiltfilt  # noqa: E402
+_sos = butter(4, 7000, 'low', fs=SR, output='sos')
+lead_bus = sosfiltfilt(_sos, lead_bus, axis=0)
 rng = np.random.default_rng(3)
 ir_t = np.arange(int(1.4 * SR)) / SR
 ir = rng.standard_normal((len(ir_t), 2)) * np.exp(-ir_t * 4.2)[:, None]
 ir[: int(0.012 * SR)] = 0
 wet = np.stack([fftconvolve(lead_bus[:, c], ir[:, c])[:N] for c in (0, 1)], axis=1)
-wet *= 0.18 * np.max(np.abs(lead_bus)) / max(np.max(np.abs(wet)), 1e-9)
+wet *= 0.12 * np.max(np.abs(lead_bus)) / max(np.max(np.abs(wet)), 1e-9)
 fxw = np.stack([fftconvolve(fx_bus[:, c], ir[:, c] * 0.5)[:N] for c in (0, 1)], axis=1)
 fxw *= 0.08 * np.max(np.abs(fx_bus)) / max(np.max(np.abs(fxw)), 1e-9)
-mix = lead_bus + wet + fx_bus + fxw
+mix = np.nan_to_num(lead_bus + wet + fx_bus + fxw)
+assert np.sqrt(np.mean(mix ** 2)) < 0.5 * np.max(np.abs(mix)), 'vocal mix looks like noise'
 mix = mix / max(np.max(np.abs(mix)), 1e-6) * 0.9
 (ROOT / "public/moon").mkdir(parents=True, exist_ok=True)
 sf.write(ROOT / "public/moon/vocals.wav", mix[: int((TOTAL + 1) * SR)].astype(np.float32), SR, subtype="PCM_16")
