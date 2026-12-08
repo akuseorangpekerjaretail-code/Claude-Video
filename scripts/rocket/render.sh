@@ -10,6 +10,8 @@ python3 scripts/rocket/build_timeline.py story/rocket_whisper.json story/rocket_
 python3 scripts/rocket/storyboard.py
 mkdir -p out
 npx remotion still src/index.ts RocketThumb16x9 out/row-row-row-your-rocket-thumbnail-16x9.png
+npx remotion still src/index.ts RocketThumb16x9v2 out/row-row-row-your-rocket-thumbnail-16x9-v2.png
+npx remotion still src/index.ts RocketThumb16x9v3 out/row-row-row-your-rocket-thumbnail-16x9-v3.png
 npx remotion still src/index.ts RocketThumb9x16 out/row-row-row-your-rocket-thumbnail-9x16.png
 npx remotion render src/index.ts RocketSong16x9 out/row-row-row-your-rocket-16x9.mp4 --crf=18 --audio-bitrate=192k --concurrency=4
 npx remotion render src/index.ts RocketSong9x16 out/row-row-row-your-rocket-9x16.mp4 --crf=18 --audio-bitrate=192k --concurrency=4
