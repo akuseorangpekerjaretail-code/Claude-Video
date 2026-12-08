@@ -14,7 +14,7 @@ export type Ctx = { t: number; u: number; sc: Scene; W: number; H: number; land:
 export type Out = {
   node: React.ReactNode;
   label?: { text: string; color: string; at: number }; // planet name card
-  big?: { text: string; at: number; color: string; dx?: number }; // countdown / counting numbers (dx: horizontal shift, fraction of width)
+  big?: { text: string; at: number; color: string; dx?: number; top?: string; size?: number }; // countdown / counting numbers (dx: horizontal shift, fraction of width)
   badge?: { text: string; at: number; color: string }; // action word (SPIN! CLAP! WAVE!)
 };
 
@@ -581,7 +581,7 @@ export const SCENES: Record<string, (c: Ctx) => Out> = {
           <Confetti W={W} H={H} t={t - great} amount={t > great ? 1 : 0} o={60} />
         </>
       ),
-      big: k0 >= 0 && t < great ? { text: String(Math.min(8, k0 + 1)), at: nums[k0], color: Object.values(PALETTE)[k0].body } : undefined,
+      big: k0 >= 0 && t < great ? { text: String(Math.min(8, k0 + 1)), at: nums[k0], color: Object.values(PALETTE)[k0].body, top: c.land ? '52%' : '60%', size: c.land ? 230 : 260 } : undefined,
       label: k0 >= 0 && t < great ? { text: NAMES[ORDER[Math.min(7, k0)]], color: PALETTE[ORDER[Math.min(7, k0)]].body, at: nums[k0] } : undefined,
     };
   },

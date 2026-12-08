@@ -27,7 +27,8 @@ export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
 export const sceneAt = (t: number) => tl.scenes.find((s) => t >= s.start && t < s.end) ?? tl.scenes[tl.scenes.length - 1];
 export const linesOf = (sc: Scene) => tl.lines.filter((l) => l.scene === sc.id && l.section === sc.section);
-export const lineAt = (t: number) => tl.lines.find((l) => t >= l.start - 0.15 && t <= l.end + 0.4);
+/** The line being sung (the newest one once it starts, so a fading line never hides the next). */
+export const lineAt = (t: number) => [...tl.lines].reverse().find((l) => t >= l.start - 0.15 && t <= l.end + 0.4);
 
 /** Start times of words in a scene matching a pattern (e.g. every "push"). */
 export const wordTimes = (sc: Scene, re: RegExp) => linesOf(sc).flatMap((l) => l.words.filter((w) => re.test(w.w)).map((w) => w.s));

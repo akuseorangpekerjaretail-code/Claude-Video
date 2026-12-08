@@ -136,7 +136,7 @@ export const RocketSong: React.FC<{ land: boolean }> = ({ land }) => {
       <Title t={t} land={land} />
       {out.label && <PopText key={`l${out.label.text}`} text={out.label.text} at={out.label.at} t={t} color={out.label.color} size={land ? 120 : 130} top={land ? '4%' : '7%'} rot={-0.04} align={land && out.badge ? 'flex-start' : 'center'} />}
       {out.badge && <PopText key={`b${out.badge.text}${out.badge.at}`} text={out.badge.text} at={out.badge.at} t={t} color={out.badge.color} size={land ? 96 : 100} top={out.label ? (land ? '6%' : '15%') : land ? '5%' : '10%'} rot={0.05} stroke={8} align={land && out.label ? 'flex-end' : 'center'} />}
-      {out.big && <PopText key={`n${out.big.text}`} text={out.big.text} at={out.big.at} t={t} color={out.big.color} size={land ? 330 : 380} top={land ? '12%' : '22%'} stroke={14} dx={out.big.dx} />}
+      {out.big && <PopText key={`n${out.big.text}`} text={out.big.text} at={out.big.at} t={t} color={out.big.color} size={out.big.size ?? (land ? 330 : 380)} top={out.big.top ?? (land ? '12%' : '22%')} stroke={14} dx={out.big.dx} />}
       <Lyrics t={t} land={land} />
       <EndCard t={t} land={land} />
     </AbsoluteFill>
