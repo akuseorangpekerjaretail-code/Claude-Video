@@ -502,7 +502,7 @@
    "params": {},
    "camera": "Wide",
    "desc": "Spin, spin, spin around!",
-   "end": 160.69,
+   "end": 160.94,
    "lines": [
     "L46"
    ]
@@ -510,10 +510,10 @@
   {
    "id": "S39",
    "type": "hello",
-   "start": 160.69,
+   "start": 160.94,
    "params": {},
    "camera": "Wide, row",
-   "desc": "OUTRO. Each planet waves hello when its name is sung (Mercury, Venus, Earth, then Mars and Jupiter together).",
+   "desc": "OUTRO. Mercury and Venus wave in on the beats before the vocal (their names are not sung), then Earth, Mars and Jupiter wave as each is named; everyone waves on \"hello\".",
    "end": 167.69,
    "lines": [
     "L47",

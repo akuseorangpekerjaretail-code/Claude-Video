@@ -324,7 +324,7 @@ Every character move is keyed to these numbers: planets bounce on each beat, mou
 | One, two, three, four, five! | 2:34:02 | 4622 | One,&nbsp;4622 two,&nbsp;4639 three,&nbsp;4646 four,&nbsp;4659 five!&nbsp;4674 |
 | Five little planets come alive! | 2:36:06 | 4686 | Five&nbsp;4686 little&nbsp;4696 planets&nbsp;4706 come&nbsp;4720 alive!&nbsp;4732 |
 
-### S38 - 2:38:21 to 2:40:21 (frames 4761-4820, 60 frames, 4 beats)
+### S38 - 2:38:21 to 2:40:28 (frames 4761-4827, 67 frames, 4 beats)
 - **Camera:** Wide
 - **Action:** Spin, spin, spin around!
 
@@ -334,13 +334,13 @@ Every character move is keyed to these numbers: planets bounce on each beat, mou
 
 ## Outro - sweet & gentle
 
-### S39 - 2:40:21 to 2:47:21 (frames 4821-5030, 210 frames, 14 beats)
+### S39 - 2:40:28 to 2:47:21 (frames 4828-5030, 203 frames, 14 beats)
 - **Camera:** Wide, row
-- **Action:** OUTRO. Each planet waves hello when its name is sung (Mercury, Venus, Earth, then Mars and Jupiter together).
+- **Action:** OUTRO. Mercury and Venus wave in on the beats before the vocal (their names are not sung), then Earth, Mars and Jupiter wave as each is named; everyone waves on "hello".
 
 | Lyric | Starts | Frame | Word cues (frame) |
 |---|---|---|---|
-| Mercury, Venus, Earth so blue, | 2:40:28 | 4828 | Mercury,&nbsp;4828 Venus,&nbsp;4844 Earth&nbsp;4858 so&nbsp;4868 blue,&nbsp;4884 |
+| Earth so blue, | 2:42:00 | 4860 | Earth&nbsp;4860 so&nbsp;4868 blue,&nbsp;4884 |
 | Mars and Jupiter say hello to you! | 2:44:05 | 4925 | Mars&nbsp;4925 and&nbsp;4939 Jupiter&nbsp;4950 say&nbsp;4968 hello&nbsp;4985 to&nbsp;4997 you!&nbsp;5009 |
 
 ### S40 - 2:47:21 to 2:53:06 (frames 5031-5195, 165 frames, 11 beats)
@@ -363,4 +363,4 @@ Every character move is keyed to these numbers: planets bounce on each beat, mou
 
 ## Not sung in the recording
 
-These sheet lines are not audible in the song file, so they have no caption: "Happy planets dancing around!" (chorus 2) and "Space adventure all around!" (final chorus). In chorus 1, "Happy planets dancing around!" is sung quickly and blurred (66.5 s); the caption shows the sheet words.
+These sheet lines are not audible in the song file, so they have no caption: "Happy planets dancing around!" (chorus 2), "Space adventure all around!" (final chorus) and "Mercury, Venus," (outro, the line starts at "Earth so blue"). In chorus 1, "Happy planets dancing around!" is sung quickly and blurred (66.5 s); the caption shows the sheet words.

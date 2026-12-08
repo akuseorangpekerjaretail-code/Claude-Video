@@ -1701,7 +1701,7 @@
    "sec": "final",
    "text": "Spin, spin, spin around,",
    "start": 158.94,
-   "end": 160.9,
+   "end": 161.4,
    "words": [
     {
      "w": "Spin,",
@@ -1721,30 +1721,20 @@
     {
      "w": "around,",
      "s": 160.5,
-     "e": 160.9
+     "e": 161.4
     }
    ]
   },
   {
    "id": "L47",
    "sec": "outro",
-   "text": "Mercury, Venus, Earth so blue,",
-   "start": 160.95,
+   "text": "Earth so blue,",
+   "start": 162.0,
    "end": 163.7,
    "words": [
     {
-     "w": "Mercury,",
-     "s": 160.95,
-     "e": 161.45
-    },
-    {
-     "w": "Venus,",
-     "s": 161.45,
-     "e": 161.94
-    },
-    {
      "w": "Earth",
-     "s": 161.94,
+     "s": 162.0,
      "e": 162.28
     },
     {

@@ -56,7 +56,8 @@ Five little planets come alive!
 Spin, spin, spin around,
 - Space adventure all around!
 #outro
-Mercury, Venus, Earth so blue,
+- Mercury, Venus,
+Earth so blue,
 Mars and Jupiter say hello to you!
 Five little planets, shining bright,
 Wave goodbye and say goodnight!

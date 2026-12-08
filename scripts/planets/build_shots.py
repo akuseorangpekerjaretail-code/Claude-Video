@@ -56,7 +56,7 @@ SHOTS = [
     ('S36', 'dance', 'L42', {'variant': 'party'}, 'Wide; blue sky + confetti', 'Biggest dance: round and round, way up high, confetti and twinkles.'),
     ('S37', 'count', 'L44', {}, 'Wide, row', 'Last count: numbers 1-5 pop, "come alive" jump with sparkles.'),
     ('S38', 'spin', 'L46', {}, 'Wide', 'Spin, spin, spin around!'),
-    ('S39', 'hello', 'L47', {}, 'Wide, row', 'OUTRO. Each planet waves hello when its name is sung (Mercury, Venus, Earth, then Mars and Jupiter together).'),
+    ('S39', 'hello', 160.94, {}, 'Wide, row', 'OUTRO. Mercury and Venus wave in on the beats before the vocal (their names are not sung), then Earth, Mars and Jupiter wave as each is named; everyone waves on "hello".'),
     ('S40', 'goodnight', 'L49', {}, 'Slow pull-back; sky darkens', 'Planets shine bright, then wave goodbye; eyes get sleepy on "goodnight". Moon-soft colours.'),
     ('S41', 'blastoff', 'L51', {}, 'Medium on Rocket, then wide', 'Rocket returns, countdown 3, 2, 1 numbers, "Blast off!" and it zooms up and away. End card: "Bye bye, planets!"'),
 ]
@@ -106,7 +106,7 @@ for s in out:
     md.append('')
 md += ['## Not sung in the recording', '',
        'These sheet lines are not audible in the song file, so they have no caption: '
-       '"Happy planets dancing around!" (chorus 2) and "Space adventure all around!" (final chorus). '
+       '"Happy planets dancing around!" (chorus 2), "Space adventure all around!" (final chorus) and "Mercury, Venus," (outro, the line starts at "Earth so blue"). '
        'In chorus 1, "Happy planets dancing around!" is sung quickly and blurred (66.5 s); the caption shows the sheet words.', '']
 open('story/five-planets/SHOTLIST.md', 'w').write('\n'.join(md))
 for s in out:

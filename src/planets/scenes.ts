@@ -605,7 +605,9 @@ const floatby: Builder = (t, s, c) => {
 const hello: Builder = (t, s, c) => {
   const [La, Lb] = s.lines;
   const H = row(c);
-  const named = [wts(La, /Mercury/)[0], wts(La, /Venus/)[0], wts(La, /Earth/)[0], wts(Lb, /Mars/)[0], wts(Lb, /Jupiter/)[0]];
+  const earthT = wts(La, /Earth/)[0];
+  // Mercury and Venus are not named in the recording: they wave in on the half-beats just before "Earth", after the star wipe.
+  const named = [earthT - 1.1 * BEAT, earthT - 0.55 * BEAT, earthT, wts(Lb, /Mars/)[0], wts(Lb, /Jupiter/)[0]];
   const helloT = wts(Lb, /hello/)[0];
   const planets = H.map((h, k) => {
     const on = t > named[k];
