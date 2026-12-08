@@ -11,16 +11,16 @@ const c = makeCtx(1920, 1080);
 const T = 10.2; // a frame time with open eyes for everyone (no blink)
 const COLS = ['#ffd23a', '#ff8fc8', '#7fe0ff', '#b9ff7a', '#ffa94a'];
 
-const pl = (k: number, x: number, y: number, r: number, o: Partial<PlanetState> = {}): PlanetState => ({
+export const pl = (k: number, x: number, y: number, r: number, o: Partial<PlanetState> = {}): PlanetState => ({
   kind: CAST[k].kind, x, y, r, z: k * 10, expr: 'happy', talk: 0.75, armL: 1.15, armR: 1.15, spin: 0.15 + k * 0.2, seed: 1, ...o,
 });
-const sparkles = (n: number, seed: number, ymin = -520, ymax = 520) =>
+export const sparkles = (n: number, seed: number, ymin = -520, ymax = 520, w = 1880) =>
   Array.from({ length: n }, (_, i) => ({
-    x: (rnd(i * 7 + seed) - 0.5) * 1880, y: ymin + rnd(i * 13 + seed) * (ymax - ymin),
+    x: (rnd(i * 7 + seed) - 0.5) * w, y: ymin + rnd(i * 13 + seed) * (ymax - ymin),
     s: 16 + rnd(i * 3 + seed) * 22, c: COLS[i % 5], rot: rnd(i) * 3, o: 1,
   }));
 
-const Rainbow: React.FC<{ text: string; size: number; stroke?: number }> = ({ text, size, stroke }) => {
+export const Rainbow: React.FC<{ text: string; size: number; stroke?: number }> = ({ text, size, stroke }) => {
   let n = 0;
   return (
     <span>
@@ -34,15 +34,15 @@ const Rainbow: React.FC<{ text: string; size: number; stroke?: number }> = ({ te
     </span>
   );
 };
-const Pill: React.FC<{ text: string; bg: string; size: number; style?: React.CSSProperties }> = ({ text, bg, size, style }) => (
+export const Pill: React.FC<{ text: string; bg: string; size: number; style?: React.CSSProperties }> = ({ text, bg, size, style }) => (
   <div style={{
     display: 'inline-block', background: bg, color: '#fff', fontSize: size, fontWeight: 700, padding: `${size * 0.12}px ${size * 0.55}px`,
     borderRadius: 999, border: `${size * 0.1}px solid ${INK}`, boxShadow: `0 ${size * 0.12}px 0 ${INK}`, ...outline(size * 0.12), ...style,
   }}>{text}</div>
 );
-const Badge: React.FC<{ n: number; x: number; y: number; size: number }> = ({ n, x, y, size }) => (
+export const Badge: React.FC<{ n: number; x: number; y: number; size: number; W?: number; H?: number }> = ({ n, x, y, size, W = 1920, H = 1080 }) => (
   <div style={{
-    position: 'absolute', left: 960 + x - size / 2, top: 540 - y - size / 2, width: size, height: size, borderRadius: '50%',
+    position: 'absolute', left: W / 2 + x - size / 2, top: H / 2 - y - size / 2, width: size, height: size, borderRadius: '50%',
     background: CAST[n - 1].color, border: `${size * 0.08}px solid ${INK}`, boxShadow: `0 ${size * 0.07}px 0 ${INK}`,
     display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.68, fontWeight: 700, color: '#fff', ...outline(size * 0.09),
   }}>{n}</div>
