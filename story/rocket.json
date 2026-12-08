@@ -1,0 +1,91 @@
+{
+  "title": "Row, Row, Row Your Rocket!",
+  "bpm_brief": 120,
+  "sections": [
+    { "id": "intro", "name": "Intro", "lines": [
+      { "scene": "hello", "text": "Hello, hello, little star!" },
+      { "scene": "hello", "text": "Let's take our rocket very far!" },
+      { "scene": "suit", "text": "Put your space suit on today," },
+      { "scene": "count", "text": "Three, two, one... we're on our way!", "action": "countdown" }
+    ]},
+    { "id": "v1", "name": "Verse 1", "lines": [
+      { "scene": "button", "text": "Push, push, push the button,", "action": "push" },
+      { "scene": "button", "text": "Rocket starts to glow!" },
+      { "scene": "zoom", "text": "Zooming past the little stars," },
+      { "scene": "zoom", "text": "Off to space we go!" },
+      { "scene": "fly", "text": "Fly, fly, little rocket," },
+      { "scene": "fly", "text": "High up in the sky!" },
+      { "scene": "wave", "text": "Wave hello to all the planets,", "action": "wave" },
+      { "scene": "wave", "text": "As we zoom on by!" }
+    ]},
+    { "id": "c1", "name": "Chorus", "chorus": true, "lines": [
+      { "scene": "c-fly", "text": "Fly, fly, fly your rocket," },
+      { "scene": "c-fly", "text": "Through the Milky Way!" },
+      { "scene": "c-stars", "text": "Happy, happy, little stars," },
+      { "scene": "c-stars", "text": "Shining all the way!" },
+      { "scene": "c-spin", "text": "Spin, spin, little planets,", "action": "spin" },
+      { "scene": "c-spin", "text": "Round and round they go!" },
+      { "scene": "c-magic", "text": "Space is full of magic," },
+      { "scene": "c-magic", "text": "Come on, let's explore!" }
+    ]},
+    { "id": "v2", "name": "Verse 2", "lines": [
+      { "scene": "mercury", "text": "Mercury is small and gray," },
+      { "scene": "mercury", "text": "Zooming, zooming all the way!" },
+      { "scene": "venus", "text": "Venus shines with clouds so bright," },
+      { "scene": "venus", "text": "Glowing in the morning light!" },
+      { "scene": "earth", "text": "Earth is blue and green and round," },
+      { "scene": "earth", "text": "Our happy home is where we're found!" },
+      { "scene": "mars", "text": "Mars is red, let's wave hello," },
+      { "scene": "inner", "text": "Around the Sun the planets go!" }
+    ]},
+    { "id": "c2", "name": "Chorus", "chorus": true, "lines": [
+      { "scene": "c-fly", "text": "Fly, fly, fly your rocket," },
+      { "scene": "c-fly", "text": "Through the Milky Way!" },
+      { "scene": "c-stars", "text": "Happy, happy, little stars," },
+      { "scene": "c-stars", "text": "Shining all the way!" },
+      { "scene": "c-spin", "text": "Spin, spin, little planets,", "action": "spin" },
+      { "scene": "c-spin", "text": "Round and round they go!" },
+      { "scene": "c-magic", "text": "Space is full of magic," },
+      { "scene": "c-magic", "text": "Come on, let's explore!" }
+    ]},
+    { "id": "v3", "name": "Verse 3", "lines": [
+      { "scene": "jupiter", "text": "Jupiter is big and round," },
+      { "scene": "jupiter", "text": "With a giant storm that's spinning round!" },
+      { "scene": "saturn", "text": "Saturn has rings, so big and bright," },
+      { "scene": "saturn", "text": "Like a hula hoop in space tonight!" },
+      { "scene": "uranus", "text": "Uranus spins way over there," },
+      { "scene": "neptune", "text": "Neptune is blue beyond compare!" },
+      { "scene": "eight", "text": "Eight big planets, what a sight!" },
+      { "scene": "eight", "text": "Dancing in the stars tonight!" }
+    ]},
+    { "id": "bridge", "name": "Bridge", "lines": [
+      { "scene": "b-spin", "text": "Can you spin?", "action": "spin" },
+      { "scene": "b-spin", "text": "SPIN, SPIN, SPIN!", "shout": true, "action": "spin" },
+      { "scene": "b-clap", "text": "Can you clap?", "action": "clap" },
+      { "scene": "b-clap", "text": "CLAP, CLAP, CLAP!", "shout": true, "action": "clap" },
+      { "scene": "b-wave", "text": "Can you wave?", "action": "wave" },
+      { "scene": "b-wave", "text": "HELLO, HELLO!", "shout": true, "action": "wave" },
+      { "scene": "b-wave", "text": "Now let's count before we go!" },
+      { "scene": "b-count", "text": "One, two, three, four, five, six, seven, eight!", "action": "count" },
+      { "scene": "b-count", "text": "Eight planets looking great!" }
+    ]},
+    { "id": "c3", "name": "Final Chorus", "chorus": true, "final": true, "lines": [
+      { "scene": "f-fly", "text": "Fly, fly, fly your rocket," },
+      { "scene": "f-fly", "text": "Through the Milky Way!" },
+      { "scene": "f-stars", "text": "Happy, happy, little stars," },
+      { "scene": "f-stars", "text": "Shining all the way!" },
+      { "scene": "f-spin", "text": "Spin, spin, little planets,", "action": "spin" },
+      { "scene": "f-spin", "text": "Round and round they go!" },
+      { "scene": "f-show", "text": "Space is full of magic," },
+      { "scene": "f-show", "text": "What a lovely show!" }
+    ]},
+    { "id": "outro", "name": "Outro", "lines": [
+      { "scene": "home", "text": "Back, back, little rocket," },
+      { "scene": "home", "text": "Home is where we land!" },
+      { "scene": "bye", "text": "Wave goodbye to all the planets,", "action": "wave" },
+      { "scene": "bye", "text": "Space was really grand!" },
+      { "scene": "night", "text": "Three, two, one...", "action": "countdown" },
+      { "scene": "night", "text": "Goodnight, everyone!" }
+    ]}
+  ]
+}

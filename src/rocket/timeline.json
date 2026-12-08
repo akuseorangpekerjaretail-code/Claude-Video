@@ -1,0 +1,2651 @@
+{
+ "title": "Row, Row, Row Your Rocket!",
+ "fps": 30,
+ "bpm": 115.0,
+ "beat": 0.52174,
+ "t0": -0.0221,
+ "bar": 2.08696,
+ "total": 180.0,
+ "scenes": [
+  {
+   "id": "hello",
+   "section": "intro",
+   "start": 0.0,
+   "end": 8.848
+  },
+  {
+   "id": "suit",
+   "section": "intro",
+   "start": 8.848,
+   "end": 13.021
+  },
+  {
+   "id": "count",
+   "section": "intro",
+   "start": 13.021,
+   "end": 16.674
+  },
+  {
+   "id": "button",
+   "section": "v1",
+   "start": 16.674,
+   "end": 20.848
+  },
+  {
+   "id": "zoom",
+   "section": "v1",
+   "start": 20.848,
+   "end": 25.022
+  },
+  {
+   "id": "fly",
+   "section": "v1",
+   "start": 25.022,
+   "end": 29.195
+  },
+  {
+   "id": "wave",
+   "section": "v1",
+   "start": 29.195,
+   "end": 37.543
+  },
+  {
+   "id": "c-fly",
+   "section": "c1",
+   "start": 37.543,
+   "end": 41.717
+  },
+  {
+   "id": "c-stars",
+   "section": "c1",
+   "start": 41.717,
+   "end": 45.891
+  },
+  {
+   "id": "c-spin",
+   "section": "c1",
+   "start": 45.891,
+   "end": 50.065
+  },
+  {
+   "id": "c-magic",
+   "section": "c1",
+   "start": 50.065,
+   "end": 58.935
+  },
+  {
+   "id": "mercury",
+   "section": "v2",
+   "start": 58.935,
+   "end": 63.109
+  },
+  {
+   "id": "venus",
+   "section": "v2",
+   "start": 63.109,
+   "end": 67.283
+  },
+  {
+   "id": "earth",
+   "section": "v2",
+   "start": 67.283,
+   "end": 71.456
+  },
+  {
+   "id": "mars",
+   "section": "v2",
+   "start": 71.456,
+   "end": 75.109
+  },
+  {
+   "id": "inner",
+   "section": "v2",
+   "start": 75.109,
+   "end": 83.456
+  },
+  {
+   "id": "c-fly",
+   "section": "c2",
+   "start": 83.456,
+   "end": 87.63
+  },
+  {
+   "id": "c-stars",
+   "section": "c2",
+   "start": 87.63,
+   "end": 91.804
+  },
+  {
+   "id": "c-spin",
+   "section": "c2",
+   "start": 91.804,
+   "end": 95.978
+  },
+  {
+   "id": "c-magic",
+   "section": "c2",
+   "start": 95.978,
+   "end": 104.848
+  },
+  {
+   "id": "jupiter",
+   "section": "v3",
+   "start": 104.848,
+   "end": 109.022
+  },
+  {
+   "id": "saturn",
+   "section": "v3",
+   "start": 109.022,
+   "end": 113.196
+  },
+  {
+   "id": "uranus",
+   "section": "v3",
+   "start": 113.196,
+   "end": 115.283
+  },
+  {
+   "id": "neptune",
+   "section": "v3",
+   "start": 115.283,
+   "end": 117.37
+  },
+  {
+   "id": "eight",
+   "section": "v3",
+   "start": 117.37,
+   "end": 125.196
+  },
+  {
+   "id": "b-spin",
+   "section": "bridge",
+   "start": 125.196,
+   "end": 127.283
+  },
+  {
+   "id": "b-clap",
+   "section": "bridge",
+   "start": 127.283,
+   "end": 128.848
+  },
+  {
+   "id": "b-wave",
+   "section": "bridge",
+   "start": 128.848,
+   "end": 134.065
+  },
+  {
+   "id": "b-count",
+   "section": "bridge",
+   "start": 134.065,
+   "end": 141.37
+  },
+  {
+   "id": "f-fly",
+   "section": "c3",
+   "start": 141.37,
+   "end": 145.022
+  },
+  {
+   "id": "f-stars",
+   "section": "c3",
+   "start": 145.022,
+   "end": 150.239
+  },
+  {
+   "id": "f-spin",
+   "section": "c3",
+   "start": 150.239,
+   "end": 154.413
+  },
+  {
+   "id": "f-show",
+   "section": "c3",
+   "start": 154.413,
+   "end": 162.761
+  },
+  {
+   "id": "home",
+   "section": "outro",
+   "start": 162.761,
+   "end": 166.935
+  },
+  {
+   "id": "bye",
+   "section": "outro",
+   "start": 166.935,
+   "end": 171.109
+  },
+  {
+   "id": "night",
+   "section": "outro",
+   "start": 171.109,
+   "end": 180.0
+  }
+ ],
+ "lines": [
+  {
+   "section": "intro",
+   "sectionName": "Intro",
+   "chorus": false,
+   "final": false,
+   "scene": "hello",
+   "text": "Hello, hello, little star!",
+   "words": [
+    {
+     "w": "Hello,",
+     "s": 0.0,
+     "e": 0.78
+    },
+    {
+     "w": "hello,",
+     "s": 1.282,
+     "e": 2.46
+    },
+    {
+     "w": "little",
+     "s": 3.108,
+     "e": 3.369
+    },
+    {
+     "w": "star!",
+     "s": 3.369,
+     "e": 4.16
+    }
+   ],
+   "start": 0.0,
+   "end": 4.16
+  },
+  {
+   "section": "intro",
+   "sectionName": "Intro",
+   "chorus": false,
+   "final": false,
+   "scene": "hello",
+   "text": "Let's take our rocket very far!",
+   "words": [
+    {
+     "w": "Let's",
+     "s": 4.413,
+     "e": 4.674
+    },
+    {
+     "w": "take",
+     "s": 4.674,
+     "e": 5.36
+    },
+    {
+     "w": "our",
+     "s": 5.456,
+     "e": 5.9
+    },
+    {
+     "w": "rocket",
+     "s": 5.978,
+     "e": 6.5
+    },
+    {
+     "w": "very",
+     "s": 6.5,
+     "e": 7.804
+    },
+    {
+     "w": "far!",
+     "s": 7.804,
+     "e": 8.48
+    }
+   ],
+   "start": 4.413,
+   "end": 8.48
+  },
+  {
+   "section": "intro",
+   "sectionName": "Intro",
+   "chorus": false,
+   "final": false,
+   "scene": "suit",
+   "text": "Put your space suit on today,",
+   "words": [
+    {
+     "w": "Put",
+     "s": 9.108,
+     "e": 9.26
+    },
+    {
+     "w": "your",
+     "s": 9.369,
+     "e": 9.891
+    },
+    {
+     "w": "space",
+     "s": 9.891,
+     "e": 10.56
+    },
+    {
+     "w": "suit",
+     "s": 10.674,
+     "e": 10.9
+    },
+    {
+     "w": "on",
+     "s": 10.935,
+     "e": 11.456
+    },
+    {
+     "w": "today,",
+     "s": 11.456,
+     "e": 12.54
+    }
+   ],
+   "start": 9.108,
+   "end": 12.54
+  },
+  {
+   "section": "intro",
+   "sectionName": "Intro",
+   "chorus": false,
+   "final": false,
+   "scene": "count",
+   "text": "Three, two, one... we're on our way!",
+   "action": "countdown",
+   "words": [
+    {
+     "w": "Three,",
+     "s": 13.021,
+     "e": 13.543
+    },
+    {
+     "w": "two,",
+     "s": 13.543,
+     "e": 14.2
+    },
+    {
+     "w": "one",
+     "s": 14.326,
+     "e": 14.64
+    },
+    {
+     "w": "we're",
+     "s": 14.848,
+     "e": 15.24
+    },
+    {
+     "w": "on",
+     "s": 15.369,
+     "e": 15.82
+    },
+    {
+     "w": "our",
+     "s": 15.891,
+     "e": 16.152
+    },
+    {
+     "w": "way!",
+     "s": 16.152,
+     "e": 16.78
+    }
+   ],
+   "start": 13.021,
+   "end": 16.78
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "button",
+   "text": "Push, push, push the button,",
+   "action": "push",
+   "words": [
+    {
+     "w": "Push,",
+     "s": 16.674,
+     "e": 17.56
+    },
+    {
+     "w": "push,",
+     "s": 17.978,
+     "e": 18.16
+    },
+    {
+     "w": "push",
+     "s": 18.239,
+     "e": 18.5
+    },
+    {
+     "w": "the",
+     "s": 18.5,
+     "e": 18.72
+    },
+    {
+     "w": "button,",
+     "s": 18.761,
+     "e": 19.3
+    }
+   ],
+   "start": 16.674,
+   "end": 19.3
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "button",
+   "text": "Rocket starts to glow!",
+   "words": [
+    {
+     "w": "Rocket",
+     "s": 19.543,
+     "e": 19.72
+    },
+    {
+     "w": "starts",
+     "s": 19.804,
+     "e": 20.065
+    },
+    {
+     "w": "to",
+     "s": 20.065,
+     "e": 20.48
+    },
+    {
+     "w": "glow!",
+     "s": 20.587,
+     "e": 21.06
+    }
+   ],
+   "start": 19.543,
+   "end": 21.06
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "zoom",
+   "text": "Zooming past the little stars,",
+   "words": [
+    {
+     "w": "Zooming",
+     "s": 21.108,
+     "e": 21.86
+    },
+    {
+     "w": "past",
+     "s": 21.891,
+     "e": 22.152
+    },
+    {
+     "w": "the",
+     "s": 22.152,
+     "e": 22.413
+    },
+    {
+     "w": "little",
+     "s": 22.413,
+     "e": 22.9
+    },
+    {
+     "w": "stars,",
+     "s": 22.935,
+     "e": 23.4
+    }
+   ],
+   "start": 21.108,
+   "end": 23.4
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "zoom",
+   "text": "Off to space we go!",
+   "words": [
+    {
+     "w": "Off",
+     "s": 23.717,
+     "e": 23.717
+    },
+    {
+     "w": "to",
+     "s": 23.717,
+     "e": 23.978
+    },
+    {
+     "w": "space",
+     "s": 23.978,
+     "e": 24.239
+    },
+    {
+     "w": "we",
+     "s": 24.239,
+     "e": 24.5
+    },
+    {
+     "w": "go!",
+     "s": 24.5,
+     "e": 25.28
+    }
+   ],
+   "start": 23.717,
+   "end": 25.28
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "fly",
+   "text": "Fly, fly, little rocket,",
+   "words": [
+    {
+     "w": "Fly,",
+     "s": 25.282,
+     "e": 25.98
+    },
+    {
+     "w": "fly,",
+     "s": 26.065,
+     "e": 26.54
+    },
+    {
+     "w": "little",
+     "s": 26.587,
+     "e": 27.06
+    },
+    {
+     "w": "rocket,",
+     "s": 27.108,
+     "e": 27.54
+    }
+   ],
+   "start": 25.282,
+   "end": 27.54
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "fly",
+   "text": "High up in the sky!",
+   "words": [
+    {
+     "w": "High",
+     "s": 27.63,
+     "e": 27.891
+    },
+    {
+     "w": "up",
+     "s": 27.891,
+     "e": 28.152
+    },
+    {
+     "w": "in",
+     "s": 28.152,
+     "e": 28.413
+    },
+    {
+     "w": "the",
+     "s": 28.413,
+     "e": 28.674
+    },
+    {
+     "w": "sky!",
+     "s": 28.674,
+     "e": 29.1
+    }
+   ],
+   "start": 27.63,
+   "end": 29.1
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "wave",
+   "text": "Wave hello to all the planets,",
+   "action": "wave",
+   "words": [
+    {
+     "w": "Wave",
+     "s": 29.456,
+     "e": 29.978
+    },
+    {
+     "w": "hello",
+     "s": 29.978,
+     "e": 30.44
+    },
+    {
+     "w": "to",
+     "s": 30.5,
+     "e": 30.761
+    },
+    {
+     "w": "all",
+     "s": 30.761,
+     "e": 31.022
+    },
+    {
+     "w": "the",
+     "s": 31.022,
+     "e": 31.282
+    },
+    {
+     "w": "planets,",
+     "s": 31.282,
+     "e": 31.74
+    }
+   ],
+   "start": 29.456,
+   "end": 31.74
+  },
+  {
+   "section": "v1",
+   "sectionName": "Verse 1",
+   "chorus": false,
+   "final": false,
+   "scene": "wave",
+   "text": "As we zoom on by!",
+   "words": [
+    {
+     "w": "As",
+     "s": 31.804,
+     "e": 32.065
+    },
+    {
+     "w": "we",
+     "s": 32.065,
+     "e": 32.326
+    },
+    {
+     "w": "zoom",
+     "s": 32.326,
+     "e": 32.587
+    },
+    {
+     "w": "on",
+     "s": 32.587,
+     "e": 32.848
+    },
+    {
+     "w": "by!",
+     "s": 32.848,
+     "e": 33.7
+    }
+   ],
+   "start": 31.804,
+   "end": 33.7
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-fly",
+   "text": "Fly, fly, fly your rocket,",
+   "words": [
+    {
+     "w": "Fly,",
+     "s": 37.804,
+     "e": 38.46
+    },
+    {
+     "w": "fly,",
+     "s": 38.587,
+     "e": 39.04
+    },
+    {
+     "w": "fly",
+     "s": 39.109,
+     "e": 39.369
+    },
+    {
+     "w": "your",
+     "s": 39.369,
+     "e": 39.63
+    },
+    {
+     "w": "rocket,",
+     "s": 39.63,
+     "e": 40.08
+    }
+   ],
+   "start": 37.804,
+   "end": 40.08
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-fly",
+   "text": "Through the Milky Way!",
+   "words": [
+    {
+     "w": "Through",
+     "s": 40.152,
+     "e": 40.413
+    },
+    {
+     "w": "the",
+     "s": 40.413,
+     "e": 40.674
+    },
+    {
+     "w": "Milky",
+     "s": 40.674,
+     "e": 41.1
+    },
+    {
+     "w": "Way!",
+     "s": 41.195,
+     "e": 41.94
+    }
+   ],
+   "start": 40.152,
+   "end": 41.94
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-stars",
+   "text": "Happy, happy, little stars,",
+   "words": [
+    {
+     "w": "Happy,",
+     "s": 41.978,
+     "e": 42.7
+    },
+    {
+     "w": "happy,",
+     "s": 42.761,
+     "e": 43.26
+    },
+    {
+     "w": "little",
+     "s": 43.282,
+     "e": 43.78
+    },
+    {
+     "w": "stars,",
+     "s": 43.804,
+     "e": 44.22
+    }
+   ],
+   "start": 41.978,
+   "end": 44.22
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-stars",
+   "text": "Shining all the way!",
+   "words": [
+    {
+     "w": "Shining",
+     "s": 44.326,
+     "e": 44.78
+    },
+    {
+     "w": "all",
+     "s": 44.848,
+     "e": 45.24
+    },
+    {
+     "w": "the",
+     "s": 45.369,
+     "e": 45.369
+    },
+    {
+     "w": "way!",
+     "s": 45.369,
+     "e": 45.9
+    }
+   ],
+   "start": 44.326,
+   "end": 45.9
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-spin",
+   "text": "Spin, spin, little planets,",
+   "action": "spin",
+   "words": [
+    {
+     "w": "Spin,",
+     "s": 45.891,
+     "e": 46.64
+    },
+    {
+     "w": "spin,",
+     "s": 46.935,
+     "e": 47.42
+    },
+    {
+     "w": "little",
+     "s": 47.456,
+     "e": 47.92
+    },
+    {
+     "w": "planets,",
+     "s": 47.978,
+     "e": 48.44
+    }
+   ],
+   "start": 45.891,
+   "end": 48.44
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-spin",
+   "text": "Round and round they go!",
+   "words": [
+    {
+     "w": "Round",
+     "s": 48.5,
+     "e": 48.761
+    },
+    {
+     "w": "and",
+     "s": 48.761,
+     "e": 49.022
+    },
+    {
+     "w": "round",
+     "s": 49.022,
+     "e": 49.28
+    },
+    {
+     "w": "they",
+     "s": 49.282,
+     "e": 49.543
+    },
+    {
+     "w": "go!",
+     "s": 49.543,
+     "e": 50.32
+    }
+   ],
+   "start": 48.5,
+   "end": 50.32
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-magic",
+   "text": "Space is full of magic,",
+   "words": [
+    {
+     "w": "Space",
+     "s": 50.326,
+     "e": 51.109
+    },
+    {
+     "w": "is",
+     "s": 51.109,
+     "e": 51.58
+    },
+    {
+     "w": "full",
+     "s": 51.63,
+     "e": 51.891
+    },
+    {
+     "w": "of",
+     "s": 51.891,
+     "e": 52.152
+    },
+    {
+     "w": "magic,",
+     "s": 52.152,
+     "e": 52.6
+    }
+   ],
+   "start": 50.326,
+   "end": 52.6
+  },
+  {
+   "section": "c1",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-magic",
+   "text": "Come on, let's explore!",
+   "words": [
+    {
+     "w": "Come",
+     "s": 52.674,
+     "e": 52.935
+    },
+    {
+     "w": "on,",
+     "s": 52.935,
+     "e": 53.18
+    },
+    {
+     "w": "let's",
+     "s": 53.196,
+     "e": 53.456
+    },
+    {
+     "w": "explore!",
+     "s": 53.456,
+     "e": 54.7
+    }
+   ],
+   "start": 52.674,
+   "end": 54.7
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "mercury",
+   "text": "Mercury is small and gray,",
+   "words": [
+    {
+     "w": "Mercury",
+     "s": 58.935,
+     "e": 59.6
+    },
+    {
+     "w": "is",
+     "s": 59.717,
+     "e": 59.978
+    },
+    {
+     "w": "small",
+     "s": 59.978,
+     "e": 60.239
+    },
+    {
+     "w": "and",
+     "s": 60.239,
+     "e": 60.66
+    },
+    {
+     "w": "gray,",
+     "s": 60.761,
+     "e": 60.92
+    }
+   ],
+   "start": 58.935,
+   "end": 60.92
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "mercury",
+   "text": "Zooming, zooming all the way!",
+   "words": [
+    {
+     "w": "Zooming,",
+     "s": 61.022,
+     "e": 61.54
+    },
+    {
+     "w": "zooming",
+     "s": 61.804,
+     "e": 62.0
+    },
+    {
+     "w": "all",
+     "s": 62.065,
+     "e": 62.326
+    },
+    {
+     "w": "the",
+     "s": 62.326,
+     "e": 62.587
+    },
+    {
+     "w": "way!",
+     "s": 62.587,
+     "e": 63.02
+    }
+   ],
+   "start": 61.022,
+   "end": 63.02
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "venus",
+   "text": "Venus shines with clouds so bright,",
+   "words": [
+    {
+     "w": "Venus",
+     "s": 63.109,
+     "e": 63.54
+    },
+    {
+     "w": "shines",
+     "s": 63.63,
+     "e": 63.891
+    },
+    {
+     "w": "with",
+     "s": 63.891,
+     "e": 64.08
+    },
+    {
+     "w": "clouds",
+     "s": 64.152,
+     "e": 64.413
+    },
+    {
+     "w": "so",
+     "s": 64.413,
+     "e": 64.82
+    },
+    {
+     "w": "bright,",
+     "s": 64.935,
+     "e": 65.1
+    }
+   ],
+   "start": 63.109,
+   "end": 65.1
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "venus",
+   "text": "Glowing in the morning light!",
+   "words": [
+    {
+     "w": "Glowing",
+     "s": 65.196,
+     "e": 65.717
+    },
+    {
+     "w": "in",
+     "s": 65.717,
+     "e": 65.978
+    },
+    {
+     "w": "the",
+     "s": 65.978,
+     "e": 66.239
+    },
+    {
+     "w": "morning",
+     "s": 66.239,
+     "e": 66.7
+    },
+    {
+     "w": "light!",
+     "s": 66.761,
+     "e": 67.18
+    }
+   ],
+   "start": 65.196,
+   "end": 67.18
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "earth",
+   "text": "Earth is blue and green and round,",
+   "words": [
+    {
+     "w": "Earth",
+     "s": 67.283,
+     "e": 67.543
+    },
+    {
+     "w": "is",
+     "s": 67.543,
+     "e": 67.804
+    },
+    {
+     "w": "blue",
+     "s": 67.804,
+     "e": 68.065
+    },
+    {
+     "w": "and",
+     "s": 68.065,
+     "e": 68.326
+    },
+    {
+     "w": "green",
+     "s": 68.326,
+     "e": 68.587
+    },
+    {
+     "w": "and",
+     "s": 68.587,
+     "e": 68.98
+    },
+    {
+     "w": "round,",
+     "s": 69.109,
+     "e": 69.14
+    }
+   ],
+   "start": 67.283,
+   "end": 69.14
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "earth",
+   "text": "Our happy home is where we're found!",
+   "words": [
+    {
+     "w": "Our",
+     "s": 69.109,
+     "e": 69.369
+    },
+    {
+     "w": "happy",
+     "s": 69.369,
+     "e": 69.891
+    },
+    {
+     "w": "home",
+     "s": 69.891,
+     "e": 70.152
+    },
+    {
+     "w": "is",
+     "s": 70.152,
+     "e": 70.413
+    },
+    {
+     "w": "where",
+     "s": 70.413,
+     "e": 70.66
+    },
+    {
+     "w": "we're",
+     "s": 70.674,
+     "e": 70.935
+    },
+    {
+     "w": "found!",
+     "s": 70.935,
+     "e": 71.48
+    }
+   ],
+   "start": 69.109,
+   "end": 71.48
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "mars",
+   "text": "Mars is red, let's wave hello,",
+   "words": [
+    {
+     "w": "Mars",
+     "s": 71.456,
+     "e": 72.16
+    },
+    {
+     "w": "is",
+     "s": 72.239,
+     "e": 72.5
+    },
+    {
+     "w": "red,",
+     "s": 72.5,
+     "e": 72.96
+    },
+    {
+     "w": "let's",
+     "s": 73.283,
+     "e": 73.76
+    },
+    {
+     "w": "wave",
+     "s": 73.804,
+     "e": 74.3
+    },
+    {
+     "w": "hello,",
+     "s": 74.326,
+     "e": 75.0
+    }
+   ],
+   "start": 71.456,
+   "end": 75.0
+  },
+  {
+   "section": "v2",
+   "sectionName": "Verse 2",
+   "chorus": false,
+   "final": false,
+   "scene": "inner",
+   "text": "Around the Sun the planets go!",
+   "words": [
+    {
+     "w": "Around",
+     "s": 75.109,
+     "e": 75.86
+    },
+    {
+     "w": "the",
+     "s": 75.891,
+     "e": 76.08
+    },
+    {
+     "w": "Sun",
+     "s": 76.152,
+     "e": 76.413
+    },
+    {
+     "w": "the",
+     "s": 76.413,
+     "e": 76.674
+    },
+    {
+     "w": "planets",
+     "s": 76.674,
+     "e": 77.14
+    },
+    {
+     "w": "go!",
+     "s": 77.196,
+     "e": 79.42
+    }
+   ],
+   "start": 75.109,
+   "end": 79.42
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-fly",
+   "text": "Fly, fly, fly your rocket,",
+   "words": [
+    {
+     "w": "Fly,",
+     "s": 83.456,
+     "e": 84.32
+    },
+    {
+     "w": "fly,",
+     "s": 84.761,
+     "e": 84.96
+    },
+    {
+     "w": "fly",
+     "s": 85.022,
+     "e": 85.283
+    },
+    {
+     "w": "your",
+     "s": 85.283,
+     "e": 85.543
+    },
+    {
+     "w": "rocket,",
+     "s": 85.543,
+     "e": 85.98
+    }
+   ],
+   "start": 83.456,
+   "end": 85.98
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-fly",
+   "text": "Through the Milky Way!",
+   "words": [
+    {
+     "w": "Through",
+     "s": 86.065,
+     "e": 86.326
+    },
+    {
+     "w": "the",
+     "s": 86.326,
+     "e": 86.587
+    },
+    {
+     "w": "Milky",
+     "s": 86.587,
+     "e": 87.02
+    },
+    {
+     "w": "Way!",
+     "s": 87.109,
+     "e": 87.84
+    }
+   ],
+   "start": 86.065,
+   "end": 87.84
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-stars",
+   "text": "Happy, happy, little stars,",
+   "words": [
+    {
+     "w": "Happy,",
+     "s": 87.891,
+     "e": 88.62
+    },
+    {
+     "w": "happy,",
+     "s": 88.674,
+     "e": 89.18
+    },
+    {
+     "w": "little",
+     "s": 89.196,
+     "e": 89.66
+    },
+    {
+     "w": "stars,",
+     "s": 89.717,
+     "e": 90.16
+    }
+   ],
+   "start": 87.891,
+   "end": 90.16
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-stars",
+   "text": "Shining all the way!",
+   "words": [
+    {
+     "w": "Shining",
+     "s": 90.239,
+     "e": 90.68
+    },
+    {
+     "w": "all",
+     "s": 90.761,
+     "e": 91.022
+    },
+    {
+     "w": "the",
+     "s": 91.022,
+     "e": 91.283
+    },
+    {
+     "w": "way!",
+     "s": 91.283,
+     "e": 92.04
+    }
+   ],
+   "start": 90.239,
+   "end": 92.04
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-spin",
+   "text": "Spin, spin, little planets,",
+   "action": "spin",
+   "words": [
+    {
+     "w": "Spin,",
+     "s": 92.065,
+     "e": 92.74
+    },
+    {
+     "w": "spin,",
+     "s": 93.109,
+     "e": 93.34
+    },
+    {
+     "w": "little",
+     "s": 93.37,
+     "e": 93.84
+    },
+    {
+     "w": "planets,",
+     "s": 93.891,
+     "e": 94.36
+    }
+   ],
+   "start": 92.065,
+   "end": 94.36
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-spin",
+   "text": "Round and round they go!",
+   "words": [
+    {
+     "w": "Round",
+     "s": 94.413,
+     "e": 94.674
+    },
+    {
+     "w": "and",
+     "s": 94.674,
+     "e": 94.935
+    },
+    {
+     "w": "round",
+     "s": 94.935,
+     "e": 95.196
+    },
+    {
+     "w": "they",
+     "s": 95.196,
+     "e": 95.457
+    },
+    {
+     "w": "go!",
+     "s": 95.457,
+     "e": 96.2
+    }
+   ],
+   "start": 94.413,
+   "end": 96.2
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-magic",
+   "text": "Space is full of magic,",
+   "words": [
+    {
+     "w": "Space",
+     "s": 96.239,
+     "e": 97.022
+    },
+    {
+     "w": "is",
+     "s": 97.022,
+     "e": 97.5
+    },
+    {
+     "w": "full",
+     "s": 97.543,
+     "e": 97.804
+    },
+    {
+     "w": "of",
+     "s": 97.804,
+     "e": 98.24
+    },
+    {
+     "w": "magic,",
+     "s": 98.326,
+     "e": 98.52
+    }
+   ],
+   "start": 96.239,
+   "end": 98.52
+  },
+  {
+   "section": "c2",
+   "sectionName": "Chorus",
+   "chorus": true,
+   "final": false,
+   "scene": "c-magic",
+   "text": "Come on, let's explore!",
+   "words": [
+    {
+     "w": "Come",
+     "s": 98.848,
+     "e": 98.848
+    },
+    {
+     "w": "on,",
+     "s": 98.848,
+     "e": 99.109
+    },
+    {
+     "w": "let's",
+     "s": 99.109,
+     "e": 99.56
+    },
+    {
+     "w": "explore!",
+     "s": 99.63,
+     "e": 100.34
+    }
+   ],
+   "start": 98.848,
+   "end": 100.34
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "jupiter",
+   "text": "Jupiter is big and round,",
+   "words": [
+    {
+     "w": "Jupiter",
+     "s": 104.848,
+     "e": 105.37
+    },
+    {
+     "w": "is",
+     "s": 105.37,
+     "e": 105.891
+    },
+    {
+     "w": "big",
+     "s": 105.891,
+     "e": 106.152
+    },
+    {
+     "w": "and",
+     "s": 106.152,
+     "e": 106.56
+    },
+    {
+     "w": "round,",
+     "s": 106.674,
+     "e": 106.66
+    }
+   ],
+   "start": 104.848,
+   "end": 106.66
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "jupiter",
+   "text": "With a giant storm that's spinning round!",
+   "words": [
+    {
+     "w": "With",
+     "s": 106.674,
+     "e": 106.88
+    },
+    {
+     "w": "a",
+     "s": 106.935,
+     "e": 107.1
+    },
+    {
+     "w": "giant",
+     "s": 107.196,
+     "e": 107.4
+    },
+    {
+     "w": "storm",
+     "s": 107.457,
+     "e": 107.717
+    },
+    {
+     "w": "that's",
+     "s": 107.717,
+     "e": 107.978
+    },
+    {
+     "w": "spinning",
+     "s": 107.978,
+     "e": 108.42
+    },
+    {
+     "w": "round!",
+     "s": 108.5,
+     "e": 108.92
+    }
+   ],
+   "start": 106.674,
+   "end": 108.92
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "saturn",
+   "text": "Saturn has rings, so big and bright,",
+   "words": [
+    {
+     "w": "Saturn",
+     "s": 109.283,
+     "e": 109.28
+    },
+    {
+     "w": "has",
+     "s": 109.283,
+     "e": 109.544
+    },
+    {
+     "w": "rings,",
+     "s": 109.544,
+     "e": 109.76
+    },
+    {
+     "w": "so",
+     "s": 109.804,
+     "e": 110.065
+    },
+    {
+     "w": "big",
+     "s": 110.065,
+     "e": 110.326
+    },
+    {
+     "w": "and",
+     "s": 110.326,
+     "e": 110.72
+    },
+    {
+     "w": "bright,",
+     "s": 110.848,
+     "e": 110.82
+    }
+   ],
+   "start": 109.283,
+   "end": 110.82
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "saturn",
+   "text": "Like a hula hoop in space tonight!",
+   "words": [
+    {
+     "w": "Like",
+     "s": 110.848,
+     "e": 111.06
+    },
+    {
+     "w": "a",
+     "s": 111.109,
+     "e": 111.3
+    },
+    {
+     "w": "hula",
+     "s": 111.37,
+     "e": 111.6
+    },
+    {
+     "w": "hoop",
+     "s": 111.63,
+     "e": 111.891
+    },
+    {
+     "w": "in",
+     "s": 111.891,
+     "e": 112.14
+    },
+    {
+     "w": "space",
+     "s": 112.152,
+     "e": 112.413
+    },
+    {
+     "w": "tonight!",
+     "s": 112.413,
+     "e": 113.06
+    }
+   ],
+   "start": 110.848,
+   "end": 113.06
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "uranus",
+   "text": "Uranus spins way over there,",
+   "words": [
+    {
+     "w": "Uranus",
+     "s": 113.457,
+     "e": 113.717
+    },
+    {
+     "w": "spins",
+     "s": 113.717,
+     "e": 113.978
+    },
+    {
+     "w": "way",
+     "s": 113.978,
+     "e": 114.239
+    },
+    {
+     "w": "over",
+     "s": 114.239,
+     "e": 114.761
+    },
+    {
+     "w": "there,",
+     "s": 114.761,
+     "e": 115.04
+    }
+   ],
+   "start": 113.457,
+   "end": 115.04
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "neptune",
+   "text": "Neptune is blue beyond compare!",
+   "words": [
+    {
+     "w": "Neptune",
+     "s": 115.283,
+     "e": 115.544
+    },
+    {
+     "w": "is",
+     "s": 115.544,
+     "e": 115.804
+    },
+    {
+     "w": "blue",
+     "s": 115.804,
+     "e": 116.065
+    },
+    {
+     "w": "beyond",
+     "s": 116.065,
+     "e": 116.58
+    },
+    {
+     "w": "compare!",
+     "s": 116.587,
+     "e": 117.12
+    }
+   ],
+   "start": 115.283,
+   "end": 117.12
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "eight",
+   "text": "Eight big planets, what a sight!",
+   "words": [
+    {
+     "w": "Eight",
+     "s": 117.37,
+     "e": 117.631
+    },
+    {
+     "w": "big",
+     "s": 117.631,
+     "e": 117.891
+    },
+    {
+     "w": "planets,",
+     "s": 117.891,
+     "e": 118.34
+    },
+    {
+     "w": "what",
+     "s": 118.674,
+     "e": 118.82
+    },
+    {
+     "w": "a",
+     "s": 118.935,
+     "e": 118.935
+    },
+    {
+     "w": "sight!",
+     "s": 118.935,
+     "e": 119.26
+    }
+   ],
+   "start": 117.37,
+   "end": 119.26
+  },
+  {
+   "section": "v3",
+   "sectionName": "Verse 3",
+   "chorus": false,
+   "final": false,
+   "scene": "eight",
+   "text": "Dancing in the stars tonight!",
+   "words": [
+    {
+     "w": "Dancing",
+     "s": 119.457,
+     "e": 119.94
+    },
+    {
+     "w": "in",
+     "s": 119.978,
+     "e": 120.239
+    },
+    {
+     "w": "the",
+     "s": 120.239,
+     "e": 120.5
+    },
+    {
+     "w": "stars",
+     "s": 120.5,
+     "e": 120.76
+    },
+    {
+     "w": "tonight!",
+     "s": 120.761,
+     "e": 121.44
+    }
+   ],
+   "start": 119.457,
+   "end": 121.44
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-spin",
+   "text": "Can you spin?",
+   "action": "spin",
+   "words": [
+    {
+     "w": "Can",
+     "s": 125.196,
+     "e": 125.42
+    },
+    {
+     "w": "you",
+     "s": 125.457,
+     "e": 125.717
+    },
+    {
+     "w": "spin?",
+     "s": 125.717,
+     "e": 126.14
+    }
+   ],
+   "start": 125.196,
+   "end": 126.14
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-spin",
+   "text": "SPIN, SPIN, SPIN!",
+   "shout": true,
+   "action": "spin",
+   "words": [
+    {
+     "w": "SPIN,",
+     "s": 126.239,
+     "e": 126.68
+    },
+    {
+     "w": "SPIN,",
+     "s": 126.761,
+     "e": 127.16
+    },
+    {
+     "w": "SPIN!",
+     "s": 127.283,
+     "e": 127.32
+    }
+   ],
+   "start": 126.239,
+   "end": 127.32
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-clap",
+   "text": "Can you clap?",
+   "action": "clap",
+   "words": [
+    {
+     "w": "Can",
+     "s": 127.283,
+     "e": 127.54
+    },
+    {
+     "w": "you",
+     "s": 127.544,
+     "e": 127.804
+    },
+    {
+     "w": "clap?",
+     "s": 127.804,
+     "e": 128.14
+    }
+   ],
+   "start": 127.283,
+   "end": 128.14
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-clap",
+   "text": "CLAP, CLAP, CLAP!",
+   "shout": true,
+   "action": "clap",
+   "words": [
+    {
+     "w": "CLAP,",
+     "s": 128.326,
+     "e": 128.56
+    },
+    {
+     "w": "CLAP,",
+     "s": 128.587,
+     "e": 128.84
+    },
+    {
+     "w": "CLAP!",
+     "s": 129.109,
+     "e": 129.18
+    }
+   ],
+   "start": 128.326,
+   "end": 129.18
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-wave",
+   "text": "Can you wave?",
+   "action": "wave",
+   "words": [
+    {
+     "w": "Can",
+     "s": 129.109,
+     "e": 129.631
+    },
+    {
+     "w": "you",
+     "s": 129.631,
+     "e": 129.891
+    },
+    {
+     "w": "wave?",
+     "s": 129.891,
+     "e": 130.2
+    }
+   ],
+   "start": 129.109,
+   "end": 130.2
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-wave",
+   "text": "HELLO, HELLO!",
+   "shout": true,
+   "action": "wave",
+   "words": [
+    {
+     "w": "HELLO,",
+     "s": 130.152,
+     "e": 130.674
+    },
+    {
+     "w": "HELLO!",
+     "s": 130.674,
+     "e": 131.24
+    }
+   ],
+   "start": 130.152,
+   "end": 131.24
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-wave",
+   "text": "Now let's count before we go!",
+   "words": [
+    {
+     "w": "Now",
+     "s": 131.457,
+     "e": 131.7
+    },
+    {
+     "w": "let's",
+     "s": 131.718,
+     "e": 131.978
+    },
+    {
+     "w": "count",
+     "s": 131.978,
+     "e": 132.239
+    },
+    {
+     "w": "before",
+     "s": 132.239,
+     "e": 132.74
+    },
+    {
+     "w": "we",
+     "s": 132.761,
+     "e": 133.16
+    },
+    {
+     "w": "go!",
+     "s": 133.283,
+     "e": 133.72
+    }
+   ],
+   "start": 131.457,
+   "end": 133.72
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-count",
+   "text": "One, two, three, four, five, six, seven, eight!",
+   "action": "count",
+   "words": [
+    {
+     "w": "One,",
+     "s": 134.326,
+     "e": 134.46
+    },
+    {
+     "w": "two,",
+     "s": 134.587,
+     "e": 135.109
+    },
+    {
+     "w": "three,",
+     "s": 135.109,
+     "e": 135.631
+    },
+    {
+     "w": "four,",
+     "s": 135.631,
+     "e": 136.1
+    },
+    {
+     "w": "five,",
+     "s": 136.413,
+     "e": 136.62
+    },
+    {
+     "w": "six,",
+     "s": 136.674,
+     "e": 137.06
+    },
+    {
+     "w": "seven,",
+     "s": 137.457,
+     "e": 137.68
+    },
+    {
+     "w": "eight!",
+     "s": 137.718,
+     "e": 138.16
+    }
+   ],
+   "start": 134.326,
+   "end": 138.16
+  },
+  {
+   "section": "bridge",
+   "sectionName": "Bridge",
+   "chorus": false,
+   "final": false,
+   "scene": "b-count",
+   "text": "Eight planets looking great!",
+   "words": [
+    {
+     "w": "Eight",
+     "s": 138.239,
+     "e": 138.66
+    },
+    {
+     "w": "planets",
+     "s": 138.761,
+     "e": 139.22
+    },
+    {
+     "w": "looking",
+     "s": 139.283,
+     "e": 140.24
+    },
+    {
+     "w": "great!",
+     "s": 140.326,
+     "e": 140.92
+    }
+   ],
+   "start": 138.239,
+   "end": 140.92
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-fly",
+   "text": "Fly, fly, fly your rocket,",
+   "words": [
+    {
+     "w": "Fly,",
+     "s": 141.631,
+     "e": 141.86
+    },
+    {
+     "w": "fly,",
+     "s": 142.152,
+     "e": 142.38
+    },
+    {
+     "w": "fly",
+     "s": 142.674,
+     "e": 142.674
+    },
+    {
+     "w": "your",
+     "s": 142.674,
+     "e": 142.935
+    },
+    {
+     "w": "rocket,",
+     "s": 142.935,
+     "e": 143.38
+    }
+   ],
+   "start": 141.631,
+   "end": 143.38
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-fly",
+   "text": "Through the Milky Way!",
+   "words": [
+    {
+     "w": "Through",
+     "s": 143.457,
+     "e": 143.718
+    },
+    {
+     "w": "the",
+     "s": 143.718,
+     "e": 143.978
+    },
+    {
+     "w": "Milky",
+     "s": 143.978,
+     "e": 144.4
+    },
+    {
+     "w": "Way!",
+     "s": 144.5,
+     "e": 145.26
+    }
+   ],
+   "start": 143.457,
+   "end": 145.26
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-stars",
+   "text": "Happy, happy, little stars,",
+   "words": [
+    {
+     "w": "Happy,",
+     "s": 145.283,
+     "e": 146.02
+    },
+    {
+     "w": "happy,",
+     "s": 146.065,
+     "e": 146.58
+    },
+    {
+     "w": "little",
+     "s": 146.587,
+     "e": 147.08
+    },
+    {
+     "w": "stars,",
+     "s": 147.109,
+     "e": 148.1
+    }
+   ],
+   "start": 145.283,
+   "end": 148.1
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-stars",
+   "text": "Shining all the way!",
+   "words": [
+    {
+     "w": "Shining",
+     "s": 148.152,
+     "e": 149.1
+    },
+    {
+     "w": "all",
+     "s": 149.196,
+     "e": 149.457
+    },
+    {
+     "w": "the",
+     "s": 149.457,
+     "e": 149.86
+    },
+    {
+     "w": "way!",
+     "s": 149.978,
+     "e": 150.52
+    }
+   ],
+   "start": 148.152,
+   "end": 150.52
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-spin",
+   "text": "Spin, spin, little planets,",
+   "action": "spin",
+   "words": [
+    {
+     "w": "Spin,",
+     "s": 150.5,
+     "e": 151.1
+    },
+    {
+     "w": "spin,",
+     "s": 151.283,
+     "e": 151.76
+    },
+    {
+     "w": "little",
+     "s": 151.805,
+     "e": 152.28
+    },
+    {
+     "w": "planets,",
+     "s": 152.326,
+     "e": 152.8
+    }
+   ],
+   "start": 150.5,
+   "end": 152.8
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-spin",
+   "text": "Round and round they go!",
+   "words": [
+    {
+     "w": "Round",
+     "s": 152.848,
+     "e": 153.109
+    },
+    {
+     "w": "and",
+     "s": 153.109,
+     "e": 153.37
+    },
+    {
+     "w": "round",
+     "s": 153.37,
+     "e": 153.62
+    },
+    {
+     "w": "they",
+     "s": 153.631,
+     "e": 153.892
+    },
+    {
+     "w": "go!",
+     "s": 153.892,
+     "e": 154.6
+    }
+   ],
+   "start": 152.848,
+   "end": 154.6
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-show",
+   "text": "Space is full of magic,",
+   "words": [
+    {
+     "w": "Space",
+     "s": 154.674,
+     "e": 155.457
+    },
+    {
+     "w": "is",
+     "s": 155.457,
+     "e": 155.96
+    },
+    {
+     "w": "full",
+     "s": 155.978,
+     "e": 156.239
+    },
+    {
+     "w": "of",
+     "s": 156.239,
+     "e": 156.5
+    },
+    {
+     "w": "magic,",
+     "s": 156.5,
+     "e": 156.96
+    }
+   ],
+   "start": 154.674,
+   "end": 156.96
+  },
+  {
+   "section": "c3",
+   "sectionName": "Final Chorus",
+   "chorus": true,
+   "final": true,
+   "scene": "f-show",
+   "text": "What a lovely show!",
+   "words": [
+    {
+     "w": "What",
+     "s": 157.022,
+     "e": 157.42
+    },
+    {
+     "w": "a",
+     "s": 157.544,
+     "e": 157.68
+    },
+    {
+     "w": "lovely",
+     "s": 157.805,
+     "e": 158.02
+    },
+    {
+     "w": "show!",
+     "s": 158.065,
+     "e": 158.66
+    }
+   ],
+   "start": 157.022,
+   "end": 158.66
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "home",
+   "text": "Back, back, little rocket,",
+   "words": [
+    {
+     "w": "Back,",
+     "s": 163.022,
+     "e": 163.68
+    },
+    {
+     "w": "back,",
+     "s": 164.065,
+     "e": 164.326
+    },
+    {
+     "w": "little",
+     "s": 164.326,
+     "e": 164.84
+    },
+    {
+     "w": "rocket,",
+     "s": 164.848,
+     "e": 165.24
+    }
+   ],
+   "start": 163.022,
+   "end": 165.24
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "home",
+   "text": "Home is where we land!",
+   "words": [
+    {
+     "w": "Home",
+     "s": 165.37,
+     "e": 165.631
+    },
+    {
+     "w": "is",
+     "s": 165.631,
+     "e": 165.892
+    },
+    {
+     "w": "where",
+     "s": 165.892,
+     "e": 166.152
+    },
+    {
+     "w": "we",
+     "s": 166.152,
+     "e": 166.56
+    },
+    {
+     "w": "land!",
+     "s": 166.674,
+     "e": 167.18
+    }
+   ],
+   "start": 165.37,
+   "end": 167.18
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "bye",
+   "text": "Wave goodbye to all the planets,",
+   "action": "wave",
+   "words": [
+    {
+     "w": "Wave",
+     "s": 167.196,
+     "e": 167.718
+    },
+    {
+     "w": "goodbye",
+     "s": 167.718,
+     "e": 168.239
+    },
+    {
+     "w": "to",
+     "s": 168.239,
+     "e": 168.64
+    },
+    {
+     "w": "all",
+     "s": 168.761,
+     "e": 168.761
+    },
+    {
+     "w": "the",
+     "s": 168.761,
+     "e": 169.022
+    },
+    {
+     "w": "planets,",
+     "s": 169.022,
+     "e": 169.46
+    }
+   ],
+   "start": 167.196,
+   "end": 169.46
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "bye",
+   "text": "Space was really grand!",
+   "words": [
+    {
+     "w": "Space",
+     "s": 169.805,
+     "e": 169.805
+    },
+    {
+     "w": "was",
+     "s": 169.805,
+     "e": 170.065
+    },
+    {
+     "w": "really",
+     "s": 170.065,
+     "e": 170.58
+    },
+    {
+     "w": "grand!",
+     "s": 170.587,
+     "e": 170.96
+    }
+   ],
+   "start": 169.805,
+   "end": 170.96
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "night",
+   "text": "Three, two, one...",
+   "action": "countdown",
+   "words": [
+    {
+     "w": "Three,",
+     "s": 171.37,
+     "e": 172.24
+    },
+    {
+     "w": "two,",
+     "s": 172.413,
+     "e": 172.78
+    },
+    {
+     "w": "one",
+     "s": 172.935,
+     "e": 173.54
+    }
+   ],
+   "start": 171.37,
+   "end": 173.54
+  },
+  {
+   "section": "outro",
+   "sectionName": "Outro",
+   "chorus": false,
+   "final": false,
+   "scene": "night",
+   "text": "Goodnight, everyone!",
+   "words": [
+    {
+     "w": "Goodnight,",
+     "s": 173.979,
+     "e": 174.44
+    },
+    {
+     "w": "everyone!",
+     "s": 174.5,
+     "e": 174.82
+    }
+   ],
+   "start": 173.979,
+   "end": 174.82
+  }
+ ]
+}

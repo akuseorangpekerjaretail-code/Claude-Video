@@ -1,0 +1,2885 @@
+{
+ "text": " Hello, hello, little star! Let's take our rocket very far. Put your space suit on today. Three, two, one, we're on our way. Push, push, push the button, rocket starts to glow Zooming past the little stars, off to space we go Fly, fly, little rocket high up in the sky Wave hello to all the planets as we zoom on by Fly, fly, fly your rocket through the Milky Way Happy, happy little star shining all the way Spin, spin, little planets Round and round they go Space is full of magic Come on, let's explore Mercury is small and grey Zooming, zooming all the way Venus shines with clouds so bright Glowing in the morning light Earth is blue and green and round Our happy home is where we're found Mars is red, let's wave hello Around the sun the planets go Fly, fly, fly your rocket through the Milky Way Happy, happy little stars shining all the way Spin, spin little planets round and round they go Space is full of magic, come on let's explore Jupiter is big and round with a giant storm that's spinning round. Saturn has rings so big and bright like a hula hoop in space tonight. Uranus skins way over there, Neptune is blue beyond compare. Eight big planets, what a sight, dancing in the stars tonight. Can you spin? Spin! Spin! Can you clap? Clap! Clap! Clap! Can you wait? Hello, hello! Now let's count before we go! One, two, three, four, five, six, seven, eight Eight planets looking great! Fly, fly, fly a rocket through the Milky Way Happy, happy little stars shining all the way Spin, spin, little planets round and round they go Space is full of magic, what a lovely show Back, back little rocket home is where we land Wave goodbye to all the planets, space was really grand Three, two, one, good night everyone",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 16.78,
+   "text": " Hello, hello, little star! Let's take our rocket very far. Put your space suit on today. Three, two, one, we're on our way.",
+   "tokens": [
+    50364,
+    2425,
+    11,
+    7751,
+    11,
+    707,
+    3543,
+    0,
+    961,
+    311,
+    747,
+    527,
+    13012,
+    588,
+    1400,
+    13,
+    4935,
+    428,
+    1901,
+    5722,
+    322,
+    965,
+    13,
+    6244,
+    11,
+    732,
+    11,
+    472,
+    11,
+    321,
+    434,
+    322,
+    527,
+    636,
+    13,
+    51214
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21187962983783923,
+   "compression_ratio": 1.1603773584905661,
+   "no_speech_prob": 0.3144509196281433,
+   "words": [
+    {
+     "word": " Hello,",
+     "start": 0.0,
+     "end": 0.78,
+     "probability": 0.2850857675075531
+    },
+    {
+     "word": " hello,",
+     "start": 1.3,
+     "end": 2.46,
+     "probability": 0.8083758354187012
+    },
+    {
+     "word": " little",
+     "start": 3.02,
+     "end": 3.48,
+     "probability": 0.9570449590682983
+    },
+    {
+     "word": " star!",
+     "start": 3.48,
+     "end": 4.16,
+     "probability": 0.9937745332717896
+    },
+    {
+     "word": " Let's",
+     "start": 4.46,
+     "end": 4.72,
+     "probability": 0.9781441390514374
+    },
+    {
+     "word": " take",
+     "start": 4.72,
+     "end": 5.36,
+     "probability": 0.9969227910041809
+    },
+    {
+     "word": " our",
+     "start": 5.36,
+     "end": 5.9,
+     "probability": 0.6768978834152222
+    },
+    {
+     "word": " rocket",
+     "start": 5.9,
+     "end": 6.5,
+     "probability": 0.9924466609954834
+    },
+    {
+     "word": " very",
+     "start": 6.5,
+     "end": 7.88,
+     "probability": 0.9665912985801697
+    },
+    {
+     "word": " far.",
+     "start": 7.88,
+     "end": 8.48,
+     "probability": 0.9989639520645142
+    },
+    {
+     "word": " Put",
+     "start": 9.02,
+     "end": 9.26,
+     "probability": 0.9909886717796326
+    },
+    {
+     "word": " your",
+     "start": 9.26,
+     "end": 9.94,
+     "probability": 0.9946064352989197
+    },
+    {
+     "word": " space",
+     "start": 9.94,
+     "end": 10.56,
+     "probability": 0.7528003454208374
+    },
+    {
+     "word": " suit",
+     "start": 10.56,
+     "end": 10.9,
+     "probability": 0.991536021232605
+    },
+    {
+     "word": " on",
+     "start": 10.9,
+     "end": 11.54,
+     "probability": 0.9925726652145386
+    },
+    {
+     "word": " today.",
+     "start": 11.54,
+     "end": 12.54,
+     "probability": 0.9682615995407104
+    },
+    {
+     "word": " Three,",
+     "start": 13.02,
+     "end": 13.6,
+     "probability": 0.5949571132659912
+    },
+    {
+     "word": " two,",
+     "start": 13.6,
+     "end": 14.2,
+     "probability": 0.9819964170455933
+    },
+    {
+     "word": " one,",
+     "start": 14.3,
+     "end": 14.64,
+     "probability": 0.9984727501869202
+    },
+    {
+     "word": " we're",
+     "start": 14.84,
+     "end": 15.24,
+     "probability": 0.9858823418617249
+    },
+    {
+     "word": " on",
+     "start": 15.24,
+     "end": 15.82,
+     "probability": 0.9985663294792175
+    },
+    {
+     "word": " our",
+     "start": 15.82,
+     "end": 16.26,
+     "probability": 0.9974779486656189
+    },
+    {
+     "word": " way.",
+     "start": 16.26,
+     "end": 16.78,
+     "probability": 0.9992018342018127
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 1678,
+   "start": 16.78,
+   "end": 21.06,
+   "text": " Push, push, push the button, rocket starts to glow",
+   "tokens": [
+    50364,
+    18229,
+    11,
+    2944,
+    11,
+    2944,
+    264,
+    2960,
+    11,
+    13012,
+    3719,
+    281,
+    17513,
+    50564
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Push,",
+     "start": 16.78,
+     "end": 17.56,
+     "probability": 0.05242650955915451
+    },
+    {
+     "word": " push,",
+     "start": 17.96,
+     "end": 18.16,
+     "probability": 0.9406278729438782
+    },
+    {
+     "word": " push",
+     "start": 18.18,
+     "end": 18.54,
+     "probability": 0.9929048418998718
+    },
+    {
+     "word": " the",
+     "start": 18.54,
+     "end": 18.72,
+     "probability": 0.9626215696334839
+    },
+    {
+     "word": " button,",
+     "start": 18.72,
+     "end": 19.3,
+     "probability": 0.9935623407363892
+    },
+    {
+     "word": " rocket",
+     "start": 19.58,
+     "end": 19.72,
+     "probability": 0.8334669470787048
+    },
+    {
+     "word": " starts",
+     "start": 19.72,
+     "end": 20.1,
+     "probability": 0.9512801170349121
+    },
+    {
+     "word": " to",
+     "start": 20.1,
+     "end": 20.48,
+     "probability": 0.9976934790611267
+    },
+    {
+     "word": " glow",
+     "start": 20.48,
+     "end": 21.06,
+     "probability": 0.9908355474472046
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 1678,
+   "start": 21.06,
+   "end": 25.28,
+   "text": " Zooming past the little stars, off to space we go",
+   "tokens": [
+    50564,
+    10337,
+    10539,
+    1791,
+    264,
+    707,
+    6105,
+    11,
+    766,
+    281,
+    1901,
+    321,
+    352,
+    50764
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Zooming",
+     "start": 21.06,
+     "end": 21.86,
+     "probability": 0.7779460251331329
+    },
+    {
+     "word": " past",
+     "start": 21.86,
+     "end": 22.18,
+     "probability": 0.9617053866386414
+    },
+    {
+     "word": " the",
+     "start": 22.18,
+     "end": 22.46,
+     "probability": 0.9907575249671936
+    },
+    {
+     "word": " little",
+     "start": 22.46,
+     "end": 22.9,
+     "probability": 0.9774372577667236
+    },
+    {
+     "word": " stars,",
+     "start": 22.9,
+     "end": 23.4,
+     "probability": 0.9875509142875671
+    },
+    {
+     "word": " off",
+     "start": 23.6,
+     "end": 23.74,
+     "probability": 0.9854300022125244
+    },
+    {
+     "word": " to",
+     "start": 23.74,
+     "end": 24.0,
+     "probability": 0.9978708028793335
+    },
+    {
+     "word": " space",
+     "start": 24.0,
+     "end": 24.3,
+     "probability": 0.975830614566803
+    },
+    {
+     "word": " we",
+     "start": 24.3,
+     "end": 24.6,
+     "probability": 0.9893296360969543
+    },
+    {
+     "word": " go",
+     "start": 24.6,
+     "end": 25.28,
+     "probability": 0.9970065951347351
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "seek": 1678,
+   "start": 25.28,
+   "end": 28.78,
+   "text": " Fly, fly, little rocket high up in the sky",
+   "tokens": [
+    50764,
+    25294,
+    11,
+    3603,
+    11,
+    707,
+    13012,
+    1090,
+    493,
+    294,
+    264,
+    5443,
+    50964
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Fly,",
+     "start": 25.28,
+     "end": 25.98,
+     "probability": 0.7792490124702454
+    },
+    {
+     "word": " fly,",
+     "start": 26.18,
+     "end": 26.54,
+     "probability": 0.9872233867645264
+    },
+    {
+     "word": " little",
+     "start": 26.54,
+     "end": 27.06,
+     "probability": 0.9864024519920349
+    },
+    {
+     "word": " rocket",
+     "start": 27.06,
+     "end": 27.54,
+     "probability": 0.9949625730514526
+    },
+    {
+     "word": " high",
+     "start": 27.54,
+     "end": 27.96,
+     "probability": 0.45817646384239197
+    },
+    {
+     "word": " up",
+     "start": 27.96,
+     "end": 28.26,
+     "probability": 0.9926936626434326
+    },
+    {
+     "word": " in",
+     "start": 28.26,
+     "end": 28.48,
+     "probability": 0.9979819059371948
+    },
+    {
+     "word": " the",
+     "start": 28.48,
+     "end": 28.74,
+     "probability": 0.9972572922706604
+    },
+    {
+     "word": " sky",
+     "start": 28.74,
+     "end": 29.099999999999998,
+     "probability": 0.9989504814147949
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "seek": 1678,
+   "start": 29.44,
+   "end": 33.7,
+   "text": " Wave hello to all the planets as we zoom on by",
+   "tokens": [
+    50964,
+    28530,
+    7751,
+    281,
+    439,
+    264,
+    15126,
+    382,
+    321,
+    8863,
+    322,
+    538,
+    51214
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Wave",
+     "start": 29.44,
+     "end": 30.04,
+     "probability": 0.9751977324485779
+    },
+    {
+     "word": " hello",
+     "start": 30.04,
+     "end": 30.44,
+     "probability": 0.9584841132164001
+    },
+    {
+     "word": " to",
+     "start": 30.44,
+     "end": 30.82,
+     "probability": 0.9959189295768738
+    },
+    {
+     "word": " all",
+     "start": 30.82,
+     "end": 31.12,
+     "probability": 0.9940118193626404
+    },
+    {
+     "word": " the",
+     "start": 31.12,
+     "end": 31.4,
+     "probability": 0.9918479919433594
+    },
+    {
+     "word": " planets",
+     "start": 31.4,
+     "end": 31.74,
+     "probability": 0.996752142906189
+    },
+    {
+     "word": " as",
+     "start": 31.74,
+     "end": 32.12,
+     "probability": 0.8863089084625244
+    },
+    {
+     "word": " we",
+     "start": 32.12,
+     "end": 32.34,
+     "probability": 0.9966051578521729
+    },
+    {
+     "word": " zoom",
+     "start": 32.34,
+     "end": 32.68,
+     "probability": 0.9864266514778137
+    },
+    {
+     "word": " on",
+     "start": 32.68,
+     "end": 32.94,
+     "probability": 0.9938856959342957
+    },
+    {
+     "word": " by",
+     "start": 32.94,
+     "end": 33.7,
+     "probability": 0.9969454407691956
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "seek": 1678,
+   "start": 37.74,
+   "end": 41.94,
+   "text": " Fly, fly, fly your rocket through the Milky Way",
+   "tokens": [
+    51414,
+    25294,
+    11,
+    3603,
+    11,
+    3603,
+    428,
+    13012,
+    807,
+    264,
+    38465,
+    9558,
+    51614
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Fly,",
+     "start": 37.74,
+     "end": 38.46,
+     "probability": 0.7670494914054871
+    },
+    {
+     "word": " fly,",
+     "start": 38.68,
+     "end": 39.04,
+     "probability": 0.9967792630195618
+    },
+    {
+     "word": " fly",
+     "start": 39.22,
+     "end": 39.44,
+     "probability": 0.9967002272605896
+    },
+    {
+     "word": " your",
+     "start": 39.44,
+     "end": 39.72,
+     "probability": 0.7561301589012146
+    },
+    {
+     "word": " rocket",
+     "start": 39.72,
+     "end": 40.08,
+     "probability": 0.9948603510856628
+    },
+    {
+     "word": " through",
+     "start": 40.08,
+     "end": 40.44,
+     "probability": 0.9626259207725525
+    },
+    {
+     "word": " the",
+     "start": 40.44,
+     "end": 40.78,
+     "probability": 0.9975053668022156
+    },
+    {
+     "word": " Milky",
+     "start": 40.78,
+     "end": 41.1,
+     "probability": 0.7233015298843384
+    },
+    {
+     "word": " Way",
+     "start": 41.1,
+     "end": 41.94,
+     "probability": 0.9304832816123962
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "seek": 1678,
+   "start": 41.94,
+   "end": 45.9,
+   "text": " Happy, happy little star shining all the way",
+   "tokens": [
+    51614,
+    8277,
+    11,
+    2055,
+    707,
+    3543,
+    18269,
+    439,
+    264,
+    636,
+    51814
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.14251855611801148,
+   "compression_ratio": 1.654970760233918,
+   "no_speech_prob": 0.7534381151199341,
+   "words": [
+    {
+     "word": " Happy,",
+     "start": 41.94,
+     "end": 42.7,
+     "probability": 0.9633136987686157
+    },
+    {
+     "word": " happy",
+     "start": 42.82,
+     "end": 43.26,
+     "probability": 0.9951953291893005
+    },
+    {
+     "word": " little",
+     "start": 43.26,
+     "end": 43.78,
+     "probability": 0.7977386713027954
+    },
+    {
+     "word": " star",
+     "start": 43.78,
+     "end": 44.22,
+     "probability": 0.6090760231018066
+    },
+    {
+     "word": " shining",
+     "start": 44.22,
+     "end": 44.78,
+     "probability": 0.6971920728683472
+    },
+    {
+     "word": " all",
+     "start": 44.78,
+     "end": 45.24,
+     "probability": 0.9987725615501404
+    },
+    {
+     "word": " the",
+     "start": 45.24,
+     "end": 45.48,
+     "probability": 0.9984267950057983
+    },
+    {
+     "word": " way",
+     "start": 45.48,
+     "end": 45.9,
+     "probability": 0.9996556043624878
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "seek": 4590,
+   "start": 45.9,
+   "end": 50.32,
+   "text": " Spin, spin, little planets Round and round they go",
+   "tokens": [
+    50364,
+    29185,
+    11,
+    6060,
+    11,
+    707,
+    15126,
+    18525,
+    293,
+    3098,
+    436,
+    352,
+    50570
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Spin,",
+     "start": 45.9,
+     "end": 46.64,
+     "probability": 0.19511567056179047
+    },
+    {
+     "word": " spin,",
+     "start": 47.06,
+     "end": 47.42,
+     "probability": 0.9521083831787109
+    },
+    {
+     "word": " little",
+     "start": 47.44,
+     "end": 47.92,
+     "probability": 0.9792162775993347
+    },
+    {
+     "word": " planets",
+     "start": 47.92,
+     "end": 48.44,
+     "probability": 0.9933866858482361
+    },
+    {
+     "word": " Round",
+     "start": 48.44,
+     "end": 48.84,
+     "probability": 0.6394159197807312
+    },
+    {
+     "word": " and",
+     "start": 48.84,
+     "end": 49.12,
+     "probability": 0.9817319512367249
+    },
+    {
+     "word": " round",
+     "start": 49.12,
+     "end": 49.28,
+     "probability": 0.9820215702056885
+    },
+    {
+     "word": " they",
+     "start": 49.28,
+     "end": 49.62,
+     "probability": 0.9843377470970154
+    },
+    {
+     "word": " go",
+     "start": 49.62,
+     "end": 50.32,
+     "probability": 0.9972407817840576
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "seek": 4590,
+   "start": 50.32,
+   "end": 54.7,
+   "text": " Space is full of magic Come on, let's explore",
+   "tokens": [
+    50570,
+    8705,
+    307,
+    1577,
+    295,
+    5585,
+    2492,
+    322,
+    11,
+    718,
+    311,
+    6839,
+    50784
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Space",
+     "start": 50.32,
+     "end": 51.18,
+     "probability": 0.8290246725082397
+    },
+    {
+     "word": " is",
+     "start": 51.18,
+     "end": 51.58,
+     "probability": 0.9905665516853333
+    },
+    {
+     "word": " full",
+     "start": 51.58,
+     "end": 51.96,
+     "probability": 0.9949679970741272
+    },
+    {
+     "word": " of",
+     "start": 51.96,
+     "end": 52.26,
+     "probability": 0.9971269965171814
+    },
+    {
+     "word": " magic",
+     "start": 52.26,
+     "end": 52.6,
+     "probability": 0.9907512068748474
+    },
+    {
+     "word": " Come",
+     "start": 52.6,
+     "end": 52.94,
+     "probability": 0.7603847980499268
+    },
+    {
+     "word": " on,",
+     "start": 52.94,
+     "end": 53.18,
+     "probability": 0.9946753978729248
+    },
+    {
+     "word": " let's",
+     "start": 53.18,
+     "end": 53.58,
+     "probability": 0.9887533783912659
+    },
+    {
+     "word": " explore",
+     "start": 53.58,
+     "end": 54.7,
+     "probability": 0.997092604637146
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "seek": 4590,
+   "start": 58.88,
+   "end": 63.02,
+   "text": " Mercury is small and grey Zooming, zooming all the way",
+   "tokens": [
+    50992,
+    31780,
+    307,
+    1359,
+    293,
+    16578,
+    10337,
+    10539,
+    11,
+    48226,
+    439,
+    264,
+    636,
+    51206
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Mercury",
+     "start": 58.88,
+     "end": 59.6,
+     "probability": 0.5134138464927673
+    },
+    {
+     "word": " is",
+     "start": 59.6,
+     "end": 60.04,
+     "probability": 0.9718400239944458
+    },
+    {
+     "word": " small",
+     "start": 60.04,
+     "end": 60.32,
+     "probability": 0.9953086972236633
+    },
+    {
+     "word": " and",
+     "start": 60.32,
+     "end": 60.66,
+     "probability": 0.9938693046569824
+    },
+    {
+     "word": " grey",
+     "start": 60.66,
+     "end": 60.92,
+     "probability": 0.6100807785987854
+    },
+    {
+     "word": " Zooming,",
+     "start": 60.92,
+     "end": 61.54,
+     "probability": 0.9762434959411621
+    },
+    {
+     "word": " zooming",
+     "start": 61.68,
+     "end": 62.0,
+     "probability": 0.977454662322998
+    },
+    {
+     "word": " all",
+     "start": 62.0,
+     "end": 62.44,
+     "probability": 0.8390244841575623
+    },
+    {
+     "word": " the",
+     "start": 62.44,
+     "end": 62.7,
+     "probability": 0.9985805749893188
+    },
+    {
+     "word": " way",
+     "start": 62.7,
+     "end": 63.02,
+     "probability": 0.9996970891952515
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "seek": 4590,
+   "start": 63.02,
+   "end": 67.18,
+   "text": " Venus shines with clouds so bright Glowing in the morning light",
+   "tokens": [
+    51206,
+    23994,
+    28056,
+    365,
+    12193,
+    370,
+    4730,
+    5209,
+    9637,
+    294,
+    264,
+    2446,
+    1442,
+    51416
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Venus",
+     "start": 63.02,
+     "end": 63.54,
+     "probability": 0.9964442849159241
+    },
+    {
+     "word": " shines",
+     "start": 63.54,
+     "end": 63.9,
+     "probability": 0.9879250526428223
+    },
+    {
+     "word": " with",
+     "start": 63.9,
+     "end": 64.08,
+     "probability": 0.9789998531341553
+    },
+    {
+     "word": " clouds",
+     "start": 64.08,
+     "end": 64.44,
+     "probability": 0.9704878926277161
+    },
+    {
+     "word": " so",
+     "start": 64.44,
+     "end": 64.82,
+     "probability": 0.9698926210403442
+    },
+    {
+     "word": " bright",
+     "start": 64.82,
+     "end": 65.1,
+     "probability": 0.9998379945755005
+    },
+    {
+     "word": " Glowing",
+     "start": 65.1,
+     "end": 65.74,
+     "probability": 0.9876792728900909
+    },
+    {
+     "word": " in",
+     "start": 65.74,
+     "end": 66.06,
+     "probability": 0.9981682300567627
+    },
+    {
+     "word": " the",
+     "start": 66.06,
+     "end": 66.34,
+     "probability": 0.9965583682060242
+    },
+    {
+     "word": " morning",
+     "start": 66.34,
+     "end": 66.7,
+     "probability": 0.996921181678772
+    },
+    {
+     "word": " light",
+     "start": 66.7,
+     "end": 67.18,
+     "probability": 0.9968350529670715
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "seek": 4590,
+   "start": 67.18,
+   "end": 71.48,
+   "text": " Earth is blue and green and round Our happy home is where we're found",
+   "tokens": [
+    51416,
+    4755,
+    307,
+    3344,
+    293,
+    3092,
+    293,
+    3098,
+    2621,
+    2055,
+    1280,
+    307,
+    689,
+    321,
+    434,
+    1352,
+    51634
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Earth",
+     "start": 67.18,
+     "end": 67.58,
+     "probability": 0.9843371510505676
+    },
+    {
+     "word": " is",
+     "start": 67.58,
+     "end": 67.82,
+     "probability": 0.9989110231399536
+    },
+    {
+     "word": " blue",
+     "start": 67.82,
+     "end": 68.12,
+     "probability": 0.997204065322876
+    },
+    {
+     "word": " and",
+     "start": 68.12,
+     "end": 68.38,
+     "probability": 0.9806033968925476
+    },
+    {
+     "word": " green",
+     "start": 68.38,
+     "end": 68.7,
+     "probability": 0.9989520311355591
+    },
+    {
+     "word": " and",
+     "start": 68.7,
+     "end": 68.98,
+     "probability": 0.9459772109985352
+    },
+    {
+     "word": " round",
+     "start": 68.98,
+     "end": 69.14,
+     "probability": 0.9958640336990356
+    },
+    {
+     "word": " Our",
+     "start": 69.14,
+     "end": 69.42,
+     "probability": 0.986767590045929
+    },
+    {
+     "word": " happy",
+     "start": 69.42,
+     "end": 69.9,
+     "probability": 0.9828656315803528
+    },
+    {
+     "word": " home",
+     "start": 69.9,
+     "end": 70.24,
+     "probability": 0.9967911839485168
+    },
+    {
+     "word": " is",
+     "start": 70.24,
+     "end": 70.46,
+     "probability": 0.9961602687835693
+    },
+    {
+     "word": " where",
+     "start": 70.46,
+     "end": 70.66,
+     "probability": 0.9953221678733826
+    },
+    {
+     "word": " we're",
+     "start": 70.66,
+     "end": 71.0,
+     "probability": 0.9785601794719696
+    },
+    {
+     "word": " found",
+     "start": 71.0,
+     "end": 71.48,
+     "probability": 0.9995458722114563
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "seek": 4590,
+   "start": 71.48,
+   "end": 75.0,
+   "text": " Mars is red, let's wave hello",
+   "tokens": [
+    51634,
+    9692,
+    307,
+    2182,
+    11,
+    718,
+    311,
+    5772,
+    7751,
+    51818
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.2772265974297581,
+   "compression_ratio": 1.5217391304347827,
+   "no_speech_prob": 0.9024175405502319,
+   "words": [
+    {
+     "word": " Mars",
+     "start": 71.48,
+     "end": 72.16,
+     "probability": 0.9962440729141235
+    },
+    {
+     "word": " is",
+     "start": 72.16,
+     "end": 72.56,
+     "probability": 0.9985392093658447
+    },
+    {
+     "word": " red,",
+     "start": 72.56,
+     "end": 72.96,
+     "probability": 0.9955688118934631
+    },
+    {
+     "word": " let's",
+     "start": 73.28,
+     "end": 73.76,
+     "probability": 0.9712536334991455
+    },
+    {
+     "word": " wave",
+     "start": 73.76,
+     "end": 74.3,
+     "probability": 0.9955356121063232
+    },
+    {
+     "word": " hello",
+     "start": 74.3,
+     "end": 75.0,
+     "probability": 0.8717484474182129
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "seek": 7500,
+   "start": 75.0,
+   "end": 79.42,
+   "text": " Around the sun the planets go",
+   "tokens": [
+    50364,
+    17633,
+    264,
+    3295,
+    264,
+    15126,
+    352,
+    50564
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21456923727261817,
+   "compression_ratio": 1.46,
+   "no_speech_prob": 0.9075836539268494,
+   "words": [
+    {
+     "word": " Around",
+     "start": 75.0,
+     "end": 75.86,
+     "probability": 0.1711268573999405
+    },
+    {
+     "word": " the",
+     "start": 75.86,
+     "end": 76.08,
+     "probability": 0.9829681515693665
+    },
+    {
+     "word": " sun",
+     "start": 76.08,
+     "end": 76.44,
+     "probability": 0.5519301891326904
+    },
+    {
+     "word": " the",
+     "start": 76.44,
+     "end": 76.8,
+     "probability": 0.790705144405365
+    },
+    {
+     "word": " planets",
+     "start": 76.8,
+     "end": 77.14,
+     "probability": 0.9821820855140686
+    },
+    {
+     "word": " go",
+     "start": 77.14,
+     "end": 79.42,
+     "probability": 0.9864402413368225
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "seek": 7500,
+   "start": 83.58,
+   "end": 87.84,
+   "text": " Fly, fly, fly your rocket through the Milky Way",
+   "tokens": [
+    50814,
+    25294,
+    11,
+    3603,
+    11,
+    3603,
+    428,
+    13012,
+    807,
+    264,
+    38465,
+    9558,
+    51014
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21456923727261817,
+   "compression_ratio": 1.46,
+   "no_speech_prob": 0.9075836539268494,
+   "words": [
+    {
+     "word": " Fly,",
+     "start": 83.58,
+     "end": 84.32,
+     "probability": 0.450830340385437
+    },
+    {
+     "word": " fly,",
+     "start": 84.66,
+     "end": 84.96,
+     "probability": 0.9503932595252991
+    },
+    {
+     "word": " fly",
+     "start": 85.14,
+     "end": 85.38,
+     "probability": 0.9932578802108765
+    },
+    {
+     "word": " your",
+     "start": 85.38,
+     "end": 85.64,
+     "probability": 0.5699965953826904
+    },
+    {
+     "word": " rocket",
+     "start": 85.64,
+     "end": 85.98,
+     "probability": 0.984250545501709
+    },
+    {
+     "word": " through",
+     "start": 85.98,
+     "end": 86.38,
+     "probability": 0.8510257005691528
+    },
+    {
+     "word": " the",
+     "start": 86.38,
+     "end": 86.68,
+     "probability": 0.991533100605011
+    },
+    {
+     "word": " Milky",
+     "start": 86.68,
+     "end": 87.02,
+     "probability": 0.6723369359970093
+    },
+    {
+     "word": " Way",
+     "start": 87.02,
+     "end": 87.84,
+     "probability": 0.9487350583076477
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "seek": 7500,
+   "start": 87.84,
+   "end": 92.04,
+   "text": " Happy, happy little stars shining all the way",
+   "tokens": [
+    51014,
+    8277,
+    11,
+    2055,
+    707,
+    6105,
+    18269,
+    439,
+    264,
+    636,
+    51214
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21456923727261817,
+   "compression_ratio": 1.46,
+   "no_speech_prob": 0.9075836539268494,
+   "words": [
+    {
+     "word": " Happy,",
+     "start": 87.84,
+     "end": 88.62,
+     "probability": 0.8580723404884338
+    },
+    {
+     "word": " happy",
+     "start": 88.72,
+     "end": 89.18,
+     "probability": 0.9936051964759827
+    },
+    {
+     "word": " little",
+     "start": 89.18,
+     "end": 89.66,
+     "probability": 0.8866474628448486
+    },
+    {
+     "word": " stars",
+     "start": 89.66,
+     "end": 90.16,
+     "probability": 0.760601818561554
+    },
+    {
+     "word": " shining",
+     "start": 90.16,
+     "end": 90.68,
+     "probability": 0.9211443066596985
+    },
+    {
+     "word": " all",
+     "start": 90.68,
+     "end": 91.14,
+     "probability": 0.996669352054596
+    },
+    {
+     "word": " the",
+     "start": 91.14,
+     "end": 91.4,
+     "probability": 0.9970843195915222
+    },
+    {
+     "word": " way",
+     "start": 91.4,
+     "end": 92.04,
+     "probability": 0.9994885921478271
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "seek": 7500,
+   "start": 92.04,
+   "end": 96.2,
+   "text": " Spin, spin little planets round and round they go",
+   "tokens": [
+    51214,
+    29185,
+    11,
+    6060,
+    707,
+    15126,
+    3098,
+    293,
+    3098,
+    436,
+    352,
+    51414
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21456923727261817,
+   "compression_ratio": 1.46,
+   "no_speech_prob": 0.9075836539268494,
+   "words": [
+    {
+     "word": " Spin,",
+     "start": 92.04,
+     "end": 92.74,
+     "probability": 0.9730364084243774
+    },
+    {
+     "word": " spin",
+     "start": 92.98,
+     "end": 93.34,
+     "probability": 0.9977806210517883
+    },
+    {
+     "word": " little",
+     "start": 93.34,
+     "end": 93.84,
+     "probability": 0.6207621097564697
+    },
+    {
+     "word": " planets",
+     "start": 93.84,
+     "end": 94.36,
+     "probability": 0.9941508173942566
+    },
+    {
+     "word": " round",
+     "start": 94.36,
+     "end": 94.76,
+     "probability": 0.6489242315292358
+    },
+    {
+     "word": " and",
+     "start": 94.76,
+     "end": 95.04,
+     "probability": 0.988486647605896
+    },
+    {
+     "word": " round",
+     "start": 95.04,
+     "end": 95.2,
+     "probability": 0.9878928065299988
+    },
+    {
+     "word": " they",
+     "start": 95.2,
+     "end": 95.58,
+     "probability": 0.9935296177864075
+    },
+    {
+     "word": " go",
+     "start": 95.58,
+     "end": 96.2,
+     "probability": 0.9984186887741089
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "seek": 7500,
+   "start": 96.2,
+   "end": 100.34,
+   "text": " Space is full of magic, come on let's explore",
+   "tokens": [
+    51414,
+    8705,
+    307,
+    1577,
+    295,
+    5585,
+    11,
+    808,
+    322,
+    718,
+    311,
+    6839,
+    51664
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.21456923727261817,
+   "compression_ratio": 1.46,
+   "no_speech_prob": 0.9075836539268494,
+   "words": [
+    {
+     "word": " Space",
+     "start": 96.2,
+     "end": 97.1,
+     "probability": 0.44789597392082214
+    },
+    {
+     "word": " is",
+     "start": 97.1,
+     "end": 97.5,
+     "probability": 0.9793933629989624
+    },
+    {
+     "word": " full",
+     "start": 97.5,
+     "end": 97.88,
+     "probability": 0.9975003600120544
+    },
+    {
+     "word": " of",
+     "start": 97.88,
+     "end": 98.24,
+     "probability": 0.995780348777771
+    },
+    {
+     "word": " magic,",
+     "start": 98.24,
+     "end": 98.52,
+     "probability": 0.9883995056152344
+    },
+    {
+     "word": " come",
+     "start": 98.72,
+     "end": 98.9,
+     "probability": 0.9030523896217346
+    },
+    {
+     "word": " on",
+     "start": 98.9,
+     "end": 99.16,
+     "probability": 0.986871600151062
+    },
+    {
+     "word": " let's",
+     "start": 99.16,
+     "end": 99.56,
+     "probability": 0.8366169929504395
+    },
+    {
+     "word": " explore",
+     "start": 99.56,
+     "end": 100.34,
+     "probability": 0.9954848289489746
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "seek": 10034,
+   "start": 104.89999999999999,
+   "end": 108.92,
+   "text": " Jupiter is big and round with a giant storm that's spinning round.",
+   "tokens": [
+    50364,
+    24567,
+    307,
+    955,
+    293,
+    3098,
+    365,
+    257,
+    7410,
+    7679,
+    300,
+    311,
+    15640,
+    3098,
+    13,
+    50789
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.25931064561865796,
+   "compression_ratio": 1.5588235294117647,
+   "no_speech_prob": 0.9770265221595764,
+   "words": [
+    {
+     "word": " Jupiter",
+     "start": 104.89999999999999,
+     "end": 105.46,
+     "probability": 0.1425843983888626
+    },
+    {
+     "word": " is",
+     "start": 105.46,
+     "end": 105.9,
+     "probability": 0.954642653465271
+    },
+    {
+     "word": " big",
+     "start": 105.9,
+     "end": 106.26,
+     "probability": 0.9620678424835205
+    },
+    {
+     "word": " and",
+     "start": 106.26,
+     "end": 106.56,
+     "probability": 0.9774758815765381
+    },
+    {
+     "word": " round",
+     "start": 106.56,
+     "end": 106.66,
+     "probability": 0.9918569326400757
+    },
+    {
+     "word": " with",
+     "start": 106.66,
+     "end": 106.88,
+     "probability": 0.4939100742340088
+    },
+    {
+     "word": " a",
+     "start": 106.88,
+     "end": 107.1,
+     "probability": 0.9322258234024048
+    },
+    {
+     "word": " giant",
+     "start": 107.1,
+     "end": 107.4,
+     "probability": 0.9924315214157104
+    },
+    {
+     "word": " storm",
+     "start": 107.4,
+     "end": 107.74,
+     "probability": 0.9731670022010803
+    },
+    {
+     "word": " that's",
+     "start": 107.74,
+     "end": 108.0,
+     "probability": 0.950903594493866
+    },
+    {
+     "word": " spinning",
+     "start": 108.0,
+     "end": 108.42,
+     "probability": 0.9942964911460876
+    },
+    {
+     "word": " round.",
+     "start": 108.42,
+     "end": 108.92,
+     "probability": 0.7639520764350891
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "seek": 10034,
+   "start": 109.24,
+   "end": 113.06,
+   "text": " Saturn has rings so big and bright like a hula hoop in space tonight.",
+   "tokens": [
+    50789,
+    24601,
+    575,
+    11136,
+    370,
+    955,
+    293,
+    4730,
+    411,
+    257,
+    276,
+    3780,
+    29749,
+    294,
+    1901,
+    4440,
+    13,
+    50994
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.25931064561865796,
+   "compression_ratio": 1.5588235294117647,
+   "no_speech_prob": 0.9770265221595764,
+   "words": [
+    {
+     "word": " Saturn",
+     "start": 109.24,
+     "end": 109.28,
+     "probability": 0.9947401881217957
+    },
+    {
+     "word": " has",
+     "start": 109.28,
+     "end": 109.6,
+     "probability": 0.9932117462158203
+    },
+    {
+     "word": " rings",
+     "start": 109.6,
+     "end": 109.76,
+     "probability": 0.9470126628875732
+    },
+    {
+     "word": " so",
+     "start": 109.76,
+     "end": 110.14,
+     "probability": 0.9941468238830566
+    },
+    {
+     "word": " big",
+     "start": 110.14,
+     "end": 110.36,
+     "probability": 0.9983190894126892
+    },
+    {
+     "word": " and",
+     "start": 110.36,
+     "end": 110.72,
+     "probability": 0.9963390827178955
+    },
+    {
+     "word": " bright",
+     "start": 110.72,
+     "end": 110.82,
+     "probability": 0.9986962676048279
+    },
+    {
+     "word": " like",
+     "start": 110.82,
+     "end": 111.06,
+     "probability": 0.7410162091255188
+    },
+    {
+     "word": " a",
+     "start": 111.06,
+     "end": 111.3,
+     "probability": 0.9793796539306641
+    },
+    {
+     "word": " hula",
+     "start": 111.3,
+     "end": 111.6,
+     "probability": 0.9745562672615051
+    },
+    {
+     "word": " hoop",
+     "start": 111.6,
+     "end": 111.92,
+     "probability": 0.7033674716949463
+    },
+    {
+     "word": " in",
+     "start": 111.92,
+     "end": 112.14,
+     "probability": 0.9912711381912231
+    },
+    {
+     "word": " space",
+     "start": 112.14,
+     "end": 112.52,
+     "probability": 0.9798704385757446
+    },
+    {
+     "word": " tonight.",
+     "start": 112.52,
+     "end": 113.06,
+     "probability": 0.9893112778663635
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "seek": 10034,
+   "start": 113.4,
+   "end": 117.12,
+   "text": " Uranus skins way over there, Neptune is blue beyond compare.",
+   "tokens": [
+    50994,
+    44407,
+    301,
+    27888,
+    636,
+    670,
+    456,
+    11,
+    49527,
+    307,
+    3344,
+    4399,
+    6794,
+    13,
+    51204
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.25931064561865796,
+   "compression_ratio": 1.5588235294117647,
+   "no_speech_prob": 0.9770265221595764,
+   "words": [
+    {
+     "word": " Uranus",
+     "start": 113.4,
+     "end": 113.74,
+     "probability": 0.9942447543144226
+    },
+    {
+     "word": " skins",
+     "start": 113.74,
+     "end": 113.98,
+     "probability": 0.8154771327972412
+    },
+    {
+     "word": " way",
+     "start": 113.98,
+     "end": 114.26,
+     "probability": 0.9820235371589661
+    },
+    {
+     "word": " over",
+     "start": 114.26,
+     "end": 114.82,
+     "probability": 0.998944103717804
+    },
+    {
+     "word": " there,",
+     "start": 114.82,
+     "end": 115.04,
+     "probability": 0.9870697259902954
+    },
+    {
+     "word": " Neptune",
+     "start": 115.3,
+     "end": 115.58,
+     "probability": 0.8601038455963135
+    },
+    {
+     "word": " is",
+     "start": 115.58,
+     "end": 115.88,
+     "probability": 0.9928389191627502
+    },
+    {
+     "word": " blue",
+     "start": 115.88,
+     "end": 116.12,
+     "probability": 0.9855021238327026
+    },
+    {
+     "word": " beyond",
+     "start": 116.12,
+     "end": 116.58,
+     "probability": 0.779415488243103
+    },
+    {
+     "word": " compare.",
+     "start": 116.58,
+     "end": 117.12,
+     "probability": 0.9993112087249756
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "seek": 10034,
+   "start": 117.48,
+   "end": 121.44,
+   "text": " Eight big planets, what a sight, dancing in the stars tonight.",
+   "tokens": [
+    51204,
+    17708,
+    955,
+    15126,
+    11,
+    437,
+    257,
+    7860,
+    11,
+    8898,
+    294,
+    264,
+    6105,
+    4440,
+    13,
+    51419
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.25931064561865796,
+   "compression_ratio": 1.5588235294117647,
+   "no_speech_prob": 0.9770265221595764,
+   "words": [
+    {
+     "word": " Eight",
+     "start": 117.48,
+     "end": 117.66,
+     "probability": 0.8121017217636108
+    },
+    {
+     "word": " big",
+     "start": 117.66,
+     "end": 117.94,
+     "probability": 0.9929416179656982
+    },
+    {
+     "word": " planets,",
+     "start": 117.94,
+     "end": 118.34,
+     "probability": 0.9985927939414978
+    },
+    {
+     "word": " what",
+     "start": 118.64,
+     "end": 118.82,
+     "probability": 0.9764586687088013
+    },
+    {
+     "word": " a",
+     "start": 118.82,
+     "end": 119.06,
+     "probability": 0.9983872175216675
+    },
+    {
+     "word": " sight,",
+     "start": 119.06,
+     "end": 119.26,
+     "probability": 0.9981839060783386
+    },
+    {
+     "word": " dancing",
+     "start": 119.5,
+     "end": 119.94,
+     "probability": 0.947381854057312
+    },
+    {
+     "word": " in",
+     "start": 119.94,
+     "end": 120.34,
+     "probability": 0.9984238147735596
+    },
+    {
+     "word": " the",
+     "start": 120.34,
+     "end": 120.58,
+     "probability": 0.9986839890480042
+    },
+    {
+     "word": " stars",
+     "start": 120.58,
+     "end": 120.76,
+     "probability": 0.996664822101593
+    },
+    {
+     "word": " tonight.",
+     "start": 120.76,
+     "end": 121.44,
+     "probability": 0.9972559809684753
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "seek": 10034,
+   "start": 125.18,
+   "end": 129.18,
+   "text": " Can you spin? Spin! Spin! Can you clap? Clap! Clap! Clap!",
+   "tokens": [
+    51419,
+    1664,
+    291,
+    6060,
+    30,
+    29185,
+    0,
+    29185,
+    0,
+    1664,
+    291,
+    20760,
+    30,
+    45297,
+    0,
+    45297,
+    0,
+    45297,
+    0,
+    51804
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.25931064561865796,
+   "compression_ratio": 1.5588235294117647,
+   "no_speech_prob": 0.9770265221595764,
+   "words": [
+    {
+     "word": " Can",
+     "start": 125.18,
+     "end": 125.42,
+     "probability": 0.8843433856964111
+    },
+    {
+     "word": " you",
+     "start": 125.42,
+     "end": 125.72,
+     "probability": 0.9963769316673279
+    },
+    {
+     "word": " spin?",
+     "start": 125.72,
+     "end": 126.14,
+     "probability": 0.9933909177780151
+    },
+    {
+     "word": " Spin!",
+     "start": 126.22,
+     "end": 126.68,
+     "probability": 0.7402922511100769
+    },
+    {
+     "word": " Spin!",
+     "start": 126.76,
+     "end": 127.16,
+     "probability": 0.9525851011276245
+    },
+    {
+     "word": " Can",
+     "start": 127.32,
+     "end": 127.54,
+     "probability": 0.9875268340110779
+    },
+    {
+     "word": " you",
+     "start": 127.54,
+     "end": 127.9,
+     "probability": 0.9989064931869507
+    },
+    {
+     "word": " clap?",
+     "start": 127.9,
+     "end": 128.14,
+     "probability": 0.9891618490219116
+    },
+    {
+     "word": " Clap!",
+     "start": 128.42,
+     "end": 128.56,
+     "probability": 0.9341458082199097
+    },
+    {
+     "word": " Clap!",
+     "start": 128.56,
+     "end": 128.84,
+     "probability": 0.9876533150672913
+    },
+    {
+     "word": " Clap!",
+     "start": 129.0,
+     "end": 129.18,
+     "probability": 0.9485271573066711
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "seek": 12918,
+   "start": 129.18,
+   "end": 131.24,
+   "text": " Can you wait? Hello, hello!",
+   "tokens": [
+    50364,
+    1664,
+    291,
+    1699,
+    30,
+    2425,
+    11,
+    7751,
+    0,
+    50464
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Can",
+     "start": 129.18,
+     "end": 129.66,
+     "probability": 0.4355413019657135
+    },
+    {
+     "word": " you",
+     "start": 129.66,
+     "end": 130.02,
+     "probability": 0.9815585017204285
+    },
+    {
+     "word": " wait?",
+     "start": 130.02,
+     "end": 130.2,
+     "probability": 0.7790662050247192
+    },
+    {
+     "word": " Hello,",
+     "start": 130.26,
+     "end": 130.68,
+     "probability": 0.6850536465644836
+    },
+    {
+     "word": " hello!",
+     "start": 130.76,
+     "end": 131.24,
+     "probability": 0.8748530149459839
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "seek": 12918,
+   "start": 131.52,
+   "end": 133.72,
+   "text": " Now let's count before we go!",
+   "tokens": [
+    50464,
+    823,
+    718,
+    311,
+    1207,
+    949,
+    321,
+    352,
+    0,
+    50589
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Now",
+     "start": 131.52,
+     "end": 131.7,
+     "probability": 0.980945885181427
+    },
+    {
+     "word": " let's",
+     "start": 131.7,
+     "end": 131.98,
+     "probability": 0.9144039750099182
+    },
+    {
+     "word": " count",
+     "start": 131.98,
+     "end": 132.3,
+     "probability": 0.9930638670921326
+    },
+    {
+     "word": " before",
+     "start": 132.3,
+     "end": 132.74,
+     "probability": 0.9900195598602295
+    },
+    {
+     "word": " we",
+     "start": 132.74,
+     "end": 133.16,
+     "probability": 0.9983482360839844
+    },
+    {
+     "word": " go!",
+     "start": 133.16,
+     "end": 133.72,
+     "probability": 0.979584276676178
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "seek": 12918,
+   "start": 134.26,
+   "end": 138.16,
+   "text": " One, two, three, four, five, six, seven, eight",
+   "tokens": [
+    50589,
+    1485,
+    11,
+    732,
+    11,
+    1045,
+    11,
+    1451,
+    11,
+    1732,
+    11,
+    2309,
+    11,
+    3407,
+    11,
+    3180,
+    50814
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " One,",
+     "start": 134.26,
+     "end": 134.46,
+     "probability": 0.6904579401016235
+    },
+    {
+     "word": " two,",
+     "start": 134.46,
+     "end": 135.12,
+     "probability": 0.9880753755569458
+    },
+    {
+     "word": " three,",
+     "start": 135.14,
+     "end": 135.64,
+     "probability": 0.9976105690002441
+    },
+    {
+     "word": " four,",
+     "start": 135.64,
+     "end": 136.1,
+     "probability": 0.9982244372367859
+    },
+    {
+     "word": " five,",
+     "start": 136.32,
+     "end": 136.62,
+     "probability": 0.9508010745048523
+    },
+    {
+     "word": " six,",
+     "start": 136.72,
+     "end": 137.06,
+     "probability": 0.986108124256134
+    },
+    {
+     "word": " seven,",
+     "start": 137.34,
+     "end": 137.68,
+     "probability": 0.9871559143066406
+    },
+    {
+     "word": " eight",
+     "start": 137.82,
+     "end": 138.16,
+     "probability": 0.9964323043823242
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "seek": 12918,
+   "start": 138.16,
+   "end": 140.92,
+   "text": " Eight planets looking great!",
+   "tokens": [
+    50814,
+    17708,
+    15126,
+    1237,
+    869,
+    0,
+    50964
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Eight",
+     "start": 138.16,
+     "end": 138.66,
+     "probability": 0.4429647624492645
+    },
+    {
+     "word": " planets",
+     "start": 138.66,
+     "end": 139.22,
+     "probability": 0.9750899076461792
+    },
+    {
+     "word": " looking",
+     "start": 139.22,
+     "end": 140.24,
+     "probability": 0.9252062439918518
+    },
+    {
+     "word": " great!",
+     "start": 140.24,
+     "end": 140.92,
+     "probability": 0.9815162420272827
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "seek": 12918,
+   "start": 141.62,
+   "end": 145.26,
+   "text": " Fly, fly, fly a rocket through the Milky Way",
+   "tokens": [
+    50964,
+    25294,
+    11,
+    3603,
+    11,
+    3603,
+    257,
+    13012,
+    807,
+    264,
+    38465,
+    9558,
+    51164
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Fly,",
+     "start": 141.62,
+     "end": 141.86,
+     "probability": 0.9327132105827332
+    },
+    {
+     "word": " fly,",
+     "start": 142.04,
+     "end": 142.38,
+     "probability": 0.9946910738945007
+    },
+    {
+     "word": " fly",
+     "start": 142.58,
+     "end": 142.76,
+     "probability": 0.9860527515411377
+    },
+    {
+     "word": " a",
+     "start": 142.76,
+     "end": 143.0,
+     "probability": 0.4720727503299713
+    },
+    {
+     "word": " rocket",
+     "start": 143.0,
+     "end": 143.38,
+     "probability": 0.996035635471344
+    },
+    {
+     "word": " through",
+     "start": 143.38,
+     "end": 143.78,
+     "probability": 0.8520553708076477
+    },
+    {
+     "word": " the",
+     "start": 143.78,
+     "end": 144.1,
+     "probability": 0.9945374131202698
+    },
+    {
+     "word": " Milky",
+     "start": 144.1,
+     "end": 144.4,
+     "probability": 0.9324235320091248
+    },
+    {
+     "word": " Way",
+     "start": 144.4,
+     "end": 145.26,
+     "probability": 0.9642024040222168
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "seek": 12918,
+   "start": 145.26,
+   "end": 150.52,
+   "text": " Happy, happy little stars shining all the way",
+   "tokens": [
+    51164,
+    8277,
+    11,
+    2055,
+    707,
+    6105,
+    18269,
+    439,
+    264,
+    636,
+    51414
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Happy,",
+     "start": 145.26,
+     "end": 146.02,
+     "probability": 0.8491485118865967
+    },
+    {
+     "word": " happy",
+     "start": 146.14,
+     "end": 146.58,
+     "probability": 0.9975547194480896
+    },
+    {
+     "word": " little",
+     "start": 146.58,
+     "end": 147.08,
+     "probability": 0.8754706382751465
+    },
+    {
+     "word": " stars",
+     "start": 147.08,
+     "end": 148.1,
+     "probability": 0.9900065660476685
+    },
+    {
+     "word": " shining",
+     "start": 148.1,
+     "end": 149.1,
+     "probability": 0.3629297614097595
+    },
+    {
+     "word": " all",
+     "start": 149.1,
+     "end": 149.58,
+     "probability": 0.9965534210205078
+    },
+    {
+     "word": " the",
+     "start": 149.58,
+     "end": 149.86,
+     "probability": 0.9968608617782593
+    },
+    {
+     "word": " way",
+     "start": 149.86,
+     "end": 150.52,
+     "probability": 0.9996113181114197
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "seek": 12918,
+   "start": 150.52,
+   "end": 154.6,
+   "text": " Spin, spin, little planets round and round they go",
+   "tokens": [
+    51414,
+    29185,
+    11,
+    6060,
+    11,
+    707,
+    15126,
+    3098,
+    293,
+    3098,
+    436,
+    352,
+    51639
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Spin,",
+     "start": 150.52,
+     "end": 151.1,
+     "probability": 0.942988395690918
+    },
+    {
+     "word": " spin,",
+     "start": 151.36,
+     "end": 151.76,
+     "probability": 0.9977849721908569
+    },
+    {
+     "word": " little",
+     "start": 151.76,
+     "end": 152.28,
+     "probability": 0.9954729676246643
+    },
+    {
+     "word": " planets",
+     "start": 152.28,
+     "end": 152.8,
+     "probability": 0.9979133009910583
+    },
+    {
+     "word": " round",
+     "start": 152.8,
+     "end": 153.22,
+     "probability": 0.4539550542831421
+    },
+    {
+     "word": " and",
+     "start": 153.22,
+     "end": 153.5,
+     "probability": 0.9870778322219849
+    },
+    {
+     "word": " round",
+     "start": 153.5,
+     "end": 153.62,
+     "probability": 0.9619532227516174
+    },
+    {
+     "word": " they",
+     "start": 153.62,
+     "end": 154.0,
+     "probability": 0.9954448938369751
+    },
+    {
+     "word": " go",
+     "start": 154.0,
+     "end": 154.6,
+     "probability": 0.9989349246025085
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "seek": 12918,
+   "start": 154.6,
+   "end": 158.66,
+   "text": " Space is full of magic, what a lovely show",
+   "tokens": [
+    51639,
+    8705,
+    307,
+    1577,
+    295,
+    5585,
+    11,
+    437,
+    257,
+    7496,
+    855,
+    51839
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.1736677270186575,
+   "compression_ratio": 1.5142857142857142,
+   "no_speech_prob": 0.8121960759162903,
+   "words": [
+    {
+     "word": " Space",
+     "start": 154.6,
+     "end": 155.52,
+     "probability": 0.948494017124176
+    },
+    {
+     "word": " is",
+     "start": 155.52,
+     "end": 155.96,
+     "probability": 0.9924782514572144
+    },
+    {
+     "word": " full",
+     "start": 155.96,
+     "end": 156.34,
+     "probability": 0.9984489679336548
+    },
+    {
+     "word": " of",
+     "start": 156.34,
+     "end": 156.6,
+     "probability": 0.99659663438797
+    },
+    {
+     "word": " magic,",
+     "start": 156.6,
+     "end": 156.96,
+     "probability": 0.9963387250900269
+    },
+    {
+     "word": " what",
+     "start": 157.02,
+     "end": 157.42,
+     "probability": 0.9948346614837646
+    },
+    {
+     "word": " a",
+     "start": 157.42,
+     "end": 157.68,
+     "probability": 0.9994099140167236
+    },
+    {
+     "word": " lovely",
+     "start": 157.68,
+     "end": 158.02,
+     "probability": 0.9962069988250732
+    },
+    {
+     "word": " show",
+     "start": 158.02,
+     "end": 158.66,
+     "probability": 0.999336302280426
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "seek": 15866,
+   "start": 162.92000000000002,
+   "end": 170.66,
+   "text": " Back, back little rocket home is where we land Wave goodbye to all the planets, space was really grand",
+   "tokens": [
+    50364,
+    5833,
+    11,
+    646,
+    707,
+    13012,
+    1280,
+    307,
+    689,
+    321,
+    2117,
+    28530,
+    12084,
+    281,
+    439,
+    264,
+    15126,
+    11,
+    1901,
+    390,
+    534,
+    2697,
+    50964
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3613708768572126,
+   "compression_ratio": 1.2522522522522523,
+   "no_speech_prob": 0.8978859186172485,
+   "words": [
+    {
+     "word": " Back,",
+     "start": 162.92000000000002,
+     "end": 163.68,
+     "probability": 0.7246879935264587
+    },
+    {
+     "word": " back",
+     "start": 164.0,
+     "end": 164.34,
+     "probability": 0.9838013052940369
+    },
+    {
+     "word": " little",
+     "start": 164.34,
+     "end": 164.84,
+     "probability": 0.44840002059936523
+    },
+    {
+     "word": " rocket",
+     "start": 164.84,
+     "end": 165.24,
+     "probability": 0.8002141118049622
+    },
+    {
+     "word": " home",
+     "start": 165.24,
+     "end": 165.66,
+     "probability": 0.6878895163536072
+    },
+    {
+     "word": " is",
+     "start": 165.66,
+     "end": 165.92,
+     "probability": 0.9037747979164124
+    },
+    {
+     "word": " where",
+     "start": 165.92,
+     "end": 166.18,
+     "probability": 0.9940219521522522
+    },
+    {
+     "word": " we",
+     "start": 166.18,
+     "end": 166.56,
+     "probability": 0.9971420168876648
+    },
+    {
+     "word": " land",
+     "start": 166.56,
+     "end": 167.18,
+     "probability": 0.9953094124794006
+    },
+    {
+     "word": " Wave",
+     "start": 167.18,
+     "end": 167.74,
+     "probability": 0.8394431471824646
+    },
+    {
+     "word": " goodbye",
+     "start": 167.74,
+     "end": 168.26,
+     "probability": 0.8465710878372192
+    },
+    {
+     "word": " to",
+     "start": 168.26,
+     "end": 168.64,
+     "probability": 0.9943516254425049
+    },
+    {
+     "word": " all",
+     "start": 168.64,
+     "end": 168.86,
+     "probability": 0.9943089485168457
+    },
+    {
+     "word": " the",
+     "start": 168.86,
+     "end": 169.14,
+     "probability": 0.9043640494346619
+    },
+    {
+     "word": " planets,",
+     "start": 169.14,
+     "end": 169.46,
+     "probability": 0.7745546698570251
+    },
+    {
+     "word": " space",
+     "start": 169.68,
+     "end": 169.84,
+     "probability": 0.8945720791816711
+    },
+    {
+     "word": " was",
+     "start": 169.84,
+     "end": 170.12,
+     "probability": 0.9920570254325867
+    },
+    {
+     "word": " really",
+     "start": 170.12,
+     "end": 170.58,
+     "probability": 0.9957426190376282
+    },
+    {
+     "word": " grand",
+     "start": 170.58,
+     "end": 170.96,
+     "probability": 0.998856782913208
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "seek": 15866,
+   "start": 171.48000000000002,
+   "end": 174.66,
+   "text": " Three, two, one, good night everyone",
+   "tokens": [
+    50964,
+    6244,
+    11,
+    732,
+    11,
+    472,
+    11,
+    665,
+    1818,
+    1518,
+    51164
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3613708768572126,
+   "compression_ratio": 1.2522522522522523,
+   "no_speech_prob": 0.8978859186172485,
+   "words": [
+    {
+     "word": " Three,",
+     "start": 171.48000000000002,
+     "end": 172.24,
+     "probability": 0.5357588529586792
+    },
+    {
+     "word": " two,",
+     "start": 172.36,
+     "end": 172.78,
+     "probability": 0.968227744102478
+    },
+    {
+     "word": " one,",
+     "start": 172.88,
+     "end": 173.54,
+     "probability": 0.9984933137893677
+    },
+    {
+     "word": " good",
+     "start": 174.02,
+     "end": 174.06,
+     "probability": 0.9710246324539185
+    },
+    {
+     "word": " night",
+     "start": 174.06,
+     "end": 174.44,
+     "probability": 0.5441328883171082
+    },
+    {
+     "word": " everyone",
+     "start": 174.44,
+     "end": 174.82,
+     "probability": 0.7586586475372314
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}
