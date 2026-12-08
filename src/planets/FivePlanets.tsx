@@ -7,10 +7,10 @@ import { CameraRig, Cloud, Disc, Fish, Heart, INK, Planet, Rock, Rocket, Sky, Sp
 import { BUILDERS, CAST, Ctx, Stage, makeCtx } from './scenes';
 import { FPS, SHOTS, beatOf, clamp01, line, pop, prog, rnd, shotAt, tl } from './tl';
 
-const fontFace = `
+export const fontFace = `
 @font-face { font-family: Fredoka; font-weight: 600; src: url(${staticFile('fonts/fredoka-latin-600-normal.woff2')}) format('woff2'); }
 @font-face { font-family: Fredoka; font-weight: 700; src: url(${staticFile('fonts/fredoka-latin-700-normal.woff2')}) format('woff2'); }`;
-const FONT = 'Fredoka, "Noto Color Emoji", sans-serif';
+export const FONT = 'Fredoka, "Noto Color Emoji", sans-serif';
 const SPARK = ['#ffe45e', '#ff8fc8', '#7fe0ff', '#b9ff7a', '#ffffff', '#ffa94a'];
 
 export const stageAt = (t: number, c: Ctx): Stage => {
@@ -19,7 +19,7 @@ export const stageAt = (t: number, c: Ctx): Stage => {
 };
 
 // ---------------------------------------------------------------- 3D stage
-const Stage3D: React.FC<{ st: Stage; t: number; c: Ctx }> = ({ st, t, c }) => {
+export const Stage3D: React.FC<{ st: Stage; t: number; c: Ctx }> = ({ st, t, c }) => {
   const { fx, cam } = st;
   const vw = c.W / cam.zoom, vh = c.H / cam.zoom;
   const confN = Math.round((fx.confetti ?? 0) * 46);
@@ -99,7 +99,7 @@ const Stage3D: React.FC<{ st: Stage; t: number; c: Ctx }> = ({ st, t, c }) => {
 };
 
 // ---------------------------------------------------------------- 2D overlays (labels, numbers, lyrics)
-const outline = (w: number, col = INK): React.CSSProperties => ({ WebkitTextStroke: `${w}px ${col}`, paintOrder: 'stroke fill' });
+export const outline = (w: number, col = INK): React.CSSProperties => ({ WebkitTextStroke: `${w}px ${col}`, paintOrder: 'stroke fill' });
 const toScreen = (st: Stage, c: Ctx, x: number, y: number) => ({
   sx: c.W / 2 + (x - st.cam.x) * st.cam.zoom,
   sy: c.H / 2 - (y - st.cam.y) * st.cam.zoom,
