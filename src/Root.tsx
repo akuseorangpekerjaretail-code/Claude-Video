@@ -4,9 +4,15 @@ import { Story } from './Story';
 import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
+import { FivePlanets, FivePlanetsThumb } from './planets/FivePlanets';
+import { tl as planetsTl } from './planets/tl';
 
 export const Root: React.FC = () => (
   <>
+  <Composition id="FivePlanets-16x9" component={FivePlanets} durationInFrames={Math.round(planetsTl.total * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="FivePlanets-9x16" component={FivePlanets} durationInFrames={Math.round(planetsTl.total * 30)} fps={30} width={1080} height={1920} />
+  <Composition id="FivePlanetsThumb-16x9" component={FivePlanetsThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+  <Composition id="FivePlanetsThumb-9x16" component={FivePlanetsThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition
     id="MarsSong"
     component={MarsSong}

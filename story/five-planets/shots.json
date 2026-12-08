@@ -1,0 +1,550 @@
+{
+ "shots": [
+  {
+   "id": "S01",
+   "type": "title",
+   "start": 0.0,
+   "params": {},
+   "camera": "Wide, still",
+   "desc": "Night sky fades up, stars twinkle on the beat. Title \"Five Little Planets!\" bounces in letter by letter. Little Rocket waits on a launch pad, blinking.",
+   "end": 3.44,
+   "lines": []
+  },
+  {
+   "id": "S02",
+   "type": "countdown",
+   "start": 3.44,
+   "params": {},
+   "camera": "Medium on Rocket",
+   "desc": "Rocket wakes up and nods on \"Ready, rocket?\". Big numbers 3, 2, 1 pop on each sung number; Rocket shakes, smoke puffs.",
+   "end": 5.69,
+   "lines": [
+    "L00"
+   ]
+  },
+  {
+   "id": "S03",
+   "type": "launch",
+   "start": 5.69,
+   "params": {},
+   "camera": "Camera rides up with Rocket",
+   "desc": "Blast off! Rocket zooms up through the stars with a wobbly flame and puff trail; stars stream past. \"Fun!\" sparkle burst.",
+   "end": 8.69,
+   "lines": [
+    "L01"
+   ]
+  },
+  {
+   "id": "S04",
+   "type": "lookup",
+   "start": 8.69,
+   "params": {},
+   "camera": "Wide, slow push-in",
+   "desc": "Rocket stops, looks left and right. Five mystery silhouettes with \"?\" twinkle in the sky.",
+   "end": 11.69,
+   "lines": [
+    "L02"
+   ]
+  },
+  {
+   "id": "S05",
+   "type": "meetFive",
+   "start": 11.69,
+   "params": {},
+   "camera": "Wide",
+   "desc": "Silhouettes pop into the five planets one by one on the beat (Mercury, Venus, Earth, Mars, Jupiter); on \"count with me\" they all wave.",
+   "end": 15.94,
+   "lines": [
+    "L03"
+   ]
+  },
+  {
+   "id": "S06",
+   "type": "meet",
+   "start": 15.94,
+   "params": {
+    "who": "mercury",
+    "n": 1
+   },
+   "camera": "Medium close on Mercury",
+   "desc": "Mercury hops in, small and grey with craters. Badge \"1\" and name MERCURY. Sparkle \"bright\" twinkles on \"bright\".",
+   "end": 19.94,
+   "lines": [
+    "L04"
+   ]
+  },
+  {
+   "id": "S07",
+   "type": "zoom",
+   "start": 19.94,
+   "params": {},
+   "camera": "Wide on the Sun",
+   "desc": "Happy Sun in the middle; Mercury zooms round and round its orbit with speed lines, waving each lap.",
+   "end": 23.44,
+   "lines": [
+    "L05"
+   ]
+  },
+  {
+   "id": "S08",
+   "type": "meet",
+   "start": 23.44,
+   "params": {
+    "who": "venus",
+    "n": 2
+   },
+   "camera": "Medium close on Venus",
+   "desc": "Venus floats in, creamy yellow. Badge \"2\", name VENUS. Soft rays shine and turn behind her on \"shining so bright\".",
+   "end": 27.69,
+   "lines": [
+    "L06"
+   ]
+  },
+  {
+   "id": "S09",
+   "type": "cloudy",
+   "start": 27.69,
+   "params": {},
+   "camera": "Medium, gentle drift",
+   "desc": "Puffy clouds swirl around Venus; she peeks out and blushes on \"lovely sight\", little hearts float up.",
+   "end": 31.94,
+   "lines": [
+    "L07"
+   ]
+  },
+  {
+   "id": "S10",
+   "type": "meet",
+   "start": 31.94,
+   "params": {
+    "who": "earth",
+    "n": 3
+   },
+   "camera": "Medium close on Earth",
+   "desc": "Earth bounces in, blue and green. Badge \"3\", name EARTH. On \"our home\" a heart pops above her.",
+   "end": 35.19,
+   "lines": [
+    "L08"
+   ]
+  },
+  {
+   "id": "S11",
+   "type": "oceans",
+   "start": 35.19,
+   "params": {},
+   "camera": "Slow push-in on Earth",
+   "desc": "Waves splash and fish jump on \"oceans\", little trees pop up on \"forests\"; Earth hugs on \"me and you\".",
+   "end": 40.44,
+   "lines": [
+    "L09"
+   ]
+  },
+  {
+   "id": "S12",
+   "type": "orbit",
+   "start": 40.44,
+   "params": {
+    "center": "none"
+   },
+   "camera": "Wide",
+   "desc": "CHORUS. All five planets spin round in a big carousel, swaying to the beat, singing.",
+   "end": 47.44,
+   "lines": [
+    "L10",
+    "L11"
+   ]
+  },
+  {
+   "id": "S13",
+   "type": "dance",
+   "start": 47.44,
+   "params": {
+    "variant": "sky"
+   },
+   "camera": "Wide; sky turns bright blue",
+   "desc": "Sky brightens to blue. Planets go round and round, then rise \"way up high\" and sway side to side, dancing together.",
+   "end": 56.94,
+   "lines": [
+    "L12",
+    "L13"
+   ]
+  },
+  {
+   "id": "S14",
+   "type": "count",
+   "start": 56.94,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "Planets in a row. Each one jumps and gets its big number on \"One, two, three, four, five!\"; on \"come alive\" they all spring up with sparkles.",
+   "end": 63.69,
+   "lines": [
+    "L14",
+    "L15"
+   ]
+  },
+  {
+   "id": "S15",
+   "type": "spin",
+   "start": 63.69,
+   "params": {},
+   "camera": "Wide",
+   "desc": "Every \"spin\" = every planet does a twirl. \"Happy planets dancing around\": wiggle dance with star confetti.",
+   "end": 67.69,
+   "lines": [
+    "L16",
+    "L17"
+   ]
+  },
+  {
+   "id": "S16",
+   "type": "meet",
+   "start": 67.69,
+   "params": {
+    "who": "mars",
+    "n": 4
+   },
+   "camera": "Medium close on Mars",
+   "desc": "VERSE 2. Mars stomps in, red and rocky. Badge \"4\", name MARS. Glows warm on \"red and bright\".",
+   "end": 71.69,
+   "lines": [
+    "L18"
+   ]
+  },
+  {
+   "id": "S17",
+   "type": "rocky",
+   "start": 71.69,
+   "params": {},
+   "camera": "Medium",
+   "desc": "Little rocks bounce up around Mars on the beat; Mars juggles them and grins \"what a sight!\".",
+   "end": 75.69,
+   "lines": [
+    "L19"
+   ]
+  },
+  {
+   "id": "S18",
+   "type": "meet",
+   "start": 75.69,
+   "params": {
+    "who": "jupiter",
+    "n": 5
+   },
+   "camera": "Camera pulls back wide",
+   "desc": "Jupiter, the biggest, rises in: so big the camera pulls back to fit him. Badge \"5\", name JUPITER, mighty flex.",
+   "end": 79.44,
+   "lines": [
+    "L20"
+   ]
+  },
+  {
+   "id": "S19",
+   "type": "storm",
+   "start": 79.44,
+   "params": {},
+   "camera": "Push-in to the storm",
+   "desc": "The Great Red Spot swirls into a spinning storm with whirly lines; Jupiter laughs.",
+   "end": 83.44,
+   "lines": [
+    "L21"
+   ]
+  },
+  {
+   "id": "S20",
+   "type": "hooray",
+   "start": 83.44,
+   "params": {},
+   "camera": "Wide",
+   "desc": "All five jump on each \"hooray!\" with confetti.",
+   "end": 87.19,
+   "lines": [
+    "L22"
+   ]
+  },
+  {
+   "id": "S21",
+   "type": "names",
+   "start": 87.19,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "Name tags pop under each planet, left to right: \"We learned their names today!\"",
+   "end": 90.69,
+   "lines": [
+    "L23"
+   ]
+  },
+  {
+   "id": "S22",
+   "type": "orbit",
+   "start": 90.69,
+   "params": {
+    "center": "sun"
+   },
+   "camera": "Wide",
+   "desc": "CHORUS 2. Planets circle the smiling Sun this time, floating and bobbing.",
+   "end": 97.69,
+   "lines": [
+    "L24",
+    "L25"
+   ]
+  },
+  {
+   "id": "S23",
+   "type": "dance",
+   "start": 97.69,
+   "params": {
+    "variant": "conga"
+   },
+   "camera": "Wide; bright blue sky",
+   "desc": "Round-and-round conga line looping through the sky, then a sway dance on \"dancing together\".",
+   "end": 105.94,
+   "lines": [
+    "L26",
+    "L27"
+   ]
+  },
+  {
+   "id": "S24",
+   "type": "count",
+   "start": 105.94,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "Counting again: one jump and one number per word, then \"come alive\" sparkle jump.",
+   "end": 111.69,
+   "lines": [
+    "L28",
+    "L29"
+   ]
+  },
+  {
+   "id": "S25",
+   "type": "spin",
+   "start": 111.69,
+   "params": {},
+   "camera": "Wide",
+   "desc": "Spin, spin, spin: three twirls on the three \"spin\"s.",
+   "end": 114.19,
+   "lines": [
+    "L30"
+   ]
+  },
+  {
+   "id": "S26",
+   "type": "ask",
+   "start": 114.19,
+   "params": {},
+   "camera": "Medium on Rocket + planets",
+   "desc": "BRIDGE. Rocket flies back with a big \"?\". \"Can you count them?\" ... huge \"YES, WE CAN!\" bubble; planets nod.",
+   "end": 118.69,
+   "lines": [
+    "L31"
+   ]
+  },
+  {
+   "id": "S27",
+   "type": "ask2",
+   "start": 118.69,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "Planets line up. \"Count the planets!\" ... \"YES, WE CAN!\" with thumbs-up stars.",
+   "end": 122.94,
+   "lines": [
+    "L32"
+   ]
+  },
+  {
+   "id": "S28",
+   "type": "callout",
+   "start": 122.94,
+   "params": {
+    "who": "mercury",
+    "n": 1
+   },
+   "camera": "Close on Mercury",
+   "desc": "Mercury hops forward: giant \"1\" bounces in on \"ONE!\"",
+   "end": 124.69,
+   "lines": [
+    "L33"
+   ]
+  },
+  {
+   "id": "S29",
+   "type": "callout",
+   "start": 124.69,
+   "params": {
+    "who": "venus",
+    "n": 2
+   },
+   "camera": "Close on Venus",
+   "desc": "Venus hops forward: giant \"2\" on \"TWO!\"",
+   "end": 126.44,
+   "lines": [
+    "L34"
+   ]
+  },
+  {
+   "id": "S30",
+   "type": "callout",
+   "start": 126.44,
+   "params": {
+    "who": "earth",
+    "n": 3
+   },
+   "camera": "Close on Earth",
+   "desc": "Earth hops forward: giant \"3\" on \"THREE!\"",
+   "end": 127.69,
+   "lines": [
+    "L35"
+   ]
+  },
+  {
+   "id": "S31",
+   "type": "callout",
+   "start": 127.69,
+   "params": {
+    "who": "mars",
+    "n": 4
+   },
+   "camera": "Close on Mars",
+   "desc": "Mars hops forward: giant \"4\" on \"FOUR!\"",
+   "end": 129.69,
+   "lines": [
+    "L36"
+   ]
+  },
+  {
+   "id": "S32",
+   "type": "callout",
+   "start": 129.69,
+   "params": {
+    "who": "jupiter",
+    "n": 5
+   },
+   "camera": "Close on Jupiter",
+   "desc": "Jupiter hops forward: giant \"5\" on \"FIVE!\"",
+   "end": 131.69,
+   "lines": [
+    "L37"
+   ]
+  },
+  {
+   "id": "S33",
+   "type": "clap",
+   "start": 131.69,
+   "params": {},
+   "camera": "Wide",
+   "desc": "CLAP badge. Planets clap on the beat, then reach both arms up to \"touch the sky\".",
+   "end": 134.69,
+   "lines": [
+    "L38"
+   ]
+  },
+  {
+   "id": "S34",
+   "type": "floatby",
+   "start": 134.69,
+   "params": {},
+   "camera": "Wide, drifting",
+   "desc": "The five planets float by across the sky in a gentle wave line.",
+   "end": 138.69,
+   "lines": [
+    "L39"
+   ]
+  },
+  {
+   "id": "S35",
+   "type": "orbit",
+   "start": 138.69,
+   "params": {
+    "center": "sun",
+    "big": true
+   },
+   "camera": "Wide",
+   "desc": "FINAL CHORUS. Big carousel around the Sun with rainbow orbit trails.",
+   "end": 145.69,
+   "lines": [
+    "L40",
+    "L41"
+   ]
+  },
+  {
+   "id": "S36",
+   "type": "dance",
+   "start": 145.69,
+   "params": {
+    "variant": "party"
+   },
+   "camera": "Wide; blue sky + confetti",
+   "desc": "Biggest dance: round and round, way up high, confetti and twinkles.",
+   "end": 153.69,
+   "lines": [
+    "L42",
+    "L43"
+   ]
+  },
+  {
+   "id": "S37",
+   "type": "count",
+   "start": 153.69,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "Last count: numbers 1-5 pop, \"come alive\" jump with sparkles.",
+   "end": 158.69,
+   "lines": [
+    "L44",
+    "L45"
+   ]
+  },
+  {
+   "id": "S38",
+   "type": "spin",
+   "start": 158.69,
+   "params": {},
+   "camera": "Wide",
+   "desc": "Spin, spin, spin around!",
+   "end": 160.69,
+   "lines": [
+    "L46"
+   ]
+  },
+  {
+   "id": "S39",
+   "type": "hello",
+   "start": 160.69,
+   "params": {},
+   "camera": "Wide, row",
+   "desc": "OUTRO. Each planet waves hello when its name is sung (Mercury, Venus, Earth, then Mars and Jupiter together).",
+   "end": 167.69,
+   "lines": [
+    "L47",
+    "L48"
+   ]
+  },
+  {
+   "id": "S40",
+   "type": "goodnight",
+   "start": 167.69,
+   "params": {},
+   "camera": "Slow pull-back; sky darkens",
+   "desc": "Planets shine bright, then wave goodbye; eyes get sleepy on \"goodnight\". Moon-soft colours.",
+   "end": 173.19,
+   "lines": [
+    "L49",
+    "L50"
+   ]
+  },
+  {
+   "id": "S41",
+   "type": "blastoff",
+   "start": 173.19,
+   "params": {},
+   "camera": "Medium on Rocket, then wide",
+   "desc": "Rocket returns, countdown 3, 2, 1 numbers, \"Blast off!\" and it zooms up and away. End card: \"Bye bye, planets!\"",
+   "end": 180.0,
+   "lines": [
+    "L51",
+    "L52"
+   ]
+  }
+ ]
+}
