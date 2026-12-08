@@ -5,6 +5,7 @@ import { MarsSong, MarsThumb } from './mars/MarsSong';
 import { tl as marsTl } from './mars/timeline';
 import { FPS, timeline } from './timeline';
 import { RocketSong } from './rocket/RocketSong';
+import { RocketThumb } from './rocket/Thumb';
 import { tl as rocketTl } from './rocket/timeline';
 
 export const Root: React.FC = () => (
@@ -27,6 +28,8 @@ export const Root: React.FC = () => (
     width={1080}
     height={1920}
   />
+  <Composition id="RocketThumb16x9" component={RocketThumb} defaultProps={{ land: true }} durationInFrames={1} fps={30} width={1920} height={1080} />
+  <Composition id="RocketThumb9x16" component={RocketThumb} defaultProps={{ land: false }} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition
     id="MarsSong"
     component={MarsSong}
