@@ -5,6 +5,10 @@
 **Title**
 Five Little Planets! 🪐 Counting Song for Kids | Solar System Sing-Along for Toddlers
 
+Alternatives:
+- Count to 5 with the Planets! 🚀 Five Little Planets | Space Song for Toddlers & Preschool
+- Mercury, Venus, Earth, Mars & Jupiter Song 🪐 Learn Planets & Counting | Kids Nursery Rhyme
+
 **Description**
 🪐 Count to 5 with Mercury, Venus, Earth, Mars and Jupiter! 🚀
 
