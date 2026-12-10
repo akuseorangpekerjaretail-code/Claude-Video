@@ -1,0 +1,380 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "segments": [
+   {
+    "text": "I worked twelve hours today. My boss thanked the guy who left early.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'worked.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Drink your coffee. What happened?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I fixed the whole stock room. Every shelf. Every label.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then Jake walks in, says 'great team effort,' and the manager loves him.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I'm so done. I'm basically invisible.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Did you tell your manager you fixed the stock room?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. They should just... see it.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo. Your manager can't even see the printer is broken.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Okay, that's fair.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "segments": [
+   {
+    "text": "Here's the hard part. Nobody is watching you as closely as you think.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Not your boss. Not your coworkers. Everyone is busy with their own day.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So working hard is useless?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. Working hard is the engine. But nobody sees an engine.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "They see the car move.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay... but hear me out. Talking about myself feels fake.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Lying is fake. Telling the truth about your work is just... information.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "When I was your age, I worked at a bottle factory.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "segments": [
+   {
+    "text": "Twelve years. Never late. Fixed the machines nobody else could fix.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Let me guess. Dave got the job.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave got the job. Dave had been there two years.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That's so unfair!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I thought so too. So I asked my boss why.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "He said, 'Ray, I didn't know you fixed the machines. I thought they just... worked.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Oof.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Twelve years of good work. And I kept it a secret.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So what do I do? Walk around bragging?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. Three small things.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Every Friday, write down what you did. Small things count.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "segments": [
+   {
+    "text": "Like 'fixed the stock room.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Exactly. Your memory forgets. Paper doesn't.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. Once a week, tell your manager one win. One sentence. Calm.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "'Hey, I fixed the stock room. Customers find things faster now.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "See? Not bragging. Reporting.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. Ask your manager, 'What does great work look like to you?'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Why?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Because maybe you're working hard on the wrong thing.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... That one stings a little.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Good stings are free here. Coffee is not.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... did you ever tell anyone, after that?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "segments": [
+   {
+    "text": "Next job, I did. First week, I said, 'I can fix machines. Let me help.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Six months later? I trained the whole team.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And Dave?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave still calls me when his coffee machine breaks.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Wait... this machine?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Who do you think sold it to me?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay. Friday list. One win a week. One question.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And still learning my one skill from last time.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Look at you. A man with a plan.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I'm not quitting. I'm showing up. And making sure they see it.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Now that's worth a refill.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  "segments": [
+   {
+    "text": "Wait... Mia just posted. 'Promoted to manager!'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "How is everyone doing better than me?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. That's a whole other coffee.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Has your hard work ever gone unnoticed? Tell us in the comments.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And tell me I'm not the only one who's invisible.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]
