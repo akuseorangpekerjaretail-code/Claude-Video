@@ -9,3 +9,5 @@ hyperframes/*/assets/bg.jpg
 hyperframes/*/renders/
 assets/kokoro/
 assets/raw/
+coffee-with-ray/*/project/out/
+coffee-with-ray/*/project/public/audio/raw/
