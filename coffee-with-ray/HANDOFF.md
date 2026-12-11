@@ -9,6 +9,12 @@ Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill 
 - EP2 build notes: new line field `factory: 1|2` + `overlay/Ep2Cards.tsx` (FactoryBoard), phone mode `promo` (Mia's "Promoted to manager!" post, `PicPromo` in Phone.tsx). EP5 pot props removed; `PourPot` kept for the `pour` action. Ray never sips while he speaks (mug hides mouth) — put `sip` on Leo's lines.
 - 57 lines / 2,486 chars ≈ 1,370 TTS credits, 6 batches, all splits matched first try. No-voice estimate 4:00 → real 3:06 (−22%).
 
+## EP3 progress (Dec 11)
+- `ep3/project` built: script in timeline.ts (49 lines; 3 are silent `sms` lines = Mia's texts on the phone, skipped by make_tts_batches), comps Episode3/Episode3Vertical, overlays/cover updated.
+- New: `overlay/Postcards.tsx` (line field `cards: 1|2`, PARIS card flips), phone modes `miapost` / `screentime` / `chat` (field `chat: n`, CHAT list in Phone.tsx). Ep2Cards + promo mode removed.
+- Storyboard stills in `ep3/project/review/` sent to director. WAITING for notes. No voice credits spent yet.
+- No-voice estimate 3:29 (6,282 frames) → expect ~2:50–3:00 with voices.
+
 ## NEXT: EP3 "Why Is Everyone Doing Better Than Me?"
 Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + texts) — so `SHOW_MIA` stays false (no 'mia' speaker lines).
 1. Copy `ep2/project` → `ep3/project` (skip node_modules, out, public/audio/line_*, public/audio/raw, review, batches.json; empty `src/voice.json` to `{"dur": {}, "env": {}}`), `npm install`.
