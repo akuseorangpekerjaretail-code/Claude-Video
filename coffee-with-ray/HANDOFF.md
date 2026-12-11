@@ -13,8 +13,9 @@ Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill 
 - `ep3/project` built: script in timeline.ts (49 lines; 3 are silent `sms` lines = Mia's texts on the phone, skipped by make_tts_batches), comps Episode3/Episode3Vertical, overlays/cover updated.
 - New: `overlay/Postcards.tsx` (line field `cards: 1|2`, PARIS card flips), phone modes `miapost` / `screentime` / `chat` (field `chat: n`, CHAT list in Phone.tsx). Ep2Cards + promo mode removed.
 - Storyboard approved. Director topped up TTS (Premium, 600k credits). All 5 batches done (jobs 65562-65567), 46/46 lines split first try, voice.json written. Real length 2:50 (5,085 frames) vs 3:29 estimate.
-- 10 s tests (16:9 + 9:16) in review/, 0 broken frames. WAITING for director OK before full render.
-## NEXT: EP3 "Why Is Everyone Doing Better Than Me?"
+- 10 s tests OK → full render (both formats in parallel, concurrency 1 each, ~25 min). 16:9: 0 broken frames. 9:16: 1 broken frame (4907) repaired with fix_glitch_frames.py. Both 5,085 frames, 2:49.5, audio OK; sign-off sentence verified (Gemini), end audio identical in both formats.
+- **EP3 DONE**: review/ has EP3_16x9.mp4 + EP3_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+## (done) EP3 plan notes
 Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + texts) — so `SHOW_MIA` stays false (no 'mia' speaker lines).
 1. Copy `ep2/project` → `ep3/project` (skip node_modules, out, public/audio/line_*, public/audio/raw, review, batches.json; empty `src/voice.json` to `{"dur": {}, "env": {}}`), `npm install`.
 2. Put the script into `src/timeline.ts`; rename comps to `Episode3`/`Episode3Vertical` (Root.tsx + stills.mjs); Overlays: EP 3, title, STEPS (COMPARE YOU TO YOU / MUTE, DON'T SCROLL / TALK TO A REAL PERSON), quote "Don't compare your behind-the-scenes / to their highlight reel.", end card next = "I Can't Say No"; Cover texts.
