@@ -22,7 +22,13 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 3. Props: Ray's postcard wall (PARIS / ROME / LONDON) + one card flips to "I miss home. I miss you." (replace FactoryBoard). Phone: Mia's post "Living my dream ✨" (office view, reuse PicPromo), screen-time pop "2 h 41 min", chat with Mia (Leo types, Mia answers: "Working till midnight every day…", "Can I come to the stall tomorrow?"). Remove `factory`/`promo` EP2 bits.
 4. Storyboard stills → director review → voices (check credits; ~1,300 needed; free 2,000/day resets 00:00 UTC; 10 requests/day) → 10 s test 16:9 + 9:16 → full render (background, concurrency 1) → scan → sign-off check → cover, .srt, post kit.
 
-## NEXT: EP4 "I Can't Say No"
+## EP4 progress (Dec 11)
+- `ep4/project` built from ep3: 57 lines in timeline.ts (Mia 24 voiced, speaker 'mia'), comps Episode4/Episode4Vertical, overlays/cover/end card updated. No-voice estimate 3:49 (6,886 frames); expect ~3:05 real.
+- New: line field `fb` (1 = paper-cup tower grows + wobbles, 2 = machine steam burst + OUT OF ORDER sign, 3 = "5 DRINKS. MADE WITH LOVE." menu board). 3D in `three/Flashback.tsx` (CupTower, SteamBurst), HTML in `overlay/Ep4Props.tsx`. Phone mode `bosschat` (Mia holds the phone; BOSS_CHAT in Phone.tsx, same `chat: n` rule). Postcards/Ep3Cards/Ep4Cards(old) removed. Cover camera frames Ray+Mia when SHOW_MIA (cover still: CoverTikTok frame 1460).
+- Storyboard sent: `ep4/project/review/EP4_storyboard_16x9.png` + `_9x16.png`. WAITING for director notes before any voice credits.
+- Next: director notes → voices (make_tts_batches: Leo Brian, Ray Christopher, Mia Emma) → split → 10 s tests → full render → scan → sign-off check → cover, .srt, post kit.
+
+## (plan) EP4 "I Can't Say No"
 Script: `ep4/script.md` (approved, part of EP2–EP5). Leo (8 lines) + Ray (25) + **Mia in person, first time speaking** (24 lines, Emma voice) → `SHOW_MIA` turns on by itself (3-person wide, Mia's bag + pink cup; check 'mia'/'pair' shots).
 1. Copy `ep3/project` → `ep4/project` (tar; skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; `src/voice.json` = `{"dur": {}, "env": {}}`), `npm install`.
 2. Script → `src/timeline.ts`; comps `Episode4`/`Episode4Vertical` (Root.tsx + stills.mjs); Overlays EP 4, title, STEPS (match Ray's spoken words), quote "Every yes to them is a no to you.", end card next = "I'm Always Tired"; Cover texts. Mia's lines use speaker 'mia' (voiced), not 'sms'.
