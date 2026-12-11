@@ -12,7 +12,8 @@ Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill 
 ## EP3 progress (Dec 11)
 - `ep3/project` built: script in timeline.ts (49 lines; 3 are silent `sms` lines = Mia's texts on the phone, skipped by make_tts_batches), comps Episode3/Episode3Vertical, overlays/cover updated.
 - New: `overlay/Postcards.tsx` (line field `cards: 1|2`, PARIS card flips), phone modes `miapost` / `screentime` / `chat` (field `chat: n`, CHAT list in Phone.tsx). Ep2Cards + promo mode removed.
-- Storyboard stills in `ep3/project/review/` sent to director. WAITING for notes. No voice credits spent yet.
+- Storyboard approved ("go ahead"). Voices: 5 batches (batches.json, 1,982 chars). Dec 11 only 642 credits left → made batches 0, 1, 4 (jobs 65562/3/4), saved as public/audio/raw/chunk0/1/4.mp3, splits matched 12/10/4.
+- TODO after 00:00 UTC Dec 12: batches 2 and 3 (~520 credits) → chunk2/chunk3.mp3, then `python3 tools/split_lines.py batches.json public/audio/raw`, then 10 s test clips.
 - No-voice estimate 3:29 (6,282 frames) → expect ~2:50–3:00 with voices.
 
 ## NEXT: EP3 "Why Is Everyone Doing Better Than Me?"

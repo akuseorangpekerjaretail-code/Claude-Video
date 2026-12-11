@@ -1,0 +1,308 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "segments": [
+   {
+    "text": "Mia got promoted. Jake got engaged. My cousin is in Bali.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I got a free cookie at work.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Was it a good cookie?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... It was a great cookie.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Drink your coffee. Who's Mia?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "We went to school together. Now she's a manager. Look.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Everyone's winning. I'm stuck on level one.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "How long did you look at your phone tonight?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Like... ten minutes.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'ten.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay, the phone is lying.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You know what that phone shows you? Everyone's best five seconds.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "segments": [
+   {
+    "text": "And you compare it to your whole day. Tired face. Cold noodles. Bus at midnight.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So they're lying?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Not lying. Editing. Nobody posts the boring parts.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay... but hear me out. Mia's life really looks perfect.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So did my brother's.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "My little brother Tommy moved abroad when I was thirty.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Every month, a postcard. Big cities. Big smiles.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Me? Factory floor. Same lunch box. Same bus.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Bro, that would make me so jealous.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "It did. For five years, I didn't even write back.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "segments": [
+   {
+    "text": "Then he came home for a visit. And he said...",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "'I was lonely every single day. The postcards were the only good part.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Oh.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I was jealous of a picture. He was jealous of my Sunday dinners.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So how do I stop feeling like this?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three things.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Only compare you to last year's you.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Last year I couldn't even fix a shelf. Now I fixed the whole stock room.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "See? You're winning. Just in a quiet game.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. If someone's posts make you feel small, mute them for a while.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Mute? That's not mean?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   40,
+   41,
+   42,
+   43
+  ],
+  "segments": [
+   {
+    "text": "Muting is not mean. It's protecting your peace. They won't even know.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. Stop watching people's lives. Talk to one.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Like... text Mia? Not just like her post?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ask her how she's really doing.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Congrats on the promotion! How are you really doing?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... she's not winning. She's just posting.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Now you see the behind-the-scenes.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Come to Ray's coffee stall. Best cookie in town is my work's free one, but the coffee is good.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Hey. My coffee is better than good.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   44,
+   45,
+   47,
+   48
+  ],
+  "segments": [
+   {
+    "text": "Phone down. Screen time: zero more minutes tonight.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Look at you. Compare you to you.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... we're getting a new customer.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit her down. Coffee first. Problems second.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]
