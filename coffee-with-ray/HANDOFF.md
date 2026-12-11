@@ -22,6 +22,14 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 3. Props: Ray's postcard wall (PARIS / ROME / LONDON) + one card flips to "I miss home. I miss you." (replace FactoryBoard). Phone: Mia's post "Living my dream ✨" (office view, reuse PicPromo), screen-time pop "2 h 41 min", chat with Mia (Leo types, Mia answers: "Working till midnight every day…", "Can I come to the stall tomorrow?"). Remove `factory`/`promo` EP2 bits.
 4. Storyboard stills → director review → voices (check credits; ~1,300 needed; free 2,000/day resets 00:00 UTC; 10 requests/day) → 10 s test 16:9 + 9:16 → full render (background, concurrency 1) → scan → sign-off check → cover, .srt, post kit.
 
+## NEXT: EP4 "I Can't Say No"
+Script: `ep4/script.md` (approved, part of EP2–EP5). Leo (8 lines) + Ray (25) + **Mia in person, first time speaking** (24 lines, Emma voice) → `SHOW_MIA` turns on by itself (3-person wide, Mia's bag + pink cup; check 'mia'/'pair' shots).
+1. Copy `ep3/project` → `ep4/project` (tar; skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; `src/voice.json` = `{"dur": {}, "env": {}}`), `npm install`.
+2. Script → `src/timeline.ts`; comps `Episode4`/`Episode4Vertical` (Root.tsx + stills.mjs); Overlays EP 4, title, STEPS (match Ray's spoken words), quote "Every yes to them is a no to you.", end card next = "I'm Always Tired"; Cover texts. Mia's lines use speaker 'mia' (voiced), not 'sms'.
+3. Props: paper-cup tower (grows, wobbles, does NOT fall), coffee machine steam puff + "OUT OF ORDER" sign, chalkboard "5 DRINKS. MADE WITH LOVE." Mia's phone: boss text "Can you take the Saturday meeting?", she types "Let me check and get back to you.", boss replies "No problem, thanks!" (MIA_PHONE modes = Mia holds phone). Remove EP3 postcards/`cards`, `miapost`/`screentime`/`chat` unless reused.
+4. Storyboard stills → director review → voices (Premium plan now: 600k credits until Jan 10 2027, 80k chars/request, so one or two batches is fine; still keep the 1400 ms pauses and check splits) → 10 s tests → full render (both formats can run in parallel at concurrency 1 on 4 CPUs, ~25 min) → scan + repair → verify sign-off → cover, .srt (`sms` label logic already in tools/make_srt.ts), post kit.
+EP3 lessons: real voices ran 19% shorter than the estimate (3:29 → 2:50). `tail -2 a b` fails in bash; use `tail -n 2`.
+
 ## Director preferences
 - Plain short English, cheap stills first, ask before spending credits, never start a long render they haven't seen.
 - Keeps AI voices (Leo Brian, Ray Christopher, Mia Emma) + real-voice CREATOR sign-off on every end card.
