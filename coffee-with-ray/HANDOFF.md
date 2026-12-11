@@ -25,7 +25,8 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 ## EP4 progress (Dec 11)
 - `ep4/project` built from ep3: 57 lines in timeline.ts (Mia 24 voiced, speaker 'mia'), comps Episode4/Episode4Vertical, overlays/cover/end card updated. No-voice estimate 3:49 (6,886 frames); expect ~3:05 real.
 - New: line field `fb` (1 = paper-cup tower grows + wobbles, 2 = machine steam burst + OUT OF ORDER sign, 3 = "5 DRINKS. MADE WITH LOVE." menu board). 3D in `three/Flashback.tsx` (CupTower, SteamBurst), HTML in `overlay/Ep4Props.tsx`. Phone mode `bosschat` (Mia holds the phone; BOSS_CHAT in Phone.tsx, same `chat: n` rule). Postcards/Ep3Cards/Ep4Cards(old) removed. Cover camera frames Ray+Mia when SHOW_MIA (cover still: CoverTikTok frame 1460).
-- Storyboard sent: `ep4/project/review/EP4_storyboard_16x9.png` + `_9x16.png`. WAITING for director notes before any voice credits.
+- Storyboard approved ("go ahead"). Voices done: 3 batches (MAX_CHARS=1000 env in make_tts_batches), jobs 65608/65610/65611, 57/57 split first try. Real length 3:00 (5,412 frames) vs 3:49 estimate (-21%).
+- 10 s tests OK (both formats, 0 broken frames, audio OK). WAITING for director OK before full render.
 - Next: director notes → voices (make_tts_batches: Leo Brian, Ray Christopher, Mia Emma) → split → 10 s tests → full render → scan → sign-off check → cover, .srt, post kit.
 
 ## (plan) EP4 "I Can't Say No"

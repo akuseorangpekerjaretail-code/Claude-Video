@@ -17,7 +17,7 @@ const chunks = [];
 let cur = [], n = 0;
 for (const l of voiced) {
   if (!V[l.speaker]) throw new Error('No voice for speaker ' + l.speaker);
-  if (n + l.text.length > 480 || cur.length >= 100) { chunks.push(cur); cur = []; n = 0; }
+  if (n + l.text.length > Number(process.env.MAX_CHARS || 480) || cur.length >= 100) { chunks.push(cur); cur = []; n = 0; }
   cur.push(l); n += l.text.length;
 }
 if (cur.length) chunks.push(cur);
