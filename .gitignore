@@ -11,3 +11,5 @@ assets/kokoro/
 assets/raw/
 coffee-with-ray/*/project/out/
 coffee-with-ray/*/project/public/audio/raw/
+coffee-with-ray/*/project/review/EP*_16x9.mp4
+coffee-with-ray/*/project/review/EP*_9x16.mp4
