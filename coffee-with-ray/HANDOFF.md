@@ -51,7 +51,11 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Storyboard stills sent (review/EP7_storyboard_*.jpg). Director said "Yes" in the EP7 session to: spend credits now + skip the 10 s test (EP7 only). No script/storyboard notes came in.
 - Voices: 3 batches (MAX_CHARS=1000), jobs 65840/65841/65842, 50/50 split first try. Real length 2:58 (5,329 frames) vs 3:53 estimate (-24%).
 - Review card fix: crumpled MUSTACHE half now drifts right/down (it used to fly across the FIXED stamp in 9:16).
-- Full render both formats started (concurrency 1 each).
+- Full render both formats in parallel (concurrency 1 each). 16:9: 0 broken frames. 9:16: scan flagged 5151 = end-card wipe start (real cut, checked by eye). Both 5,329 frames, 177.6 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini).
+- **EP7 DONE**: review/ has EP7_16x9.mp4 + EP7_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT: EP8 "I'm Scared To Say Yes"
+Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
 Script: `ep6/script.md` (DRAFT v1, director has not approved it yet: ask first). Copy `ep5/project` the same way (skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; empty voice.json). Leo's sketchbook (Sketchbook in Flashback.tsx) carries over.
