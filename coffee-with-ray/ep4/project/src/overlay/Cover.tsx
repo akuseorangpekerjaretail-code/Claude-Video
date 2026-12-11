@@ -43,7 +43,7 @@ export const CoverOverlay: React.FC = () => (
 			style={{
 				position: 'absolute',
 				top: 1330,
-				right: 60,
+				left: 60,
 				maxWidth: 470,
 				fontFamily: '"Inter", sans-serif',
 				fontWeight: 800,
@@ -55,11 +55,11 @@ export const CoverOverlay: React.FC = () => (
 				borderRadius: 30,
 				padding: '18px 26px',
 				boxShadow: `8px 8px 0 ${INK}`,
-				transform: 'rotate(2deg)',
+				transform: 'rotate(-2deg)',
 			}}
 		>
 			<span style={{fontSize: 28, letterSpacing: 3, color: '#d2573f', display: 'block', marginBottom: 4}}>RAY:</span>“And what did you ask for?”
-			<div style={{position: 'absolute', top: -34, right: 150, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderBottom: `34px solid ${INK}`}} />
+			<div style={{position: 'absolute', top: -34, left: 150, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderBottom: `34px solid ${INK}`}} />
 		</div>
 	</AbsoluteFill>
 );
