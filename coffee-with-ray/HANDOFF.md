@@ -40,7 +40,11 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - `ep6/project` built from ep5: 55 lines (Leo + Ray; Mia = one text on Leo's phone, CHAT in Phone.tsx), comps Episode6/Episode6Vertical. No-voice estimate 3:50 (6,914 frames); expect ~3:00 real.
 - New: line field `book` (2 = open sketchbook page, `OpenBook`), `fb` 1/2 = Polaroids (potato latte "AGE 46" → "6 MONTHS LATER" heart), `drawing` (1 = Leo shows his drawing of Ray, 2 = pinned on the wall, 3D `PinnedDrawing`, stays to the end), new card kind `lapse` (15:00 → 0:00 timer, Leo's hand scribbles). HTML props in `overlay/Ep6Props.tsx`. 16:9 props sit on the free side: top-right in 'leo' shots, top-left otherwise (`propRight`). Closed sketchbook sits on the counter all episode, dust puff when opened. Leo's cup back to coffee (blue band).
 - Director approved script + storyboard ("yes"). Voices: 3 batches (MAX_CHARS=1000), jobs 65735/65737/65738, 55/55 split first try, 2,332 chars. Real length 3:01 (5,428 frames) vs 3:50 estimate (-21%). Credits left ~595.9k.
-- 10 s tests (review/EP6_test_16x9.mp4 + _9x16.mp4, not in git): 0 broken frames, audio OK. WAITING for the director's OK to start the full render.
+- 10 s tests OK → director said go → full render both formats in parallel. 16:9: 0 broken frames. 9:16: scan flagged 5250 = end-card wipe start (real cut, checked by eye). Both 5,428 frames, 180.9 s, audio OK, end audio identical; sign-off full sentence verified (Gemini).
+- **EP6 DONE**: review/ has EP6_16x9.mp4 + EP6_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT: EP7 "People Laughed At My Drawing"
+Script: `ep7/script.md` (DRAFT, not approved: send it to the director first). Copy `ep6/project` the same way. Leo's drawing of Ray stays pinned on the stall wall (`PinnedDrawing` in Flashback.tsx; show it all episode).
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
 Script: `ep6/script.md` (DRAFT v1, director has not approved it yet: ask first). Copy `ep5/project` the same way (skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; empty voice.json). Leo's sketchbook (Sketchbook in Flashback.tsx) carries over.
