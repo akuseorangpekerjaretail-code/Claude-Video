@@ -12,10 +12,8 @@ Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill 
 ## EP3 progress (Dec 11)
 - `ep3/project` built: script in timeline.ts (49 lines; 3 are silent `sms` lines = Mia's texts on the phone, skipped by make_tts_batches), comps Episode3/Episode3Vertical, overlays/cover updated.
 - New: `overlay/Postcards.tsx` (line field `cards: 1|2`, PARIS card flips), phone modes `miapost` / `screentime` / `chat` (field `chat: n`, CHAT list in Phone.tsx). Ep2Cards + promo mode removed.
-- Storyboard approved ("go ahead"). Voices: 5 batches (batches.json, 1,982 chars). Dec 11 only 642 credits left → made batches 0, 1, 4 (jobs 65562/3/4), saved as public/audio/raw/chunk0/1/4.mp3, splits matched 12/10/4.
-- TODO after 00:00 UTC Dec 12: batches 2 and 3 (~520 credits) → chunk2/chunk3.mp3, then `python3 tools/split_lines.py batches.json public/audio/raw`, then 10 s test clips.
-- No-voice estimate 3:29 (6,282 frames) → expect ~2:50–3:00 with voices.
-
+- Storyboard approved. Director topped up TTS (Premium, 600k credits). All 5 batches done (jobs 65562-65567), 46/46 lines split first try, voice.json written. Real length 2:50 (5,085 frames) vs 3:29 estimate.
+- 10 s tests (16:9 + 9:16) in review/, 0 broken frames. WAITING for director OK before full render.
 ## NEXT: EP3 "Why Is Everyone Doing Better Than Me?"
 Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + texts) — so `SHOW_MIA` stays false (no 'mia' speaker lines).
 1. Copy `ep2/project` → `ep3/project` (skip node_modules, out, public/audio/line_*, public/audio/raw, review, batches.json; empty `src/voice.json` to `{"dur": {}, "env": {}}`), `npm install`.
