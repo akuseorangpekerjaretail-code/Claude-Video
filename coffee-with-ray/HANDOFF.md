@@ -48,8 +48,10 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Director's note done: `PinnedDrawing` on the stall wall from frame 0 (pinAge = 999), closed sketchbook on the counter all episode (no dust puff).
 - New: phone mode `drawpost` + line field `post` (1 = 40 likes, comments pop in, 'potato' one red; 2 = new kind comments gold, 41 likes + heart on the 2nd line). `overlay/Ep7Props.tsx`: ReviewCard (`fb` 1 = one-star card, 2 = splits, TOO BITTER ✔ FIXED stamp, mustache half crumples + floats off) + RayDrawing (used in the post). CHAT = manager text (CHAT_WHO in Phone.tsx). Ep6Props removed.
 - No-voice estimate 3:53 (6,985 frames); expect ~3:05 real. ~2,500 chars.
-- Storyboard stills sent (review/EP7_storyboard_*.jpg). **Script is still a DRAFT: waiting for director approval + notes. No voice credits spent yet.**
-- Next: apply notes → voices (3 batches, MAX_CHARS=1000) → 10 s tests → full render → scan → sign-off check → cover, .srt, post kit.
+- Storyboard stills sent (review/EP7_storyboard_*.jpg). Director said "Yes" in the EP7 session to: spend credits now + skip the 10 s test (EP7 only). No script/storyboard notes came in.
+- Voices: 3 batches (MAX_CHARS=1000), jobs 65840/65841/65842, 50/50 split first try. Real length 2:58 (5,329 frames) vs 3:53 estimate (-24%).
+- Review card fix: crumpled MUSTACHE half now drifts right/down (it used to fly across the FIXED stamp in 9:16).
+- Full render both formats started (concurrency 1 each).
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
 Script: `ep6/script.md` (DRAFT v1, director has not approved it yet: ask first). Copy `ep5/project` the same way (skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; empty voice.json). Leo's sketchbook (Sketchbook in Flashback.tsx) carries over.
@@ -63,6 +65,7 @@ Script: `ep4/script.md` (approved, part of EP2–EP5). Leo (8 lines) + Ray (25) 
 EP3 lessons: real voices ran 19% shorter than the estimate (3:29 → 2:50). `tail -2 a b` fails in bash; use `tail -n 2`.
 
 ## Director preferences
+- EP7 ONLY: voices made without waiting for script review, and no 10 s test clips (straight to full render). From EP8 on the normal rule is back: storyboard + script summary first, ask before spending credits, 10 s test before any full render.
 - Plain short English, cheap stills first, ask before spending credits, never start a long render they haven't seen.
 - Keeps AI voices (Leo Brian, Ray Christopher, Mia Emma) + real-voice CREATOR sign-off on every end card.
 - EP2: no Shorts requested yet (ask once).
