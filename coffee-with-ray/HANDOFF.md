@@ -29,8 +29,13 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - 10 s tests OK → full render (both formats in parallel). 16:9: 0 broken frames. 9:16: scan flagged frame 5234 = end-card wipe start (real cut, checked by eye, left as is). Both 5,412 frames, 3:00.4, audio OK, end audio identical in both; sign-off full sentence verified (Gemini).
 - **EP4 DONE**: review/ has EP4_16x9.mp4 + EP4_9x16.mp4 (not in git), cover (Ray bubble moved under Ray), .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP5 "I'm Always Tired" (script in season1-all-scripts.md, approved)
-- Next: director notes → voices (make_tts_batches: Leo Brian, Ray Christopher, Mia Emma) → split → 10 s tests → full render → scan → sign-off check → cover, .srt, post kit.
+## NEXT: EP5 "I'm Always Tired"
+Script: `ep5/script.md` (approved, part of EP2–EP5). Leo + Ray only. Mia appears only as a text on Leo's phone ("Did you sleep yet?? 😤") → no 'mia' speaker lines, so `SHOW_MIA` stays false (2-person wide). Habits only, no medical claims (see series-plan rules).
+1. Copy `ep4/project` → `ep5/project` (tar; skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; `src/voice.json` = `{"dur": {}, "env": {}}`; keep `.gitignore`), `npm install`.
+2. Script → `src/timeline.ts`; comps `Episode5`/`Episode5Vertical` (Root.tsx + stills.mjs); Overlays EP 5, title, STEPS (YOUR PHONE SLEEPS FIRST / SAME WAKE-UP TIME / TAKE A REAL BREAK), quote "Rest isn't a reward. / It's part of the work.", end card next = "Is It Too Late For My Dream?"; Cover texts (cover camera already switches to Leo+Ray when SHOW_MIA is false; Ray bubble now sits bottom-LEFT — check it points at the speaker).
+3. Props: Ray serves TEA (new tea cup look on the 'serve' line), flashback pallet of ORANGE bottles all labelled "LEMON 🍋" (reuse `fb` field pattern: three/Flashback.tsx + overlay/Ep4Props.tsx → replace cup tower/steam/menu), Leo's dusty sketchbook on the counter in the outro (sets up EP6). Phone: Mia's text pops in, Leo types "Going now. Phone across the room. Ray's rules." (reuse 'chat' mode with a new list, Leo holds phone). Remove EP4 `bosschat`/`fb` props unless reused.
+4. Storyboard stills → director review → voices (`MAX_CHARS=1000 npx tsx tools/make_tts_batches.mjs > batches.json`, 3 batches; check get_account_status first) → split → 10 s tests → full render both formats in parallel (~25 min) → scan (the end-card wipe start can be flagged; check by eye) → verify sign-off (Gemini hears "Coffee Beer"; the recording is fine) → cover, .srt, post kit.
+EP4 lessons: real voices 21% shorter than estimate (3:49 → 3:00). Mia's lines need speaker 'mia'.
 
 ## (plan) EP4 "I Can't Say No"
 Script: `ep4/script.md` (approved, part of EP2–EP5). Leo (8 lines) + Ray (25) + **Mia in person, first time speaking** (24 lines, Emma voice) → `SHOW_MIA` turns on by itself (3-person wide, Mia's bag + pink cup; check 'mia'/'pair' shots).
