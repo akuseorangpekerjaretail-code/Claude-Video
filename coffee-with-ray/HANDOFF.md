@@ -43,8 +43,13 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - 10 s tests OK → director said go → full render both formats in parallel. 16:9: 0 broken frames. 9:16: scan flagged 5250 = end-card wipe start (real cut, checked by eye). Both 5,428 frames, 180.9 s, audio OK, end audio identical; sign-off full sentence verified (Gemini).
 - **EP6 DONE**: review/ has EP6_16x9.mp4 + EP6_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP7 "People Laughed At My Drawing"
-Script: `ep7/script.md` (DRAFT, not approved: send it to the director first). Copy `ep6/project` the same way. Leo's drawing of Ray stays pinned on the stall wall (`PinnedDrawing` in Flashback.tsx; show it all episode).
+## EP7 progress (Dec 11)
+- `ep7/project` built from ep6: 51 lines (Leo + Ray + **Mia in person**, so SHOW_MIA = 3-person wide), comps Episode7/Episode7Vertical, overlays/cover/end card (next = "I'm Scared To Say Yes"), quote "Take the lesson. / Leave the noise.", STEPS TRUE? USEFUL? / KEEP A KIND-WORDS FOLDER / ANSWER WITH YOUR NEXT DRAWING.
+- Director's note done: `PinnedDrawing` on the stall wall from frame 0 (pinAge = 999), closed sketchbook on the counter all episode (no dust puff).
+- New: phone mode `drawpost` + line field `post` (1 = 40 likes, comments pop in, 'potato' one red; 2 = new kind comments gold, 41 likes + heart on the 2nd line). `overlay/Ep7Props.tsx`: ReviewCard (`fb` 1 = one-star card, 2 = splits, TOO BITTER ✔ FIXED stamp, mustache half crumples + floats off) + RayDrawing (used in the post). CHAT = manager text (CHAT_WHO in Phone.tsx). Ep6Props removed.
+- No-voice estimate 3:53 (6,985 frames); expect ~3:05 real. ~2,500 chars.
+- Storyboard stills sent (review/EP7_storyboard_*.jpg). **Script is still a DRAFT: waiting for director approval + notes. No voice credits spent yet.**
+- Next: apply notes → voices (3 batches, MAX_CHARS=1000) → 10 s tests → full render → scan → sign-off check → cover, .srt, post kit.
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
 Script: `ep6/script.md` (DRAFT v1, director has not approved it yet: ask first). Copy `ep5/project` the same way (skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; empty voice.json). Leo's sketchbook (Sketchbook in Flashback.tsx) carries over.
