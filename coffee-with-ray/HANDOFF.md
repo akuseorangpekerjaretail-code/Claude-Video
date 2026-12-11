@@ -36,7 +36,12 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Full render both formats: 16:9 0 broken frames; 9:16 flagged 5024 = end-card wipe start (real cut, checked by eye). Both 5,202 frames, 173.4 s, audio OK, end audio identical; sign-off full sentence verified (Gemini).
 - **EP5 DONE**: review/ has EP5_16x9.mp4 + EP5_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP6 "Is It Too Late For My Dream?"
+## EP6 progress (Dec 11)
+- `ep6/project` built from ep5: 55 lines (Leo + Ray; Mia = one text on Leo's phone, CHAT in Phone.tsx), comps Episode6/Episode6Vertical. No-voice estimate 3:50 (6,914 frames); expect ~3:00 real.
+- New: line field `book` (2 = open sketchbook page, `OpenBook`), `fb` 1/2 = Polaroids (potato latte "AGE 46" → "6 MONTHS LATER" heart), `drawing` (1 = Leo shows his drawing of Ray, 2 = pinned on the wall, 3D `PinnedDrawing`, stays to the end), new card kind `lapse` (15:00 → 0:00 timer, Leo's hand scribbles). HTML props in `overlay/Ep6Props.tsx`. 16:9 props sit on the free side: top-right in 'leo' shots, top-left otherwise (`propRight`). Closed sketchbook sits on the counter all episode, dust puff when opened. Leo's cup back to coffee (blue band).
+- Storyboard sent (review/EP6_storyboard_16x9.png + _9x16.png). WAITING for the director to approve the script (still DRAFT v1) + storyboard. No voice credits spent yet.
+
+## (plan) EP6 "Is It Too Late For My Dream?"
 Script: `ep6/script.md` (DRAFT v1, director has not approved it yet: ask first). Copy `ep5/project` the same way (skip node_modules, out, review, batches.json, public/audio/line_*, public/audio/raw; empty voice.json). Leo's sketchbook (Sketchbook in Flashback.tsx) carries over.
 
 ## (plan) EP4 "I Can't Say No"
