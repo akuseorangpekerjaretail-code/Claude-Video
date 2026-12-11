@@ -1,0 +1,224 @@
+1
+00:00:00,000 --> 00:00:03,400
+LEO: I'm twenty-six. Kids on the internet draw better than me. They're twelve.
+
+2
+00:00:03,833 --> 00:00:06,967
+RAY: Then you're fourteen years of practice behind a twelve-year-old.
+
+3
+00:00:07,600 --> 00:00:08,733
+LEO: Ray, that's not helping.
+
+4
+00:00:09,167 --> 00:00:10,133
+RAY: I wasn't done.
+
+5
+00:00:14,467 --> 00:00:17,433
+RAY: Sit down. Drink your coffee. Show me the book.
+
+6
+00:00:17,867 --> 00:00:20,900
+LEO: No. It's embarrassing. The last drawing is from school.
+
+7
+00:00:21,333 --> 00:00:21,967
+RAY: Leo.
+
+8
+00:00:22,667 --> 00:00:25,400
+LEO: ... Fine. That's a dragon. Or a dog. I don't remember.
+
+9
+00:00:25,833 --> 00:00:26,800
+RAY: It has spirit.
+
+10
+00:00:27,500 --> 00:00:31,167
+LEO: Everyone my age already has a career. If I start now, I'm so late.
+
+11
+00:00:31,600 --> 00:00:32,633
+RAY: Define 'late.'
+
+12
+00:00:33,267 --> 00:00:36,867
+LEO: Like... everyone else is at the finish line, and I'm still tying my shoes.
+
+13
+00:00:37,700 --> 00:00:41,133
+RAY: Here's the thing. There's no finish line. There's no race.
+
+14
+00:00:41,567 --> 00:00:44,800
+RAY: Five years will pass anyway. You'll be thirty-one either way.
+
+15
+00:00:45,233 --> 00:00:46,133
+LEO: ... Wow. Okay.
+
+16
+00:00:46,767 --> 00:00:51,733
+RAY: The only question is: thirty-one with five years of drawing, or thirty-one still wondering.
+
+17
+00:00:52,433 --> 00:00:54,433
+LEO: Okay... but hear me out. What if I'm just bad?
+
+18
+00:00:54,867 --> 00:00:57,500
+RAY: You will be. At first. Everyone is.
+
+19
+00:00:58,333 --> 00:01:01,500
+RAY: You know how old I was when I made my first coffee as a job?
+
+20
+00:01:01,933 --> 00:01:02,833
+LEO: Like... twenty?
+
+21
+00:01:03,267 --> 00:01:04,200
+RAY: Forty-six.
+
+22
+00:01:04,833 --> 00:01:05,600
+LEO: Forty-six?!
+
+23
+00:01:06,233 --> 00:01:10,867
+RAY: After the factory closed, I took a barista class. Everyone else was nineteen.
+
+24
+00:01:11,300 --> 00:01:12,467
+LEO: What is that? A potato?
+
+25
+00:01:12,900 --> 00:01:14,433
+RAY: It was supposed to be a heart.
+
+26
+00:01:15,067 --> 00:01:16,233
+LEO: Ray, that's a potato.
+
+27
+00:01:16,867 --> 00:01:22,067
+RAY: The teacher said the same thing. I went home and practiced. Every night. Two hundred cups.
+
+28
+00:01:22,500 --> 00:01:28,067
+RAY: Six months later, it was a heart. Nobody asks how old I was. They just drink the coffee.
+
+29
+00:01:28,900 --> 00:01:32,033
+LEO: So how do I start? I have no time. Remember? Shifts.
+
+30
+00:01:32,467 --> 00:01:33,400
+RAY: Three things.
+
+31
+00:01:33,833 --> 00:01:38,833
+RAY: One. Fifteen minutes a day. That's it. On the bus, on your break, before bed.
+
+32
+00:01:39,267 --> 00:01:40,833
+LEO: Fifteen minutes? That's nothing.
+
+33
+00:01:41,267 --> 00:01:45,067
+RAY: Fifteen minutes every day is ninety hours a year. That's not nothing.
+
+34
+00:01:45,700 --> 00:01:50,067
+RAY: Two. Start ugly. Your first hundred drawings are supposed to be potatoes.
+
+35
+00:01:50,500 --> 00:01:51,800
+LEO: So I'm allowed to be bad?
+
+36
+00:01:52,233 --> 00:01:55,033
+RAY: You're required to be bad. That's how good starts.
+
+37
+00:01:55,667 --> 00:01:58,767
+RAY: Three. Every week, show one drawing to one person.
+
+38
+00:01:59,200 --> 00:01:59,600
+LEO: Who?
+
+39
+00:02:00,033 --> 00:02:01,100
+RAY: The coffee wizard.
+
+40
+00:02:01,733 --> 00:02:03,233
+LEO: Mia called you that one time.
+
+41
+00:02:03,667 --> 00:02:05,000
+RAY: And I'll never let it go.
+
+42
+00:02:05,767 --> 00:02:08,533
+LEO: Ray... why did you start at forty-six? Weren't you scared?
+
+43
+00:02:09,167 --> 00:02:12,967
+RAY: Terrified. But I was more scared of being sixty and never trying.
+
+44
+00:02:13,400 --> 00:02:18,033
+RAY: Being a beginner is uncomfortable. Being a 'maybe someday' forever is worse.
+
+45
+00:02:18,467 --> 00:02:19,767
+LEO: ... I always said 'someday.'
+
+46
+00:02:20,467 --> 00:02:23,133
+RAY: Today is a day. Look. It's right here.
+
+47
+00:02:23,900 --> 00:02:26,133
+LEO: Okay. Fifteen minutes. Starting now.
+
+48
+00:02:29,767 --> 00:02:31,700
+LEO: Done. Drawing number one. It's you.
+
+49
+00:02:32,133 --> 00:02:33,933
+RAY: My mustache is not that big.
+
+50
+00:02:34,567 --> 00:02:35,300
+LEO: It's art, Ray.
+
+51
+00:02:35,933 --> 00:02:36,967
+RAY: ... Pin it on the wall.
+
+52
+00:02:43,367 --> 00:02:45,133
+LEO: It's Mia. 'Post it!! People will love it.'
+
+53
+00:02:45,767 --> 00:02:47,733
+LEO: Post it? Online? Where everyone can see it?
+
+54
+00:02:48,167 --> 00:02:50,500
+RAY: Sit down. That's next time's coffee.
+
+55
+00:02:51,200 --> 00:02:54,167
+RAY: What dream did you put on the shelf? Tell us in the comments.
+
+56
+00:02:55,267 --> 00:02:59,933
+CREATOR: Thanks for watching Coffee With Ray. I'm the creator. Tell me your story in the comments.
+
