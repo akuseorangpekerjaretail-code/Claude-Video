@@ -1,0 +1,326 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "segments": [
+   {
+    "text": "I went to bed at ten. I closed my eyes at four.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What happened in between?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Videos of a man building a tiny house. In the forest. For six hours.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Drink your coffee. Actually... no. Have some tea.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Tea? Ray, I need the strongest coffee you have.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That's why you get tea.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I'm so done. I'm tired at work. I'm tired on my day off. I'm tired being tired.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Tell me your night. From the end of your shift.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Shift ends at eleven. Bus. Noodles. Bed. Then phone, 'for five minutes.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'five minutes.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Until the birds start singing.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo, your body isn't broken. Your night is.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You work all day. Then you give your night to a phone.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "But that's my only free time! It's the only part of the day that's mine.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I get it. But you're paying for it with tomorrow.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay... but hear me out. Sleep is boring.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So is being tired. And it lasts longer.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "When I was on night shift at the bottle factory, I thought sleep was for lazy people.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Four hours a night. Proud of it.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One morning, I was so tired, I set up the label machine wrong.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "segments": [
+   {
+    "text": "How many?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two thousand bottles.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Bro...",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Orange soda. Lemon labels. My boss held one up and said, 'Ray. What color is this?'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What did you say?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I said... 'Tired.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Nobody got hurt. But I learned: tired isn't tough. Tired is just tired.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So what do I do? I can't change my shift.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then change your night. Three things.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Charge your phone away from your bed. Across the room.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "But my alarm...",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Good. You'll have to stand up to turn it off.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. Wake up at the same time every day. Even on your day off.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Even on my day off? That's cruel.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That's consistent. Your body loves a routine.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. On every shift, take one real break. No phone. Just sit. Breathe. Look at the sky.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Just... sit there? Like an old man?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Like a wise man. Watch your words.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... honestly? I scroll because the night is the only time I don't feel like a worker.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then give your night something better than a phone.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What did you love doing, before all the shifts?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... I used to draw. Every day. In school.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Is that your 'one skill?'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "segments": [
+   {
+    "text": "Maybe. I haven't opened my sketchbook in three years.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "It's Mia. 'Did you sleep yet?'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "'Going now. Phone across the room. Ray's rules.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay. Tea's done. Bed by midnight.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And the tiny house man?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "He'll finish the house without me.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... I found it. But I'm twenty-six. Is it too late for this?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. That's a big coffee.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]
