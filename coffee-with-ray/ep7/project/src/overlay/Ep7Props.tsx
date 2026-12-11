@@ -55,7 +55,7 @@ export const ReviewCard: React.FC<{age: number; stage: number; age2: number; ver
 			{/* bottom half: the noise */}
 			<div
 				style={{
-					transform: `translate(${sp * 10 + fly * 520}px, ${sp * 18 - fly * 420}px) rotate(${sp * 3 + crumple * 14 + fly * 40}deg) scale(${1 - crumple * 0.45 - fly * 0.25}, ${1 - crumple * 0.6 - fly * 0.2})`,
+					transform: `translate(${sp * 10 + fly * 760}px, ${sp * 18 + crumple * 30 + fly * 160}px) rotate(${sp * 3 + crumple * 14 + fly * 40}deg) scale(${1 - crumple * 0.45 - fly * 0.25}, ${1 - crumple * 0.6 - fly * 0.2})`,
 					transformOrigin: '50% 30%',
 					opacity: 1 - fly,
 					filter: `drop-shadow(10px 10px 0 ${INK})`,
