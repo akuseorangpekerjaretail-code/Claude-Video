@@ -1,0 +1,200 @@
+1
+00:00:00,000 --> 00:00:03,267
+LEO: Mia got promoted. Jake got engaged. My cousin is in Bali.
+
+2
+00:00:03,700 --> 00:00:05,067
+LEO: I got a free cookie at work.
+
+3
+00:00:05,500 --> 00:00:06,567
+RAY: Was it a good cookie?
+
+4
+00:00:07,333 --> 00:00:08,500
+LEO: ... It was a great cookie.
+
+5
+00:00:12,833 --> 00:00:15,433
+RAY: Sit down. Drink your coffee. Who's Mia?
+
+6
+00:00:15,867 --> 00:00:18,667
+LEO: We went to school together. Now she's a manager. Look.
+
+7
+00:00:19,100 --> 00:00:21,167
+LEO: Everyone's winning. I'm stuck on level one.
+
+8
+00:00:21,600 --> 00:00:23,467
+RAY: How long did you look at your phone tonight?
+
+9
+00:00:23,900 --> 00:00:24,867
+LEO: Like... ten minutes.
+
+10
+00:00:25,300 --> 00:00:26,367
+RAY: Define 'ten.'
+
+11
+00:00:27,133 --> 00:00:28,567
+LEO: Okay, the phone is lying.
+
+12
+00:00:29,333 --> 00:00:32,900
+RAY: You know what that phone shows you? Everyone's best five seconds.
+
+13
+00:00:33,333 --> 00:00:38,400
+RAY: And you compare it to your whole day. Tired face. Cold noodles. Bus at midnight.
+
+14
+00:00:38,833 --> 00:00:39,633
+LEO: So they're lying?
+
+15
+00:00:40,067 --> 00:00:43,567
+RAY: Not lying. Editing. Nobody posts the boring parts.
+
+16
+00:00:44,267 --> 00:00:46,867
+LEO: Okay... but hear me out. Mia's life really looks perfect.
+
+17
+00:00:47,300 --> 00:00:48,600
+RAY: So did my brother's.
+
+18
+00:00:49,433 --> 00:00:52,267
+RAY: My little brother Tommy moved abroad when I was thirty.
+
+19
+00:00:52,700 --> 00:00:56,533
+RAY: Every month, a postcard. Big cities. Big smiles.
+
+20
+00:00:56,967 --> 00:01:00,833
+RAY: Me? Factory floor. Same lunch box. Same bus.
+
+21
+00:01:01,267 --> 00:01:02,967
+LEO: Bro, that would make me so jealous.
+
+22
+00:01:03,400 --> 00:01:06,500
+RAY: It did. For five years, I didn't even write back.
+
+23
+00:01:06,933 --> 00:01:09,467
+RAY: Then he came home for a visit. And he said...
+
+24
+00:01:10,100 --> 00:01:13,967
+RAY: 'I was lonely every single day. The postcards were the only good part.'
+
+25
+00:01:14,667 --> 00:01:15,100
+LEO: ... Oh.
+
+26
+00:01:16,133 --> 00:01:19,767
+RAY: I was jealous of a picture. He was jealous of my Sunday dinners.
+
+27
+00:01:20,600 --> 00:01:22,367
+LEO: So how do I stop feeling like this?
+
+28
+00:01:22,800 --> 00:01:23,733
+RAY: Three things.
+
+29
+00:01:24,167 --> 00:01:26,633
+RAY: One. Only compare you to last year's you.
+
+30
+00:01:27,067 --> 00:01:30,467
+LEO: Last year I couldn't even fix a shelf. Now I fixed the whole stock room.
+
+31
+00:01:30,900 --> 00:01:33,667
+RAY: See? You're winning. Just in a quiet game.
+
+32
+00:01:34,300 --> 00:01:38,133
+RAY: Two. If someone's posts make you feel small, mute them for a while.
+
+33
+00:01:38,567 --> 00:01:39,633
+LEO: Mute? That's not mean?
+
+34
+00:01:40,067 --> 00:01:44,000
+RAY: Muting is not mean. It's protecting your peace. They won't even know.
+
+35
+00:01:44,700 --> 00:01:48,133
+RAY: Three. Stop watching people's lives. Talk to one.
+
+36
+00:01:48,567 --> 00:01:50,767
+LEO: Like... text Mia? Not just like her post?
+
+37
+00:01:51,200 --> 00:01:52,867
+RAY: Ask her how she's really doing.
+
+38
+00:01:53,567 --> 00:01:55,900
+LEO: Congrats on the promotion! How are you really doing?
+
+39
+00:01:56,333 --> 00:02:02,633
+MIA (TEXT): Honestly? Working till midnight every day. I eat lunch alone at my desk.
+
+40
+00:02:03,467 --> 00:02:07,767
+MIA (TEXT): Everyone thinks I'm doing great. I'm so tired, Leo.
+
+41
+00:02:08,600 --> 00:02:10,967
+LEO: Ray... she's not winning. She's just posting.
+
+42
+00:02:11,400 --> 00:02:13,367
+RAY: Now you see the behind-the-scenes.
+
+43
+00:02:14,133 --> 00:02:19,033
+LEO: Come to Ray's coffee stall. Best cookie in town is my work's free one, but the coffee is good.
+
+44
+00:02:19,467 --> 00:02:21,667
+RAY: Hey. My coffee is better than good.
+
+45
+00:02:22,367 --> 00:02:25,067
+LEO: Phone down. Screen time: zero more minutes tonight.
+
+46
+00:02:25,500 --> 00:02:27,333
+RAY: Look at you. Compare you to you.
+
+47
+00:02:33,733 --> 00:02:36,900
+MIA (TEXT): Can I come to the stall tomorrow?
+
+48
+00:02:37,800 --> 00:02:39,267
+LEO: Ray... we're getting a new customer.
+
+49
+00:02:39,700 --> 00:02:42,733
+RAY: Sit her down. Coffee first. Problems second.
+
+50
+00:02:43,833 --> 00:02:48,500
+CREATOR: Thanks for watching Coffee With Ray. I'm the creator. Tell me your story in the comments.
+
