@@ -43,7 +43,7 @@ export const CoverOverlay: React.FC = () => (
 			style={{
 				position: 'absolute',
 				top: 1330,
-				right: 50,
+				left: 50,
 				maxWidth: 470,
 				fontFamily: '"Inter", sans-serif',
 				fontWeight: 800,
@@ -59,7 +59,7 @@ export const CoverOverlay: React.FC = () => (
 			}}
 		>
 			<span style={{fontSize: 28, letterSpacing: 3, color: '#d2573f', display: 'block', marginBottom: 4}}>RAY:</span>“Nobody feels ready. Not one person in history.”
-			<div style={{position: 'absolute', top: -34, right: 150, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderBottom: `34px solid ${INK}`}} />
+			<div style={{position: 'absolute', top: -34, left: 150, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderBottom: `34px solid ${INK}`}} />
 		</div>
 	</AbsoluteFill>
 );
