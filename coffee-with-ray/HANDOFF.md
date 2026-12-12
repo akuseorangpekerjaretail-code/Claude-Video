@@ -54,7 +54,14 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Full render both formats in parallel (concurrency 1 each). 16:9: 0 broken frames. 9:16: scan flagged 5151 = end-card wipe start (real cut, checked by eye). Both 5,329 frames, 177.6 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini).
 - **EP7 DONE**: review/ has EP7_16x9.mp4 + EP7_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP8 "I'm Scared To Say Yes"
+## EP8 progress (Dec 12)
+- `ep8/project` built from ep7: 56 lines (Leo + Ray + Mia in person), comps Episode8/Episode8Vertical, overlays/cover/end card (next = "Now I'm The Boss Of Jake"), quote "You don't have to feel ready. / You have to be willing.", STEPS LIST WHAT YOU ALREADY KNOW / ASK FOR HELP EARLY / GIVE IT 30 DAYS.
+- Pinned drawing on the wall from frame 0 + closed sketchbook on the counter (kept from EP7).
+- New: `overlay/Ep8Props.tsx` FirstDayProps (`fb` 1 = OPEN sign + tally DAY 1: III, 2 = sign half-flips to CLOSED + wobbles, 3 = back to OPEN + DAY 10/20/30). Manager CHAT reused + extended (Leo's yes, "team list attached", team list with JAKE in red). Ep7Props (review card, RayDrawing) + phone mode `drawpost` removed.
+- No-voice estimate 3:56 (7,073 frames), 2,393 chars; expect ~3:05 real.
+- Storyboard stills sent (review/EP8_storyboard_*.jpg) with script summary. WAITING for director's approval/notes before any voice credits.
+
+## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
