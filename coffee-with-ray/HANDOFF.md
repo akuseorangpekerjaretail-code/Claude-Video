@@ -61,6 +61,10 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - No-voice estimate 3:56 (7,073 frames), 2,393 chars; expect ~3:05 real.
 - Storyboard stills sent (review/EP8_storyboard_*.jpg) with script summary. Director said "yes" (script + storyboard + credits) and "no need 10sec test" for EP8.
 - Voices: 3 batches (MAX_CHARS=1000), jobs 66043/66044/66045, 56/56 split first try. Real length 2:57 (5,313 frames) vs 3:56 estimate (-25%). Credits left ~593k.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5135 = end-card wipe start (real cut, checked by eye). Both 5,313 frames, 177.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini). Cover bubble moved under Ray (left: 50).
+- **EP8 DONE**: review/ has EP8_16x9.mp4 + EP8_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT: EP9 "Now I'm The Boss Of Jake" (see season1-all-scripts.md / ep9). Same rules: script + storyboard first, ask before credits; ask about the 10 s test.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
