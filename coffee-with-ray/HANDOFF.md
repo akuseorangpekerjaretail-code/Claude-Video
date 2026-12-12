@@ -82,6 +82,7 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Voices: 3 batches (MAX_CHARS=1000), jobs 66086/66089/66090, 55/55 split first try, ~2,130 chars (~1,065 credits). Real length 2:52 (5,163 frames). Credits before: 591.8k.
 - Director approvals (EP10 only): script approved, no 10 s test, voices covered. Storyboard stills sent for the record.
 - Full render both formats in parallel (concurrency 1 each), no 10 s test. 16:9 and 9:16: 0 broken frames (scan). Both 5,163 frames, 172.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini, matches the original file's transcript).
+- Director note after first render: "the eye leo and mia not complete". Cause: cheek blush drawn over the bottom of the eye ring + flat skin lid on serious/angry cut the top. Fix in Characters.tsx: blush z 0.02 (behind eyes, a bit lower) for Leo/Mia/Dave, lid only for 'tired', Leo brows z 0.14 (above hair). Re-rendered both: 0 broken frames, 5,163 frames, end audio md5 identical, sign-off verified. Cover re-made. Carry this Characters.tsx into Season 2.
 - **EP10 DONE = SEASON 1 DONE**: review/ has EP10_16x9.mp4 + EP10_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
 ## NEXT
