@@ -75,7 +75,7 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - **EP9 DONE**: review/ has EP9_16x9.mp4 + EP9_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
 ## NEXT: EP10 "Who Helps Ray?" (season finale, script: ep10/script.md DRAFT)
-- Send the script to the director first (normal rules: storyboard + ask before credits + 10 s test). EP9 outro set up: Ray's stall machine broke (lights off). Copy ep9/project the same way; keep pinned drawing + sketchbook; `sputter` machine-off state may be reused for the cold open.
+- Director (Dec 12, in the EP9 session), EP10 ONLY: storyline/script APPROVED, NO 10 s test, go straight to full render. Voices (~1,300 credits, same Azure voices) are covered by "proceed to final render"; if it would cost much more, stop and ask. Send storyboard stills for the record but don't wait. Tell the director when the final render is done. EP9 outro set up: Ray's stall machine broke (lights off). Copy ep9/project the same way; keep pinned drawing + sketchbook; `sputter` machine-off state may be reused for the cold open.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
