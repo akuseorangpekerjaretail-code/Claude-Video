@@ -2,7 +2,7 @@
 
 Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill (show bible, pipeline, platforms).
 
-## State (Dec 11, 2026)
+## State (Dec 12, 2026)
 - Director restarted the series after EP1. Rules: **no money topics**, TikTok-safe words (see `series-plan.md`).
 - Season 1 scripts EP2–EP10: `season1-all-scripts.md` (EP2–EP5 approved; EP6–EP10 drafts, director has not commented yet).
 - **EP2 DONE** (3:06 = 5,595 frames). Project: `ep2/project` (source + voices + `review/` cover, .srt, post kit). Final mp4s are NOT in git (too big).
@@ -64,9 +64,13 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5135 = end-card wipe start (real cut, checked by eye). Both 5,313 frames, 177.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini). Cover bubble moved under Ray (left: 50).
 - **EP8 DONE**: review/ has EP8_16x9.mp4 + EP8_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP9 "Now I'm The Boss Of Jake" (script: ep9/script.md)
-- Director (Dec 12, in the EP8 session), EP9 ONLY: storyline/script APPROVED, go straight through (voices with ~1,300 credits OK, no 10 s test, full render). Still send storyboard stills for the record, but don't wait for a reply. Tell the director when the final render is done.
-- Copy ep8/project the same way. Keep pinned drawing on the wall from frame 0 + sketchbook on the counter. Remove EP8-only props (Ep8Props FirstDayProps) unless reused; manager CHAT in Phone.tsx can be reset/reused.
+## EP9 progress (Dec 12)
+- `ep9/project` built from ep8: 55 lines (Leo + Ray + Mia in person), comps Episode9/Episode9Vertical, overlays/cover/end card (next = "Who Helps Ray?"), quote "Be fair first. / Friendly second.", STEPS TALK ONE-ON-ONE, EARLY / SAME RULES FOR EVERYONE / GIVE CREDIT OUT LOUD (Ray's lines now say these words). Small script fix: "revenge" -> "payback".
+- Pinned drawing on the wall from frame 0 + closed sketchbook on the counter (kept).
+- New: `overlay/Ep9Props.tsx` DaveBoard (`fb` 1 = TEAM LEAD: DAVE ★ sign from EP2, 2 = + pinned MACHINE HERO: RAY card with a drawn wrench; 16:9 top-left, top-right (top 110, under the bug) in 'leo' shots; 9:16 top centre scale 1.25) + LaterTag (line field `later` = ONE WEEK LATER pill). Line field `sputter` (outro): Set.tsx stall coffee machine shakes, coughs 4 steam puffs, its red/green lights flicker then stay off to the end. Ep8Props removed. Phone not used (CHAT left as in EP8).
+- Director approved script + credits + no 10 s test for EP9 (in the EP8 session). Storyboard stills sent for the record (review/EP9_storyboard_*.jpg).
+- Voices: 3 batches (MAX_CHARS=1000), jobs 66060/66061/66062, 54/54 split first try, ~2,610 chars. Real length 3:10 (5,709 frames). Credits before: 593.2k.
+- Cover: frame 1180 (Ray "Your team doesn't need a friend"), bubble under Ray, no face covered. .srt + post kit in review/.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
