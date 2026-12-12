@@ -91,15 +91,17 @@ const Face: React.FC<{
 	mouthW: number;
 	lip: string;
 	browY?: number;
-}> = ({p, skin, eyeR, eyeX, browColor, browW, browH, mouthY, mouthW, lip, browY = 0.27}) => {
+	browZ?: number;
+}> = ({p, skin, eyeR, eyeX, browColor, browW, browH, mouthY, mouthW, lip, browY = 0.27, browZ = 0.09}) => {
 	const b = browFor(p.emotion);
-	const lid = p.emotion === 'tired' ? 0.45 : p.emotion === 'angry' ? 0.25 : p.emotion === 'serious' ? 0.15 : 0;
+	// EP10 director note (eyes looked incomplete): only 'tired' lowers a lid now; angry/serious show mood with brows only
+	const lid = p.emotion === 'tired' ? 0.45 : 0;
 	return (
 		<group>
 			<Eye x={-eyeX} r={eyeR} p={p} skin={skin} lidLevel={lid} />
 			<Eye x={eyeX} r={eyeR} p={p} skin={skin} lidLevel={lid} />
-			<RRect w={browW} h={browH} r={browH / 2} color={browColor} position={[-eyeX, browY + b.y, 0.09]} rotation={b.l} />
-			<RRect w={browW} h={browH} r={browH / 2} color={browColor} position={[eyeX, browY + b.y + (p.emotion === 'smirk' ? 0.07 : 0), 0.09]} rotation={b.r} />
+			<RRect w={browW} h={browH} r={browH / 2} color={browColor} position={[-eyeX, browY + b.y, browZ]} rotation={b.l} />
+			<RRect w={browW} h={browH} r={browH / 2} color={browColor} position={[eyeX, browY + b.y + (p.emotion === 'smirk' ? 0.07 : 0), browZ]} rotation={b.r} />
 			<Mouth e={p.emotion} open={p.open} y={mouthY} w={mouthW} lip={lip} />
 		</group>
 	);
@@ -203,9 +205,9 @@ export const Leo: React.FC<{p: Pose; holdingTag: boolean; showCan: boolean; hold
 				<Arc r={0.13} t={0.035} start={Math.PI + 0.5} len={Math.PI - 1} color="#b88a86" position={[-0.27, -0.04, 0.04]} />
 				<Arc r={0.13} t={0.035} start={Math.PI + 0.5} len={Math.PI - 1} color="#b88a86" position={[0.27, -0.04, 0.04]} />
 				<Circle r={0.07} color="#d99572" scale={[1, 0.8]} position={[0, -0.16, 0.06]} />
-				<Circle r={0.12} color="#f08f8f" opacity={0.35} position={[-0.47, -0.22, 0.05]} />
-				<Circle r={0.12} color="#f08f8f" opacity={0.35} position={[0.47, -0.22, 0.05]} />
-				<Face p={p} skin={LEO.skin} eyeR={0.15} eyeX={0.27} browColor={LEO.hair} browW={0.3} browH={0.075} mouthY={-0.38} mouthW={0.3} lip="#7a3a35" />
+				<Circle r={0.12} color="#f08f8f" opacity={0.35} position={[-0.47, -0.26, 0.02]} />
+				<Circle r={0.12} color="#f08f8f" opacity={0.35} position={[0.47, -0.26, 0.02]} />
+				<Face p={p} skin={LEO.skin} eyeR={0.15} eyeX={0.27} browColor={LEO.hair} browW={0.3} browH={0.075} mouthY={-0.38} mouthW={0.3} lip="#7a3a35" browZ={0.14} />
 			</group>
 			{/* arms */}
 			<Arm shoulder={[-0.72, 1.45]} hand={p.handL} upper={LEO.shirt} fore={LEO.shirt} skin={LEO.skin} w={0.32} side={-1} z={0.3} />
@@ -409,8 +411,8 @@ export const Mia: React.FC<{p: Pose; holdingPhone?: boolean}> = ({p, holdingPhon
 				<Arc r={0.42} t={0.04} start={Math.PI * 0.55} len={Math.PI * 0.3} color={MIA.hairHi} position={[0.1, 0.36, 0.085]} />
 				{/* nose + blush */}
 				<Circle r={0.055} color={MIA.skinDark} scale={[1, 0.8]} position={[0, -0.15, 0.06]} />
-				<Circle r={0.12} color="#f08f8f" opacity={0.4} position={[-0.43, -0.22, 0.05]} />
-				<Circle r={0.12} color="#f08f8f" opacity={0.4} position={[0.43, -0.22, 0.05]} />
+				<Circle r={0.12} color="#f08f8f" opacity={0.4} position={[-0.43, -0.27, 0.02]} />
+				<Circle r={0.12} color="#f08f8f" opacity={0.4} position={[0.43, -0.27, 0.02]} />
 				<Face p={p} skin={MIA.skin} eyeR={0.14} eyeX={0.26} browColor={MIA.hair} browW={0.26} browH={0.06} mouthY={-0.38} mouthW={0.28} lip="#b5475a" browY={0.3} />
 				{/* lashes */}
 				{lashOn
@@ -484,8 +486,8 @@ export const Dave: React.FC<{p: Pose; wrench?: boolean}> = ({p, wrench = false})
 			<Arc r={0.66} t={0.17} start={Math.PI * 1.1} len={Math.PI * 0.8} color={DAVE.hair} opacity={0.75} position={[0, 0.02, 0.03]} />
 			{/* nose + rosy cheeks */}
 			<Circle r={0.12} color={DAVE.skinDark} scale={[1.05, 0.85]} position={[0, -0.12, 0.06]} />
-			<Circle r={0.14} color="#f08f8f" opacity={0.45} position={[-0.46, -0.2, 0.05]} />
-			<Circle r={0.14} color="#f08f8f" opacity={0.45} position={[0.46, -0.2, 0.05]} />
+			<Circle r={0.14} color="#f08f8f" opacity={0.45} position={[-0.46, -0.26, 0.02]} />
+			<Circle r={0.14} color="#f08f8f" opacity={0.45} position={[0.46, -0.26, 0.02]} />
 			<Face p={p} skin={DAVE.skin} eyeR={0.12} eyeX={0.28} browColor={DAVE.hair} browW={0.32} browH={0.1} mouthY={-0.42} mouthW={0.3} lip="#3a1620" browY={0.3} />
 			{/* red cap: dome + front brim */}
 			<Poly pts={[[-0.82, 0.38], [-0.7, 0.72], [-0.38, 0.92], [0, 0.98], [0.38, 0.92], [0.7, 0.72], [0.82, 0.38]]} color={DAVE.cap} position={[0, 0, 0.1]} />
