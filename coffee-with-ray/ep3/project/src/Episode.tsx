@@ -20,6 +20,7 @@ import {Set, COUNTER_TOP} from './three/Set';
 import {Arc, Circle, RRect, Poly, Seg} from './three/shapes';
 import {Cup, Leo, Mia, MiaBag, Ray, type Pose} from './three/Characters';
 import {CoverOverlay} from './overlay/Cover';
+import {ThumbOverlay, THUMB_CAM} from './overlay/Thumb';
 import {Captions, Bug, EndCard, QuoteCard, StepCard, TitleCard} from './overlay/Overlays';
 import {PhoneScreen} from './overlay/Phone';
 import {PostcardWall} from './overlay/Postcards';
@@ -98,7 +99,9 @@ const isMemory = (f: number) => {
 	return item.kind === 'line' && !!(item as Line).memory;
 };
 
-export const Episode: React.FC<{vertical?: boolean; cover?: boolean}> = ({vertical = false, cover = false}) => {
+// thumb = YouTube thumbnail (16:9): 3D scene only, custom camera, ThumbOverlay on top
+export const Episode: React.FC<{vertical?: boolean; cover?: boolean; thumb?: boolean}> = ({vertical = false, cover: coverProp = false, thumb = false}) => {
+	const cover = coverProp || thumb;
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
 	const {item, index} = itemAt(frame);
@@ -239,9 +242,9 @@ export const Episode: React.FC<{vertical?: boolean; cover?: boolean}> = ({vertic
 	// ---------- CAMERA ----------
 	const shot = (vertical ? SHOTS_V : SHOTS)[isLine ? line.shot ?? 'wide' : 'wide'];
 	const push = isLine ? interpolate(local, [0, item.dur], [0, 1], clamp) : 0;
-	let camW = cover ? 8.2 : shot.w * (1 - 0.035 * push);
-	let camX = cover ? 1.5 : shot.x;
-	let camY = cover ? 1.25 : shot.y;
+	let camW = thumb ? THUMB_CAM.w : cover ? 8.2 : shot.w * (1 - 0.035 * push);
+	let camX = thumb ? THUMB_CAM.x : cover ? 1.5 : shot.x;
+	let camY = thumb ? THUMB_CAM.y : cover ? 1.25 : shot.y;
 	// 9:16: slide Leo left while the phone screen is up so it doesn't cover his face
 	if (!cover && vertical && isLine && line.phone && line.phone !== 'hold' && line.phone !== 'miahold') camX += line.shot === 'leo' || line.shot === 'mia' ? 1.0 : 0;
 	if (!cover && act === 'slam' && local > 9 && local < 22) {
@@ -321,7 +324,9 @@ export const Episode: React.FC<{vertical?: boolean; cover?: boolean}> = ({vertic
 					<Audio src={staticFile(HOST.file)} />
 				</Sequence>
 			) : null}
-			{cover ? (
+			{thumb ? (
+				<ThumbOverlay />
+			) : cover ? (
 				<CoverOverlay />
 			) : (
 				<>

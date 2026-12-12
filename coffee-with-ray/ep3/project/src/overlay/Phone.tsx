@@ -107,13 +107,13 @@ export const PicPromo: React.FC = () => (
 const Avatar: React.FC<{c: string; t: string; s?: number}> = ({c, t, s = 40}) => (
 	<div style={{width: s, height: s, borderRadius: 99, background: c, border: `3px solid ${INK}`, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: s * 0.45, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{t}</div>
 );
-type PostData = {who: string; col: string; pic: React.FC; likes: number; cap: string};
+export type PostData = {who: string; col: string; pic: React.FC; likes: number; cap: string};
 const POSTS: PostData[] = [
 	{who: 'mia.shines', col: '#c2557a', pic: PicCar, likes: 2431, cap: 'New car! So blessed ✨'},
 	{who: 'jake_builds', col: '#3d8a5a', pic: PicHouse, likes: 1876, cap: 'We did it! 🏡'},
 	{who: 'sara.travels', col: '#d08a1e', pic: PicBeach, likes: 3102, cap: 'Bali mornings 🌴'},
 ];
-const Post: React.FC<{p: PostData; likes?: number; heart?: number; hl?: number}> = ({p, likes, heart = 0, hl = 0}) => {
+export const Post: React.FC<{p: PostData; likes?: number; heart?: number; hl?: number}> = ({p, likes, heart = 0, hl = 0}) => {
 	const Pic = p.pic;
 	return (
 		<div style={{margin: '0 0 14px', background: '#fff', borderTop: '2px solid #ece6da', borderBottom: '2px solid #ece6da', boxShadow: hl ? `inset 0 0 0 ${4 * hl}px ${GOLD}` : undefined}}>
