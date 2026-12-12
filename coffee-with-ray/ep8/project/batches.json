@@ -1,0 +1,356 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "segments": [
+   {
+    "text": "My manager wants me to be team lead.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo! That's amazing!",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I said, 'Can I think about it?' And then I ran to the bathroom.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'think about it.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Drink your coffee. Start from the beginning.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "She said, 'Your Friday notes were great. You fixed the stock room. You ask good questions.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sounds familiar.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "The win list worked!",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "It worked too well! Now I have to lead six people. I don't know how to lead six people!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What if they don't listen? What if I mess it up and everyone sees?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo, you just described my whole first month.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo. Nobody feels ready. Not one person in history.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You felt ready when you opened the stall.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "My knees were shaking.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Every new manager I know feels like a fake for the first three months.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That feeling isn't a stop sign. It's a sign you're growing.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay... but hear me out. What if they picked the wrong person?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "They watched you for months. You didn't see them watching. They did.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "First day of this stall. I made thirty cups of coffee. You know how many people came?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Fifty?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "segments": [
+   {
+    "text": "One was my sister. One was lost. One wanted directions.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Oh, Ray...",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That night I almost flipped the sign to closed. Forever.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What stopped you?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "My sister. She said, 'Give it thirty days. Then decide.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Day thirty, I had regulars. Day three hundred, I had a grumpy kid named Leo.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Hey!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So what do I do? Just say yes and hope?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. Say yes with a plan. Three things.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Write down everything you already do well.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Fix the stock room. Help new people. Ask good questions...",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You already help new people? That's half of leading!",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. Ask for help in week one. Not week ten.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I can help! I'll show you how I run my team meetings. Short ones.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "How short?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ten minutes. Coffee in hand. People love short meetings.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. Give it thirty days before you judge yourself.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Thirty days. Like your sign.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Like my sign.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... when I wanted to quit, back at the start... I thought this job was going nowhere.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And now?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Now it's going somewhere. And that's scarier.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "That's the good kind of scary.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "segments": [
+   {
+    "text": "The bad kind of scary keeps you small. The good kind makes you bigger.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "'Yes. I'd like to try. Can we talk about training?'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Sent.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "He did it!",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Look at you. Team lead. With a plan.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray, can I get... a leader-sized coffee?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Same size. Same price. Different man.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Manager. 'Great! Your team list is attached.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Jake. Jake is on my team.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "The 'great team effort' Jake?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. That's a whole other coffee.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Did you ever say yes while scared? Tell us in the comments.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]

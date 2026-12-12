@@ -59,7 +59,8 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Pinned drawing on the wall from frame 0 + closed sketchbook on the counter (kept from EP7).
 - New: `overlay/Ep8Props.tsx` FirstDayProps (`fb` 1 = OPEN sign + tally DAY 1: III, 2 = sign half-flips to CLOSED + wobbles, 3 = back to OPEN + DAY 10/20/30). Manager CHAT reused + extended (Leo's yes, "team list attached", team list with JAKE in red). Ep7Props (review card, RayDrawing) + phone mode `drawpost` removed.
 - No-voice estimate 3:56 (7,073 frames), 2,393 chars; expect ~3:05 real.
-- Storyboard stills sent (review/EP8_storyboard_*.jpg) with script summary. WAITING for director's approval/notes before any voice credits.
+- Storyboard stills sent (review/EP8_storyboard_*.jpg) with script summary. Director said "yes" (script + storyboard + credits) and "no need 10sec test" for EP8.
+- Voices: 3 batches (MAX_CHARS=1000), jobs 66043/66044/66045, 56/56 split first try. Real length 2:57 (5,313 frames) vs 3:56 estimate (-25%). Credits left ~593k.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
