@@ -64,7 +64,9 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5135 = end-card wipe start (real cut, checked by eye). Both 5,313 frames, 177.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini). Cover bubble moved under Ray (left: 50).
 - **EP8 DONE**: review/ has EP8_16x9.mp4 + EP8_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP9 "Now I'm The Boss Of Jake" (see season1-all-scripts.md / ep9). Same rules: script + storyboard first, ask before credits; ask about the 10 s test.
+## NEXT: EP9 "Now I'm The Boss Of Jake" (script: ep9/script.md)
+- Director (Dec 12, in the EP8 session), EP9 ONLY: storyline/script APPROVED, go straight through (voices with ~1,300 credits OK, no 10 s test, full render). Still send storyboard stills for the record, but don't wait for a reply. Tell the director when the final render is done.
+- Copy ep8/project the same way. Keep pinned drawing on the wall from frame 0 + sketchbook on the counter. Remove EP8-only props (Ep8Props FirstDayProps) unless reused; manager CHAT in Phone.tsx can be reset/reused.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
