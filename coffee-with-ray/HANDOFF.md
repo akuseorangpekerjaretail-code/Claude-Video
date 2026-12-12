@@ -81,6 +81,11 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Set.tsx: `fixed` prop replaces `sputter`: machine dark from frame 0 until the `fix` line (+20 f), then shake, lights on, sparkles, steam. `SoupPot` on a camping stove (gone after the fix), wall now also has `WallPhoto` (Mia's No filter), `WinList`, `TeaSignPin` (after Leo's sign lines). Line fields: `fb` 1 = flip phone MISSED CALLS DAVE (52), 2 = + box note "You fix things. Now make something. — Dave" (overlay/Ep10Props.tsx StoryProps); `sign` (Leo holds the tea sign + TeaSignCard); `call` 1 = CALLING… card after the speech, 2 = connected timer; `rayphone` (phone at Ray's ear); `away` (Leo+Mia look away); `serve` at the end gives 4 cups (Dave's orange band). Ep9Props removed.
 - Voices: 3 batches (MAX_CHARS=1000), jobs 66086/66089/66090, 55/55 split first try, ~2,130 chars (~1,065 credits). Real length 2:52 (5,163 frames). Credits before: 591.8k.
 - Director approvals (EP10 only): script approved, no 10 s test, voices covered. Storyboard stills sent for the record.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test. 16:9 and 9:16: 0 broken frames (scan). Both 5,163 frames, 172.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini, matches the original file's transcript).
+- **EP10 DONE = SEASON 1 DONE**: review/ has EP10_16x9.mp4 + EP10_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT
+- Season 2: nothing planned yet. Ask the director (Shorts for EP2–EP10 also never requested).
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
