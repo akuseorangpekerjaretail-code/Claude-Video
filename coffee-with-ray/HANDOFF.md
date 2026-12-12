@@ -71,6 +71,11 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Director approved script + credits + no 10 s test for EP9 (in the EP8 session). Storyboard stills sent for the record (review/EP9_storyboard_*.jpg).
 - Voices: 3 batches (MAX_CHARS=1000), jobs 66060/66061/66062, 54/54 split first try, ~2,610 chars. Real length 3:10 (5,709 frames). Credits before: 593.2k.
 - Cover: frame 1180 (Ray "Your team doesn't need a friend"), bubble under Ray, no face covered. .srt + post kit in review/.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5531 = end-card wipe start (real cut, checked by eye). Both 5,709 frames, 190.3 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini, matches the original file's transcript).
+- **EP9 DONE**: review/ has EP9_16x9.mp4 + EP9_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT: EP10 "Who Helps Ray?" (season finale, script: ep10/script.md DRAFT)
+- Send the script to the director first (normal rules: storyboard + ask before credits + 10 s test). EP9 outro set up: Ray's stall machine broke (lights off). Copy ep9/project the same way; keep pinned drawing + sketchbook; `sputter` machine-off state may be reused for the cold open.
 
 ## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
