@@ -28,3 +28,23 @@ timing (listed in `public/PLACEHOLDERS.txt`). Preview interactively with `npm ru
 
 After generating new art, check Little Comet's head position in `src/choreo.ts`
 (`COMET_HEAD`) so her hula-hoop rings sit around her tummy.
+
+# Kindness Across the Planets!
+
+A 3:05 flat vector sing-along for ages 2–5, rendered in **16:9** (1920x1080) and **9:16** (1080x1920)
+from one timeline. Only Three.js (all characters, props and skies) and Remotion (edit, karaoke lyrics, titles, audio).
+
+| File | What it is |
+|---|---|
+| `story/kindness.json` | Lyrics, who sings each line, and the shot for each line |
+| `story/kindness_whisper.json` | Word timings heard in the song (Whisper `small.en`) |
+| `scripts/kindness/build_timeline.py` | Matches every lyric word to the vocal → `src/kindness/timeline.json` + `story/kindness-storyboard.md` |
+| `story/kindness-storyboard.md` | Frame-by-frame shot list (timecode + frame numbers at 30 fps) |
+| `src/kindness/Cast.tsx` | Flat vector planets (faces, arms, feet), Rocky the Rocket, props, skies |
+| `src/kindness/scenes.ts` | Choreography: every key is pinned to a sung word, e.g. `L07:2` = "hug" |
+| `src/kindness/engine.ts` | Blends keys, adds beat bounce (120 BPM), blinks, lip-sync, hand-holding |
+
+```bash
+bash scripts/kindness/render.sh   # → out/kindness-across-the-planets-{wide,tall}.mp4 + thumbnails
+npm run studio                    # preview KindnessWide / KindnessTall
+```

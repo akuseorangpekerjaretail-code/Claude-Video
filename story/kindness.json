@@ -1,0 +1,98 @@
+{
+  "title": "Kindness Across the Planets!",
+  "audio": "kindness/song.mp3",
+  "audience": "Ages 2-5. Flat vector look, soft colours, no flashing, slow camera, one idea per shot.",
+  "scenes": [
+    { "id": "intro", "name": "Intro - Hello, little astronauts!", "theme": "space", "about": "Rocky the Rocket greets the kids, then flies us past all the planets." },
+    { "id": "earth", "name": "Verse 1 - Planet Earth", "theme": "earth", "about": "Earth says hello to Moon, gives a hug and shares a ball." },
+    { "id": "mars", "name": "Verse 2 - Planet Mars", "theme": "mars", "about": "Mars feels blue under a rain cloud; Earth holds Mars' hand until a rainbow comes." },
+    { "id": "chorus1", "name": "Chorus - Sing Along!", "theme": "chorus", "about": "The whole gang bounces, hugs, meets the Love Bug and circles the Sun." },
+    { "id": "jupiter", "name": "Verse 3 - Planet Jupiter", "theme": "jupiter", "about": "Jupiter shares cookies with Moon and Pluto: one for you, one for me." },
+    { "id": "saturn", "name": "Verse 4 - Planet Saturn", "theme": "saturn", "about": "Saturn says please and thank you, bumps Uranus' blocks and says sorry." },
+    { "id": "neptune", "name": "Verse 5 - Planet Neptune", "theme": "neptune", "about": "Little Pluto falls down; Neptune helps them up and cheers them on." },
+    { "id": "chorus2", "name": "Chorus - Repeat", "theme": "chorus2", "about": "Chorus again, now in a big circle around the Sun." },
+    { "id": "bridge", "name": "Bridge - Action Time!", "theme": "bridge", "about": "Copy-along actions with big picture badges: clap, smile, share, wave, help, thank you." },
+    { "id": "final", "name": "Final Chorus - Big Ending", "theme": "final", "about": "All eight planets from Mercury to Neptune, heart-stars and a group hug." },
+    { "id": "outro", "name": "Outro - Little stars", "theme": "night", "about": "Night and day, a sky full of hearts, and everyone waves bye-bye." }
+  ],
+  "lines": [
+    { "id": "L01", "scene": "intro", "singer": "rocket", "emoji": "👋", "text": "Hello, little astronauts!", "shot": "Rocky the Rocket pops up in the middle and waves at the viewer; the title floats in above." },
+    { "id": "L02", "scene": "intro", "singer": "rocket", "emoji": "🚀", "text": "Come along, let's fly away!", "shot": "Rocky beckons, then lifts off with a puffy flame; stars drift down to show we are flying." },
+    { "id": "L03", "scene": "intro", "singer": "rocket", "emoji": "✨", "text": "Through the stars and planets bright,", "shot": "Rocky flies past the planet friends, who pop up one by one on the beat and wave." },
+    { "id": "L04", "scene": "intro", "singer": "rocket", "emoji": "💖", "text": "We'll spread kindness every day!", "shot": "Rocky loops and leaves a trail of little hearts; all the planets cheer." },
+
+    { "id": "L05", "scene": "earth", "singer": "earth", "emoji": "😊", "text": "On planet Earth, let's smile and say,", "shot": "Close-up of Earth giving a big smile; the camera eases in." },
+    { "id": "L06", "scene": "earth", "singer": "earth", "emoji": "👋", "text": "\"Hello, my friend! Have a lovely day!\"", "shot": "Moon floats in; Earth waves and a 'Hello!' bubble pops up; Moon waves back." },
+    { "id": "L07", "scene": "earth", "singer": "earth", "emoji": "🤗", "text": "Give a hug and share a toy,", "shot": "Earth hugs Moon (on 'hug'), then hands Moon a beach ball (on 'toy')." },
+    { "id": "L08", "scene": "earth", "singer": "earth", "emoji": "🎉", "text": "Kindness brings us lots of joy!", "shot": "Both bounce together with arms up; hearts and stars pop around them." },
+
+    { "id": "L09", "scene": "mars", "singer": "none", "emoji": "💧", "text": "On planet Mars, a friend feels blue,", "shot": "Mars sits alone under a small grey rain cloud, looking sad. Soft, not scary." },
+    { "id": "L10", "scene": "mars", "singer": "earth", "emoji": "❓", "text": "\"What can I do to help you?\"", "shot": "Earth floats in, tilts its head kindly; a '?' bubble appears." },
+    { "id": "L11", "scene": "mars", "singer": "earth", "emoji": "🤝", "text": "Hold a hand and say, \"It's okay!\"", "shot": "Earth holds Mars' hand ('It's okay!' bubble); Mars looks up." },
+    { "id": "L12", "scene": "mars", "singer": "earth", "emoji": "🌈", "text": "We'll make the sadness go away!", "shot": "The cloud shrinks away, a rainbow arcs over them and Mars smiles again." },
+
+    { "id": "L13", "scene": "chorus1", "singer": "all", "emoji": "💛", "text": "Be kind, be kind, every day!", "shot": "Earth, Mars, Jupiter, Saturn and Neptune in a row bounce on each 'kind'." },
+    { "id": "L14", "scene": "chorus1", "singer": "all", "emoji": "😁", "text": "Share a smile along the way!", "shot": "Everyone flashes a big grin; sparkles pop by each face." },
+    { "id": "L15", "scene": "chorus1", "singer": "all", "emoji": "🤗", "text": "Help your friends, give a hug,", "shot": "Friends pair up and hug (Earth+Mars, Saturn+Neptune, Jupiter in the middle)." },
+    { "id": "L16", "scene": "chorus1", "singer": "all", "emoji": "🐞", "text": "Spread your kindness like a love bug!", "shot": "The Love Bug (a ladybug with heart spots) flutters across, dropping hearts." },
+    { "id": "L17", "scene": "chorus1", "singer": "all", "emoji": "❤️", "text": "Kind hands, kind hearts,", "shot": "The planets hold hands in a chain; a big heart grows behind them." },
+    { "id": "L18", "scene": "chorus1", "singer": "all", "emoji": "🤝", "text": "That's where every friendship starts!", "shot": "Holding hands, they sway left and right to the beat; the heart beats too." },
+    { "id": "L19", "scene": "chorus1", "singer": "all", "emoji": "🔄", "text": "Round and round, across the sky,", "shot": "Sun appears in the middle; the planets travel round and round it." },
+    { "id": "L20", "scene": "chorus1", "singer": "all", "emoji": "⬆️", "text": "Let's spread kindness way up high!", "shot": "Everyone floats up with arms raised; hearts rise to the top of the screen." },
+
+    { "id": "L21", "scene": "jupiter", "singer": "jupiter", "emoji": "🍪", "text": "On Jupiter, let's share our treats,", "shot": "Big, friendly Jupiter holds a plate of cookies." },
+    { "id": "L22", "scene": "jupiter", "singer": "jupiter", "emoji": "😋", "text": "Yummy snacks for friends to eat!", "shot": "Moon and Pluto hop in with sparkly eyes." },
+    { "id": "L23", "scene": "jupiter", "singer": "jupiter", "emoji": "🍪", "text": "One for you and one for me,", "shot": "On 'you' Jupiter gives a cookie to Moon, then Pluto; on 'me' takes one too." },
+    { "id": "L24", "scene": "jupiter", "singer": "jupiter", "emoji": "😊", "text": "Sharing makes us happy!", "shot": "All three bounce happily, cookies in hand; little hearts float up." },
+
+    { "id": "L25", "scene": "saturn", "singer": "saturn", "emoji": "🍬", "text": "Saturn says, \"Use words so sweet!\"", "shot": "Saturn spins its ring and smiles; candy sparkles twinkle around." },
+    { "id": "L26", "scene": "saturn", "singer": "saturn", "emoji": "🙏", "text": "\"Please\" and \"Thank you\" sound so neat!", "shot": "Word bubbles pop on the beat: 'Please' then 'Thank you!'; Uranus smiles." },
+    { "id": "L27", "scene": "saturn", "singer": "saturn", "emoji": "🧱", "text": "Say \"I'm sorry\" when we're wrong,", "shot": "Saturn's ring bumps Uranus' block tower, blocks tumble softly; Saturn says 'Sorry!'" },
+    { "id": "L28", "scene": "saturn", "singer": "saturn", "emoji": "💪", "text": "Kind words make our friendship strong!", "shot": "Uranus smiles, they hug, and a heart pops between them." },
+
+    { "id": "L29", "scene": "neptune", "singer": "none", "emoji": "😮", "text": "Neptune sees a friend fall down,", "shot": "Little Pluto trips and bumps down gently ('Oops!'); Neptune looks over." },
+    { "id": "L30", "scene": "neptune", "singer": "neptune", "emoji": "🙌", "text": "Let's help them up, no need to frown!", "shot": "Neptune swoops in and lifts Pluto up; Pluto's frown turns into a smile." },
+    { "id": "L31", "scene": "neptune", "singer": "neptune", "emoji": "📣", "text": "Lend a hand and cheer them on,", "shot": "Neptune cheers with star pom-poms while Pluto hops." },
+    { "id": "L32", "scene": "neptune", "singer": "neptune", "emoji": "💪", "text": "Together we are super strong!", "shot": "Side by side they flex their tiny arms; a star bursts behind them." },
+
+    { "id": "L33", "scene": "chorus2", "singer": "all", "emoji": "💛", "text": "Be kind, be kind, every day!", "shot": "Planets bounce in a circle around the Sun." },
+    { "id": "L34", "scene": "chorus2", "singer": "all", "emoji": "😁", "text": "Share a smile along the way!", "shot": "Big grins and sparkles all round." },
+    { "id": "L35", "scene": "chorus2", "singer": "all", "emoji": "🤗", "text": "Help your friends, give a hug,", "shot": "Neighbours hug; Sun hugs the air." },
+    { "id": "L36", "scene": "chorus2", "singer": "all", "emoji": "🐞", "text": "Spread your kindness like a love bug!", "shot": "Love Bug zig-zags back, planting hearts on each planet." },
+    { "id": "L37", "scene": "chorus2", "singer": "all", "emoji": "❤️", "text": "Kind hands, kind hearts,", "shot": "Hands held around the circle, big heart in the middle." },
+    { "id": "L38", "scene": "chorus2", "singer": "all", "emoji": "🤝", "text": "That's where every friendship starts!", "shot": "The circle sways to the beat." },
+    { "id": "L39", "scene": "chorus2", "singer": "all", "emoji": "🔄", "text": "Round and round, across the sky,", "shot": "The circle turns round and round." },
+    { "id": "L40", "scene": "chorus2", "singer": "all", "emoji": "⬆️", "text": "Let's spread kindness way up high!", "shot": "Arms up, hearts float to the top." },
+
+    { "id": "L41", "scene": "bridge", "singer": "all", "action": "clap", "emoji": "👏", "text": "Clap your hands!", "shot": "Badge: CLAP. All planets clap." },
+    { "id": "L42", "scene": "bridge", "singer": "all", "action": "clap", "emoji": "👏", "text": "(Clap, clap, clap!)", "shot": "Clap on each 'clap' with a little star pop." },
+    { "id": "L43", "scene": "bridge", "singer": "all", "action": "smile", "emoji": "😁", "text": "Give a smile!", "shot": "Badge: SMILE. Huge grins." },
+    { "id": "L44", "scene": "bridge", "singer": "all", "action": "smile", "emoji": "😁", "text": "(Big, big smile!)", "shot": "Smiles grow bigger on each 'big'." },
+    { "id": "L45", "scene": "bridge", "singer": "all", "action": "share", "emoji": "🧸", "text": "Share your toys!", "shot": "Badge: SHARE. Earth passes the ball to Mars." },
+    { "id": "L46", "scene": "bridge", "singer": "all", "action": "share", "emoji": "🧸", "text": "(You and me!)", "shot": "Mars passes it back." },
+    { "id": "L47", "scene": "bridge", "singer": "all", "emoji": "😊", "text": "Kindness makes us happy!", "shot": "Everyone bounces, hearts pop." },
+    { "id": "L48", "scene": "bridge", "singer": "all", "action": "wave", "emoji": "👋", "text": "Wave hello!", "shot": "Badge: WAVE. Everyone waves at the viewer." },
+    { "id": "L49", "scene": "bridge", "singer": "all", "action": "wave", "emoji": "👋", "text": "(Hello, hello!)", "shot": "Two-handed waves." },
+    { "id": "L50", "scene": "bridge", "singer": "all", "action": "help", "emoji": "🤝", "text": "Help a friend!", "shot": "Badge: HELP. Neptune lifts Pluto up." },
+    { "id": "L51", "scene": "bridge", "singer": "all", "action": "help", "emoji": "🤝", "text": "(Let's go, let's go!)", "shot": "Everyone marches on the spot holding hands." },
+    { "id": "L52", "scene": "bridge", "singer": "all", "action": "thanks", "emoji": "🙏", "text": "Say thank you! Say please!", "shot": "Badge: THANK YOU. 'Thank you!' and 'Please!' bubbles." },
+    { "id": "L53", "scene": "bridge", "singer": "all", "emoji": "🍭", "text": "Kindness is as sweet as can be!", "shot": "Candy-coloured hearts rain gently; everyone sways." },
+
+    { "id": "L54", "scene": "final", "singer": "all", "emoji": "💛", "text": "Be kind, be kind, every day!", "shot": "Rocky leads, planets follow in a line, bouncing on 'kind'." },
+    { "id": "L55", "scene": "final", "singer": "all", "emoji": "🚀", "text": "Let your kindness lead the way!", "shot": "Rocky points the way with a heart trail; everyone follows." },
+    { "id": "L56", "scene": "final", "singer": "all", "emoji": "🪐", "text": "From Mercury to Neptune too,", "shot": "All eight planets, Mercury to Neptune, pop up in order." },
+    { "id": "L57", "scene": "final", "singer": "all", "emoji": "🎉", "text": "There's so much kindness we can do!", "shot": "Everyone cheers with arms up." },
+    { "id": "L58", "scene": "final", "singer": "all", "emoji": "⭐", "text": "Kind hearts shining like the stars,", "shot": "Heart-shaped stars twinkle across the sky." },
+    { "id": "L59", "scene": "final", "singer": "all", "emoji": "💌", "text": "Sending love to planets far!", "shot": "Hearts float from planet to planet." },
+    { "id": "L60", "scene": "final", "singer": "all", "emoji": "🤗", "text": "We are friends, you and me,", "shot": "Group hug: everyone squishes together." },
+    { "id": "L61", "scene": "final", "singer": "all", "emoji": "🌍", "text": "Kindness makes the world happy!", "shot": "Earth in the middle with its happiest smile; everyone cheers." },
+
+    { "id": "L62", "scene": "outro", "singer": "all", "emoji": "⭐", "text": "Little stars, shine so bright,", "shot": "Night sky; smiling stars twinkle; the planets sway sleepily-happy." },
+    { "id": "L63", "scene": "outro", "singer": "all", "emoji": "☀️", "text": "Be kind in the day and night!", "shot": "Sun on 'day', Moon on 'night'." },
+    { "id": "L64", "scene": "outro", "singer": "all", "emoji": "💖", "text": "Spread your kindness everywhere!", "shot": "Hearts fill the whole sky." }
+  ],
+  "cards": [
+    { "id": "bye", "scene": "outro", "text": "Bye-bye, astronauts! 🚀", "from": 181.3, "shot": "Everyone waves; Rocky zooms off. Text only: this line is not sung in the song." }
+  ],
+  "not_sung": ["One big smile, one big cheer,", "Bye-bye, astronauts!"]
+}

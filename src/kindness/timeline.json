@@ -1,0 +1,2588 @@
+{
+ "title": "Kindness Across the Planets!",
+ "fps": 30,
+ "total": 185.051,
+ "bpm": 120.2,
+ "beat": 0.49917,
+ "firstBeat": 0.453,
+ "audio": "kindness/song.mp3",
+ "scenes": [
+  {
+   "id": "intro",
+   "name": "Intro - Hello, little astronauts!",
+   "theme": "space",
+   "about": "Rocky the Rocket greets the kids, then flies us past all the planets.",
+   "start": 0.0,
+   "first": 0.45,
+   "last": 14.44,
+   "lastWord": 13.66,
+   "end": 14.79
+  },
+  {
+   "id": "earth",
+   "name": "Verse 1 - Planet Earth",
+   "theme": "earth",
+   "about": "Earth says hello to Moon, gives a hug and shares a ball.",
+   "start": 14.79,
+   "first": 15.24,
+   "last": 28.52,
+   "lastWord": 27.98,
+   "end": 29.75
+  },
+  {
+   "id": "mars",
+   "name": "Verse 2 - Planet Mars",
+   "theme": "mars",
+   "about": "Mars feels blue under a rain cloud; Earth holds Mars' hand until a rainbow comes.",
+   "start": 29.75,
+   "first": 30.98,
+   "last": 44.54,
+   "lastWord": 43.78,
+   "end": 44.09
+  },
+  {
+   "id": "chorus1",
+   "name": "Chorus - Sing Along!",
+   "theme": "chorus",
+   "about": "The whole gang bounces, hugs, meets the Love Bug and circles the Sun.",
+   "start": 44.09,
+   "first": 44.54,
+   "last": 68.78,
+   "lastWord": 67.64,
+   "end": 69.7
+  },
+  {
+   "id": "jupiter",
+   "name": "Verse 3 - Planet Jupiter",
+   "theme": "jupiter",
+   "about": "Jupiter shares cookies with Moon and Pluto: one for you, one for me.",
+   "start": 69.7,
+   "first": 70.62,
+   "last": 82.44,
+   "lastWord": 82.0,
+   "end": 83.69
+  },
+  {
+   "id": "saturn",
+   "name": "Verse 4 - Planet Saturn",
+   "theme": "saturn",
+   "about": "Saturn says please and thank you, bumps Uranus' blocks and says sorry.",
+   "start": 83.69,
+   "first": 84.94,
+   "last": 97.48,
+   "lastWord": 96.38,
+   "end": 97.71
+  },
+  {
+   "id": "neptune",
+   "name": "Verse 5 - Planet Neptune",
+   "theme": "neptune",
+   "about": "Little Pluto falls down; Neptune helps them up and cheers them on.",
+   "start": 97.71,
+   "first": 98.16,
+   "last": 111.32,
+   "lastWord": 110.32,
+   "end": 110.87
+  },
+  {
+   "id": "chorus2",
+   "name": "Chorus - Repeat",
+   "theme": "chorus2",
+   "about": "Chorus again, now in a big circle around the Sun.",
+   "start": 110.87,
+   "first": 111.32,
+   "last": 135.48,
+   "lastWord": 134.68,
+   "end": 135.55
+  },
+  {
+   "id": "bridge",
+   "name": "Bridge - Action Time!",
+   "theme": "bridge",
+   "about": "Copy-along actions with big picture badges: clap, smile, share, wave, help, thank you.",
+   "start": 135.55,
+   "first": 136.0,
+   "last": 153.48,
+   "lastWord": 152.7,
+   "end": 153.57
+  },
+  {
+   "id": "final",
+   "name": "Final Chorus - Big Ending",
+   "theme": "final",
+   "about": "All eight planets from Mercury to Neptune, heart-stars and a group hug.",
+   "start": 153.57,
+   "first": 154.02,
+   "last": 169.0,
+   "lastWord": 168.2,
+   "end": 169.37
+  },
+  {
+   "id": "outro",
+   "name": "Outro - Little stars",
+   "theme": "night",
+   "about": "Night and day, a sky full of hearts, and everyone waves bye-bye.",
+   "start": 169.37,
+   "first": 169.82,
+   "last": 180.96,
+   "lastWord": 179.86,
+   "end": 185.051
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "singer": "rocket",
+   "emoji": "👋",
+   "text": "Hello, little astronauts!",
+   "start": 0.45,
+   "end": 3.14,
+   "words": [
+    {
+     "w": "Hello,",
+     "s": 0.45,
+     "e": 1.12
+    },
+    {
+     "w": "little",
+     "s": 1.12,
+     "e": 1.94
+    },
+    {
+     "w": "astronauts!",
+     "s": 1.94,
+     "e": 3.14
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "intro",
+   "singer": "rocket",
+   "emoji": "🚀",
+   "text": "Come along, let's fly away!",
+   "start": 4.38,
+   "end": 7.46,
+   "words": [
+    {
+     "w": "Come",
+     "s": 4.38,
+     "e": 4.76
+    },
+    {
+     "w": "along,",
+     "s": 4.76,
+     "e": 5.32
+    },
+    {
+     "w": "let's",
+     "s": 5.48,
+     "e": 5.96
+    },
+    {
+     "w": "fly",
+     "s": 5.96,
+     "e": 6.42
+    },
+    {
+     "w": "away!",
+     "s": 6.42,
+     "e": 7.46
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "intro",
+   "singer": "rocket",
+   "emoji": "✨",
+   "text": "Through the stars and planets bright,",
+   "start": 8.26,
+   "end": 11.26,
+   "words": [
+    {
+     "w": "Through",
+     "s": 8.26,
+     "e": 8.7
+    },
+    {
+     "w": "the",
+     "s": 8.7,
+     "e": 8.92
+    },
+    {
+     "w": "stars",
+     "s": 8.92,
+     "e": 9.32
+    },
+    {
+     "w": "and",
+     "s": 9.32,
+     "e": 9.84
+    },
+    {
+     "w": "planets",
+     "s": 9.84,
+     "e": 10.58
+    },
+    {
+     "w": "bright,",
+     "s": 10.58,
+     "e": 11.26
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "intro",
+   "singer": "rocket",
+   "emoji": "💖",
+   "text": "We'll spread kindness every day!",
+   "start": 11.6,
+   "end": 14.44,
+   "words": [
+    {
+     "w": "We'll",
+     "s": 11.6,
+     "e": 11.68
+    },
+    {
+     "w": "spread",
+     "s": 11.68,
+     "e": 11.94
+    },
+    {
+     "w": "kindness",
+     "s": 11.94,
+     "e": 12.68
+    },
+    {
+     "w": "every",
+     "s": 12.68,
+     "e": 13.66
+    },
+    {
+     "w": "day!",
+     "s": 13.66,
+     "e": 14.44
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "earth",
+   "singer": "earth",
+   "emoji": "😊",
+   "text": "On planet Earth, let's smile and say,",
+   "start": 15.24,
+   "end": 18.22,
+   "words": [
+    {
+     "w": "On",
+     "s": 15.24,
+     "e": 15.44
+    },
+    {
+     "w": "planet",
+     "s": 15.44,
+     "e": 15.88
+    },
+    {
+     "w": "Earth,",
+     "s": 15.88,
+     "e": 16.28
+    },
+    {
+     "w": "let's",
+     "s": 16.38,
+     "e": 16.9
+    },
+    {
+     "w": "smile",
+     "s": 16.9,
+     "e": 17.28
+    },
+    {
+     "w": "and",
+     "s": 17.28,
+     "e": 17.68
+    },
+    {
+     "w": "say,",
+     "s": 17.68,
+     "e": 18.22
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "earth",
+   "singer": "earth",
+   "emoji": "👋",
+   "text": "\"Hello, my friend! Have a lovely day!\"",
+   "start": 19.1,
+   "end": 22.32,
+   "words": [
+    {
+     "w": "\"Hello,",
+     "s": 19.1,
+     "e": 19.64
+    },
+    {
+     "w": "my",
+     "s": 19.74,
+     "e": 19.92
+    },
+    {
+     "w": "friend!",
+     "s": 19.92,
+     "e": 20.28
+    },
+    {
+     "w": "Have",
+     "s": 20.5,
+     "e": 20.78
+    },
+    {
+     "w": "a",
+     "s": 20.78,
+     "e": 21.02
+    },
+    {
+     "w": "lovely",
+     "s": 21.02,
+     "e": 21.5
+    },
+    {
+     "w": "day!\"",
+     "s": 21.5,
+     "e": 22.32
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "earth",
+   "singer": "earth",
+   "emoji": "🤗",
+   "text": "Give a hug and share a toy,",
+   "start": 22.32,
+   "end": 26.28,
+   "words": [
+    {
+     "w": "Give",
+     "s": 22.32,
+     "e": 23.74
+    },
+    {
+     "w": "a",
+     "s": 23.74,
+     "e": 23.96
+    },
+    {
+     "w": "hug",
+     "s": 23.96,
+     "e": 24.4
+    },
+    {
+     "w": "and",
+     "s": 24.4,
+     "e": 24.82
+    },
+    {
+     "w": "share",
+     "s": 24.82,
+     "e": 25.3
+    },
+    {
+     "w": "a",
+     "s": 25.3,
+     "e": 25.7
+    },
+    {
+     "w": "toy,",
+     "s": 25.7,
+     "e": 26.28
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "earth",
+   "singer": "earth",
+   "emoji": "🎉",
+   "text": "Kindness brings us lots of joy!",
+   "start": 26.28,
+   "end": 28.52,
+   "words": [
+    {
+     "w": "Kindness",
+     "s": 26.28,
+     "e": 26.92
+    },
+    {
+     "w": "brings",
+     "s": 26.92,
+     "e": 27.18
+    },
+    {
+     "w": "us",
+     "s": 27.18,
+     "e": 27.46
+    },
+    {
+     "w": "lots",
+     "s": 27.46,
+     "e": 27.7
+    },
+    {
+     "w": "of",
+     "s": 27.7,
+     "e": 27.98
+    },
+    {
+     "w": "joy!",
+     "s": 27.98,
+     "e": 28.52
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "mars",
+   "singer": "none",
+   "emoji": "💧",
+   "text": "On planet Mars, a friend feels blue,",
+   "start": 30.98,
+   "end": 34.26,
+   "words": [
+    {
+     "w": "On",
+     "s": 30.98,
+     "e": 31.42
+    },
+    {
+     "w": "planet",
+     "s": 31.42,
+     "e": 31.9
+    },
+    {
+     "w": "Mars,",
+     "s": 31.9,
+     "e": 32.34
+    },
+    {
+     "w": "a",
+     "s": 32.34,
+     "e": 32.76
+    },
+    {
+     "w": "friend",
+     "s": 32.76,
+     "e": 33.18
+    },
+    {
+     "w": "feels",
+     "s": 33.18,
+     "e": 33.62
+    },
+    {
+     "w": "blue,",
+     "s": 33.62,
+     "e": 34.26
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "mars",
+   "singer": "earth",
+   "emoji": "❓",
+   "text": "\"What can I do to help you?\"",
+   "start": 34.26,
+   "end": 38.76,
+   "words": [
+    {
+     "w": "\"What",
+     "s": 34.26,
+     "e": 35.4
+    },
+    {
+     "w": "can",
+     "s": 35.4,
+     "e": 35.76
+    },
+    {
+     "w": "I",
+     "s": 35.76,
+     "e": 35.98
+    },
+    {
+     "w": "do",
+     "s": 35.98,
+     "e": 36.48
+    },
+    {
+     "w": "to",
+     "s": 36.48,
+     "e": 37.4
+    },
+    {
+     "w": "help",
+     "s": 37.4,
+     "e": 37.72
+    },
+    {
+     "w": "you?\"",
+     "s": 37.72,
+     "e": 38.76
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "mars",
+   "singer": "earth",
+   "emoji": "🤝",
+   "text": "Hold a hand and say, \"It's okay!\"",
+   "start": 39.2,
+   "end": 42.06,
+   "words": [
+    {
+     "w": "Hold",
+     "s": 39.2,
+     "e": 39.76
+    },
+    {
+     "w": "a",
+     "s": 39.76,
+     "e": 39.98
+    },
+    {
+     "w": "hand",
+     "s": 39.98,
+     "e": 40.42
+    },
+    {
+     "w": "and",
+     "s": 40.42,
+     "e": 40.78
+    },
+    {
+     "w": "say,",
+     "s": 40.78,
+     "e": 41.24
+    },
+    {
+     "w": "\"It's",
+     "s": 41.24,
+     "e": 41.56
+    },
+    {
+     "w": "okay!\"",
+     "s": 41.56,
+     "e": 42.06
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "mars",
+   "singer": "earth",
+   "emoji": "🌈",
+   "text": "We'll make the sadness go away!",
+   "start": 42.06,
+   "end": 44.54,
+   "words": [
+    {
+     "w": "We'll",
+     "s": 42.06,
+     "e": 42.46
+    },
+    {
+     "w": "make",
+     "s": 42.46,
+     "e": 42.7
+    },
+    {
+     "w": "the",
+     "s": 42.7,
+     "e": 42.92
+    },
+    {
+     "w": "sadness",
+     "s": 42.92,
+     "e": 43.3
+    },
+    {
+     "w": "go",
+     "s": 43.3,
+     "e": 43.78
+    },
+    {
+     "w": "away!",
+     "s": 43.78,
+     "e": 44.54
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "💛",
+   "text": "Be kind, be kind, every day!",
+   "start": 44.54,
+   "end": 48.54,
+   "words": [
+    {
+     "w": "Be",
+     "s": 44.54,
+     "e": 45.76
+    },
+    {
+     "w": "kind,",
+     "s": 45.76,
+     "e": 46.38
+    },
+    {
+     "w": "be",
+     "s": 46.66,
+     "e": 46.8
+    },
+    {
+     "w": "kind,",
+     "s": 46.8,
+     "e": 47.44
+    },
+    {
+     "w": "every",
+     "s": 47.44,
+     "e": 47.88
+    },
+    {
+     "w": "day!",
+     "s": 47.88,
+     "e": 48.54
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "😁",
+   "text": "Share a smile along the way!",
+   "start": 48.54,
+   "end": 52.76,
+   "words": [
+    {
+     "w": "Share",
+     "s": 48.54,
+     "e": 49.68
+    },
+    {
+     "w": "a",
+     "s": 49.68,
+     "e": 49.94
+    },
+    {
+     "w": "smile",
+     "s": 49.94,
+     "e": 50.36
+    },
+    {
+     "w": "along",
+     "s": 50.36,
+     "e": 51.24
+    },
+    {
+     "w": "the",
+     "s": 51.24,
+     "e": 51.7
+    },
+    {
+     "w": "way!",
+     "s": 51.7,
+     "e": 52.76
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "🤗",
+   "text": "Help your friends, give a hug,",
+   "start": 52.76,
+   "end": 55.3,
+   "words": [
+    {
+     "w": "Help",
+     "s": 52.76,
+     "e": 53.68
+    },
+    {
+     "w": "your",
+     "s": 53.68,
+     "e": 53.94
+    },
+    {
+     "w": "friends,",
+     "s": 53.94,
+     "e": 54.34
+    },
+    {
+     "w": "give",
+     "s": 54.34,
+     "e": 54.74
+    },
+    {
+     "w": "a",
+     "s": 54.74,
+     "e": 54.96
+    },
+    {
+     "w": "hug,",
+     "s": 54.96,
+     "e": 55.3
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "🐞",
+   "text": "Spread your kindness like a love bug!",
+   "start": 55.3,
+   "end": 57.94,
+   "words": [
+    {
+     "w": "Spread",
+     "s": 55.3,
+     "e": 55.68
+    },
+    {
+     "w": "your",
+     "s": 55.68,
+     "e": 55.94
+    },
+    {
+     "w": "kindness",
+     "s": 55.94,
+     "e": 56.34
+    },
+    {
+     "w": "like",
+     "s": 56.34,
+     "e": 56.74
+    },
+    {
+     "w": "a",
+     "s": 56.74,
+     "e": 56.98
+    },
+    {
+     "w": "love",
+     "s": 56.98,
+     "e": 57.34
+    },
+    {
+     "w": "bug!",
+     "s": 57.34,
+     "e": 57.94
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "❤️",
+   "text": "Kind hands, kind hearts,",
+   "start": 57.94,
+   "end": 60.62,
+   "words": [
+    {
+     "w": "Kind",
+     "s": 57.94,
+     "e": 58.82
+    },
+    {
+     "w": "hands,",
+     "s": 58.82,
+     "e": 59.36
+    },
+    {
+     "w": "kind",
+     "s": 59.56,
+     "e": 59.84
+    },
+    {
+     "w": "hearts,",
+     "s": 59.84,
+     "e": 60.62
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "🤝",
+   "text": "That's where every friendship starts!",
+   "start": 60.62,
+   "end": 62.85,
+   "words": [
+    {
+     "w": "That's",
+     "s": 60.62,
+     "e": 61.88
+    },
+    {
+     "w": "where",
+     "s": 61.88,
+     "e": 61.98
+    },
+    {
+     "w": "every",
+     "s": 61.98,
+     "e": 62.25
+    },
+    {
+     "w": "friendship",
+     "s": 62.28,
+     "e": 62.55
+    },
+    {
+     "w": "starts!",
+     "s": 62.58,
+     "e": 62.85
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "🔄",
+   "text": "Round and round, across the sky,",
+   "start": 62.88,
+   "end": 65.02,
+   "words": [
+    {
+     "w": "Round",
+     "s": 62.88,
+     "e": 63.15
+    },
+    {
+     "w": "and",
+     "s": 63.18,
+     "e": 63.45
+    },
+    {
+     "w": "round,",
+     "s": 63.48,
+     "e": 63.75
+    },
+    {
+     "w": "across",
+     "s": 63.78,
+     "e": 64.05
+    },
+    {
+     "w": "the",
+     "s": 64.08,
+     "e": 64.36
+    },
+    {
+     "w": "sky,",
+     "s": 64.36,
+     "e": 65.02
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "scene": "chorus1",
+   "singer": "all",
+   "emoji": "⬆️",
+   "text": "Let's spread kindness way up high!",
+   "start": 65.34,
+   "end": 68.78,
+   "words": [
+    {
+     "w": "Let's",
+     "s": 65.34,
+     "e": 65.76
+    },
+    {
+     "w": "spread",
+     "s": 65.76,
+     "e": 65.94
+    },
+    {
+     "w": "kindness",
+     "s": 65.94,
+     "e": 66.64
+    },
+    {
+     "w": "way",
+     "s": 66.64,
+     "e": 67.26
+    },
+    {
+     "w": "up",
+     "s": 67.26,
+     "e": 67.64
+    },
+    {
+     "w": "high!",
+     "s": 67.64,
+     "e": 68.78
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "scene": "jupiter",
+   "singer": "jupiter",
+   "emoji": "🍪",
+   "text": "On Jupiter, let's share our treats,",
+   "start": 70.62,
+   "end": 74.16,
+   "words": [
+    {
+     "w": "On",
+     "s": 70.62,
+     "e": 71.46
+    },
+    {
+     "w": "Jupiter,",
+     "s": 71.46,
+     "e": 71.94
+    },
+    {
+     "w": "let's",
+     "s": 71.94,
+     "e": 72.9
+    },
+    {
+     "w": "share",
+     "s": 72.9,
+     "e": 73.26
+    },
+    {
+     "w": "our",
+     "s": 73.26,
+     "e": 73.66
+    },
+    {
+     "w": "treats,",
+     "s": 73.66,
+     "e": 74.16
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "scene": "jupiter",
+   "singer": "jupiter",
+   "emoji": "😋",
+   "text": "Yummy snacks for friends to eat!",
+   "start": 74.16,
+   "end": 77.38,
+   "words": [
+    {
+     "w": "Yummy",
+     "s": 74.16,
+     "e": 74.78
+    },
+    {
+     "w": "snacks",
+     "s": 74.78,
+     "e": 75.22
+    },
+    {
+     "w": "for",
+     "s": 75.22,
+     "e": 75.72
+    },
+    {
+     "w": "friends",
+     "s": 75.72,
+     "e": 76.26
+    },
+    {
+     "w": "to",
+     "s": 76.26,
+     "e": 76.66
+    },
+    {
+     "w": "eat!",
+     "s": 76.66,
+     "e": 77.38
+    }
+   ]
+  },
+  {
+   "id": "L23",
+   "scene": "jupiter",
+   "singer": "jupiter",
+   "emoji": "🍪",
+   "text": "One for you and one for me,",
+   "start": 78.16,
+   "end": 80.68,
+   "words": [
+    {
+     "w": "One",
+     "s": 78.16,
+     "e": 78.66
+    },
+    {
+     "w": "for",
+     "s": 78.66,
+     "e": 78.94
+    },
+    {
+     "w": "you",
+     "s": 78.94,
+     "e": 79.26
+    },
+    {
+     "w": "and",
+     "s": 79.26,
+     "e": 79.46
+    },
+    {
+     "w": "one",
+     "s": 79.46,
+     "e": 79.74
+    },
+    {
+     "w": "for",
+     "s": 79.74,
+     "e": 80.16
+    },
+    {
+     "w": "me,",
+     "s": 80.16,
+     "e": 80.68
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "scene": "jupiter",
+   "singer": "jupiter",
+   "emoji": "😊",
+   "text": "Sharing makes us happy!",
+   "start": 80.68,
+   "end": 82.44,
+   "words": [
+    {
+     "w": "Sharing",
+     "s": 80.68,
+     "e": 81.26
+    },
+    {
+     "w": "makes",
+     "s": 81.26,
+     "e": 81.7
+    },
+    {
+     "w": "us",
+     "s": 81.7,
+     "e": 82.0
+    },
+    {
+     "w": "happy!",
+     "s": 82.0,
+     "e": 82.44
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "scene": "saturn",
+   "singer": "saturn",
+   "emoji": "🍬",
+   "text": "Saturn says, \"Use words so sweet!\"",
+   "start": 84.94,
+   "end": 88.18,
+   "words": [
+    {
+     "w": "Saturn",
+     "s": 84.94,
+     "e": 85.82
+    },
+    {
+     "w": "says,",
+     "s": 85.82,
+     "e": 86.3
+    },
+    {
+     "w": "\"Use",
+     "s": 86.3,
+     "e": 86.84
+    },
+    {
+     "w": "words",
+     "s": 86.84,
+     "e": 87.16
+    },
+    {
+     "w": "so",
+     "s": 87.16,
+     "e": 87.54
+    },
+    {
+     "w": "sweet!\"",
+     "s": 87.54,
+     "e": 88.18
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "scene": "saturn",
+   "singer": "saturn",
+   "emoji": "🙏",
+   "text": "\"Please\" and \"Thank you\" sound so neat!",
+   "start": 88.18,
+   "end": 91.36,
+   "words": [
+    {
+     "w": "\"Please\"",
+     "s": 88.18,
+     "e": 88.7
+    },
+    {
+     "w": "and",
+     "s": 88.7,
+     "e": 88.94
+    },
+    {
+     "w": "\"Thank",
+     "s": 88.94,
+     "e": 89.28
+    },
+    {
+     "w": "you\"",
+     "s": 89.28,
+     "e": 89.78
+    },
+    {
+     "w": "sound",
+     "s": 89.78,
+     "e": 90.22
+    },
+    {
+     "w": "so",
+     "s": 90.22,
+     "e": 90.7
+    },
+    {
+     "w": "neat!",
+     "s": 90.7,
+     "e": 91.36
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "scene": "saturn",
+   "singer": "saturn",
+   "emoji": "🧱",
+   "text": "Say \"I'm sorry\" when we're wrong,",
+   "start": 92.16,
+   "end": 94.44,
+   "words": [
+    {
+     "w": "Say",
+     "s": 92.16,
+     "e": 92.72
+    },
+    {
+     "w": "\"I'm",
+     "s": 92.72,
+     "e": 93.02
+    },
+    {
+     "w": "sorry\"",
+     "s": 93.02,
+     "e": 93.32
+    },
+    {
+     "w": "when",
+     "s": 93.32,
+     "e": 93.68
+    },
+    {
+     "w": "we're",
+     "s": 93.68,
+     "e": 94.0
+    },
+    {
+     "w": "wrong,",
+     "s": 94.0,
+     "e": 94.44
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "scene": "saturn",
+   "singer": "saturn",
+   "emoji": "💪",
+   "text": "Kind words make our friendship strong!",
+   "start": 94.44,
+   "end": 97.48,
+   "words": [
+    {
+     "w": "Kind",
+     "s": 94.44,
+     "e": 95.2
+    },
+    {
+     "w": "words",
+     "s": 95.2,
+     "e": 95.44
+    },
+    {
+     "w": "make",
+     "s": 95.44,
+     "e": 95.72
+    },
+    {
+     "w": "our",
+     "s": 95.72,
+     "e": 95.96
+    },
+    {
+     "w": "friendship",
+     "s": 95.96,
+     "e": 96.38
+    },
+    {
+     "w": "strong!",
+     "s": 96.38,
+     "e": 97.48
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "scene": "neptune",
+   "singer": "none",
+   "emoji": "😮",
+   "text": "Neptune sees a friend fall down,",
+   "start": 98.16,
+   "end": 101.46,
+   "words": [
+    {
+     "w": "Neptune",
+     "s": 98.16,
+     "e": 98.84
+    },
+    {
+     "w": "sees",
+     "s": 98.84,
+     "e": 99.3
+    },
+    {
+     "w": "a",
+     "s": 99.3,
+     "e": 99.82
+    },
+    {
+     "w": "friend",
+     "s": 99.82,
+     "e": 100.16
+    },
+    {
+     "w": "fall",
+     "s": 100.16,
+     "e": 100.58
+    },
+    {
+     "w": "down,",
+     "s": 100.58,
+     "e": 101.46
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "scene": "neptune",
+   "singer": "neptune",
+   "emoji": "🙌",
+   "text": "Let's help them up, no need to frown!",
+   "start": 101.46,
+   "end": 105.2,
+   "words": [
+    {
+     "w": "Let's",
+     "s": 101.46,
+     "e": 102.5
+    },
+    {
+     "w": "help",
+     "s": 102.5,
+     "e": 102.7
+    },
+    {
+     "w": "them",
+     "s": 102.7,
+     "e": 102.96
+    },
+    {
+     "w": "up,",
+     "s": 102.96,
+     "e": 103.26
+    },
+    {
+     "w": "no",
+     "s": 103.5,
+     "e": 103.76
+    },
+    {
+     "w": "need",
+     "s": 103.76,
+     "e": 104.24
+    },
+    {
+     "w": "to",
+     "s": 104.24,
+     "e": 104.66
+    },
+    {
+     "w": "frown!",
+     "s": 104.66,
+     "e": 105.2
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "scene": "neptune",
+   "singer": "neptune",
+   "emoji": "📣",
+   "text": "Lend a hand and cheer them on,",
+   "start": 105.2,
+   "end": 108.48,
+   "words": [
+    {
+     "w": "Lend",
+     "s": 105.2,
+     "e": 106.7
+    },
+    {
+     "w": "a",
+     "s": 106.7,
+     "e": 106.96
+    },
+    {
+     "w": "hand",
+     "s": 106.96,
+     "e": 107.28
+    },
+    {
+     "w": "and",
+     "s": 107.28,
+     "e": 107.46
+    },
+    {
+     "w": "cheer",
+     "s": 107.46,
+     "e": 107.7
+    },
+    {
+     "w": "them",
+     "s": 107.7,
+     "e": 107.98
+    },
+    {
+     "w": "on,",
+     "s": 107.98,
+     "e": 108.48
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "scene": "neptune",
+   "singer": "neptune",
+   "emoji": "💪",
+   "text": "Together we are super strong!",
+   "start": 108.48,
+   "end": 111.32,
+   "words": [
+    {
+     "w": "Together",
+     "s": 108.48,
+     "e": 109.22
+    },
+    {
+     "w": "we",
+     "s": 109.22,
+     "e": 109.74
+    },
+    {
+     "w": "are",
+     "s": 109.74,
+     "e": 109.96
+    },
+    {
+     "w": "super",
+     "s": 109.96,
+     "e": 110.32
+    },
+    {
+     "w": "strong!",
+     "s": 110.32,
+     "e": 111.32
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "💛",
+   "text": "Be kind, be kind, every day!",
+   "start": 111.32,
+   "end": 116.16,
+   "words": [
+    {
+     "w": "Be",
+     "s": 111.32,
+     "e": 112.8
+    },
+    {
+     "w": "kind,",
+     "s": 112.8,
+     "e": 113.32
+    },
+    {
+     "w": "be",
+     "s": 113.54,
+     "e": 113.78
+    },
+    {
+     "w": "kind,",
+     "s": 113.78,
+     "e": 114.5
+    },
+    {
+     "w": "every",
+     "s": 114.58,
+     "e": 115.4
+    },
+    {
+     "w": "day!",
+     "s": 115.4,
+     "e": 116.16
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "😁",
+   "text": "Share a smile along the way!",
+   "start": 116.16,
+   "end": 119.42,
+   "words": [
+    {
+     "w": "Share",
+     "s": 116.16,
+     "e": 116.68
+    },
+    {
+     "w": "a",
+     "s": 116.68,
+     "e": 116.94
+    },
+    {
+     "w": "smile",
+     "s": 116.94,
+     "e": 117.34
+    },
+    {
+     "w": "along",
+     "s": 117.34,
+     "e": 118.24
+    },
+    {
+     "w": "the",
+     "s": 118.24,
+     "e": 118.68
+    },
+    {
+     "w": "way!",
+     "s": 118.68,
+     "e": 119.42
+    }
+   ]
+  },
+  {
+   "id": "L35",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "🤗",
+   "text": "Help your friends, give a hug,",
+   "start": 119.42,
+   "end": 122.46,
+   "words": [
+    {
+     "w": "Help",
+     "s": 119.42,
+     "e": 120.42
+    },
+    {
+     "w": "your",
+     "s": 120.42,
+     "e": 120.62
+    },
+    {
+     "w": "friends,",
+     "s": 120.62,
+     "e": 121.26
+    },
+    {
+     "w": "give",
+     "s": 121.26,
+     "e": 121.74
+    },
+    {
+     "w": "a",
+     "s": 121.74,
+     "e": 121.96
+    },
+    {
+     "w": "hug,",
+     "s": 121.96,
+     "e": 122.46
+    }
+   ]
+  },
+  {
+   "id": "L36",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "🐞",
+   "text": "Spread your kindness like a love bug!",
+   "start": 122.46,
+   "end": 125.2,
+   "words": [
+    {
+     "w": "Spread",
+     "s": 122.46,
+     "e": 123.14
+    },
+    {
+     "w": "your",
+     "s": 123.14,
+     "e": 123.42
+    },
+    {
+     "w": "kindness",
+     "s": 123.42,
+     "e": 123.8
+    },
+    {
+     "w": "like",
+     "s": 123.8,
+     "e": 124.22
+    },
+    {
+     "w": "a",
+     "s": 124.22,
+     "e": 124.44
+    },
+    {
+     "w": "love",
+     "s": 124.44,
+     "e": 124.7
+    },
+    {
+     "w": "bug!",
+     "s": 124.7,
+     "e": 125.2
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "❤️",
+   "text": "Kind hands, kind hearts,",
+   "start": 125.2,
+   "end": 127.12,
+   "words": [
+    {
+     "w": "Kind",
+     "s": 125.2,
+     "e": 125.84
+    },
+    {
+     "w": "hands,",
+     "s": 125.84,
+     "e": 126.32
+    },
+    {
+     "w": "kind",
+     "s": 126.46,
+     "e": 126.7
+    },
+    {
+     "w": "hearts,",
+     "s": 126.7,
+     "e": 127.12
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "🤝",
+   "text": "That's where every friendship starts!",
+   "start": 127.12,
+   "end": 129.34,
+   "words": [
+    {
+     "w": "That's",
+     "s": 127.12,
+     "e": 127.8
+    },
+    {
+     "w": "where",
+     "s": 127.8,
+     "e": 127.96
+    },
+    {
+     "w": "every",
+     "s": 127.96,
+     "e": 128.4
+    },
+    {
+     "w": "friendship",
+     "s": 128.4,
+     "e": 128.78
+    },
+    {
+     "w": "starts!",
+     "s": 128.78,
+     "e": 129.34
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "🔄",
+   "text": "Round and round, across the sky,",
+   "start": 129.34,
+   "end": 131.24,
+   "words": [
+    {
+     "w": "Round",
+     "s": 129.34,
+     "e": 129.72
+    },
+    {
+     "w": "and",
+     "s": 129.72,
+     "e": 129.94
+    },
+    {
+     "w": "round,",
+     "s": 129.94,
+     "e": 130.3
+    },
+    {
+     "w": "across",
+     "s": 130.3,
+     "e": 130.3
+    },
+    {
+     "w": "the",
+     "s": 130.3,
+     "e": 130.6
+    },
+    {
+     "w": "sky,",
+     "s": 130.6,
+     "e": 131.24
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "scene": "chorus2",
+   "singer": "all",
+   "emoji": "⬆️",
+   "text": "Let's spread kindness way up high!",
+   "start": 132.5,
+   "end": 135.48,
+   "words": [
+    {
+     "w": "Let's",
+     "s": 132.5,
+     "e": 133.26
+    },
+    {
+     "w": "spread",
+     "s": 133.26,
+     "e": 133.44
+    },
+    {
+     "w": "kindness",
+     "s": 133.44,
+     "e": 133.84
+    },
+    {
+     "w": "way",
+     "s": 133.84,
+     "e": 134.22
+    },
+    {
+     "w": "up",
+     "s": 134.22,
+     "e": 134.68
+    },
+    {
+     "w": "high!",
+     "s": 134.68,
+     "e": 135.48
+    }
+   ]
+  },
+  {
+   "id": "L41",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "clap",
+   "emoji": "👏",
+   "text": "Clap your hands!",
+   "start": 136.0,
+   "end": 137.44,
+   "words": [
+    {
+     "w": "Clap",
+     "s": 136.0,
+     "e": 136.7
+    },
+    {
+     "w": "your",
+     "s": 136.7,
+     "e": 136.94
+    },
+    {
+     "w": "hands!",
+     "s": 136.94,
+     "e": 137.44
+    }
+   ]
+  },
+  {
+   "id": "L42",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "clap",
+   "emoji": "👏",
+   "text": "(Clap, clap, clap!)",
+   "start": 137.44,
+   "end": 138.46,
+   "words": [
+    {
+     "w": "(Clap,",
+     "s": 137.44,
+     "e": 137.78
+    },
+    {
+     "w": "clap,",
+     "s": 138.08,
+     "e": 138.24
+    },
+    {
+     "w": "clap!)",
+     "s": 138.28,
+     "e": 138.46
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "smile",
+   "emoji": "😁",
+   "text": "Give a smile!",
+   "start": 138.46,
+   "end": 139.36,
+   "words": [
+    {
+     "w": "Give",
+     "s": 138.46,
+     "e": 138.74
+    },
+    {
+     "w": "a",
+     "s": 138.74,
+     "e": 138.9
+    },
+    {
+     "w": "smile!",
+     "s": 138.9,
+     "e": 139.36
+    }
+   ]
+  },
+  {
+   "id": "L44",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "smile",
+   "emoji": "😁",
+   "text": "(Big, big smile!)",
+   "start": 139.36,
+   "end": 140.28,
+   "words": [
+    {
+     "w": "(Big,",
+     "s": 139.36,
+     "e": 139.68
+    },
+    {
+     "w": "big",
+     "s": 139.68,
+     "e": 139.88
+    },
+    {
+     "w": "smile!)",
+     "s": 139.88,
+     "e": 140.28
+    }
+   ]
+  },
+  {
+   "id": "L45",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "share",
+   "emoji": "🧸",
+   "text": "Share your toys!",
+   "start": 140.28,
+   "end": 141.4,
+   "words": [
+    {
+     "w": "Share",
+     "s": 140.28,
+     "e": 140.7
+    },
+    {
+     "w": "your",
+     "s": 140.7,
+     "e": 140.92
+    },
+    {
+     "w": "toys!",
+     "s": 140.92,
+     "e": 141.4
+    }
+   ]
+  },
+  {
+   "id": "L46",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "share",
+   "emoji": "🧸",
+   "text": "(You and me!)",
+   "start": 141.4,
+   "end": 142.32,
+   "words": [
+    {
+     "w": "(You",
+     "s": 141.4,
+     "e": 141.68
+    },
+    {
+     "w": "and",
+     "s": 141.68,
+     "e": 141.92
+    },
+    {
+     "w": "me!)",
+     "s": 141.92,
+     "e": 142.32
+    }
+   ]
+  },
+  {
+   "id": "L47",
+   "scene": "bridge",
+   "singer": "all",
+   "emoji": "😊",
+   "text": "Kindness makes us happy!",
+   "start": 142.32,
+   "end": 144.02,
+   "words": [
+    {
+     "w": "Kindness",
+     "s": 142.32,
+     "e": 142.94
+    },
+    {
+     "w": "makes",
+     "s": 142.94,
+     "e": 143.16
+    },
+    {
+     "w": "us",
+     "s": 143.16,
+     "e": 143.5
+    },
+    {
+     "w": "happy!",
+     "s": 143.5,
+     "e": 144.02
+    }
+   ]
+  },
+  {
+   "id": "L48",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "wave",
+   "emoji": "👋",
+   "text": "Wave hello!",
+   "start": 144.02,
+   "end": 145.24,
+   "words": [
+    {
+     "w": "Wave",
+     "s": 144.02,
+     "e": 144.7
+    },
+    {
+     "w": "hello!",
+     "s": 144.7,
+     "e": 145.24
+    }
+   ]
+  },
+  {
+   "id": "L49",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "wave",
+   "emoji": "👋",
+   "text": "(Hello, hello!)",
+   "start": 145.24,
+   "end": 146.2,
+   "words": [
+    {
+     "w": "(Hello,",
+     "s": 145.24,
+     "e": 145.68
+    },
+    {
+     "w": "hello!)",
+     "s": 145.68,
+     "e": 146.2
+    }
+   ]
+  },
+  {
+   "id": "L50",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "help",
+   "emoji": "🤝",
+   "text": "Help a friend!",
+   "start": 146.2,
+   "end": 147.24,
+   "words": [
+    {
+     "w": "Help",
+     "s": 146.2,
+     "e": 146.66
+    },
+    {
+     "w": "a",
+     "s": 146.66,
+     "e": 146.92
+    },
+    {
+     "w": "friend!",
+     "s": 146.92,
+     "e": 147.24
+    }
+   ]
+  },
+  {
+   "id": "L51",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "help",
+   "emoji": "🤝",
+   "text": "(Let's go, let's go!)",
+   "start": 147.24,
+   "end": 148.3,
+   "words": [
+    {
+     "w": "(Let's",
+     "s": 147.24,
+     "e": 147.48
+    },
+    {
+     "w": "go,",
+     "s": 147.48,
+     "e": 147.7
+    },
+    {
+     "w": "let's",
+     "s": 147.7,
+     "e": 148.0
+    },
+    {
+     "w": "go!)",
+     "s": 148.0,
+     "e": 148.3
+    }
+   ]
+  },
+  {
+   "id": "L52",
+   "scene": "bridge",
+   "singer": "all",
+   "action": "thanks",
+   "emoji": "🙏",
+   "text": "Say thank you! Say please!",
+   "start": 148.3,
+   "end": 150.48,
+   "words": [
+    {
+     "w": "Say",
+     "s": 148.3,
+     "e": 148.88
+    },
+    {
+     "w": "thank",
+     "s": 148.88,
+     "e": 149.16
+    },
+    {
+     "w": "you!",
+     "s": 149.16,
+     "e": 149.56
+    },
+    {
+     "w": "Say",
+     "s": 149.56,
+     "e": 149.88
+    },
+    {
+     "w": "please!",
+     "s": 149.88,
+     "e": 150.48
+    }
+   ]
+  },
+  {
+   "id": "L53",
+   "scene": "bridge",
+   "singer": "all",
+   "emoji": "🍭",
+   "text": "Kindness is as sweet as can be!",
+   "start": 150.48,
+   "end": 153.48,
+   "words": [
+    {
+     "w": "Kindness",
+     "s": 150.48,
+     "e": 151.46
+    },
+    {
+     "w": "is",
+     "s": 151.46,
+     "e": 151.76
+    },
+    {
+     "w": "as",
+     "s": 151.76,
+     "e": 151.9
+    },
+    {
+     "w": "sweet",
+     "s": 151.9,
+     "e": 152.24
+    },
+    {
+     "w": "as",
+     "s": 152.24,
+     "e": 152.42
+    },
+    {
+     "w": "can",
+     "s": 152.42,
+     "e": 152.7
+    },
+    {
+     "w": "be!",
+     "s": 152.7,
+     "e": 153.48
+    }
+   ]
+  },
+  {
+   "id": "L54",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "💛",
+   "text": "Be kind, be kind, every day!",
+   "start": 154.02,
+   "end": 156.26,
+   "words": [
+    {
+     "w": "Be",
+     "s": 154.02,
+     "e": 154.78
+    },
+    {
+     "w": "kind,",
+     "s": 154.78,
+     "e": 155.22
+    },
+    {
+     "w": "be",
+     "s": 155.34,
+     "e": 155.42
+    },
+    {
+     "w": "kind,",
+     "s": 155.42,
+     "e": 155.66
+    },
+    {
+     "w": "every",
+     "s": 155.66,
+     "e": 155.88
+    },
+    {
+     "w": "day!",
+     "s": 155.88,
+     "e": 156.26
+    }
+   ]
+  },
+  {
+   "id": "L55",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "🚀",
+   "text": "Let your kindness lead the way!",
+   "start": 156.26,
+   "end": 158.16,
+   "words": [
+    {
+     "w": "Let",
+     "s": 156.26,
+     "e": 156.62
+    },
+    {
+     "w": "your",
+     "s": 156.62,
+     "e": 156.9
+    },
+    {
+     "w": "kindness",
+     "s": 156.9,
+     "e": 157.34
+    },
+    {
+     "w": "lead",
+     "s": 157.34,
+     "e": 157.7
+    },
+    {
+     "w": "the",
+     "s": 157.7,
+     "e": 157.94
+    },
+    {
+     "w": "way!",
+     "s": 157.94,
+     "e": 158.16
+    }
+   ]
+  },
+  {
+   "id": "L56",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "🪐",
+   "text": "From Mercury to Neptune too,",
+   "start": 158.16,
+   "end": 160.2,
+   "words": [
+    {
+     "w": "From",
+     "s": 158.16,
+     "e": 158.42
+    },
+    {
+     "w": "Mercury",
+     "s": 158.42,
+     "e": 158.86
+    },
+    {
+     "w": "to",
+     "s": 158.86,
+     "e": 159.42
+    },
+    {
+     "w": "Neptune",
+     "s": 159.42,
+     "e": 159.86
+    },
+    {
+     "w": "too,",
+     "s": 159.86,
+     "e": 160.2
+    }
+   ]
+  },
+  {
+   "id": "L57",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "🎉",
+   "text": "There's so much kindness we can do!",
+   "start": 160.2,
+   "end": 162.24,
+   "words": [
+    {
+     "w": "There's",
+     "s": 160.2,
+     "e": 160.48
+    },
+    {
+     "w": "so",
+     "s": 160.48,
+     "e": 160.7
+    },
+    {
+     "w": "much",
+     "s": 160.7,
+     "e": 160.92
+    },
+    {
+     "w": "kindness",
+     "s": 160.92,
+     "e": 161.26
+    },
+    {
+     "w": "we",
+     "s": 161.26,
+     "e": 161.68
+    },
+    {
+     "w": "can",
+     "s": 161.68,
+     "e": 161.92
+    },
+    {
+     "w": "do!",
+     "s": 161.92,
+     "e": 162.24
+    }
+   ]
+  },
+  {
+   "id": "L58",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "⭐",
+   "text": "Kind hearts shining like the stars,",
+   "start": 162.22,
+   "end": 164.4,
+   "words": [
+    {
+     "w": "Kind",
+     "s": 162.22,
+     "e": 162.7
+    },
+    {
+     "w": "hearts",
+     "s": 162.7,
+     "e": 162.9
+    },
+    {
+     "w": "shining",
+     "s": 162.9,
+     "e": 163.32
+    },
+    {
+     "w": "like",
+     "s": 163.32,
+     "e": 163.68
+    },
+    {
+     "w": "the",
+     "s": 163.68,
+     "e": 163.86
+    },
+    {
+     "w": "stars,",
+     "s": 163.86,
+     "e": 164.4
+    }
+   ]
+  },
+  {
+   "id": "L59",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "💌",
+   "text": "Sending love to planets far!",
+   "start": 164.4,
+   "end": 165.42,
+   "words": [
+    {
+     "w": "Sending",
+     "s": 164.4,
+     "e": 164.62
+    },
+    {
+     "w": "love",
+     "s": 164.62,
+     "e": 164.68
+    },
+    {
+     "w": "to",
+     "s": 164.68,
+     "e": 164.94
+    },
+    {
+     "w": "planets",
+     "s": 164.94,
+     "e": 165.2
+    },
+    {
+     "w": "far!",
+     "s": 165.2,
+     "e": 165.42
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "🤗",
+   "text": "We are friends, you and me,",
+   "start": 165.42,
+   "end": 167.04,
+   "words": [
+    {
+     "w": "We",
+     "s": 165.42,
+     "e": 165.48
+    },
+    {
+     "w": "are",
+     "s": 165.48,
+     "e": 165.56
+    },
+    {
+     "w": "friends,",
+     "s": 165.56,
+     "e": 166.14
+    },
+    {
+     "w": "you",
+     "s": 166.14,
+     "e": 166.26
+    },
+    {
+     "w": "and",
+     "s": 166.26,
+     "e": 166.4
+    },
+    {
+     "w": "me,",
+     "s": 166.4,
+     "e": 167.04
+    }
+   ]
+  },
+  {
+   "id": "L61",
+   "scene": "final",
+   "singer": "all",
+   "emoji": "🌍",
+   "text": "Kindness makes the world happy!",
+   "start": 167.04,
+   "end": 169.0,
+   "words": [
+    {
+     "w": "Kindness",
+     "s": 167.04,
+     "e": 167.42
+    },
+    {
+     "w": "makes",
+     "s": 167.42,
+     "e": 167.64
+    },
+    {
+     "w": "the",
+     "s": 167.64,
+     "e": 167.94
+    },
+    {
+     "w": "world",
+     "s": 167.94,
+     "e": 168.2
+    },
+    {
+     "w": "happy!",
+     "s": 168.2,
+     "e": 169.0
+    }
+   ]
+  },
+  {
+   "id": "L62",
+   "scene": "outro",
+   "singer": "all",
+   "emoji": "⭐",
+   "text": "Little stars, shine so bright,",
+   "start": 169.82,
+   "end": 173.36,
+   "words": [
+    {
+     "w": "Little",
+     "s": 169.82,
+     "e": 171.28
+    },
+    {
+     "w": "stars,",
+     "s": 171.28,
+     "e": 171.78
+    },
+    {
+     "w": "shine",
+     "s": 171.78,
+     "e": 172.2
+    },
+    {
+     "w": "so",
+     "s": 172.2,
+     "e": 172.62
+    },
+    {
+     "w": "bright,",
+     "s": 172.62,
+     "e": 173.36
+    }
+   ]
+  },
+  {
+   "id": "L63",
+   "scene": "outro",
+   "singer": "all",
+   "emoji": "☀️",
+   "text": "Be kind in the day and night!",
+   "start": 174.32,
+   "end": 177.42,
+   "words": [
+    {
+     "w": "Be",
+     "s": 174.32,
+     "e": 174.74
+    },
+    {
+     "w": "kind",
+     "s": 174.74,
+     "e": 175.28
+    },
+    {
+     "w": "in",
+     "s": 175.28,
+     "e": 175.74
+    },
+    {
+     "w": "the",
+     "s": 175.74,
+     "e": 175.92
+    },
+    {
+     "w": "day",
+     "s": 175.92,
+     "e": 176.26
+    },
+    {
+     "w": "and",
+     "s": 176.26,
+     "e": 176.64
+    },
+    {
+     "w": "night!",
+     "s": 176.64,
+     "e": 177.42
+    }
+   ]
+  },
+  {
+   "id": "L64",
+   "scene": "outro",
+   "singer": "all",
+   "emoji": "💖",
+   "text": "Spread your kindness everywhere!",
+   "start": 178.66,
+   "end": 180.96,
+   "words": [
+    {
+     "w": "Spread",
+     "s": 178.66,
+     "e": 179.16
+    },
+    {
+     "w": "your",
+     "s": 179.16,
+     "e": 179.42
+    },
+    {
+     "w": "kindness",
+     "s": 179.42,
+     "e": 179.86
+    },
+    {
+     "w": "everywhere!",
+     "s": 179.86,
+     "e": 180.96
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "bye",
+   "scene": "outro",
+   "text": "Bye-bye, astronauts! 🚀",
+   "from": 181.3,
+   "shot": "Everyone waves; Rocky zooms off. Text only: this line is not sung in the song."
+  }
+ ]
+}
