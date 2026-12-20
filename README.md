@@ -45,6 +45,6 @@ from one timeline. Only Three.js (all characters, props and skies) and Remotion 
 | `src/kindness/engine.ts` | Blends keys, adds beat bounce (120 BPM), blinks, lip-sync, hand-holding |
 
 ```bash
-bash scripts/kindness/render.sh   # → out/kindness-across-the-planets-{wide,tall}.mp4 + thumbnails
+bash scripts/kindness/render.sh   # → out/kindness-across-the-planets-{16x9,9x16}.mp4 + thumbnails
 npm run studio                    # preview KindnessWide / KindnessTall
 ```

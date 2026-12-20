@@ -5,8 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 python3 scripts/kindness/build_timeline.py > /dev/null
 mkdir -p out
-for c in Wide Tall; do
-  npx remotion still src/index.ts KindnessThumb$c out/kindness-across-the-planets-thumb-${c,,}.png
-  npx remotion render src/index.ts Kindness$c out/kindness-across-the-planets-${c,,}.mp4 --crf=18 --audio-bitrate=192k
+for c in Wide:16x9 Tall:9x16; do
+  n=${c#*:}; c=${c%%:*}
+  npx remotion still src/index.ts KindnessThumb$c out/kindness-across-the-planets-thumb-$n.png
+  npx remotion render src/index.ts Kindness$c out/kindness-across-the-planets-$n.mp4 --crf=18 --audio-bitrate=192k
 done
 echo Done.
