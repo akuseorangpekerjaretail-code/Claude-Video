@@ -1,0 +1,344 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "segments": [
+   {
+    "text": "Day one as team lead. Jake called me 'boss man' in front of everyone.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Was it nice or rude?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I don't know! That's the problem!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'boss man.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Drink your coffee. So. Jake.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Jake, who took credit for my stock room. Now I give him his schedule.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Part of me wants to give him all the bad shifts. Just a little.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Leo!",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Only a little!",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And the other part?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "The other part wants to be his best friend, so he likes me.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So one part wants payback. One part wants to be liked.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... When you say it like that, I sound like a soap opera.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Here's the truth. Your team doesn't need a friend. They don't need a judge.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "They need someone fair.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I learned that the hard way. I tried to be everyone's friend. Then nobody listened.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So I have to be... the bad guy?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. Fair isn't bad. Fair is safe. Everyone knows the rules. Everyone gets the same.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You remember Dave? From the factory?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave who got your job? Dave who sold you the coffee machine?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Same Dave. After he became team lead, I was angry. I waited for him to fail.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "segments": [
+   {
+    "text": "But on his first day, Dave called a meeting. He said:",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "'Ray fixes every machine in this building. From now on, everyone knows it.'",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Wait. He gave you credit?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "In front of everyone. The thing I never did for myself... he did for me.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... So Dave was a good boss?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave was a fair boss. And that's why I still answer when his machine breaks.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay. Fair. But how? Jake makes it hard.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three things.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Talk one-on-one, early. This week, sit with Jake. Ten minutes. Ask what he's good at.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "What if he says 'everything'?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then ask what he likes. People tell the truth about what they like.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. Same rules for everyone. Same shift rotation. Write it down. Put it on the wall.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then nobody can say you have favorites. Not even you.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. Give credit out loud. When someone does good work, say it. In front of the team.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Even... Jake?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Especially Jake.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So I talked to Jake. Turns out he's amazing with customers. Angry customers leave smiling.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And the stock room?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "segments": [
+   {
+    "text": "He can't stand the stock room. That's why he left early that day. He felt useless back there.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So you two are...",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "The perfect team. I fix things. He talks to people.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Yesterday, in the meeting, I said: 'Jake turned three complaints into thank-yous this week.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And Jake said: 'Leo set up the stock room. That's why we find everything.' In front of everyone.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay. I'm crying a little.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Credit given is credit returned.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray... I think I just did a Dave.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You did a Dave. I'm proud of you, kid.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You've never said that before.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You've never been fair to Jake before.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... No. No, no, no.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray? Is the machine okay?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. That's... a whole other problem.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ever had to lead a friend? Tell us how it went in the comments.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]

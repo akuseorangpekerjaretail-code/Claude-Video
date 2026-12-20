@@ -1,0 +1,350 @@
+[
+ {
+  "lines": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "segments": [
+   {
+    "text": "Ray. Why are you making coffee in a soup pot?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "The machine is resting.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "For three days?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "It's a long rest.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray, sit down. Drink your... wait. There's no coffee.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray, why didn't you tell us?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "It's my stall. My problem. I'll fix it.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You fix machines! Why isn't it fixed?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... I don't have the part. Only one man knows where to find this part.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I'm not calling Dave.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Define 'not calling Dave.'",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Don't you dare use my line.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray. Remember my first night here? You told me every yes to them is a no to you.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You say yes to everyone here. When was the last time someone helped you?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And you told me: tell people what you need. Your work doesn't speak for itself. You have to translate.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "So translate, Ray. What do you need?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... I need help.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Was that so hard?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Yes.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You know why I don't call? When the factory closed, I was ashamed. Everyone had a plan. I didn't.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave called me every week that year. I never picked up.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Fifty-two?",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One a week. A whole year.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Then one day, a box arrives. Inside, this coffee machine. And a note.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "segments": [
+   {
+    "text": "Wait... he didn't sell it to you?",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I told you he sold it. Because 'my friend gave me a gift and I never said thank you' is harder to say.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Oh, Ray.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Okay. Our turn. Three steps. For you.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "One. Say what you need. Plain words. No 'I'm fine.'",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I need... one small valve. And maybe some help.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Two. Let people help. Even if they do it differently.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I already made you a sign while the machine's off.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... That's actually good.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Fifteen minutes a day, Ray.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Three. Make the call you're avoiding.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray? ... Ray, is that you?",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Dave. The machine you gave me. It stopped.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I'm two streets away. I'll bring the part.",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Twenty years, and the first call is about the machine?",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Thank you. For the machine. For the calls. For all of it.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "You took your time.",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "I was learning. Slowly.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down. Everyone. Drink your coffee.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Is this the famous coffee? The one that tasted like an old boot?",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Who told you that?",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Ray, look.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "This whole wall is stuff you taught us.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "No. This wall is stuff you did. I just made coffee.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ },
+ {
+  "lines": [
+   50,
+   51,
+   52,
+   53,
+   54
+  ],
+  "segments": [
+   {
+    "text": "Who helps you? Tag them in the comments. Tell them thank you.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "And thank you for watching season one.",
+    "voice": "v1:9kGET5ZqvfLsgMOnEZ9R6YfarzNaSiZiN_1lO0STXv5mbT5quEC9Y-eBwcVb",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Same stall. Same night. New problems.",
+    "voice": "v1:QjhY5KgzXNetptPcCMvOl4RrSE-63jFP-6e6KJzSsjGUJ4vTbBFvmBywT-4",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "... Do you have decaf?",
+    "voice": "v1:PgqoydYNYLyVpBucTRSMWrNlDXWMExWu99M9Dn9rTlGAMLyrtPnDR73Rz3qP",
+    "pause_after_ms": 1400
+   },
+   {
+    "text": "Sit down, Dave.",
+    "voice": "v1:R1ZnFW79Lr2KUVghyEn42MNLvErRcw44M0eKbNuhJ41vpYBIz9SBothgy96uSqed04Uo",
+    "pause_after_ms": 1400
+   }
+  ]
+ }
+]

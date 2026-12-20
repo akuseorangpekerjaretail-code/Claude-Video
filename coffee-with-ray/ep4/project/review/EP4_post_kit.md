@@ -1,6 +1,6 @@
 # EP4 "I Can't Say No" — Post Kit
 
-Files: `EP4_16x9.mp4` (YouTube), `EP4_9x16.mp4` (TikTok / Reels / Shorts), `EP4_cover_tiktok.jpg`, `EP4_captions_en.srt`.
+Files: `EP4_16x9.mp4` (YouTube), `EP4_9x16.mp4` (TikTok / Reels / Shorts), `EP4_cover_tiktok.jpg`, `EP4_thumbnail_yt.jpg` (YouTube thumbnail, 1280x720; ThumbYT comp, frame 1680), `EP4_captions_en.srt`.
 Length 3:00. Mia's first episode in person.
 
 ## Before you post (checklist)

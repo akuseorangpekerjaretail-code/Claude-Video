@@ -2,7 +2,7 @@
 
 Branch: `claude/beautiful-allen-aef9sr`. Use the `coffee-with-ray-studio` skill (show bible, pipeline, platforms).
 
-## State (Dec 11, 2026)
+## State (Dec 12, 2026)
 - Director restarted the series after EP1. Rules: **no money topics**, TikTok-safe words (see `series-plan.md`).
 - Season 1 scripts EP2–EP10: `season1-all-scripts.md` (EP2–EP5 approved; EP6–EP10 drafts, director has not commented yet).
 - **EP2 DONE** (3:06 = 5,595 frames). Project: `ep2/project` (source + voices + `review/` cover, .srt, post kit). Final mp4s are NOT in git (too big).
@@ -54,7 +54,41 @@ Script: `ep3/script.md` (approved). Leo + Ray; Mia only on Leo's phone (post + t
 - Full render both formats in parallel (concurrency 1 each). 16:9: 0 broken frames. 9:16: scan flagged 5151 = end-card wipe start (real cut, checked by eye). Both 5,329 frames, 177.6 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini).
 - **EP7 DONE**: review/ has EP7_16x9.mp4 + EP7_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
 
-## NEXT: EP8 "I'm Scared To Say Yes"
+## EP8 progress (Dec 12)
+- `ep8/project` built from ep7: 56 lines (Leo + Ray + Mia in person), comps Episode8/Episode8Vertical, overlays/cover/end card (next = "Now I'm The Boss Of Jake"), quote "You don't have to feel ready. / You have to be willing.", STEPS LIST WHAT YOU ALREADY KNOW / ASK FOR HELP EARLY / GIVE IT 30 DAYS.
+- Pinned drawing on the wall from frame 0 + closed sketchbook on the counter (kept from EP7).
+- New: `overlay/Ep8Props.tsx` FirstDayProps (`fb` 1 = OPEN sign + tally DAY 1: III, 2 = sign half-flips to CLOSED + wobbles, 3 = back to OPEN + DAY 10/20/30). Manager CHAT reused + extended (Leo's yes, "team list attached", team list with JAKE in red). Ep7Props (review card, RayDrawing) + phone mode `drawpost` removed.
+- No-voice estimate 3:56 (7,073 frames), 2,393 chars; expect ~3:05 real.
+- Storyboard stills sent (review/EP8_storyboard_*.jpg) with script summary. Director said "yes" (script + storyboard + credits) and "no need 10sec test" for EP8.
+- Voices: 3 batches (MAX_CHARS=1000), jobs 66043/66044/66045, 56/56 split first try. Real length 2:57 (5,313 frames) vs 3:56 estimate (-25%). Credits left ~593k.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5135 = end-card wipe start (real cut, checked by eye). Both 5,313 frames, 177.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini). Cover bubble moved under Ray (left: 50).
+- **EP8 DONE**: review/ has EP8_16x9.mp4 + EP8_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## EP9 progress (Dec 12)
+- `ep9/project` built from ep8: 55 lines (Leo + Ray + Mia in person), comps Episode9/Episode9Vertical, overlays/cover/end card (next = "Who Helps Ray?"), quote "Be fair first. / Friendly second.", STEPS TALK ONE-ON-ONE, EARLY / SAME RULES FOR EVERYONE / GIVE CREDIT OUT LOUD (Ray's lines now say these words). Small script fix: "revenge" -> "payback".
+- Pinned drawing on the wall from frame 0 + closed sketchbook on the counter (kept).
+- New: `overlay/Ep9Props.tsx` DaveBoard (`fb` 1 = TEAM LEAD: DAVE ★ sign from EP2, 2 = + pinned MACHINE HERO: RAY card with a drawn wrench; 16:9 top-left, top-right (top 110, under the bug) in 'leo' shots; 9:16 top centre scale 1.25) + LaterTag (line field `later` = ONE WEEK LATER pill). Line field `sputter` (outro): Set.tsx stall coffee machine shakes, coughs 4 steam puffs, its red/green lights flicker then stay off to the end. Ep8Props removed. Phone not used (CHAT left as in EP8).
+- Director approved script + credits + no 10 s test for EP9 (in the EP8 session). Storyboard stills sent for the record (review/EP9_storyboard_*.jpg).
+- Voices: 3 batches (MAX_CHARS=1000), jobs 66060/66061/66062, 54/54 split first try, ~2,610 chars. Real length 3:10 (5,709 frames). Credits before: 593.2k.
+- Cover: frame 1180 (Ray "Your team doesn't need a friend"), bubble under Ray, no face covered. .srt + post kit in review/.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test (director's call). 16:9: 0 broken frames. 9:16: scan flagged 5531 = end-card wipe start (real cut, checked by eye). Both 5,709 frames, 190.3 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini, matches the original file's transcript).
+- **EP9 DONE**: review/ has EP9_16x9.mp4 + EP9_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## EP10 progress (Dec 12) — SEASON FINALE
+- `ep10/project` built from ep9: 55 lines (Leo + Ray + Mia + **Dave in person, new**), comps Episode10/Episode10Vertical, overlays (EP 10 · SEASON FINALE, title "Who Helps Ray?", STEPS SAY WHAT YOU NEED / LET PEOPLE HELP / MAKE THE CALL YOU'RE AVOIDING, quote "Asking for help isn't weak. / It's how strong people stay strong.", end card "THAT'S A WRAP ON SEASON 1 / Season 2 coming soon"), cover (frame 1560, Ray "... I need help.").
+- Small script fixes: LEO & MIA "Dave." split into two lines; Ray's silent "…" beat = extra hold on Mia's line; step 2 spoken "Let people help" so the card says that; step 3 "Make the call you're avoiding".
+- New: `Dave` + `ToolBag` + `SmallPhone` in Characters.tsx (round, red cap, orange work jacket, gray stubble). Dave stands behind the counter left of Ray (x 1.75, z -3.2), walks in on the `arrive` line; shot 'dave'. Voice = Azure **Roger** (DAVE_VOICE in make_tts_batches.mjs; my pick, director didn't choose).
+- Set.tsx: `fixed` prop replaces `sputter`: machine dark from frame 0 until the `fix` line (+20 f), then shake, lights on, sparkles, steam. `SoupPot` on a camping stove (gone after the fix), wall now also has `WallPhoto` (Mia's No filter), `WinList`, `TeaSignPin` (after Leo's sign lines). Line fields: `fb` 1 = flip phone MISSED CALLS DAVE (52), 2 = + box note "You fix things. Now make something. — Dave" (overlay/Ep10Props.tsx StoryProps); `sign` (Leo holds the tea sign + TeaSignCard); `call` 1 = CALLING… card after the speech, 2 = connected timer; `rayphone` (phone at Ray's ear); `away` (Leo+Mia look away); `serve` at the end gives 4 cups (Dave's orange band). Ep9Props removed.
+- Voices: 3 batches (MAX_CHARS=1000), jobs 66086/66089/66090, 55/55 split first try, ~2,130 chars (~1,065 credits). Real length 2:52 (5,163 frames). Credits before: 591.8k.
+- Director approvals (EP10 only): script approved, no 10 s test, voices covered. Storyboard stills sent for the record.
+- Full render both formats in parallel (concurrency 1 each), no 10 s test. 16:9 and 9:16: 0 broken frames (scan). Both 5,163 frames, 172.1 s, audio OK, end audio identical (md5); sign-off full sentence verified (Gemini, matches the original file's transcript).
+- Director note after first render: "the eye leo and mia not complete". Cause: cheek blush drawn over the bottom of the eye ring + flat skin lid on serious/angry cut the top. Fix in Characters.tsx: blush z 0.02 (behind eyes, a bit lower) for Leo/Mia/Dave, lid only for 'tired', Leo brows z 0.14 (above hair). Re-rendered both: 0 broken frames, 5,163 frames, end audio md5 identical, sign-off verified. Cover re-made. Carry this Characters.tsx into Season 2.
+- **EP10 DONE = SEASON 1 DONE**: review/ has EP10_16x9.mp4 + EP10_9x16.mp4 (not in git), cover, .srt, post kit. Shorts not requested yet.
+
+## NEXT
+- Season 2: nothing planned yet. Ask the director (Shorts for EP2–EP10 also never requested).
+
+## (old) NEXT: EP8 "I'm Scared To Say Yes"
 Script: `ep8/script.md` (DRAFT: send to the director first). Copy `ep7/project` the same way. Normal rules are back (ask before credits, 10 s test first). EP7 outro set up: Leo's manager wants to talk about a new role. Keep the pinned drawing on the wall + sketchbook on the counter unless the director says otherwise.
 
 ## (plan) EP6 "Is It Too Late For My Dream?"
