@@ -80,3 +80,22 @@ Created and directed by [channel]. Character voices are AI; the creator sign-off
 - ✂️ 0:37–0:57 "It's not a lion. It's a stranger who was bored for eight seconds."
 - ✂️ 0:57–1:19 Ray's one-star review (the card tears, the mustache part floats away)
 - ✂️ 2:33–2:38 Quote card
+
+## Shorts (made Dec 20) — `review/shorts/`, cut from the 9:16 final
+Each one: AI-content label ON, add "Full episode on the channel ☕" in the first comment.
+
+**1. EP7_short1_potato.mp4 (0:17)** — cold open + "my brain only plays the mean one"
+Title: 40 nice comments. 1 said "potato." 🥔
+Caption: Guess which one he remembers. 😅 Which comment stuck with YOU? 👇 #coffeewithray #comments #relatable #animation #shorts
+
+**2. EP7_short2_not_a_lion.mp4 (0:14)** — "It's not a lion."
+Title: A mean comment is not a lion 🦁
+Caption: It took him 8 seconds to type it. You gave him 3 days. ☕ #coffeewithray #mindset #motivation #animation #shorts
+
+**3. EP7_short3_one_star_review.mp4 (0:22)** — Ray's first review
+Title: "Coffee tastes like an old boot." ⭐
+Caption: Ray kept the lesson. And the mustache. 👨‍🦲☕ Take the lesson, leave the noise. #coffeewithray #feedback #smallbusiness #animation #shorts
+
+**4. EP7_short4_feedback_or_noise.mp4 (0:37)** — the 3 steps
+Title: Feedback or noise? 3 simple rules ☕
+Caption: 1. True? Useful? 2. Keep a kind-words folder 3. Answer with your next drawing. Which one do you need? 👇 #coffeewithray #artist #confidence #motivation #shorts
