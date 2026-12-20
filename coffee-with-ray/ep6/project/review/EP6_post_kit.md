@@ -75,8 +75,14 @@ Created and directed by [channel]. Character voices are AI; the creator sign-off
 
 **Tags:** coffee with ray, animated series, is it too late, never too late, start drawing, beginner, dreams, creativity, motivation, relatable animation
 
-## Shorts / clips (if you want them — say "make shorts")
-- ✂️ 0:00–0:14 Cold open: "Then you're fourteen years of practice behind a twelve-year-old." / "I wasn't done."
-- ✂️ 0:37–0:58 "You'll be thirty-one either way."
-- ✂️ 0:58–1:28 Ray's potato latte art at 46
-- ✂️ 2:37–2:43 Quote card
+## Shorts (made, in review/shorts/, 9:16)
+Post 1 per day, after the full episode. AI label ON for each. End each caption with "Full episode on the channel ☕".
+
+1. `EP6_short1_kids_draw_better.mp4` (0:24) — cold open + the old sketchbook
+   Caption: "Kids on the internet draw better than me. They're TWELVE. 😭🎨 #coffeewithray #drawing #relatable #animation"
+2. `EP6_short2_thirty_one_either_way.mp4` (0:21) — "You'll be thirty-one either way."
+   Caption: "Five years will pass anyway. ⏳ What are you starting today? #coffeewithray #neverstoolate #motivation #animation"
+3. `EP6_short3_potato_latte_at_46.mp4` (0:31) — Ray's first latte art at 46 (the potato)
+   Caption: "His first latte heart was a potato. He was 46. 🥔☕ #coffeewithray #neverstoolate #barista #animation"
+4. `EP6_short4_drawing_number_one.mp4` (0:25) — "Today is a day" + drawing #1 + quote
+   Caption: "Drawing #1: Ray with a HUGE mustache. 👨‍🦲🥸 You're not late. You're just starting. #coffeewithray #drawing #startnow #animation"
