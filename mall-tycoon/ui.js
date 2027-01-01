@@ -2,6 +2,9 @@
 {
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='mall-tycoon-v1', cv=$('mall'), ctx=cv.getContext('2d'), stage=$('stage'), sc=$('scroller'), panel=$('panel'), dlg=$('dlg');
+let v3=Mall3D($('gl')); // null without WebGL: the flat drawing takes over
+const flat=()=>{v3=null;$('gl').hidden=true;$('cam').hidden=true;sc.hidden=false;layout();centre()};
+if(v3){$('gl').hidden=false;sc.hidden=true;$('gl').addEventListener('webglcontextlost',flat)}
 const still=matchMedia('(prefers-reduced-motion: reduce)'), darkQ=matchMedia('(prefers-color-scheme: dark)');
 const isNight=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':darkQ.matches};
 let g, speed=1, tab='lot', sel=0, deal=null, toast='', toastT=0, dirty=true, base=document.createElement('canvas'), view={}, down=false, sound=true, ac, clock=0, acc=0, lastT=0, stale=false;
@@ -19,20 +22,24 @@ for(const e of ['pointerup','pointercancel']) addEventListener(e,()=>setTimeout(
 /* ---- Canvas ---- */
 function layout(){
   const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return;
+  if(v3) return v3.resize(w,h);
   const plot=g.floors<MAX_FLOORS?PLOT+14:24, ch=g.floors*RH+plot+FRONT; const s=clamp(Math.min(w/(W+30),h/ch),.56,1.5);
   const cw=Math.max(w,(W+30)*s), hh=Math.max(h,ch*s), d=Math.min(2,devicePixelRatio||1);
   for(const c of [cv,base]){c.width=Math.round(cw*d);c.height=Math.round(hh*d)} cv.style.width=cw+'px';cv.style.height=hh+'px';
   const ox=(cw-W*s)/2, oy=(hh-ch*s)/2+(ch-FRONT)*s; view={s,d,ox,oy,x0:-ox/s,x1:(cw-ox)/s,top:-oy/s,bottom:(hh-oy)/s}; dirty=true;
 }
-function centre(){ sc.scrollTop=view.oy-RH*view.s; sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; }
-function paint(){
+function centre(ms=0){ if(v3) return v3.home(g,ms); sc.scrollTop=view.oy-RH*view.s; sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; }
+function paint(dt){
+  if(v3) return v3.render(g,sel,clock,dt,still.matches,isNight(),fontsIn);
   const {s,d,ox,oy}=view; if(!s) return; const n=isNight();
   if(dirty){const b=base.getContext('2d');b.setTransform(s*d,0,0,s*d,ox*d,oy*d);scene(b,g,view,sel,n);dirty=false}
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.setTransform(s*d,0,0,s*d,ox*d,oy*d);live(ctx,g,view,clock,n,still.matches);
 }
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),i=hit(g,(e.clientX-r.left-view.ox)/view.s,(e.clientY-r.top-view.oy)/view.s);if(i==='build'){acts.tab('run');$('b-floor').scrollIntoView({block:'center'});$('b-floor').focus({preventScroll:true})}else if(i!=null){const keep=deal&&deal.new&&!g.lots[i].t?deal.b.id:null;choose(i);if(keep!=null)startDeal(keep)}});
+$('gl').addEventListener('click',e=>{if(v3&&!v3.wasDrag())picked(v3.spot(e))});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();picked(hit(g,(e.clientX-r.left-view.ox)/view.s,(e.clientY-r.top-view.oy)/view.s))});
+function picked(i){if(i==='build'){acts.tab('run');$('b-floor').scrollIntoView({block:'center'});$('b-floor').focus({preventScroll:true})}else if(i!=null){const keep=deal&&deal.new&&!g.lots[i].t?deal.b.id:null;choose(i);if(keep!=null)startDeal(keep)}}
 const pics={};
-function pic(o,cls){ const n=isNight(),k=[o.cat,o.color,o.name,o.tier,o.fit,o.lot,o.fitting,n,fontsIn].join(); if(!pics[k]){const c=document.createElement('canvas');c.width=450;c.height=336;const x=c.getContext('2d');x.scale(3,3);shop(x,0,0,o,n);pics[k]=c.toDataURL()} return `<img class="${cls}" alt="" src="${pics[k]}">`; }
+function pic(o,cls){ const n=isNight(),k=[o.cat,o.color,o.name,o.tier,o.fit,o.lot,o.fitting,!v3&&n,fontsIn].join(); if(!pics[k]&&v3)pics[k]=v3.thumb(o);if(!pics[k]){const c=document.createElement('canvas');c.width=450;c.height=336;const x=c.getContext('2d');x.scale(3,3);shop(x,0,0,o,n);pics[k]=c.toDataURL()} return `<img class="${cls}" alt="" src="${pics[k]}">`; }
 let fontsIn=false;
 
 /* ---- Panel ---- */
@@ -42,7 +49,7 @@ const bizOf=()=>deal&&(deal.new?g.apps.find(a=>a.id===deal.b.id):g.lots[sel].t);
 const tierCat=b=>`${TIER[b.tier].n} ${CATS[b.cat].n.toLowerCase()}`;
 function choose(i){ sel=i; deal=null; tab='lot'; dirty=true; draw(true); show(); }
 // Bring the chosen lot into view when the mall is larger than its window.
-function show(){ const x=view.ox+(lotX(sel%LOTS)+LW/2)*view.s, y=view.oy+(lotY(Math.floor(sel/LOTS))+SH/2)*view.s; sc.scrollTo({left:x-sc.clientWidth/2,top:y-sc.clientHeight/2,behavior:still.matches?'auto':'smooth'}); }
+function show(){ if(v3) return v3.focus(sel); const x=view.ox+(lotX(sel%LOTS)+LW/2)*view.s, y=view.oy+(lotY(Math.floor(sel/LOTS))+SH/2)*view.s; sc.scrollTo({left:x-sc.clientWidth/2,top:y-sc.clientHeight/2,behavior:still.matches?'auto':'smooth'}); }
 function startDeal(id){
   const t=g.lots[sel].t, b=id===0?t:g.apps.find(a=>a.id===id); if(!b) return;
   if(id&&t){ const e=g.lots.findIndex(l=>!l.t); if(e<0) return note('Every lot is full. Build a wing or wait for a lease to end.'); sel=e; }
@@ -143,7 +150,7 @@ function draw(top){
 /* ---- Dialogs ---- */
 function ask(title,text,opts,cb){ dlg.innerHTML=`<h2 id="dlgT">${esc(title)}</h2><p>${esc(text)}</p>${opts.map((o,i)=>`<button id="q-${i}"${i?'':' class="main"'}>${esc(o)}</button>`).join('')}`; [...dlg.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{dlg.close();cb?.(i)}); if(!dlg.open) dlg.showModal(); }
 dlg.addEventListener('cancel',e=>e.preventDefault());
-const help=cb=>ask('Your mall, your tenants',`You own ${g.name}. Businesses rent lots from you. Pick an empty lot, choose a business and offer a rent, lease length and deposit. Rent arrives every month. Keep floors clean and safe, put shops beside neighbours they like, and renew leases in time. Three months in a row below zero cash and the bank takes over.`,['Open the mall'],cb);
+const help=cb=>ask('Your mall, your tenants',`You own ${g.name}. Businesses rent lots from you. Pick an empty lot, choose a business and offer a rent, lease length and deposit. Rent arrives every month. Keep floors clean and safe, put shops beside neighbours they like, and renew leases in time. Three months in a row below zero cash and the bank takes over.${v3?' Drag to move the view, scroll or pinch to zoom, right-drag to rotate.':''}`,['Open the mall'],cb);
 function showEvent(){ const e=EVENTS[g.event.id]; beep(520,390); ask(e.t,e.text(g,g.event.i),e.opts.map(o=>o.l(g)),n=>{const m=answer(g,n);save();note(m);dirty=true;draw()}); }
 function ending(){ if(g.over) ask('The bank takes the keys',`${g.name} ran out of money after ${Math.floor(g.day/30)} months. Next time, watch running costs and fill lots before you build.`,['Start a new mall'],()=>begin(newGame())); else if(g.won==='new'){g.won='yes';save();beep(523,659,784,1047);ask(`${g.name} is a landmark`,`Five stars and a full house after ${Math.floor(g.day/30)} months. You can keep running the mall.`,['Keep going'])} }
 
@@ -159,11 +166,13 @@ const acts={
     deal.counter=r.r==='counter'?r.rent:0; deal.co={...deal.o}; deal.msg=r.r==='counter'?`“We can do ${money(r.rent)} a month on those terms.”`:'“That does not work for us at all. Try a much lower rent.”'; draw(); $('b-send').scrollIntoView({block:'nearest'})},
   fit:()=>upgradeFit(g,sel), relief:()=>relief(g,sel), waive:()=>waive(g,sel),
   evict:()=>{const t=g.lots[sel].t,i=sel,f=evictFee(t);ask(`End the lease of ${t.name}?`,f?`They are paying on time, so you owe ${money(f)} in compensation, plus their deposit back.`:`They owe ${money(t.arrears)}. You keep the deposit up to that amount.`,['Keep the tenant','End the lease'],n=>{if(n&&g.lots[i].t===t){evict(g,i);dirty=true;save();draw(true)}})},
-  hire:k=>{g.staff[k]++}, fire:k=>{g.staff[k]=Math.max(0,g.staff[k]-1)}, floor:()=>{if(buildFloor(g)){layout();sc.scrollTop=0;beep(392,523,659)}}, fac:k=>{if(upgradeFac(g,k))beep(440,587)}, ad:k=>runAd(g,k),
+  hire:k=>{g.staff[k]++}, fire:k=>{g.staff[k]=Math.max(0,g.staff[k]-1)}, floor:()=>{if(buildFloor(g)){layout();if(v3)centre(1200);else sc.scrollTop=0;beep(392,523,659)}}, fac:k=>{if(upgradeFac(g,k))beep(440,587)}, ad:k=>runAd(g,k),
   borrow:()=>borrow(g,25000), repay:()=>repay(g,25000), auto:()=>{g.auto=!g.auto}, sound:()=>{sound=!sound}, help:()=>help(),
   restart:()=>ask('Start over?','Your current mall will be deleted.',['Keep playing','Delete and start over'],n=>n&&begin(newGame())),
 };
-const own=new Set(['tab','speed','lot','deal','renew','cancel','dlot','term','dep','free','accept','send','evict','help','restart']);
+Object.assign(acts,{zoom:v=>v3.zoom(+v),turn:v=>v3.rotate(+v),home:()=>centre(700),lights:()=>{const o=['auto','day','night'];v3.setLights(o[(o.indexOf(v3.lights)+1)%3]);camBar()}});
+function camBar(){ if(!v3) return; $('cam').hidden=false; $('cam').innerHTML=[['zoom:0.75','+','Zoom in'],['zoom:1.33','−','Zoom out'],['turn:-0.785','↺','Rotate left'],['turn:0.785','↻','Rotate right'],['home','Reset','Reset the view'],['lights',{auto:'Auto',day:'Day',night:'Night'}[v3.lights],'Time of day: '+v3.lights+'. Change']].map(([a,t,l],i)=>`<button id="c-${i}" data-a="${a}" aria-label="${l}" title="${l}"${t.length>1?' class="txt"':''}>${t}</button>`).join(''); }
+const own=new Set(['zoom','turn','home','lights','tab','speed','lot','deal','renew','cancel','dlot','term','dep','free','accept','send','evict','help','restart']);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const [a,v]=b.dataset.a.split(':');acts[a](v);if(!own.has(a)){refresh(g);checkGoals(g);dirty=true;draw();ending()}save()});
 panel.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&deal){deal.o[k]=+e.target.value;quote()}else if(e.target.id==='name'){g.name=e.target.value.trim()||'Plaza Meridian';dirty=true;head();save()}});
 addEventListener('keydown',e=>{if(e.target.matches('input,button')||dlg.open)return;if(e.key===' '){e.preventDefault();acts.speed(speed?0:1)}else if('123'.includes(e.key)&&e.key)acts.speed([1,2,5][e.key-1])});
@@ -181,9 +190,9 @@ function frame(t){
   if(toastT>0&&(toastT-=dt)<=0) $('ticker').textContent='';
   if(speed&&!dlg.open&&!still.matches){clock+=dt;const q=dt*Math.min(2,speed);moveCrowd(g,q);for(const c of coins)c.t+=dt}
   for(let i=coins.length-1;i>=0;i--) if(coins[i].t>1) coins.splice(i,1);
-  paint(); requestAnimationFrame(frame);
+  paint(dt); requestAnimationFrame(frame);
 }
-function begin(s){ g=s; deal=null; sel=g.lots[3].t?Math.max(0,g.lots.findIndex(l=>!l.t)):3; tab='lot'; acc=0; crowd.length=coins.length=0; for(let i=0;i<40;i++) moveCrowd(g,.5); coins.length=0; layout(); centre(); save(); speedBar(); draw(true); if(g.event) showEvent(); else if(g.over) ending(); else if(g.day===0) help(); }
+function begin(s){ g=s; deal=null; sel=g.lots[3].t?Math.max(0,g.lots.findIndex(l=>!l.t)):3; tab='lot'; acc=0; crowd.length=coins.length=0; for(let i=0;i<40;i++) moveCrowd(g,.5); coins.length=0; layout(); centre(); save(); speedBar(); camBar(); draw(true); if(g.event) showEvent(); else if(g.over) ending(); else if(g.day===0) help(); }
 function start(d){
   const s=d?.g?.v===1?d.g:load(); begin(s||newGame());
   if(d?.g){ tab=views[d.tab]?d.tab:'lot'; sel=g.lots[d.sel]?d.sel:sel; speed=d.speed??1; speedBar(); draw(true); }
@@ -192,6 +201,6 @@ function start(d){
   document.fonts?.load('600 16px Fredoka').then(()=>{fontsIn=true;re()},()=>{});
   requestAnimationFrame(frame);
 }
-self.game={get g(){return g},set speed(v){speed=v;speedBar()}};
+self.game={get v3(){return v3},get g(){return g},set speed(v){speed=v;speedBar()}};
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data);
 }

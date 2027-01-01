@@ -17,6 +17,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #speed button{min-width:44px;padding:4px 8px;border-color:transparent;color:#fff;background:#0003}#speed button[aria-pressed=true]{background:var(--sun);color:#2a1633}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 384px}
 #stage{position:relative;overflow:hidden;background:#7ccb74}#scroller{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}canvas{display:block;cursor:pointer;touch-action:pan-x pan-y}
+#gl{position:absolute;inset:0;cursor:grab}#gl[hidden],#cam[hidden]{display:none}#cam{position:absolute;right:12px;top:12px;display:flex;gap:6px}#cam button{min-width:44px;padding:4px 10px;border:0;background:#2a1633e0;color:#fff;font-size:18px}#cam button:hover{background:#2a1633}#cam button.txt{font-size:15px}
 #ticker{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#2a1633;color:#fff;border-radius:12px;padding:7px 14px;font-size:15px;pointer-events:none}#ticker:empty{display:none}
 aside{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
 nav{display:flex;flex:none;border-bottom:1px solid var(--line)}
@@ -42,4 +43,4 @@ table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px sol
 dialog{border:0;border-radius:20px;padding:26px;width:min(440px,calc(100vw - 32px));max-height:calc(100% - 32px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2a1633b0}dialog p{margin:12px 0}dialog button{width:100%;margin-top:8px}
 @media(max-width:1180px){header{flex-wrap:wrap}#stats{order:3;flex-basis:100%;justify-content:space-between;gap:6px 12px}h1{flex:1;overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,44%) minmax(0,1fr)}aside{border-left:0}#panel{padding-inline:16px}}
-@media(max-width:480px){header{padding:8px 12px}h1{font-size:20px}#stats dt{font-size:13px}#stats dd{font-size:16px}#speed button{padding:2px}#stats .opt{display:none}#ticker{font-size:14px;left:8px;bottom:8px}}
+@media(max-width:480px){header{padding:8px 12px}h1{font-size:20px}#stats dt{font-size:13px}#stats dd{font-size:16px}#speed button{padding:2px}#stats .opt{display:none}#cam{right:8px;top:auto;bottom:8px;gap:4px}#cam button[data-a^=turn]{display:none}#ticker{font-size:14px;left:8px;top:8px;bottom:auto}}
