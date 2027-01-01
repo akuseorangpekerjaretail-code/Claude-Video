@@ -19,20 +19,20 @@ for(const e of ['pointerup','pointercancel']) addEventListener(e,()=>setTimeout(
 /* ---- Canvas ---- */
 function layout(){
   const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return;
-  const ch=g.floors*FH+150+52; const s=clamp(Math.min(w/(W+50),h/ch),.56,1.5);
-  const cw=Math.max(w,(W+30)*s), hh=Math.max(h,ch*s), d=Math.min(2,devicePixelRatio||1), low=52+(hh/s-ch)*.22;
+  const plot=g.floors<MAX_FLOORS?PLOT+14:24, ch=g.floors*RH+plot+FRONT; const s=clamp(Math.min(w/(W+30),h/ch),.56,1.5);
+  const cw=Math.max(w,(W+30)*s), hh=Math.max(h,ch*s), d=Math.min(2,devicePixelRatio||1);
   for(const c of [cv,base]){c.width=Math.round(cw*d);c.height=Math.round(hh*d)} cv.style.width=cw+'px';cv.style.height=hh+'px';
-  const ox=(cw-W*s)/2, oy=hh-low*s; view={s,d,ox,oy,x0:-ox/s,x1:(cw-ox)/s,top:-oy/s,low}; dirty=true;
+  const ox=(cw-W*s)/2, oy=(hh-ch*s)/2+(ch-FRONT)*s; view={s,d,ox,oy,x0:-ox/s,x1:(cw-ox)/s,top:-oy/s,bottom:(hh-oy)/s}; dirty=true;
 }
-function centre(){ sc.scrollTop=sc.scrollHeight; sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; }
+function centre(){ sc.scrollTop=view.oy-RH*view.s; sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; }
 function paint(){
   const {s,d,ox,oy}=view; if(!s) return; const n=isNight();
   if(dirty){const b=base.getContext('2d');b.setTransform(s*d,0,0,s*d,ox*d,oy*d);scene(b,g,view,sel,n);dirty=false}
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.setTransform(s*d,0,0,s*d,ox*d,oy*d);live(ctx,g,view,clock,n,still.matches);
 }
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),i=hit(g,(e.clientX-r.left-view.ox)/view.s,(e.clientY-r.top-view.oy)/view.s);if(i!=null){const keep=deal&&deal.new&&!g.lots[i].t?deal.b.id:null;choose(i);if(keep!=null)startDeal(keep)}});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),i=hit(g,(e.clientX-r.left-view.ox)/view.s,(e.clientY-r.top-view.oy)/view.s);if(i==='build'){acts.tab('run');$('b-floor').scrollIntoView({block:'center'});$('b-floor').focus({preventScroll:true})}else if(i!=null){const keep=deal&&deal.new&&!g.lots[i].t?deal.b.id:null;choose(i);if(keep!=null)startDeal(keep)}});
 const pics={};
-function pic(o,cls){ const n=isNight(),k=[o.cat,o.color,o.name,o.tier,o.fit,o.lot,o.fitting,n,fontsIn].join(); if(!pics[k]){const c=document.createElement('canvas');c.width=450;c.height=306;const x=c.getContext('2d');x.scale(3,3);shop(x,0,0,o,n);pics[k]=c.toDataURL()} return `<img class="${cls}" alt="" src="${pics[k]}">`; }
+function pic(o,cls){ const n=isNight(),k=[o.cat,o.color,o.name,o.tier,o.fit,o.lot,o.fitting,n,fontsIn].join(); if(!pics[k]){const c=document.createElement('canvas');c.width=450;c.height=336;const x=c.getContext('2d');x.scale(3,3);shop(x,0,0,o,n);pics[k]=c.toDataURL()} return `<img class="${cls}" alt="" src="${pics[k]}">`; }
 let fontsIn=false;
 
 /* ---- Panel ---- */
@@ -42,10 +42,10 @@ const bizOf=()=>deal&&(deal.new?g.apps.find(a=>a.id===deal.b.id):g.lots[sel].t);
 const tierCat=b=>`${TIER[b.tier].n} ${CATS[b.cat].n.toLowerCase()}`;
 function choose(i){ sel=i; deal=null; tab='lot'; dirty=true; draw(true); show(); }
 // Bring the chosen lot into view when the mall is larger than its window.
-function show(){ const x=view.ox+(lotX(sel%LOTS)+LW/2)*view.s, y=view.oy-(Math.floor(sel/LOTS)+.5)*FH*view.s; sc.scrollTo({left:x-sc.clientWidth/2,top:y-sc.clientHeight/2,behavior:still.matches?'auto':'smooth'}); }
+function show(){ const x=view.ox+(lotX(sel%LOTS)+LW/2)*view.s, y=view.oy+(lotY(Math.floor(sel/LOTS))+SH/2)*view.s; sc.scrollTo({left:x-sc.clientWidth/2,top:y-sc.clientHeight/2,behavior:still.matches?'auto':'smooth'}); }
 function startDeal(id){
   const t=g.lots[sel].t, b=id===0?t:g.apps.find(a=>a.id===id); if(!b) return;
-  if(id&&t){ const e=g.lots.findIndex(l=>!l.t); if(e<0) return note('Every lot is full. Build a level or wait for a lease to end.'); sel=e; }
+  if(id&&t){ const e=g.lots.findIndex(l=>!l.t); if(e<0) return note('Every lot is full. Build a wing or wait for a lease to end.'); sel=e; }
   const rent=id?guideRent(g,sel):Math.max(200,round50(t.rent));
   deal={b,new:!!id,o:{rent,share:id?0:t.share,term:b.term,deposit:1,free:0},msg:'',max:Math.ceil(Math.max(guideRent(g,sel),ceiling(g,sel,b),rent)*1.7/500)*500};
   tab='lot'; dirty=true; draw(true);
@@ -109,7 +109,7 @@ const views={
     <h3>Who sits well together</h3>${Object.values(CATS).map(c=>`<div class="row"><b>${c.n}</b><span class="soft" style="text-align:right">likes ${c.good.map(k=>CATS[k].n.toLowerCase()).join(', ')}${c.bad.length?`<br><span class="bad">dislikes ${c.bad.map(k=>CATS[k].n.toLowerCase()).join(', ')}</span>`:''}</span></div>`).join('')}`,
   run:()=>{const fc=FLOOR_COST[g.floors];return `<h2>Run the mall</h2>
     <h3>Staff</h3>${[['cleaner','clean','Cleanliness'],['guard','safe','Safety'],['tech','repair','Upkeep']].map(([k,v,n])=>`<div class="row"><div><b>${STAFF[k].n}</b> <span class="soft">${money(STAFF[k].wage)} a month each. ${STAFF[k].d}.</span>${meter(g[v])}<span class="soft">${n} ${Math.round(g[v])} of 100</span></div><div class="step" style="flex:none"><button id="s-${k}-d" data-a="fire:${k}" aria-label="Dismiss one of ${STAFF[k].n}"${g.staff[k]?'':' disabled'}>−</button><b>${g.staff[k]}</b><button id="s-${k}-u" data-a="hire:${k}" aria-label="Hire one of ${STAFF[k].n}">+</button></div></div>`).join('')}
-    <h3>Build</h3><div class="row"><div><b>${fc?`Level ${g.floors}`:'All five floors built'}</b><br><span class="soft">${fc?'Six more lots':'The mall is at full height'}</span></div>${fc?btn('floor',money(fc),{main:g.cash>=fc,off:g.cash<fc}):''}</div>
+    <h3>Build</h3><div class="row"><div><b>${fc?`Wing ${'ABCDE'[g.floors]}`:'All five wings built'}</b><br><span class="soft">${fc?'Six more lots':'The mall is at full size'}</span></div>${fc?btn('floor',money(fc),{main:g.cash>=fc,off:g.cash<fc}):''}</div>
     ${Object.entries(FAC).map(([k,f])=>`<div class="row"><div><b>${f.n}</b> <span class="soft">level ${g.fac[k]} of 3<br>${k==='parking'?`Room for ${PARK_CAP[g.fac[k]].toLocaleString()} visitors a day${g.full?'. <span class="bad">Full now</span>':''}`:f.d}</span></div>${g.fac[k]<3?btn('fac:'+k,money(facCost(g,k)),{off:g.cash<facCost(g,k)}):'<span class="good">Complete</span>'}</div>`).join('')}
     <h3>Marketing</h3>${g.ad?`<p class="say">${ADS[g.ad.k].n} running, ${g.ad.left} days left.</p>`:''}${Object.entries(ADS).map(([k,a])=>`<div class="row"><div><b>${a.n}</b><br><span class="soft">+${Math.round(a.boost*100)}% visitors, ${a.days} days</span></div>${btn('ad:'+k,money(adCost(g,k)),{off:!!g.ad||g.cash<adCost(g,k)})}</div>`).join('')}`},
   money:()=>{const b=bills(g),exp=Object.values(b).reduce((a,c)=>a+c,0)-rentRoll(g)*.06,L=g.last,mx=Math.max(1,...g.hist.map(Math.abs));return `<h2>${money(rentRoll(g)+exp)} expected this month</h2><p class="soft">Rent of ${money(rentRoll(g))} less running costs of ${money(-exp)}</p>
@@ -159,7 +159,7 @@ const acts={
     deal.counter=r.r==='counter'?r.rent:0; deal.co={...deal.o}; deal.msg=r.r==='counter'?`“We can do ${money(r.rent)} a month on those terms.”`:'“That does not work for us at all. Try a much lower rent.”'; draw(); $('b-send').scrollIntoView({block:'nearest'})},
   fit:()=>upgradeFit(g,sel), relief:()=>relief(g,sel), waive:()=>waive(g,sel),
   evict:()=>{const t=g.lots[sel].t,i=sel,f=evictFee(t);ask(`End the lease of ${t.name}?`,f?`They are paying on time, so you owe ${money(f)} in compensation, plus their deposit back.`:`They owe ${money(t.arrears)}. You keep the deposit up to that amount.`,['Keep the tenant','End the lease'],n=>{if(n&&g.lots[i].t===t){evict(g,i);dirty=true;save();draw(true)}})},
-  hire:k=>{g.staff[k]++}, fire:k=>{g.staff[k]=Math.max(0,g.staff[k]-1)}, floor:()=>{if(buildFloor(g)){layout();centre();sc.scrollTop=0;beep(392,523,659)}}, fac:k=>{if(upgradeFac(g,k))beep(440,587)}, ad:k=>runAd(g,k),
+  hire:k=>{g.staff[k]++}, fire:k=>{g.staff[k]=Math.max(0,g.staff[k]-1)}, floor:()=>{if(buildFloor(g)){layout();sc.scrollTop=0;beep(392,523,659)}}, fac:k=>{if(upgradeFac(g,k))beep(440,587)}, ad:k=>runAd(g,k),
   borrow:()=>borrow(g,25000), repay:()=>repay(g,25000), auto:()=>{g.auto=!g.auto}, sound:()=>{sound=!sound}, help:()=>help(),
   restart:()=>ask('Start over?','Your current mall will be deleted.',['Keep playing','Delete and start over'],n=>n&&begin(newGame())),
 };

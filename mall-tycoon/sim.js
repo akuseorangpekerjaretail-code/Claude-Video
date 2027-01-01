@@ -29,7 +29,7 @@ const TERMS = [6,12,24,36];
 
 const FAC = {
   parking:  {n:'Parking',             cost:9000, up:300,d:'More cars, so more visitors fit'},
-  transit:  {n:'Lifts & escalators',  cost:12000,up:350,d:'Upper levels sell more'},
+  transit:  {n:'Moving walkways',     cost:12000,up:350,d:'Far wings sell more'},
   climate:  {n:'Air-con & lighting',  cost:8000, up:400,d:'Raises mall appeal'},
   comfort:  {n:'Restrooms & Wi-Fi',   cost:7000, up:250,d:'Raises mall appeal'},
   atrium:   {n:'Atrium garden',       cost:11000,up:300,d:'Raises mall appeal'},
@@ -53,7 +53,7 @@ const FIT_NAME = ['Bare shell','Standard fit-out','Premium fit-out'];
 const rnd = (a,b) => a + Math.random()*(b-a), pick = a => a[Math.floor(Math.random()*a.length)];
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v)), round50 = v => Math.round(v/50)*50;
 const money = v => (v<0?'−$':'$') + Math.abs(Math.round(v)).toLocaleString('en-US');
-const lotName = i => (Math.floor(i/LOTS)===0?'G':Math.floor(i/LOTS)) + '-' + (i%LOTS+1);
+const lotName = i => 'ABCDE'[Math.floor(i/LOTS)] + '-' + (i%LOTS+1);
 const open = l => l.t && !l.t.fit;
 const tenants = g => g.lots.filter(l=>l.t);
 const stars = g => clamp(Math.round(g.appeal/10)/2,1,5);
@@ -159,7 +159,7 @@ function relief(g,i){ const t=g.lots[i].t; t.rent=round50(t.rent*.9); t.sat=clam
 function waive(g,i){ const t=g.lots[i].t; say(g,`${money(t.arrears)} of debt waived for ${t.name}.`); t.arrears=0; t.sat=clamp(t.sat+12,0,100); }
 
 /* ---- Building and running ---- */
-function buildFloor(g){ const c=FLOOR_COST[g.floors]; if(!c||g.cash<c) return false; book(g,'Construction',-c); g.floors++; addLots(g); say(g,`Level ${g.floors-1} is open: six new lots to lease.`,'good'); return true; }
+function buildFloor(g){ const c=FLOOR_COST[g.floors]; if(!c||g.cash<c) return false; book(g,'Construction',-c); g.floors++; addLots(g); say(g,`Wing ${'ABCDE'[g.floors-1]} is open: six new lots to lease.`,'good'); return true; }
 function addLots(g){ while(g.lots.length<g.floors*LOTS) g.lots.push({fit:0,t:null}); }
 function upgradeFit(g,i){ const l=g.lots[i], c=FIT_COST[l.fit]; if(!c||g.cash<c) return false; book(g,'Construction',-c); l.fit++; return true; }
 function upgradeFac(g,k){ const c=facCost(g,k); if(g.fac[k]>=3||g.cash<c) return false; book(g,'Construction',-c); g.fac[k]++; return true; }
@@ -207,11 +207,11 @@ const GOALS = [
   {t:'Sign 2 new leases',        r:3000, v:g=>[g.signed,2]},
   {t:'Fill 10 lots',             r:6000, v:g=>[tenants(g).length,10]},
   {t:'Reach 3 stars',            r:10000,v:g=>[stars(g),3]},
-  {t:'Build level 2',            r:15000,v:g=>[g.floors,3]},
+  {t:'Build wing C',             r:15000,v:g=>[g.floors,3]},
   {t:'Host all 8 business types',r:20000,v:g=>[new Set(tenants(g).map(l=>l.t.cat)).size,8]},
   {t:'Reach $80,000 monthly rent',r:25000,v:g=>[rentRoll(g),80000]},
   {t:'Sign a Premium brand',     r:30000,v:g=>[g.premium?1:0,1]},
-  {t:'Build all five floors',    r:60000,v:g=>[g.floors,5]},
+  {t:'Build all five wings',     r:60000,v:g=>[g.floors,5]},
   {t:'Landmark mall: 5 stars with 27 lots filled',r:250000,v:g=>[stars(g)>=5?tenants(g).length:Math.min(26,tenants(g).length),27]},
 ];
 
