@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mall tycoon</title>
+<meta name="claude:search" content="A single-player shopping mall tycoon game. The player leases empty lots to shops, negotiates rent, lease length and deposit, hires staff, builds floors and facilities, and handles events to grow a five-star mall. Colourful cutaway view of a pink mall with walking shoppers. Similar to SimTower, Tiny Tower and Mall Tycoon; a management and business simulation game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <h1 id="title">Mall tycoon</h1>
+  <dl id="stats"></dl>
+  <div id="speed" role="group" aria-label="Game speed"></div>
+</header>
+<main>
+  <section id="stage" aria-label="Mall view">
+    <div id="scroller"><canvas id="mall" role="img" aria-label="Cutaway of the mall. Use the Lots tab to choose a lot with the keyboard."></canvas></div>
+    <div id="ticker" role="status" aria-live="polite"></div>
+  </section>
+  <aside>
+    <nav id="tabs" aria-label="Mall office"></nav>
+    <div id="panel"></div>
+  </aside>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<script src="sim.js"></script><script src="art.js"></script><script src="ui.js"></script>
+</body></html>

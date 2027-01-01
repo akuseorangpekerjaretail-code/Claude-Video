@@ -1,0 +1,1 @@
+{ "private": true, "type": "commonjs", "scripts": { "test": "node balance.test.js" } }
