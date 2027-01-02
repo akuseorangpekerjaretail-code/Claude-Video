@@ -71,6 +71,34 @@ floors: [                         // one entry per floor; cost and rent multiply
     technician: { cost: 600, speedPerLevel: 0.015 },   // service speed in every shop
     info:       { cost: 500, chancePerLevel: 0.02 }    // chance of visiting one more shop
   },
+  marketing: {
+    banner: { cost: 500, ratePerLevel: 0.03 },         // more visitors, always
+    sosmed: { cost: 600 },                             // lets the player post a promotion from the phone
+    atrium: { cost: 900, powerPerLevel: 0.04, secPerLevel: 4 }   // stronger and longer events
+  },
+  promo: { boost: 0.3, boostPerLevel: 0.05, lastSec: 30, waitSec: 120 },
+  events: {
+    minShops: 2, waitSec: 200, lastSec: 75,            // events take turns in the order below
+    list: {
+      payday:    { visitors: 1.3, rent: 1.3 },
+      cny:       { visitors: 1.5, rent: 1.3 },
+      raya:      { visitors: 1.6, rent: 1.4 },
+      deepavali: { visitors: 1.5, rent: 1.3 },
+      sale:      { visitors: 1.7, rent: 1.1 }
+    }
+  },
+  problems: {
+    minShops: 2, everySec: [70, 120], maxAtOnce: 2, taps: 3, dirtyToilet: 0.25,   // dirtyToilet = cleanliness lost
+    staffDelay: 12, staffDelayPerLevel: 0.9, staffSec: 3,
+    by: { aircond: 'technician', toilet: 'cleaner', parking: 'guard', late: 'guard' }   // who fixes what
+  },
+  ranks: [                         // what each promotion needs, and the bonus on all rent
+    { key: 'supervisor', rent: 1 },
+    { key: 'mallManager', rent: 1.1,  collected: 8000,    stars: 2.8, floors: 1 },
+    { key: 'areaManager', rent: 1.25, collected: 120000,  stars: 3.8, floors: 2 },
+    { key: 'ceo',         rent: 1.5,  collected: 900000,  stars: 4.5, floors: 3 }
+  ],
+  offline: { maxHours: 4, minSec: 120, share: 0.2, visits: 2, maxSalesPerSec: 1.8 },
   crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
   rating: { clean: 0.30, comfort: 0.35, variety: 0.35, rateBase: 0.6, ratePerStar: 0.2 },
   litter: { perVisitorSec: 0.006, max: 20, dirtyAt: 15, cleanSec: 1, cleanerSpeed: 70, speedPerLevel: 0.08 },
@@ -114,6 +142,13 @@ const TEXT = {
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Kaunter info',
     rating: 'Rating mall', clean: 'Kebersihan', comfort: 'Keselesaan', variety: 'Pilihan kedai',
     bays: 'petak', speed: 'laju', users: 'guna lif', people: 'orang', capUp: 'had sewa', servUp: 'laju layan', moreShops: 'singgah kedai lain', needFloor: 'Perlu Tingkat 2',
+    marketing: 'Pemasaran', banner: 'Banner', sosmed: 'Media sosial', atrium: 'Event atrium', rank: 'Pangkat', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
+    moreVisitors: 'pengunjung', promoUp: 'kuasa post', eventUp: 'kuasa event', rankBonus: 'sewa semua kedai', nextRank: 'Seterusnya', collected: 'Sewa dikutip', stars: 'Rating', floors: 'Tingkat', promote: 'Naik pangkat!', promoted: 'Tahniah! Kini', topRank: 'Anda di puncak. Mall Kita paling terkenal!',
+    payday: 'Hari Gaji', cny: 'Tahun Baru Cina', raya: 'Jualan Raya', deepavali: 'Deepavali', sale: '11.11', visitorsX: 'pengunjung', rentX: 'sewa', eventEnd: 'dah tamat',
+    away: 'Masa awak tak ada…', awayFor: 'Mall jalan sendiri', awayGot: 'Sewa terkumpul', awayMax: 'Maksimum 4 jam', collectBtn: 'Terima kasih!', hours: 'jam', mins: 'minit',
+    promo: 'Buat post promosi', promoWait: 'Post lagi dalam', promoOn: 'Tengah viral!', promoNeed: 'Perlu Media sosial Level 1', fixed: 'Selesai!', tapFix: 'Tekan lagi', late: 'LEWAT',
+    x_aircond: 'Aircond Tingkat {f} rosak! Semua orang berpeluh.', x_toilet: 'Tandas Tingkat {f} kotor sangat. Tolong cuci!', x_parking: 'Parking penuh dengan kereta orang luar. Kereta pelanggan patah balik!', x_late: '{s} lewat bayar sewa. Kena tagih, boss.',
+    p_mine: 'Jom datang Mall Kita hari ni! Banyak promosi menarik.', c_promo: 'Prestasi awak bagus. Jom ambil kenaikan pangkat!', c_event: '{e} dah mula! Mall mesti ramai hari ni.',
     social: 'Sosmed', chat: 'Mesej', go: 'Tengok', now: 'baru', noPosts: 'Belum ada apa-apa lagi.', boss: 'Boss HQ', mum: 'Mak', tenant: 'Penyewa',
     p_dirty: 'Eh, sampah bersepah kat Tingkat {f}. Tak lalu nak jalan.', p_queue: 'Beratur lama gila kat {s}! Aku blah je lah.', p_want: 'Bila nak ada {s} kat mall ni? Tak sabar!', p_hot: 'Panas giler dalam mall. Aircond tak ada ke?',
     p_toilet: 'Serius mall ni tak ada tandas? Aku dah tak tahan.', p_surau: 'Bagus kalau ada surau. Senang nak solat.', p_park: 'Pusing tiga kali, parking penuh!', p_love: 'Baru lepas {s} Mall Kita. Best, nanti nak pergi lagi!', p_decor: 'Cantiknya hiasan {s}. Habis satu album gambar.', p_star: 'Mall Kita makin padu sekarang. Bagi 5 bintang!',
@@ -142,6 +177,13 @@ const TEXT = {
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Info counter',
     rating: 'Mall rating', clean: 'Cleanliness', comfort: 'Comfort', variety: 'Shop variety',
     bays: 'bays', speed: 'speed', users: 'use the lift', people: 'people', capUp: 'rent limit', servUp: 'service speed', moreShops: 'visit one more shop', needFloor: 'Needs Floor 2',
+    marketing: 'Marketing', banner: 'Banner', sosmed: 'Social media', atrium: 'Atrium events', rank: 'Career', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
+    moreVisitors: 'visitors', promoUp: 'post power', eventUp: 'event power', rankBonus: 'rent from every shop', nextRank: 'Next', collected: 'Rent collected', stars: 'Rating', floors: 'Floors', promote: 'Get promoted!', promoted: 'Congrats! You are now', topRank: 'You made it. Mall Kita is the most famous of all!',
+    payday: 'Payday', cny: 'Chinese New Year', raya: 'Raya Sale', deepavali: 'Deepavali', sale: '11.11', visitorsX: 'visitors', rentX: 'rent', eventEnd: 'is over',
+    away: 'While you were away…', awayFor: 'The mall ran for', awayGot: 'Rent earned', awayMax: '4 hours at most', collectBtn: 'Thanks!', hours: 'h', mins: 'min',
+    promo: 'Post a promotion', promoWait: 'Post again in', promoOn: 'Going viral!', promoNeed: 'Needs Social media Level 1', fixed: 'Fixed!', tapFix: 'Tap again', late: 'LATE',
+    x_aircond: 'The air con on Floor {f} broke! Everyone is sweating.', x_toilet: 'The toilets on Floor {f} are filthy. Please clean them!', x_parking: 'Outsiders have filled the car park. Customers are turning back!', x_late: '{s} is late with the rent. Go and chase it, boss.',
+    p_mine: 'Come to Mall Kita today! Lots of great deals.', c_promo: 'You have done well. Come and take your promotion!', c_event: '{e} has started! The mall will be packed.',
     social: 'Social', chat: 'Messages', go: 'View', now: 'now', noPosts: 'Nothing here yet.', boss: 'Boss at HQ', mum: 'Mum', tenant: 'Tenant',
     p_dirty: 'Ew, there is litter all over Floor {f}.', p_queue: 'The queue at {s} was so long that I gave up.', p_want: 'When is this mall getting a {s}? Can\'t wait!', p_hot: 'It is boiling in this mall. No air con?',
     p_toilet: 'A mall with no toilets? I can\'t hold on!', p_surau: 'A prayer room here would really help.', p_park: 'Drove round three times. Car park is full!', p_love: 'Just visited {s} at Mall Kita. Going again!', p_decor: 'The decor at {s} is gorgeous. So many photos.', p_star: 'Mall Kita keeps getting better. Five stars!',
@@ -165,10 +207,10 @@ const TEXT = {
 const t = k => TEXT[state.lang || 'ms'][k];
 
 /* ============================ State and saving ============================ */
-const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew);
-const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP].map(k => [k, 0])), parking: 1 });
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } } });
-let litterCount = 0;
+const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew), MKT_UP = Object.keys(CONFIG.marketing), EVENTS = Object.keys(CONFIG.events.list);
+const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP].map(k => [k, 0])), parking: 1 });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec } });
+let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
 let state = null, saveFailed = false;
 
 function loadState() {
@@ -183,10 +225,12 @@ function loadState() {
     s.floors = Math.min(CONFIG.floors.length, lv(d.floors)); s.lots = Array(s.floors * PER_FLOOR).fill(null);   // saves from version 1 have one floor and no upgrades
     for (const k in s.up) { const n = d.up && Math.floor(d.up[k]); if (n >= 0) s.up[k] = Math.min(CONFIG.maxLevel, n); }
     s.up.parking = Math.max(1, s.up.parking); if (s.floors > 1) s.up.escalator = Math.max(1, s.up.escalator);
+    s.rank = Math.min(CONFIG.ranks.length - 1, Math.max(0, Math.floor(d.rank) || 0)); if (d.collected > 0 && Number.isFinite(d.collected)) s.collected = d.collected; if (Number.isFinite(d.seen)) s.seen = d.seen;
+    if (d.event && Number.isFinite(d.event.left)) s.event = { n: Math.abs(Math.floor(d.event.n)) % EVENTS.length || 0, k: EVENTS.includes(d.event.k) ? d.event.k : null, left: Math.min(Math.max(0, d.event.left), CONFIG.events.waitSec) };
     for (const tab of ['social', 'chat']) {
       const a = d.phone && d.phone[tab]; if (!Array.isArray(a)) continue;
       s.phone[tab] = a.filter(m => m && POSTS[m.k] && POSTS[m.k].tab === tab && Number.isFinite(m.at) && (!m.s || SHOPS.includes(m.s))).slice(0, CONFIG.phone.keep)
-        .map(m => ({ k: m.k, at: m.at, who: Math.abs(Math.floor(m.who)) % FANS.length || 0, s: m.s || null, i: Number.isInteger(m.i) ? m.i : null, f: lv(m.f) }));
+        .map(m => ({ k: m.k, at: m.at, who: Math.abs(Math.floor(m.who)) % FANS.length || 0, s: m.s || null, e: EVENTS.includes(m.e) ? m.e : null, i: Number.isInteger(m.i) ? m.i : null, f: lv(m.f) }));
       s.phone.unread[tab] = Math.min(s.phone[tab].length, Math.max(0, Math.floor(d.phone.unread && d.phone.unread[tab]) || 0));
     }
     state = s;                                                                // rentCap reads the guard level
@@ -201,11 +245,12 @@ function loadState() {
   return s;
 }
 function save() {
+  state.seen = Date.now();
   try { localStorage.setItem(CONFIG.saveKey, JSON.stringify(state)); saveFailed = false; }
   catch (e) { saveFailed = true; }
 }
 addEventListener('pagehide', save);
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else if (ui && state.lang) ui.welcomeBack(); });
 
 /* ============================ Phone: posts and messages ============================
    Every item reports something true about the mall. when() returns null, or the details to fill in:
@@ -230,13 +275,17 @@ const POSTS = {
   c_floor:  { tab: 'chat', from: 'boss', go: 'mall', when: () => { const q = CONFIG.floors[state.floors]; return q && state.money >= q.price ? { f: state.floors + 1 } : null; } },
   c_rate:   { tab: 'chat', from: 'boss', go: 'mall', when: () => openCount() > 1 && rating() < 3 ? {} : null },
   c_good:   { tab: 'chat', from: 'boss', when: () => rating() >= CONFIG.phone.happyRating ? {} : null },
+  // added directly when something happens, never picked at random
+  x_aircond: { tab: 'chat', from: 'technician', go: 'floor', once: true }, x_toilet: { tab: 'social', go: 'floor', once: true }, x_parking: { tab: 'social', go: 'floor', once: true }, x_late: { tab: 'chat', from: 'guard', go: 'floor', once: true },
+  p_mine:   { tab: 'social', once: true, mine: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
   c_mum:    { tab: 'chat', from: 'mum', when: () => openCount() ? {} : null }
 };
-const SENDER = { boss: 'head7', mum: 'head2', tenant: 'head4', cleaner: 'head9' };
-function postText(m) { return t(m.k).replace('{s}', m.s ? t(m.s) : '').replace('{f}', m.f || 1); }
+const SENDER = { boss: 'head7', mum: 'head2', tenant: 'head4', cleaner: 'head9', technician: 'head0', guard: 'head3' };
+function postText(m) { return t(m.k).replace('{s}', m.s ? t(m.s) : '').replace('{f}', m.f || 1).replace('{e}', m.e ? t(m.e) : ''); }
 function agoText(at) { const n = Math.max(0, Math.floor((Date.now() - at) / 60000)); return n < 1 ? t('now') : n < 60 ? n + 'm' : n < 1440 ? Math.floor(n / 60) + 'h' : Math.floor(n / 1440) + 'd'; }
 function addPost(k, d) {
-  const P = state.phone, tab = POSTS[k].tab; P[tab].unshift({ k, at: Date.now(), who: Math.floor(Math.random() * FANS.length), s: null, i: null, f: 1, ...d });
+  const P = state.phone, tab = POSTS[k].tab, old = P[tab].findIndex(m => m.k === k);
+  if (old >= 0) { P[tab].splice(old, 1); if (old < P.unread[tab]) P.unread[tab]--; } P[tab].unshift({ k, at: Date.now(), who: Math.floor(Math.random() * FANS.length), s: null, e: null, i: null, f: 1, ...d });
   P[tab].length = Math.min(P[tab].length, CONFIG.phone.keep); P.unread[tab] = Math.min(P[tab].length, P.unread[tab] + 1); if (ui) ui.phoneRing(tab);
 }
 /* Pick something true that neither tab is already showing. */
@@ -252,19 +301,30 @@ function openCost(type, i) { const f = CONFIG.floors[floorOf(i)]; return CONFIG.
 function upgradeCost(lot, track) {
   return Math.round(CONFIG.shops[lot.type].upgrade * CONFIG.floors[lot.f].cost * CONFIG.tracks[track].cost * CONFIG.costGrowth ** (lot[track] - 1));
 }
-function mallCost(k) { return Math.round((CONFIG.mall[k] || CONFIG.crew[k]).cost * CONFIG.costGrowth ** up(k)); }
+const upInfo = k => CONFIG.mall[k] || CONFIG.crew[k] || CONFIG.marketing[k];
+function mallCost(k) { return Math.round(upInfo(k).cost * CONFIG.costGrowth ** up(k)); }
 const crewSize = (k, lv = up(k)) => lv ? CONFIG.crewPerTier[tierOf(lv)] : 0;
 const bayCount = (lv = up('parking')) => CONFIG.parking.baysPerTier[tierOf(lv)];
 const rideSpeed = (lv = up('escalator')) => CONFIG.ride.escalator + CONFIG.ride.escalatorPerLevel * lv;
 const liftShare = (lv = up('lift')) => lv ? CONFIG.ride.liftShare + CONFIG.ride.liftSharePerLevel * lv : 0;
 const moreShops = (lv = up('info')) => CONFIG.visitors.secondShopChance + CONFIG.crew.info.chancePerLevel * lv;
+const eventPower = (lv = up('atrium')) => 1 + CONFIG.marketing.atrium.powerPerLevel * lv, promoPower = (lv = up('sosmed')) => lv ? CONFIG.promo.boost + CONFIG.promo.boostPerLevel * lv : 0;
+const eventGain = part => state.event.k ? 1 + (CONFIG.events.list[state.event.k][part] - 1) * eventPower() : 1;
+/* Extra demand from marketing and events. When the mall is already at the visitor cap it raises spending instead. */
+const demand = () => (1 + CONFIG.marketing.banner.ratePerLevel * up('banner')) * eventGain('visitors') * (promoLeft > 0 ? 1 + promoPower() : 1);
+function rankReady() { const q = CONFIG.ranks[state.rank + 1]; return !!q && state.collected >= q.collected && rating() >= q.stars && state.floors >= q.floors; }
+/* A cautious estimate of rent per second with nobody watching: no events, no promotions. */
+function offlineRate() {
+  const a = state.lots.filter(Boolean), q = CONFIG.offline; if (!a.length) return 0; const each = Math.min(q.maxSalesPerSec, visitorRate() * q.visits) / a.length;
+  return a.reduce((n, l) => n + rentOf(l) * Math.min(each, .8 / serveOf(l)), 0) * q.share;
+}
 /* Each part of the rating runs from 0 to 1. */
 function ratingParts() {
   const use = MALL_UP.filter(k => CONFIG.mall[k].comfort && (CONFIG.mall[k].needs || 1) <= state.floors), total = use.reduce((a, k) => a + CONFIG.mall[k].comfort, 0);
-  return { clean: Math.max(0, 1 - litterCount / CONFIG.litter.dirtyAt), comfort: use.reduce((a, k) => a + CONFIG.mall[k].comfort * up(k) / CONFIG.maxLevel, 0) / total, variety: new Set(state.lots.filter(Boolean).map(l => l.type)).size / SHOPS.length };
+  return { clean: Math.max(0, 1 - litterCount / CONFIG.litter.dirtyAt - (broken.toilet ? CONFIG.problems.dirtyToilet : 0)), comfort: use.reduce((a, k) => a + (broken[k] ? 0 : CONFIG.mall[k].comfort * up(k) / CONFIG.maxLevel), 0) / total, variety: new Set(state.lots.filter(Boolean).map(l => l.type)).size / SHOPS.length };
 }
 function rating() { const p = ratingParts(), q = CONFIG.rating; return 1 + 4 * (p.clean * q.clean + p.comfort * q.comfort + p.variety * q.variety); }
-function rentOf(lot, lv = lot.inc) { return CONFIG.shops[lot.type].rent * CONFIG.floors[lot.f].rent * CONFIG.incomeGrowth ** (lv - 1); }
+function rentOf(lot, lv = lot.inc) { return CONFIG.shops[lot.type].rent * CONFIG.floors[lot.f].rent * CONFIG.ranks[state.rank].rent * CONFIG.incomeGrowth ** (lv - 1); }
 function serveOf(lot, lv = lot.spd) { return CONFIG.shops[lot.type].serveSec / CONFIG.serveGrowth ** (lv - 1) / (1 + CONFIG.crew.technician.speedPerLevel * up('technician')); }
 function pullOf(lot, lv = lot.dec) { return 1 + CONFIG.visitors.decorPull * (lv - 1); }
 function rentCap(lot) { return rentOf(lot) * CONFIG.rentCapCustomers * (1 + CONFIG.crew.guard.capPerLevel * up('guard')); }
@@ -292,8 +352,9 @@ const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (isTop(i) ? 200 + 
 const exitX = i => lotX(i) + 142;
 const LANE = [612, 728], SIDE = 26;                                            // hall walkway, and how far outside the wall people walk
 const FAC = {                                                                  // facility footprints in the hall
-  lift: [18, 500, 70, 80], escalator: [190, 500, 240, 78], toilet: [532, 498, 82, 82], surau: [618, 498, 84, 82], aircond: [560, 694, 56, 72], info: [226, 704, 150, 66]
+  lift: [18, 500, 70, 80], escalator: [190, 500, 240, 78], toilet: [532, 498, 82, 82], surau: [618, 498, 84, 82], aircond: [560, 694, 56, 72], info: [226, 704, 150, 66], atrium: [396, 588, 160, 160], banner: [556, 1060, 150, 62]
 };
+const GROUND_ONLY = ['info', 'banner'], FLAT = ['escalator', 'atrium'];
 const ESC = { up: 530, down: 562, left: 202, right: 418, front: 600 };
 const ROAD = { far: 1170, near: 1229, bayY: 1312, edge: 1264, path: 1118, zebra: [318, 402], turn: 55, out: 420 };
 const BOTTOM = 1366;
@@ -384,6 +445,16 @@ function icon(c, type, x, y, s) {
     c.rotate(.7); box(c, -4, -6, 8, 24, 3, '#c6cdd8', INK, 3); c.beginPath(); c.arc(0, -10, 9, -1, Math.PI + 1); c.lineTo(-4, -10); c.lineTo(4, -10); c.closePath(); fs(c, '#c6cdd8', INK, 3);
   } else if (type === 'info') {
     oval(c, 0, 0, 17, 17, '#e24f8d', INK, 3); oval(c, 0, -8, 3, 3, '#fff'); box(c, -3, -3, 6, 13, 2, '#fff');
+  } else if (type === 'banner') {
+    for (const x of [-10, 10]) { c.beginPath(); c.moveTo(x, 4); c.lineTo(x, 18); fs(c, null, INK, 4); } box(c, -18, -14, 36, 22, 4, '#e24f8d', INK, 3); box(c, -13, -8, 26, 4, 1, '#fff'); box(c, -13, -1, 18, 4, 1, '#fff');
+  } else if (type === 'sosmed') {
+    rr(c, -17, -15, 34, 25, 8); fs(c, '#2f8fd8', INK, 3); poly(c, [[-9, 8], [-9, 18], [2, 9]], '#2f8fd8', INK, 2.5); box(c, -11, 4, 14, 6, 0, '#2f8fd8'); c.save(); c.translate(0, -3); c.scale(.55, .55); drawPart(c, 'heart'); c.restore();
+  } else if (type === 'atrium') {
+    poly(c, [[-18, 8], [18, 8], [13, 17], [-13, 17]], '#8b52d9', INK, 3); box(c, -3.5, -12, 7, 20, 2, '#dfe3ec', INK, 2.5); oval(c, 0, -13, 6, 6, '#4a4658', INK, 2.5); star(c, -12, -5, 5.5, '#ffe169', INK); star(c, 12, -5, 5.5, '#ffe169', INK);
+  } else if (type === 'rank') {
+    poly(c, [[-10, 2], [-3, 2], [-6, 18], [-13, 15]], '#4f8fe8', INK, 2.5); poly(c, [[10, 2], [3, 2], [6, 18], [13, 15]], '#4f8fe8', INK, 2.5); oval(c, 0, -4, 14, 14, '#ffc526', INK, 3); star(c, 0, -4, 8, '#fff');
+  } else if (type === 'late') {
+    oval(c, 0, 0, 16, 16, '#fff', INK, 3); c.beginPath(); c.moveTo(0, -9); c.lineTo(0, 0); c.lineTo(7, 4); fs(c, null, '#e8303a', 3.5);
   } else if (type === 'floor') {
     for (const [y, col] of [[9, '#ff8a5c'], [0, '#ffd45e'], [-9, '#4fd07a']]) poly(c, [[0, y - 8], [17, y], [0, y + 8], [-17, y]], col, INK, 2.5);
   } else if (type === 'rate') {
@@ -396,7 +467,7 @@ function icon(c, type, x, y, s) {
 
 /* ============================ Chibi cutout parts (one atlas) ============================ */
 const CELL = 72, HEADS = 10, PARTS = [...Array(HEADS).keys()].map(i => 'head' + i)
-  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr', 'gcap', 'helmet', 'broom', 'wrench', 'can', 'paper', 'cup']);
+  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr', 'gcap', 'helmet', 'broom', 'wrench', 'can', 'paper', 'cup', 'crown']);
 const SKIN = ['#ffd9b5', '#f0b98a', '#c98a5b', '#8f5a3a'];
 const HEAD_SKIN = [0, 1, 1, 2, 0, 3, 2, 1, 0, 3];
 const TEES = [0xff6b5e, 0x4fb3ff, 0xffc83d, 0x6fd08c, 0xb98cff, 0xff8fc0, 0xffffff, 0x35c2b5, 0xff9f4a];
@@ -447,6 +518,7 @@ function drawPart(c, name) {
   if (name === 'puff') { oval(c, 0, 0, 30, 30, '#fff'); oval(c, 4, 6, 20, 18, '#ffeedd'); oval(c, -3, -4, 21, 20, '#fff'); }
   if (name === 'gcap') { c.beginPath(); c.arc(0, -7, 22, Math.PI, 0); c.closePath(); fs(c, '#2f4480', INK, 2.5); box(c, -23, -12, 50, 7, 3, '#1f2c58', INK, 2.5); star(c, 2, -18, 5.5, '#ffe169'); }
   if (name === 'helmet') { c.beginPath(); c.arc(0, -7, 23, Math.PI, 0); c.closePath(); fs(c, '#ffc83d', INK, 2.5); box(c, -25, -11, 55, 6, 3, '#ffb01c', INK, 2.5); box(c, -3, -30, 6, 19, 2, '#ffe08a'); }
+  if (name === 'crown') poly(c, [[-15, -14], [-17, -32], [-7, -24], [0, -35], [7, -24], [17, -32], [15, -14]], '#ffd45e', INK, 2.5);
   if (name === 'broom') icon(c, 'cleaner', 0, 4, 42);
   if (name === 'wrench') icon(c, 'technician', 0, 4, 28);
   if (name === 'can') { c.rotate(1.1); box(c, -6, -10, 12, 20, 3, '#e8413a', INK, 2.5); box(c, -6, -3, 12, 6, 0, '#fff'); }
@@ -550,9 +622,29 @@ function drawCar(c, col, kind) {                                              //
   for (const y of [14, 46]) oval(c, x + L - 5, y + 3, 3, 5, '#fff3a8', INK, 1.5);
 }
 
+/* Festive shapes: used as event icons, garlands and the centrepiece on every floor. */
+function motif(c, k, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s / 40, s / 40); c.lineJoin = c.lineCap = 'round';
+  if (k === 'raya') { poly(c, [[0, -16], [14, 0], [0, 16], [-14, 0]], '#5fc24f', INK, 3); c.save(); c.beginPath(); c.moveTo(0, -14); c.lineTo(12, 0); c.lineTo(0, 14); c.lineTo(-12, 0); c.closePath(); c.clip(); for (let n = -3; n < 4; n++) { c.beginPath(); c.moveTo(n * 7 - 14, -14); c.lineTo(n * 7 + 14, 14); fs(c, null, '#d8f28a', 2.5); c.beginPath(); c.moveTo(n * 7 + 14, -14); c.lineTo(n * 7 - 14, 14); fs(c, null, '#2f8f3f', 1.5); } c.restore(); c.beginPath(); c.moveTo(0, 16); c.lineTo(-5, 22); c.moveTo(0, 16); c.lineTo(5, 22); fs(c, null, '#2f8f3f', 3); }
+  if (k === 'cny') { box(c, -6, -17, 12, 5, 1, '#ffd45e', INK, 2.5); oval(c, 0, -1, 17, 13, '#e8303a', INK, 3); for (const q of [5, 11]) { c.beginPath(); c.ellipse(0, -1, q, 13, 0, 0, 7); fs(c, null, '#ffb04a', 1.8); } box(c, -6, 11, 12, 4, 1, '#ffd45e', INK, 2.5); c.beginPath(); for (const q of [-3, 0, 3]) { c.moveTo(q, 15); c.lineTo(q, 22); } fs(c, null, '#ffb81c', 2); }
+  if (k === 'deepavali') { c.beginPath(); c.moveTo(0, -18); c.quadraticCurveTo(10, -6, 0, 2); c.quadraticCurveTo(-10, -6, 0, -18); fs(c, '#ffb01c', INK, 2.5); oval(c, 0, -4, 3, 4, '#fff3a8'); c.beginPath(); c.moveTo(-18, 1); c.quadraticCurveTo(0, 7, 18, 1); c.quadraticCurveTo(14, 18, 0, 18); c.quadraticCurveTo(-14, 18, -18, 1); c.closePath(); fs(c, '#b8408f', INK, 3); for (const q of [-8, 0, 8]) oval(c, q, 10, 2.2, 2.2, '#ffe169'); }
+  if (k === 'sale') { c.rotate(-.2); poly(c, [[-17, -8], [6, -12], [18, 0], [6, 12], [-17, 8]], '#ff4f6e', INK, 3); oval(c, 10, 0, 2.6, 2.6, '#fff', INK, 1.5); label(c, '11', -5, 1, 17, '#fff'); }
+  if (k === 'payday') { box(c, -18, -10, 36, 21, 3, '#4fb065', INK, 3); box(c, -14, -6, 28, 13, 2, null, '#c9f2c2', 2); label(c, 'RM', 0, 1, 13, '#fff'); }
+  c.restore();
+}
+function drawGarland(c, k) {
+  const col = { raya: '#35b565', cny: '#e8303a', deepavali: '#e0a51e', sale: '#ff4f6e', payday: '#35b565' }[k];
+  c.beginPath(); for (let n = 0; n < 8; n++) { c.moveTo(20 + n * 85, 6); c.quadraticCurveTo(62 + n * 85, 26, 105 + n * 85, 6); } fs(c, null, INK, 5); fs(c, null, col, 2.5); for (let n = 0; n < 8; n++) motif(c, k, 62 + n * 85, 27, 36); for (let n = 1; n < 8; n++) oval(c, 20 + n * 85, 8, 5, 5, '#ffe169', INK, 2);
+}
+function drawCentre(c, k) {
+  const a = { raya: ['#35b565', '#ffe169'], cny: ['#e8303a', '#ffd45e'], deepavali: ['#b8408f', '#ffb01c'], sale: ['#ff4f6e', '#7cd8ff'], payday: ['#35b565', '#ffe169'] }[k];
+  for (let n = 0; n < 12; n++) { c.save(); c.translate(80, 80); c.rotate(n * Math.PI / 6); oval(c, 54, 0, 20, 11, a[n % 2], INK, 2.5); c.restore(); } oval(c, 80, 80, 46, 46, a[1], INK, 3); oval(c, 80, 80, 37, 37, '#fff8ea', INK, 2.5); motif(c, k, 80, 78, 62);
+}
+
 /* Facilities in the hall. Level 0 is an empty, marked-out plot. */
 function drawFacility(c, k) {
   const [, , w, h] = FAC[k], lv = up(k), T = tierOf(lv), gold = T === 3, metal = gold ? '#ffd45e' : '#dfe3ec';
+  if (!lv && k === 'atrium') return;                                          // the floor mosaic shows until the stage is built
   if (!lv) { c.setLineDash([9, 7]); box(c, 4, 8, w - 8, h - 14, 10, 'rgba(255,255,255,.45)', 'rgba(74,39,64,.55)', 3); c.setLineDash([]); c.globalAlpha = .5; icon(c, k, w / 2, h / 2 + 1, 40); c.globalAlpha = 1; return; }
   if (k === 'escalator') {
     box(c, 2, 8, w - 4, h - 10, 10, ['#8d93a5', '#46b3ae', '#3f7fe0', '#ffd45e'][T], INK, 3.5);
@@ -568,6 +660,11 @@ function drawFacility(c, k) {
     for (const x of T >= 2 ? [w / 2, 19, w - 19] : [w / 2]) { rr(c, x - (x === w / 2 ? 12 : 7), x === w / 2 ? 42 : 50, x === w / 2 ? 24 : 14, x === w / 2 ? h - 47 : 18, [12, 12, 1, 1]); fs(c, x === w / 2 ? '#1f7f5f' : '#bfeaf2', INK, 2.5); } oval(c, w / 2, 20, 5.5, 5.5, '#fff'); oval(c, w / 2 + 2.5, 19, 4.5, 4.5, ['#8fae9a', '#35b565', '#1f9d73', '#ffd45e'][T]);
   } else if (k === 'aircond') {
     const n = T >= 2 ? 2 : 1; for (let q = 0; q < n; q++) { const x = n === 2 ? q * 28 : 12; box(c, x + 1, 4, 27, h - 8, 5, gold ? '#ffe9a8' : '#fff', INK, 3); for (const y of [12, 18, 24]) box(c, x + 6, y, 17, 3, 1, '#8fb8cc'); box(c, x + 8, 34, 13, 8, 2, T ? '#7cf0d8' : '#c6cdd8', INK, 2); star(c, x + 14.5, 53, 6, T ? '#57c8ff' : '#dfe3ec'); }
+  } else if (k === 'atrium') {
+    const a = ['#8d93a5', '#46b3ae', '#8b52d9', '#ffd45e'][T]; oval(c, 80, 84, 76, 74, 'rgba(70,30,50,.25)'); oval(c, 80, 79, 76, 74, a, INK, 4); oval(c, 80, 79, 64, 62, '#fff4dc', INK, 3); for (let q = 0; q < 12; q++) { const z = q * Math.PI / 6; oval(c, 80 + Math.cos(z) * 70, 79 + Math.sin(z) * 68, 3.6, 3.6, T && q % 2 ? '#ffe169' : '#fff', INK, 1.5); }
+    if (T >= 2) oval(c, 80, 79, 48, 46, mix(a, '#ffffff', .5)); star(c, 80, 79, 30, T ? '#ffc526' : '#dfe3ec', INK);
+  } else if (k === 'banner') {
+    for (const x of [22, w - 30]) box(c, x, 34, 8, 26, 2, '#7a6a74', INK, 2.5); box(c, 3, 3, w - 6, 40, 7, ['#8d93a5', '#e24f8d', '#8b52d9', '#ffd45e'][T], INK, 3.5); box(c, 9, 9, w - 18, 28, 4, gold ? '#8e1c48' : '#fff8ea'); label(c, 'MALL KITA', w / 2, 24, 21, gold ? '#ffe98a' : '#c22f5e', w - 26); if (T >= 2) for (let x = 10; x < w - 4; x += 13) { oval(c, x, 6, 2, 2, '#fff'); oval(c, x, 40, 2, 2, '#fff'); }
   } else if (k === 'info') {
     c.beginPath(); c.moveTo(8, 26); c.quadraticCurveTo(w / 2, 48, w - 8, 26); c.lineTo(w - 8, 48); c.quadraticCurveTo(w / 2, 72, 8, 48); c.closePath(); fs(c, ['#9a8f98', '#e24f8d', '#c22f5e', '#8e1c48'][T], INK, 3.5); c.beginPath(); c.moveTo(4, 20); c.quadraticCurveTo(w / 2, 42, w - 4, 20); c.lineTo(w - 4, 29); c.quadraticCurveTo(w / 2, 51, 4, 29); c.closePath(); fs(c, gold ? '#ffd45e' : '#fff4e2', INK, 3); label(c, 'i', w / 2, 51, 24, '#fff');
   }
@@ -693,8 +790,8 @@ function defineScenes() {
         ({ im: this.add.image(i * 250, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setRotation(d < 0 ? Math.PI : 0).setDepth(4), d, v, half: k === 'bus' ? 50 : 42, mode: 'drive' }));
       CAR_COLORS.forEach((col, i) => paint(this, 'park' + i, 124, 68, c => drawCar(c, col, 'car')));
       this.bars = this.add.graphics().setDepth(Z + 2900);
-      this.lots = []; this.plans = []; this.belts = []; for (let f = 0; f < state.floors; f++) this.makeFloor(f);
-      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.postT = 12; this.turnedAway = null; this.earned = 0; this.rate = 0; this.rateT = 0;
+      this.lots = []; this.plans = []; this.belts = []; this.decor = []; for (let f = 0; f < state.floors; f++) this.makeFloor(f);
+      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.postT = 12; this.turnedAway = null; this.problems = []; this.problemT = CONFIG.problems.everySec[0] / 2; broken = {}; promoLeft = promoWait = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
       this.hand = this.add.image(0, 0, paint(this, 'hand', 60, 70, c => { rr(c, 22, 4, 15, 40, 8); fs(c, '#ffe2c4', INK, 3.5); rr(c, 10, 30, 42, 34, 14); fs(c, '#ffe2c4', INK, 3.5); box(c, 24, 24, 11, 20, 4, '#ffe2c4'); box(c, 14, 56, 34, 12, 4, '#4fb3ff', INK, 3); })).setScale(1 / S).setOrigin(.5, .1).setDepth(Z + 3500).setVisible(false);
       this.repaintAll();
       this.setupCamera();
@@ -702,9 +799,10 @@ function defineScenes() {
     }
     makeFloor(f) {
       const y = floorY(f), ps = Math.min(S, 2); this.plans[f] = this.add.image(0, y + FAC_Y, paint(this, 'plan' + f, W, PLAN_H, () => {}, ps)).setOrigin(0).setScale(1 / ps).setDepth(5);
-      for (const k in FAC) { const [fx, fy, w, h] = FAC[k]; if (k === 'info' && f) continue; this.add.image(fx, y + fy, paint(this, 'fac' + k, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(k === 'escalator' ? 11 : Z + y + fy + h - 4); }
+      for (const k in FAC) { const [fx, fy, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; this.add.image(fx, y + fy, paint(this, 'fac' + k, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(FLAT.includes(k) ? 11 : Z + y + fy + h - 4); }
       paint(this, 'belt', 16, 20, c => { c.fillStyle = '#7b788a'; c.fillRect(0, 0, 16, 20); c.fillStyle = '#a9a6b8'; c.fillRect(0, 0, 8, 20); c.fillStyle = '#ffe169'; c.fillRect(0, 0, 1.6, 20); });
       for (const [dy, d] of [[17, 1], [49, -1]]) this.belts.push({ im: this.add.tileSprite(FAC.escalator[0] + 12, y + FAC.escalator[1] + dy, 216 * S, 20 * S, 'belt').setOrigin(0).setScale(1 / S).setDepth(12), d });
+      for (const [key, x, dy, w, h, d] of [['garland', 0, 470, W, 50, 30], ['garland', 0, 1056, W, 50, 30], ['centre', 396, 588, 160, 160, 13]]) this.decor.push(this.add.image(x, y + dy, paint(this, key, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(d).setVisible(false));
       for (let i = f * PER_FLOOR; i < (f + 1) * PER_FLOOR; i++) this.lots[i] = this.makeLot(i);
     }
     makeLot(i) {
@@ -765,18 +863,20 @@ function defineScenes() {
       const sheet = h / this.z, view = H / this.z, y = this.cameras.main.scrollY; this.pad = sheet; const over = lotY(i) + LOT.h + 14 - (y + view - sheet); if (over > 0) this.slideTo(Math.min(y + over, lotY(i) - 102 / this.z));
     }
     hit(x, y) {
+      for (const p of this.problems) if (Math.hypot(x - p.x, y - p.y) < 54) return { problem: p };
       for (let i = 0; i < this.lots.length; i++) { const c = this.lots[i].coin; if (c.visible && Math.abs(x - c.x) < 52 && Math.abs(y - c.y) < 56) return { coin: i }; }
       for (const l of this.litter) if (Math.hypot(x - l.im.x, y - l.im.y) < 30) return { litter: l };
       for (let i = 0; i < this.lots.length; i++) if (x > lotX(i) && x < lotX(i) + LOT.w && y > lotY(i) && y < lotY(i) + LOT.h) return { lot: i };
-      for (let f = 0; f < state.floors; f++) for (const k in FAC) { const [a, b, w, h] = FAC[k]; if (k === 'info' && f) continue; if (x > a && x < a + w && y > b + floorY(f) && y < b + h + floorY(f)) return { fac: k }; }
+      for (let f = 0; f < state.floors; f++) for (const k in FAC) { const [a, b, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; if (x > a && x < a + w && y > b + floorY(f) && y < b + h + floorY(f)) return { fac: k }; }
       if (y > 1260 && y < BOTTOM && x > 20 && x < 700) return { fac: 'parking' };
       return null;
     }
     tap(x, y) {
       if (!state.lang || !ui) return; const h = this.hit(x, y);
       if (!h) { ui.closePhone(); return ui.closeSheet(); } if ('coin' in h) return this.collect(h.coin);
+      if (h.problem) return this.pokeProblem(h.problem);
       if (h.litter) { this.sweep(h.litter); return; }
-      if (h.fac) return CONFIG.crew[h.fac] ? ui.crewSheet(true) : ui.mallSheet(true);
+      if (h.fac) return CONFIG.crew[h.fac] || CONFIG.marketing[h.fac] ? ui.crewSheet(true) : ui.mallSheet(true);
       const b = this.lots[h.lot].bg; this.tweens.killTweensOf(b); b.setScale(1 / S);
       this.tweens.add({ targets: b, scaleX: 1.03 / S, scaleY: .97 / S, duration: 80, yoyo: true });
       ui.openLot(h.lot);
@@ -798,11 +898,12 @@ function defineScenes() {
       this.letters.forEach((l, i) => { l.lit = i < lit; l.setColor(l.lit ? '#ffe98a' : '#8b808a').setAlpha(1); }); this.repaintMall();
     }
     repaintMall() {
+      this.showDecor();
       for (const k in FAC) paint(this, 'fac' + k, FAC[k][2], FAC[k][3], c => drawFacility(c, k)); paint(this, 'bays', W, 106, drawBays);
       this.belts.forEach(b => b.im.setVisible(up('escalator') > 0)); this.syncCrew();
     }
     updateCoin(i) {
-      const s = state.lots[i], L = this.lots[i], show = !!s && s.pending >= rentOf(s, 1) * .99;
+      const s = state.lots[i], L = this.lots[i], show = !!s && !L.late && s.pending >= rentOf(s, 1) * .99;
       if (show && !L.coin.visible) { L.coin.setVisible(true).setScale(0); this.tweens.add({ targets: L.coin, scale: 1, duration: 320, ease: 'Back.out' }); }
       if (!show) { L.coin.setVisible(false); return; }
       L.coinTxt.setText(s.pending >= rentCap(s) * .999 ? t('full') : cash(s.pending));
@@ -824,20 +925,20 @@ function defineScenes() {
       return true;
     }
     buyUp(k) {
-      if (up(k) >= CONFIG.maxLevel || ((CONFIG.mall[k] || {}).needs || 1) > state.floors) return false; const cost = mallCost(k); if (state.money < cost) return false;
+      if (up(k) >= CONFIG.maxLevel || (upInfo(k).needs || 1) > state.floors) return false; const cost = mallCost(k); if (state.money < cost) return false;
       const before = up(k) && tierOf(up(k)) + 1; state.money -= cost; state.up[k]++; save(); this.repaintMall();
-      if (tierOf(up(k)) + 1 > before) { ui.toast(before ? t('newLook') : t(k) + ' ' + t(CONFIG.crew[k] ? 'hired' : 'opened')); if (FAC[k]) { const [x, y, w, h] = FAC[k], f = k === 'info' ? 0 : this.viewFloor(); this.puff(x + w / 2, y + h / 2 + floorY(f), 60, 9); } }
+      if (tierOf(up(k)) + 1 > before) { ui.toast(before ? t('newLook') : t(k) + ' ' + t(CONFIG.crew[k] ? 'hired' : 'opened')); if (FAC[k]) { const [x, y, w, h] = FAC[k], f = GROUND_ONLY.includes(k) ? 0 : this.viewFloor(); this.puff(x + w / 2, y + h / 2 + floorY(f), 60, 9); } }
       return true;
     }
     buyFloor() {
       const f = state.floors, q = CONFIG.floors[f]; if (!q || state.money < q.price) return false;
       state.money -= q.price; state.floors++; for (let k = 0; k < PER_FLOOR; k++) state.lots.push(null); state.up.escalator = Math.max(1, up('escalator')); save();
-      this.makeFloor(f); this.repaintAll(); this.goFloor(f); this.time.delayedCall(320, () => { for (let k = 0; k < 4; k++) this.puff(190 + (k % 2) * 340, floorY(f) + 340 + (k >> 1) * 580, 150, 12); ui.confetti(); ui.toast(`${t('floor')} ${f + 1} ${t('floorOpen')}`); });
+      this.makeFloor(f); this.showDecor(); this.repaintAll(); this.goFloor(f); this.time.delayedCall(320, () => { for (let k = 0; k < 4; k++) this.puff(190 + (k % 2) * 340, floorY(f) + 340 + (k >> 1) * 580, 150, 12); ui.confetti(); ui.toast(`${t('floor')} ${f + 1} ${t('floorOpen')}`); });
       return true;
     }
     collect(i) {
-      const s = state.lots[i], L = this.lots[i]; if (!s || s.pending <= 0) return;
-      const amount = s.pending; s.pending = 0; state.money += amount; if (state.hint === 1) state.hint = 2; save();
+      const s = state.lots[i], L = this.lots[i]; if (!s || L.late || s.pending <= 0) return;
+      const amount = s.pending; s.pending = 0; state.money += amount; state.collected += amount; if (state.hint === 1) state.hint = 2; save();
       L.coin.setVisible(false); const p = this.toScreen(L.coin.x, L.coin.y); ui.flyCoins(p.x, p.y, amount);
     }
     puff(x, y, size, n) {
@@ -859,7 +960,7 @@ function defineScenes() {
     spawn(car) {
       const c = this.pool.pop() || makeChibi(this), head = Phaser.Math.Between(0, HEADS - 1), girl = [1, 2, 4, 8, 9].includes(head);
       dress(c, head, girl && Math.random() < .6 ? 'dress' : 'tee', pick(TEES), pick(PANTS));
-      const left = Math.random() < .5, v = { c, f: 0, x: left ? -38 : W + 38, y: 0, exit: Math.random() < .5 ? -40 : W + 40, lane: rand(...LANE), speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), way: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8), car: car || null };
+      const left = Math.random() < .5, v = { c, f: 0, x: left ? -38 : W + 38, y: 0, exit: Math.random() < .5 ? -40 : W + 40, lane: rand(...LANE), speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), way: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8), worth: this.visitors.length >= CONFIG.visitors.max * .9 ? demand() : 1, car: car || null };
       v.y = v.lane;
       if (car) { const side = left ? -SIDE : W + SIDE, zx = 360 + rand(-22, 22); v.x = car.bay + rand(-14, 14); v.y = ROAD.edge; v.way = [{ x: zx, y: ROAD.edge, out: 1 }, { x: zx, y: ROAD.path, cross: true, out: 1 }, { x: side, y: ROAD.path, out: 1 }, { x: side, y: v.lane, out: 1 }]; }
       c.setVisible(true).setAlpha(1).setPosition(v.x, v.y); this.visitors.push(v);
@@ -872,7 +973,7 @@ function defineScenes() {
       }
       return out.sort((a, b) => floorOf(a) - floorOf(b));                      // work up the building, floor by floor
     }
-    clearVisitors() { this.visitors = []; this.litter = []; litterCount = 0; this.crew = []; this.lots.forEach(L => { L.queue = []; }); }
+    clearVisitors() { this.visitors = []; this.litter = []; litterCount = 0; this.crew = []; this.problems = []; broken = {}; this.lots.forEach(L => { L.queue = []; }); }
     emote(v, frame) { const im = part(this, frame, v.x, v.y - 84).setScale(0).setDepth(Z + 2800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
     /* Move towards a point; true once there. */
     move(v, tx, ty, speed, dt, walking = true) {
@@ -926,6 +1027,43 @@ function defineScenes() {
       this.tweens.add({ targets: l.im, scale: 0, angle: 200, y: '-=24', duration: 240, onComplete: () => l.im.destroy() });
       const p = this.add.image(l.x, l.y - 14, paint(this, 'spark', 30, 30, c => star(c, 15, 15, 12, '#ffe169', INK))).setScale(0).setDepth(Z + 2960); this.tweens.add({ targets: p, scale: 1.3 / S, angle: 90, duration: 200, yoyo: true, onComplete: () => p.destroy() });
     }
+    /* ----- random problems: tap a few times to fix, or wait for the right staff ----- */
+    startProblem(k) {
+      const busy = x => this.problems.some(p => p.k === x), C = CONFIG.problems; if (this.problems.length >= C.maxAtOnce || busy(k)) return false; let p;
+      if (k === 'late') { const d = anyLot((l, i) => l.pending > rentOf(l) * 5); if (!d) return false; const i = d.i, f = floorOf(i); p = { x: lotX(i) + 52, y: lotY(i) + 62, f, i, s: d.s, spot: { x: lotX(i) + 120, y: floorY(f) + (isTop(i) ? LANE[0] : LANE[1]) } }; this.lots[i].late = true; this.updateCoin(i); }
+      else if (k === 'parking') p = { x: 361, y: 1300, f: 0, spot: { x: 60, y: 720 } };
+      else { if (!up(k)) return false; const f = Phaser.Math.Between(0, state.floors - 1), [x, y, w] = FAC[k]; p = { x: x + w / 2, y: floorY(f) + y - 4, f, spot: k === 'toilet' ? { x: x + w / 2, y: floorY(f) + 600 } : { x: x - 14, y: floorY(f) + 738 } }; broken[k] = true; }
+      paint(this, 'alarm', 92, 104, c => { c.beginPath(); c.moveTo(34, 78); c.lineTo(46, 99); c.lineTo(58, 78); fs(c, '#ff3b47', INK, 4); oval(c, 46, 44, 40, 40, '#ff3b47', INK, 4); oval(c, 46, 42, 31, 31, '#fff'); });
+      p.k = k; p.age = 0; p.taps = 0; p.c = this.add.container(p.x, p.y, [this.add.image(0, 0, 'alarm').setScale(1 / S), this.add.image(0, -10, paint(this, 'al_' + k, 60, 60, c => icon(c, k, 30, 30, 46))).setScale(1 / S), p.tx = txt(this, 0, 32, k === 'late' ? t('late') : '!', 23, '#fff', { stroke: INK, sw: 7, res: 2 })]).setDepth(Z + 3100).setScale(0);
+      this.tweens.add({ targets: p.c, scale: .95, duration: 320, ease: 'Back.out' }); this.problems.push(p); addPost('x_' + k, { f: p.f + 1, s: p.s || null, i: p.i ?? null }); return true;
+    }
+    pokeProblem(p) {
+      p.taps++; this.tweens.killTweensOf(p.c); p.c.setScale(.95); this.tweens.add({ targets: p.c, scale: 1.2, duration: 70, yoyo: true }); const left = CONFIG.problems.taps - p.taps; if (left <= 0) return this.solve(p); p.tx.setText('×' + left);
+    }
+    solve(p) {
+      const n = this.problems.indexOf(p); if (n < 0) return; this.problems.splice(n, 1); p.gone = true; delete broken[p.k]; if (p.k === 'late') { this.lots[p.i].late = false; this.updateCoin(p.i); }
+      this.tweens.killTweensOf(p.c); this.tweens.add({ targets: p.c, scale: 0, angle: 90, duration: 200, onComplete: () => p.c.destroy() }); this.puff(p.x, p.y, 50, 8); ui.toast(t('fixed'));
+    }
+
+    /* ----- events ----- */
+    showDecor() { const k = state.event.k; if (k) { paint(this, 'garland', W, 50, c => drawGarland(c, k)); paint(this, 'centre', 160, 160, c => drawCentre(c, k)); } this.decor.forEach(d => d.setVisible(!!k)); }
+    stepEvents(dt) {
+      const E = state.event, C = CONFIG.events; if (openCount() < C.minShops) return;
+      if ((E.left -= dt) > 0) return;
+      if (E.k) { ui.toast(t(E.k) + ' ' + t('eventEnd')); E.k = null; E.left = C.waitSec; }
+      else { E.k = EVENTS[E.n]; E.n = (E.n + 1) % EVENTS.length; E.left = C.lastSec + CONFIG.marketing.atrium.secPerLevel * up('atrium'); addPost('c_event', { e: E.k }); ui.toast(t(E.k) + '!'); ui.confetti(45); }
+      this.showDecor(); save();
+    }
+    stepProblems(dt) {
+      for (const p of this.problems) p.age += dt; const C = CONFIG.problems; if (openCount() < C.minShops || (this.problemT -= dt) > 0) return;
+      this.problemT = rand(...C.everySec); const a = Phaser.Utils.Array.Shuffle(Object.keys(C.by)); for (const k of a) if (this.startProblem(k)) break;
+    }
+    promote() {
+      if (!rankReady()) return false; state.rank++; save(); state.lots.forEach((_, i) => this.updateCoin(i)); ui.confetti(); ui.toast(`${t('promoted')} ${t(CONFIG.ranks[state.rank].key)}`); return true;
+    }
+    postPromo() {
+      if (!up('sosmed') || promoWait > 0) return false; promoLeft = CONFIG.promo.lastSec; promoWait = CONFIG.promo.waitSec; addPost('p_mine', {}); return true;
+    }
     syncCrew() {
       const LOOK = { cleaner: [9, 0x35c2b5, 'broom', null], guard: [3, 0x5f7fd0, null, 'gcap'], technician: [0, 0xff9f4a, 'wrench', 'helmet'], info: [1, 0xff8fc0, null, null] };
       for (const k of CREW_UP) {
@@ -935,18 +1073,22 @@ function defineScenes() {
           if (tool) c.add(c.p.tool = part(this, tool, -19, -24)); if (hat) c.add(c.p.hat = part(this, hat, 1, -64)); e.y = e.lane; this.crew.push(e);
         }
       }
-      for (const e of this.crew) {                                            // fixed posts
-        if (e.k === 'guard') { e.f = e.n > 1 && state.floors > 1 ? 1 : 0; e.x = e.f || e.n < 2 ? (e.n % 2 ? W - 38 : 38) : (e.n % 2 ? 430 : 180); e.y = floorY(e.f) + 742; }
+      for (const e of this.crew) { const q = { x: e.x, y: e.y, f: e.f };      // fixed posts
+        if (e.k === 'guard') { e.f = e.n > 1 && state.floors > 1 ? 1 : 0; e.x = e.f || e.n < 2 ? (e.n % 2 ? W - 38 : 38) : (e.n % 2 ? 430 : 180); e.y = floorY(e.f) + 742; const was = e.post; e.post = { x: e.x, y: e.y, f: e.f }; if (was) Object.assign(e, q); }
         if (e.k === 'info') { const two = crewSize('info') > 2; e.x = 301 + (two ? (e.n ? 26 : -26) : 0); e.y = 744; }
       }
     }
     stepCrew(e, dt) {
-      if (e.k === 'guard' || e.k === 'info') { this.move(e, e.x, e.y, 0, dt); e.c.scaleX = e.x > W / 2 ? -e.size : e.size; return; }
+      if (e.k === 'info') { this.move(e, e.x, e.y, 0, dt); e.c.scaleX = e.x > W / 2 ? -e.size : e.size; return; }
       const q = CONFIG.litter; if (e.k === 'cleaner') e.speed = q.cleanerSpeed * (1 + q.speedPerLevel * up('cleaner')); if (this.follow(e, dt)) return;
       if (e.job && e.job.gone) e.job = null;
       if (e.job) {
-        if (e.job.f !== e.f) return this.route(e, e.job.f); if (!this.move(e, e.job.x + 16, e.job.y, e.speed, dt)) return;
-        e.rest += dt; pose(e.c, e.phase += dt * 14, true); if (e.rest >= q.cleanSec) { this.sweep(e.job); e.job = null; e.rest = 0; } return;
+        if (e.job.f !== e.f) return this.route(e, e.job.f); const at = e.job.spot || { x: e.job.x + 16, y: e.job.y }; if (!this.move(e, at.x, at.y, e.speed, dt)) return;
+        e.rest += dt; pose(e.c, e.phase += dt * 14, true); if (e.rest >= (e.job.k ? CONFIG.problems.staffSec : q.cleanSec)) { if (e.job.k) this.solve(e.job); else this.sweep(e.job); e.job = null; e.rest = 0; } return;
+      }
+      const P = CONFIG.problems, call = this.problems.find(p => P.by[p.k] === e.k && p.age > P.staffDelay - P.staffDelayPerLevel * up(e.k) && !this.crew.some(o => o.job === p)); if (call) { e.job = call; e.rest = 0; return; }
+      if (e.k === 'guard') {                                                  // back to the post
+        if (e.f !== e.post.f) return this.route(e, e.post.f); if (this.move(e, e.post.x, e.post.y, e.speed, dt)) e.c.scaleX = e.x > W / 2 ? -e.size : e.size; return;
       }
       if (e.k === 'cleaner') {
         let best = 1e9; for (const l of this.litter) if (!this.crew.some(o => o !== e && o.job === l)) { const d = Math.hypot(l.x - e.x, l.y - e.y) + Math.abs(l.f - e.f) * 600; if (d < best) { best = d; e.job = l; } } if (e.job) { e.rest = 0; return; }
@@ -955,7 +1097,7 @@ function defineScenes() {
       e.rest = rand(1, 4); e.lane = rand(...LANE); if (state.floors > 1 && Math.random() < .3) this.route(e, (e.f + 1) % state.floors); else e.way.push({ x: rand(60, W - 60), y: floorY(e.f) + e.lane });
     }
     sale(v) {
-      const i = v.lot, L = this.lots[i], s = state.lots[i], got = Math.min(rentOf(s), Math.max(0, rentCap(s) - s.pending));
+      const i = v.lot, L = this.lots[i], s = state.lots[i], got = Math.min(rentOf(s) * eventGain('rent') * v.worth, Math.max(0, rentCap(s) - s.pending));
       L.queue.shift(); L.t = 0; v.queued = false; v.lot = -1; v.way = [{ x: exitX(i), y: v.y }, { x: exitX(i), y: floorY(v.f) + v.lane }]; s.pending += got; this.earned += got;
       v.c.p.bag.setVisible(true).setTint(parseInt(CONFIG.shops[s.type].color.slice(1), 16)); this.emote(v, 'heart');
       const w = L.staff[L.staff[1].visible && Math.random() < .5 ? 1 : 0]; if (!this.tweens.isTweening(w)) this.tweens.add({ targets: w, y: '-=12', duration: 110, yoyo: true, ease: 'Quad.out' });
@@ -970,7 +1112,11 @@ function defineScenes() {
     crossing() { return this.visitors.some(v => v.crossing); }
     arriveByCar() {
       const P = CONFIG.parking, free = P.bays.slice(0, bayCount()).filter(x => !this.cars.some(c => c.bay === x));
-      if (!free.length || this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + ROAD.out - 140)) return 0;
+      if (!free.length || this.problems.some(p => p.k === 'parking')) {         // full: some cars drive past
+        if (Math.random() < .35 && !this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + ROAD.out - 140)) this.cars.push({ im: this.add.image(W + ROAD.out, ROAD.near, 'park' + Phaser.Math.Between(0, CAR_COLORS.length - 1)).setScale(.84 / S).setRotation(Math.PI).setDepth(4), d: -1, v: P.driveSpeed, half: 42, mode: 'drive', leaving: true, sulk: true });
+        return 0;
+      }
+      if (this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + ROAD.out - 140)) return 0;
       const n = Phaser.Math.Between(...P.party);
       this.cars.push({ im: this.add.image(W + ROAD.out, ROAD.near, 'park' + Phaser.Math.Between(0, CAR_COLORS.length - 1)).setScale(.84 / S).setRotation(Math.PI).setDepth(4), d: -1, v: P.driveSpeed, half: 42, mode: 'drive', bay: pick(free), party: n, left: n, back: 0, k: 0 });
       return n;
@@ -983,6 +1129,7 @@ function defineScenes() {
         c.held = (walkers && toZebra >= 0 && toZebra < 12) || this.cars.some(o => o !== c && o.d === c.d && this.onRoad(o) && (o.im.x - im.x) * c.d > 0 && (o.im.x - im.x) * c.d - o.half - c.half < 16);
         if (c.held) return;
         const stop = c.bay && !c.leaving ? c.bay + ROAD.turn : -1e4; im.x = c.d < 0 ? Math.max(stop, im.x - c.v * dt) : im.x + c.v * dt;
+        if (c.sulk && im.x < 470) { c.sulk = false; this.emote({ x: im.x, y: im.y + 60 }, 'cross'); }
         if (im.x === stop && !mouth()) c.mode = 'in';
         if (c.d > 0 && im.x > W + ROAD.out) im.x = -ROAD.out;
         if (c.d < 0 && im.x < -ROAD.out) { if (c.leaving) c.gone = true; else if (!this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > W + ROAD.out - 130)) im.x = W + ROAD.out; }
@@ -1002,7 +1149,7 @@ function defineScenes() {
       if (state.lang) {
         this.spawnT -= dt; if (this.spawnT <= 0) { let n = 0;
           if (this.visitors.length < CONFIG.visitors.max) { if (openCount() && Math.random() < CONFIG.parking.share + CONFIG.parking.sharePerLevel * up('parking')) n = this.arriveByCar(); if (!n) this.spawn(); }
-          this.spawnT = Math.max(1, n) * rand(.6, 1.4) / visitorRate(); }
+          this.spawnT = Math.max(1, n) * rand(.6, 1.4) / (visitorRate() * demand()); }
       }
       for (const c of this.cars) this.stepCar(c, dt);
       if (this.cars.some(c => c.gone)) this.cars = this.cars.filter(c => !c.gone || c.im.destroy());
@@ -1010,6 +1157,10 @@ function defineScenes() {
       for (const e of this.crew) this.stepCrew(e, dt);
       for (let i = this.visitors.length - 1; i >= 0; i--) if (this.visitors[i].gone) { this.pool.push(this.visitors[i].c.setVisible(false)); this.visitors.splice(i, 1); }
       this.rateT += dt; if (this.rateT >= 1) { this.rate += (this.earned / this.rateT * 60 - this.rate) * .06; this.earned = 0; this.rateT = 0; }
+      if (state.lang) {
+        this.stepProblems(dt); this.stepEvents(dt); promoLeft = Math.max(0, promoLeft - dt); promoWait = Math.max(0, promoWait - dt);
+        const ready = rankReady(); if (ready && !this.wasReady) addPost('c_promo', {}); this.wasReady = ready;
+      }
       if (state.lang && (this.postT -= dt) <= 0) { this.postT = rand(...CONFIG.phone.everySec); nextPost(); }
       this.saveT += dt; if (this.saveT >= CONFIG.saveEverySec) { this.saveT = 0; if (state.lang) save(); }
     }
@@ -1023,6 +1174,7 @@ function defineScenes() {
         L.coin.y = lotY(i) + 62 + Math.sin(time / 320 + i) * 4; L.staff.forEach((c, k) => { if (c.visible) pose(c, time / 90 + k * 2 + i, false); });
         if (L.queue.length && L.t > 0 && state.lots[i]) { const x = lotX(i) + 36, y = lotY(i) + 244, f = Math.min(1, L.t / serveOf(state.lots[i])); g.fillStyle(0x4a2740).fillRoundedRect(x, y, 62, 12, 6).fillStyle(0xffffff).fillRoundedRect(x + 2.5, y + 2.5, 57, 7, 3.5).fillStyle(0x4fd07a).fillRoundedRect(x + 2.5, y + 2.5, Math.max(7, 57 * f), 7, 3.5); }
       });
+      for (const p of this.problems) p.c.y = p.y + Math.sin(time / 150) * 5;
       // tutorial pointer
       let at = null;
       if (state.lang && ui && !ui.sheetOpen && !ui.phone) {
@@ -1049,17 +1201,21 @@ function defineScenes() {
       this.hud.add([m, v, rt, this.add.image(490, 48, 'icR').setScale(1 / S), this.rateStar, this.wallet, this.moneyTxt, this.rateTxt, this.add.image(338, 49, 'icP').setScale(1 / S), this.visTxt]);
       const gear = this.button(664, 49, 80, 74, '', '#e24f8d', () => this.openSettings()); paint(this, 'icG', 50, 50, c => icon(c, 'gear', 25, 25, 46)); gear.add(this.add.image(0, -3, 'icG').setScale(1 / S)); this.hud.add(gear);
       // bottom bar
-      const bar = this.add.image(0, 1188, paint(this, 'bar', W, 100, c => { box(c, -6, 3, W + 12, 120, 0, '#fff3dc', INK, 5); })).setOrigin(0).setScale(1 / S).setInteractive(), tab = (x, w, key, col, cb) => { const b = this.button(x, 1237, w, 76, '', col, cb, 30), q = this.add.image(-w / 2 + 42, -4, paint(this, 'tab' + key, 52, 52, c => icon(c, key, 26, 26, 46))).setScale(1 / S); b.add(q); b.tx.x = 22; return b; };
-      this.tabs = [tab(124, 224, 'dec', '#35b565', () => this.mallSheet(true)), tab(360, 224, 'person', '#2f8fd8', () => this.crewSheet(true)), tab(596, 224, 'floor', '#e24f8d', () => { if (state.floors < 2) return this.mallSheet(true); world.goFloor((world.viewFloor() + 1) % state.floors); })]; this.hud.add([bar, ...this.tabs]);
+      const bar = this.add.image(0, 1188, paint(this, 'bar', W, 100, c => { box(c, -6, 3, W + 12, 120, 0, '#fff3dc', INK, 5); })).setOrigin(0).setScale(1 / S).setInteractive(), tab = (x, w, key, col, cb) => { const b = this.button(x, 1237, w, 76, '', col, cb, 22), q = this.add.image(-w / 2 + 32, -4, paint(this, 'tab' + key, 52, 52, c => icon(c, key, 26, 26, 46))).setScale(.88 / S); b.add(q); b.tx.x = 22; return b; };
+      this.tabs = [tab(92, 172, 'dec', '#35b565', () => this.mallSheet(true)), tab(271, 172, 'person', '#2f8fd8', () => this.crewSheet(true)), tab(449, 172, 'rank', '#e8930c', () => this.rankSheet(true)), tab(628, 172, 'floor', '#e24f8d', () => { if (state.floors < 2) return this.mallSheet(true); world.goFloor((world.viewFloor() + 1) % state.floors); })]; this.hud.add([bar, ...this.tabs]);
       // hint strip
       this.hint = this.add.container(W / 2, 1130).setVisible(false); const h = this.add.image(0, 0, paint(this, 'hintbg', 660, 92, c => { box(c, 3, 7, 654, 80, 26, INK); box(c, 3, 3, 654, 78, 24, '#fff8ea', INK, 4); })).setScale(1 / S);
       this.hintTxt = txt(this, 40, -4, '', 25, INK, { wrap: 530, ls: -8 }); this.hint.add([h, part(this, 'mgr', -282, -6).setScale(1.2 / S), this.hintTxt]);
-      this.makePhone(); this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
+      this.makePhone(); this.rankDot = this.add.image(524, 1204, 'badge').setScale(.95 / S).setVisible(false); this.hud.add(this.rankDot);
+      const ev = this.evBtn = this.add.container(664, 1018).setVisible(false); this.evKey = null; const eb = this.add.image(0, 0, paint(this, 'evBg', 92, 116, c => { box(c, 3, 6, 86, 106, 22, INK); box(c, 3, 3, 86, 102, 20, '#fff8ea', INK, 4); })).setScale(1 / S).setInteractive({ useHandCursor: true });
+      eb.on('pointerup', () => { const k = state.event.k; if (k) this.toast(`${t(k)}: ${t('visitorsX')} ×${eventGain('visitors').toFixed(1)}, ${t('rentX')} ×${eventGain('rent').toFixed(1)}`); }); ev.add([eb, this.add.image(0, -16, paint(this, 'evIc', 70, 70, () => {})).setScale(1 / S), this.evTxt = txt(this, 0, 34, '', 23, '#c22f5e')]); this.hud.add(ev); if (state.lang) this.time.delayedCall(400, () => this.welcomeBack());
+      this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
     }
     update(time, ms) {
       const d = state.money - this.shown; this.shown = Math.abs(d) < 1 ? state.money : this.shown + d * Math.min(1, ms / 110);
       const set = (o, s) => { if (o.text !== s) o.setText(s); };
-      set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); set(this.rateStar, rating().toFixed(1)); set(this.tabs[0].tx, t('mall')); set(this.tabs[1].tx, t('crew')); set(this.tabs[2].tx, state.floors < 2 ? '+ ' + t('floor') : `${t('floor')} ${world.viewFloor() + 1}`); this.tabs[2].tx.setFontSize(t('floor').length > 5 ? 25 : 30); this.live.forEach(f => f());
+      set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); set(this.rateStar, rating().toFixed(1)); set(this.tabs[0].tx, t('mall')); set(this.tabs[1].tx, t('crew')); set(this.tabs[2].tx, t('rank')); set(this.tabs[3].tx, state.floors < 2 ? '+ ' + t('floor') : `${t('floor')} ${world.viewFloor() + 1}`);
+      this.rankDot.setVisible(rankReady()); const E = state.event; this.evBtn.setVisible(!!E.k); if (E.k) { if (this.evKey !== E.k) { this.evKey = E.k; paint(this, 'evIc', 70, 70, c => motif(c, E.k, 35, 34, 58)); } set(this.evTxt, Math.ceil(E.left) + 's'); } if (this.phone && this.phoneLive) this.phoneLive(); this.live.forEach(f => f());
     }
     /* ----- smartphone ----- */
     makePhone() {
@@ -1080,22 +1236,24 @@ function defineScenes() {
     openPhone() { const u = state.phone.unread; this.closeSheet(); this.fresh = { social: 0, chat: 0 }; this.phoneTab = !u.social && u.chat ? 'chat' : 'social'; this.drawPhone(true); }
     closePhone() { const p = this.phone; if (!p) return; this.phone = null; this.tweens.killTweensOf(p); this.tweens.add({ targets: p, x: -500, duration: 190, ease: 'Quad.in', onComplete: () => p.destroy() }); }
     drawPhone(anim) {
-      const PW = 470, PH = 890, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } this.fresh[tab] = Math.min(P[tab].length, this.fresh[tab] + P.unread[tab]); P.unread[tab] = 0; this.syncBadge(); save();
+      const PW = 470, PH = 950, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } this.fresh[tab] = Math.min(P[tab].length, this.fresh[tab] + P.unread[tab]); P.unread[tab] = 0; this.syncBadge(); save();
       const p = this.phone = this.add.container(anim ? -500 : 14, 112); p.add(this.add.image(0, 0, paint(this, 'phoneBody', PW + 10, PH + 10, c => { box(c, 9, 12, PW - 4, PH - 6, 46, 'rgba(50,25,50,.35)'); box(c, 3, 3, PW - 6, PH - 6, 46, '#2d2438', INK, 5); box(c, 17, 20, PW - 34, PH - 40, 30, '#fff3dc'); box(c, PW / 2 - 50, 8, 100, 7, 3.5, '#5f5762'); box(c, PW / 2 - 60, PH - 34, 120, 7, 3.5, '#c9b39a'); })).setOrigin(0).setScale(1 / S).setInteractive());
       p.add(txt(this, 40, 54, 'Mall Kita', 30, INK, { ox: 0 })); p.add(this.button(PW - 54, 56, 58, 56, '×', '#e8553a', () => this.closePhone(), 34));
       ['social', 'chat'].forEach((k, q) => { const b = this.button(132 + q * 206, 118, 200, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8'][q] : '#a08c98', () => { this.phoneTab = k; this.drawPhone(false); }, 25); p.add(b); if (P.unread[k]) b.add([this.add.image(84, -20, 'badge').setScale(1.05 / S), txt(this, 84, -20, String(P.unread[k]), 23, '#fff')]); });
       if (!P[tab].length) p.add(txt(this, PW / 2, 380, t('noPosts'), 23, '#7a5566'));
+      this.phoneLive = null;
+      if (tab === 'social') { const b = this.button(PW / 2, 878, 410, 64, '', '#e24f8d', () => { world.postPromo(); }, 23); p.add(b); this.phoneLive = () => { const x = !up('sosmed') ? t('promoNeed') : promoLeft > 0 ? `${t('promoOn')} ${Math.ceil(promoLeft)}s` : promoWait > 0 ? `${t('promoWait')} ${Math.ceil(promoWait)}s` : t('promo'); if (b.tx.text !== x) b.tx.setText(x); b.enable(up('sosmed') > 0 && !promoWait); }; this.phoneLive(); }
       P[tab].forEach((m, q) => {
         const y = 158 + q * 136, d = POSTS[m.k], soc = tab === 'social', lotGone = d.go === 'lot' && !(m.i >= 0 && m.i < state.lots.length), go = d.go && !lotGone;
-        p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, soc ? '#fffdf6' : '#e3f3ff', soc ? '#d9b891' : '#9cc4e0', 3); oval(c, 42, 42, 29, 29, soc ? '#ffd0e0' : '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, soc ? 'head' + m.who : SENDER[d.from], 67, y + 43).setScale(.86 / S),
-          txt(this, 108, y + 23, soc ? '@' + FANS[m.who] : t(d.from), 20, soc ? '#c22f5e' : '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
+        p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, soc ? '#fffdf6' : '#e3f3ff', soc ? '#d9b891' : '#9cc4e0', 3); oval(c, 42, 42, 29, 29, soc ? '#ffd0e0' : '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, d.mine ? 'mgr' : soc ? 'head' + m.who : SENDER[d.from], 67, y + 43).setScale(.86 / S),
+          txt(this, 108, y + 23, d.mine ? '@mall.kita' : soc ? '@' + FANS[m.who] : t(d.from), 20, soc ? '#c22f5e' : '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
         if (q < this.fresh[tab]) p.add(this.add.image(91, y + 20, 'badge').setScale(.62 / S));
         if (go) p.add(this.button(389, y + 88, 98, 60, t('go'), '#35b565', () => this.goPost(m), 20));
       });
       if (anim) this.tweens.add({ targets: p, x: 14, duration: 280, ease: 'Back.out', easeParams: [.9] });
     }
     goPost(m) {
-      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
+      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'rank') return this.rankSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
       const c = world.cameras.main; if (world.slide) world.slide.stop(); c.setScroll(c.scrollX, world.limitY(world.homeY(floorOf(m.i)))); this.openLot(m.i);
     }
     setHint(s) { if (s && this.hintTxt.text !== s) this.hintTxt.setText(s); this.hint.setVisible(!!s && !this.sheetOpen && !this.phone); }
@@ -1165,12 +1323,31 @@ function defineScenes() {
       MALL_UP.forEach((k, r) => { const v = up(k), [fn, tail] = info[k] || comfort; this.upRow(s, 268 + r * 112, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), locked: (CONFIG.mall[k].needs || 1) > state.floors, buy: () => world.buyUp(k), again: () => this.mallSheet(false) }); });
     }
     crewSheet(anim) {
-      world.focus(null); const s = this.makeSheet(596, anim), C = CONFIG.crew, pc = v => '+' + Math.round(v * 1000) / 10 + '%'; s.add(txt(this, 30, 50, t('crew'), 34, INK, { ox: 0 }));
+      world.focus(null); const s = this.makeSheet(960, anim), C = CONFIG.crew, pc = v => '+' + Math.round(v * 1000) / 10 + '%'; s.add(txt(this, 30, 50, t('crew'), 34, INK, { ox: 0 }));
       const info = { cleaner: [v => crewSize('cleaner', v), 'people'], guard: [v => pc(v * C.guard.capPerLevel), 'capUp'], technician: [v => pc(v * C.technician.speedPerLevel), 'servUp'], info: [v => pc(v * C.info.chancePerLevel), 'moreShops'] };
-      CREW_UP.forEach((k, r) => { const v = up(k), [fn, tail] = info[k]; this.upRow(s, 94 + r * 122, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), buy: () => world.buyUp(k), again: () => this.crewSheet(false) }); });
+      Object.assign(info, { banner: [v => pc(v * CONFIG.marketing.banner.ratePerLevel), 'moreVisitors'], sosmed: [v => pc(promoPower(v)), 'promoUp'], atrium: [v => pc(eventPower(v) - 1), 'eventUp'] });
+      const row = (k, y) => { const v = up(k), [fn, tail] = info[k]; this.upRow(s, y, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), buy: () => world.buyUp(k), again: () => this.crewSheet(false) }); };
+      CREW_UP.forEach((k, r) => row(k, 88 + r * 112)); s.add(txt(this, 30, 568, t('marketing'), 30, INK, { ox: 0 })); MKT_UP.forEach((k, r) => row(k, 598 + r * 112));
     }
-    confetti() {
-      for (let k = 0; k < 90; k++) {
+    rankSheet(anim) {
+      world.focus(null); const s = this.makeSheet(700, anim), now = CONFIG.ranks[state.rank], q = CONFIG.ranks[state.rank + 1]; s.add([txt(this, 30, 50, t('rank'), 34, INK, { ox: 0 }), this.add.image(16, 90, paint(this, 'rkbg', 688, 210, c => { box(c, 3, 3, 682, 204, 24, '#ffb648', INK, 4); oval(c, 110, 180, 74, 16, 'rgba(120,60,0,.25)'); })).setOrigin(0).setScale(1 / S)]);
+      const m = makeChibi(this).setPosition(126, 280).setScale(1.75), look = [[0xffffff, 0x3c4a7a], [0xbfe0ff, 0x3c4a7a], [0xa9b4d8, 0x2f3550], [0x8a86a0, 0x2a2438]][state.rank]; dress(m, 0, 'shirt', ...look); m.p.shadow.setVisible(false); if (state.rank === 3) m.add(part(this, 'crown', 1, -64)); s.add(m);
+      s.add([txt(this, 230, 150, t(now.key), 44, '#fff', { ox: 0, stroke: INK, sw: 9 }), txt(this, 232, 205, `×${now.rent} ${t('rankBonus')}`, 24, INK, { ox: 0 })]); CONFIG.ranks.forEach((_, n) => s.add(this.add.image(250 + n * 46, 255, paint(this, n <= state.rank ? 'rk1' : 'rk0', 44, 44, c => star(c, 22, 23, 18, n <= state.rank ? '#fff3a8' : 'rgba(120,60,0,.25)', INK))).setScale(1 / S)));
+      if (!q) { s.add(txt(this, W / 2, 430, t('topRank'), 30, '#c22f5e', { wrap: 560 })); return; }
+      s.add(txt(this, 30, 334, `${t('nextRank')}: ${t(q.key)} (×${q.rent})`, 27, INK, { ox: 0 })); const g = this.add.graphics(); s.add(g);
+      const need = [['collected', () => state.collected, q.collected, cash], ['stars', rating, q.stars, v => v.toFixed(1)], ['floors', () => state.floors, q.floors, v => String(v)]], tx = need.map(([k], n) => { s.add(txt(this, 30, 384 + n * 62, t(k), 22, '#7a5566', { ox: 0 })); const x = txt(this, 690, 384 + n * 62, '', 22, INK, { ox: 1 }); s.add(x); return x; });
+      const b = this.button(W / 2, 618, 560, 92, t('promote'), '#e8930c', () => { if (world.promote()) this.rankSheet(false); }, 36); s.add(b);
+      const f = () => { g.clear(); need.forEach(([, v, goal, fmt], n) => { const x = v(), k = Math.min(1, x / goal), y = 402 + n * 62, str = fmt(Math.min(x, 1e9)) + ' / ' + fmt(goal); if (tx[n].text !== str) tx[n].setText(str); g.fillStyle(0x4a2740).fillRoundedRect(30, y, 660, 20, 10).fillStyle(0xeadfce).fillRoundedRect(33, y + 3, 654, 14, 7); if (k > .02) g.fillStyle(x >= goal ? 0x4fd07a : 0xffc526).fillRoundedRect(33, y + 3, 654 * k, 14, 7); }); b.enable(rankReady()); }; f(); this.live.push(f);
+    }
+    /* Rent earned while the game was closed or hidden. */
+    welcomeBack() {
+      const C = CONFIG.offline, away = Math.min(C.maxHours * 3600, (Date.now() - state.seen) / 1000); if (!state.seen || !(away >= C.minSec)) { state.seen = Date.now(); return; }
+      const got = Math.floor(offlineRate() * away); save(); if (got < 1) return; state.money += got; state.collected += got; save();
+      const s = this.makeSheet(470, true), h = Math.floor(away / 3600), m = Math.floor(away % 3600 / 60), last = `${h ? h + ' ' + t('hours') + ' ' : ''}${m || !h ? m + ' ' + t('mins') : ''}`.trim();
+      s.add([txt(this, 30, 52, t('away'), 34, INK, { ox: 0 }), txt(this, W / 2, 128, `${t('awayFor')} ${last} (${t('awayMax').toLowerCase()})`, 23, '#7a5566'), part(this, 'coin', 190, 232).setScale(2.1 / S), txt(this, 260, 212, '+' + cash(got), 64, '#d9930b', { ox: 0, stroke: INK, sw: 9 }), txt(this, 262, 270, t('awayGot'), 23, '#7a5566', { ox: 0 }), this.button(W / 2, 380, 480, 90, t('collectBtn'), '#35b565', () => { this.closeSheet(); this.flyCoins(190, 1042, got); }, 34)]);
+    }
+    confetti(n = 90) {
+      for (let k = 0; k < n; k++) {
         const im = this.add.rectangle(rand(0, W), rand(-260, -20), rand(9, 16), rand(14, 24), pick(TEES)).setStrokeStyle(2, 0x4a2740).setDepth(60).setAngle(rand(0, 360)), ms = rand(1700, 3200);
         this.tweens.add({ targets: im, y: H + 40, x: im.x + rand(-120, 120), angle: im.angle + rand(-700, 700), duration: ms, delay: rand(0, 500), ease: 'Sine.in', onComplete: () => { this.tweens.killTweensOf(im); im.destroy(); } }); this.tweens.add({ targets: im, scaleX: -1, duration: rand(160, 340), yoyo: true, repeat: -1 });
       }
