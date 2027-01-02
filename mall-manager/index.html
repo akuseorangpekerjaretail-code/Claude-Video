@@ -33,23 +33,51 @@ const CONFIG = {
   costGrowth: 1.15,                // upgrade price per level
   incomeGrowth: 1.10,              // rent per level (slower than cost)
   serveGrowth: 1.08,               // service speed per level
-  lotPrice: [0, 100, 400, 1000],   // added to the shop price, per lot
+floors: [                         // one entry per floor; cost and rent multiply every shop on it
+    { price: 0,     cost: 1, rent: 1,   lots: [0, 100, 400, 1000] },
+    { price: 7000,  cost: 3, rent: 1.5, lots: [0, 500, 1500, 3000] },
+    { price: 38000, cost: 8, rent: 2.3, lots: [0, 2000, 5000, 9000] }
+  ],
   maxSameShopPerFloor: 1,
   rentCapCustomers: 60,            // uncollected rent stops at this many sales
   shops: {
     runcit:  { open: 250,  rent: 8,  serveSec: 2.0, upgrade: 40,  color: '#f0703a', dark: '#b8431c', wall: '#ffe9b8', floor: '#e9b872' },
     kafe:    { open: 450,  rent: 13, serveSec: 2.6, upgrade: 130, color: '#8a5a3c', dark: '#5b3522', wall: '#f6dfc4', floor: '#b98358' },
     farmasi: { open: 900,  rent: 20, serveSec: 3.0, upgrade: 320, color: '#1fa98c', dark: '#0f6f5d', wall: '#dff6ee', floor: '#b5ddd2' },
-    butik:   { open: 2000, rent: 30, serveSec: 3.6, upgrade: 700, color: '#e24f8d', dark: '#a52a61', wall: '#ffe0ec', floor: '#e8b3c4' }
+    butik:   { open: 2000, rent: 30, serveSec: 3.6, upgrade: 700, color: '#e24f8d', dark: '#a52a61', wall: '#ffe0ec', floor: '#e8b3c4' },
+    // needs: how many floors the mall must have before this shop can open
+    telefon:   { needs: 2, open: 2400, rent: 38, serveSec: 3.8, upgrade: 800,  color: '#3f7fe0', dark: '#234c92', wall: '#dfeaff', floor: '#b4c8ea' },
+    arked:     { needs: 2, open: 3400, rent: 48, serveSec: 4.0, upgrade: 1000, color: '#8b52d9', dark: '#542a90', wall: '#e9dcff', floor: '#6b5a9a' },
+    foodcourt: { needs: 3, open: 3600, rent: 58, serveSec: 3.6, upgrade: 1200, color: '#e8a317', dark: '#94600a', wall: '#fff0c9', floor: '#efd09a' },
+    pawagam:   { needs: 3, open: 5200, rent: 80, serveSec: 4.6, upgrade: 1600, color: '#b8283c', dark: '#6e1322', wall: '#f5d3d6', floor: '#8a4a58' }
   },
   tracks: {                        // price multiplier for each upgrade track
     inc: { cost: 1.0 },
     spd: { cost: 0.9 },
     dec: { cost: 0.8 }
   },
+  // Mall facilities and staff. cost = first level, then costGrowth per level. comfort = weight in the rating.
+  mall: {
+    parking:   { cost: 300 },
+    escalator: { cost: 900,  comfort: 0.15, needs: 2 },
+    lift:      { cost: 1500, comfort: 0.15, needs: 2 },
+    aircond:   { cost: 400,  comfort: 0.30 },
+    toilet:    { cost: 350,  comfort: 0.25 },
+    surau:     { cost: 300,  comfort: 0.15 }
+  },
+  crew: {
+    cleaner:    { cost: 250 },
+    guard:      { cost: 400, capPerLevel: 0.10 },      // uncollected rent limit
+    technician: { cost: 600, speedPerLevel: 0.015 },   // service speed in every shop
+    info:       { cost: 500, chancePerLevel: 0.02 }    // chance of visiting one more shop
+  },
+  crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
+  rating: { clean: 0.30, comfort: 0.35, variety: 0.35, rateBase: 0.6, ratePerStar: 0.2 },
+  litter: { perVisitorSec: 0.006, max: 20, dirtyAt: 15, cleanSec: 1, cleanerSpeed: 70, speedPerLevel: 0.08 },
+  ride: { escalator: 60, escalatorPerLevel: 9, liftSec: 2.2, liftSecPerLevel: 0.15, liftShare: 0.15, liftSharePerLevel: 0.04 },
   visitors: {
     max: 40,                       // hard cap on screen
-    baseRate: 0.32,                // visitors per second once a shop is open
+    baseRate: 0.38,                // visitors per second once a shop is open
     ratePerShop: 0.14,
     ratePerDecorLevel: 0.012,      // per decor level above 1
     emptyMallRate: 0.10,           // passers-by before the first shop
@@ -59,20 +87,29 @@ const CONFIG = {
     decorPull: 0.10                // extra chance of being picked, per decor level
   },
   parking: {
-    bays: [73, 155, 237, 487, 569, 651],   // x centre of each bay
-    share: 0.35,                   // part of the visitors who come by car
+    bays: [237, 487, 155, 569, 73, 651],   // x centre of each bay, in the order they open
+    baysPerTier: [3, 4, 5, 6],
+    share: 0.28, sharePerLevel: 0.03,   // part of the visitors who come by car
     party: [1, 2],                 // people per car
     driveSpeed: 84,                // px per second
     turnSec: 1.5,                  // time to turn into or back out of a bay
     outdoorWalk: 1.5               // visitors walk faster outside
   },
-  camera: { minZoom: 1, maxZoom: 2.4, wheelStep: 1.12, tapSlop: 12 }
+  camera: { minZoom: 0.5, homeZoom: 0.866, maxZoom: 2.4, wheelStep: 1.12, tapSlop: 12 }
 };
 
 /* ============================ Text ============================ */
 const TEXT = {
   ms: {
     runcit: 'Kedai Runcit', kafe: 'Kafe', farmasi: 'Farmasi', butik: 'Butik Pakaian',
+    telefon: 'Kedai Telefon', arked: 'Arked', foodcourt: 'Food Court', pawagam: 'Pawagam',
+    telefonSign: 'TELEFON', arkedSign: 'ARKED', foodcourtSign: 'FOOD COURT', pawagamSign: 'PAWAGAM',
+    mall: 'Mall', crew: 'Staf', floor: 'Tingkat', newFloor: 'Buka Tingkat', newFloorInfo: '4 lot baru, sewa lebih tinggi', allFloors: 'Semua tingkat dah buka', newShops: 'Kedai baru',
+    parking: 'Parking', escalator: 'Eskalator', lift: 'Lif', aircond: 'Aircond', toilet: 'Tandas', surau: 'Surau',
+    cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Kaunter info',
+    rating: 'Rating mall', clean: 'Kebersihan', comfort: 'Keselesaan', variety: 'Pilihan kedai',
+    bays: 'petak', speed: 'laju', users: 'guna lif', people: 'orang', capUp: 'had sewa', servUp: 'laju layan', moreShops: 'singgah kedai lain', needFloor: 'Perlu Tingkat 2',
+    hint3: 'Naikkan rating! Tekan butang Mall di bawah.', floorOpen: 'dah buka!', hired: 'dah mula kerja!',
     runcitSign: 'RUNCIT', kafeSign: 'KAFE', farmasiSign: 'FARMASI', butikSign: 'BUTIK',
     forRent: 'KOSONG', from: 'Dari', full: 'PENUH!',
     pick: 'Nak buka kedai apa?', owned: 'Dah ada', perCust: 'setiap pelanggan', perMin: '/min',
@@ -89,6 +126,14 @@ const TEXT = {
   },
   en: {
     runcit: 'Grocery Store', kafe: 'Cafe', farmasi: 'Pharmacy', butik: 'Clothing Boutique',
+    telefon: 'Phone Shop', arked: 'Arcade', foodcourt: 'Food Court', pawagam: 'Cinema',
+    telefonSign: 'PHONES', arkedSign: 'ARCADE', foodcourtSign: 'FOOD COURT', pawagamSign: 'CINEMA',
+    mall: 'Mall', crew: 'Staff', floor: 'Floor', newFloor: 'Open Floor', newFloorInfo: '4 new lots with higher rent', allFloors: 'Every floor is open', newShops: 'New shops',
+    parking: 'Parking', escalator: 'Escalator', lift: 'Lift', aircond: 'Air con', toilet: 'Toilets', surau: 'Prayer room',
+    cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Info counter',
+    rating: 'Mall rating', clean: 'Cleanliness', comfort: 'Comfort', variety: 'Shop variety',
+    bays: 'bays', speed: 'speed', users: 'use the lift', people: 'people', capUp: 'rent limit', servUp: 'service speed', moreShops: 'visit one more shop', needFloor: 'Needs Floor 2',
+    hint3: 'Raise your rating! Tap the Mall button below.', floorOpen: 'is open!', hired: 'started work!',
     runcitSign: 'GROCER', kafeSign: 'CAFE', farmasiSign: 'PHARMACY', butikSign: 'BOUTIQUE',
     forRent: 'VACANT', from: 'From', full: 'FULL!',
     pick: 'Which shop goes here?', owned: 'Already open', perCust: 'per customer', perMin: '/min',
@@ -107,12 +152,14 @@ const TEXT = {
 const t = k => TEXT[state.lang || 'ms'][k];
 
 /* ============================ State and saving ============================ */
-const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), LOTS = CONFIG.lotPrice.length;
-const freshState = lang => ({ v: 1, lang: lang || null, money: CONFIG.startMoney, lots: Array(LOTS).fill(null), hint: 0 });
-let state = loadState(), saveFailed = false;
+const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew);
+const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP].map(k => [k, 0])), parking: 1 });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0 });
+let litterCount = 0;
+let state = null, saveFailed = false;
 
 function loadState() {
-  const s = freshState();
+  let s = freshState();
   try {
     const d = JSON.parse(localStorage.getItem(CONFIG.saveKey));
     if (!d || typeof d !== 'object') return s;
@@ -120,14 +167,18 @@ function loadState() {
     if (Number.isFinite(d.money) && d.money >= 0) s.money = d.money;
     if (Number.isFinite(d.hint)) s.hint = d.hint;
     const lv = n => Math.min(CONFIG.maxLevel, Math.max(1, Math.floor(n) || 1));
+    s.floors = Math.min(CONFIG.floors.length, lv(d.floors)); s.lots = Array(s.floors * PER_FLOOR).fill(null);   // saves from version 1 have one floor and no upgrades
+    for (const k in s.up) { const n = d.up && Math.floor(d.up[k]); if (n >= 0) s.up[k] = Math.min(CONFIG.maxLevel, n); }
+    s.up.parking = Math.max(1, s.up.parking); if (s.floors > 1) s.up.escalator = Math.max(1, s.up.escalator);
+    state = s;                                                                // rentCap reads the guard level
     if (Array.isArray(d.lots)) s.lots = s.lots.map((_, i) => {
       const l = d.lots[i];
       if (!l || !SHOPS.includes(l.type)) return null;
-      const lot = { type: l.type, inc: lv(l.inc), spd: lv(l.spd), dec: lv(l.dec), pending: 0 };
+      const lot = { type: l.type, f: Math.floor(i / PER_FLOOR), inc: lv(l.inc), spd: lv(l.spd), dec: lv(l.dec), pending: 0 };
       lot.pending = Number.isFinite(l.pending) ? Math.min(Math.max(0, l.pending), rentCap(lot)) : 0;
       return lot;
     });
-  } catch (e) { /* missing, corrupt or blocked storage: start fresh */ }
+  } catch (e) { s = freshState(s.lang); /* missing, corrupt or blocked storage: start fresh */ }
   return s;
 }
 function save() {
@@ -138,20 +189,33 @@ addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 /* ============================ Economy ============================ */
-const openCount = () => state.lots.filter(Boolean).length;
-function openCost(type, lot) { return CONFIG.shops[type].open + CONFIG.lotPrice[lot]; }
+const openCount = f => state.lots.filter((l, i) => l && (f === undefined || Math.floor(i / PER_FLOOR) === f)).length;
+const floorOf = i => Math.floor(i / PER_FLOOR), up = k => state.up[k];
+function openCost(type, i) { const f = CONFIG.floors[floorOf(i)]; return CONFIG.shops[type].open * f.cost + f.lots[i % PER_FLOOR]; }
 function upgradeCost(lot, track) {
-  return Math.round(CONFIG.shops[lot.type].upgrade * CONFIG.tracks[track].cost * CONFIG.costGrowth ** (lot[track] - 1));
+  return Math.round(CONFIG.shops[lot.type].upgrade * CONFIG.floors[lot.f].cost * CONFIG.tracks[track].cost * CONFIG.costGrowth ** (lot[track] - 1));
 }
-function rentOf(lot, lv = lot.inc) { return CONFIG.shops[lot.type].rent * CONFIG.incomeGrowth ** (lv - 1); }
-function serveOf(lot, lv = lot.spd) { return CONFIG.shops[lot.type].serveSec / CONFIG.serveGrowth ** (lv - 1); }
+function mallCost(k) { return Math.round((CONFIG.mall[k] || CONFIG.crew[k]).cost * CONFIG.costGrowth ** up(k)); }
+const crewSize = (k, lv = up(k)) => lv ? CONFIG.crewPerTier[tierOf(lv)] : 0;
+const bayCount = (lv = up('parking')) => CONFIG.parking.baysPerTier[tierOf(lv)];
+const rideSpeed = (lv = up('escalator')) => CONFIG.ride.escalator + CONFIG.ride.escalatorPerLevel * lv;
+const liftShare = (lv = up('lift')) => lv ? CONFIG.ride.liftShare + CONFIG.ride.liftSharePerLevel * lv : 0;
+const moreShops = (lv = up('info')) => CONFIG.visitors.secondShopChance + CONFIG.crew.info.chancePerLevel * lv;
+/* Each part of the rating runs from 0 to 1. */
+function ratingParts() {
+  const use = MALL_UP.filter(k => CONFIG.mall[k].comfort && (CONFIG.mall[k].needs || 1) <= state.floors), total = use.reduce((a, k) => a + CONFIG.mall[k].comfort, 0);
+  return { clean: Math.max(0, 1 - litterCount / CONFIG.litter.dirtyAt), comfort: use.reduce((a, k) => a + CONFIG.mall[k].comfort * up(k) / CONFIG.maxLevel, 0) / total, variety: new Set(state.lots.filter(Boolean).map(l => l.type)).size / SHOPS.length };
+}
+function rating() { const p = ratingParts(), q = CONFIG.rating; return 1 + 4 * (p.clean * q.clean + p.comfort * q.comfort + p.variety * q.variety); }
+function rentOf(lot, lv = lot.inc) { return CONFIG.shops[lot.type].rent * CONFIG.floors[lot.f].rent * CONFIG.incomeGrowth ** (lv - 1); }
+function serveOf(lot, lv = lot.spd) { return CONFIG.shops[lot.type].serveSec / CONFIG.serveGrowth ** (lv - 1) / (1 + CONFIG.crew.technician.speedPerLevel * up('technician')); }
 function pullOf(lot, lv = lot.dec) { return 1 + CONFIG.visitors.decorPull * (lv - 1); }
-function rentCap(lot) { return rentOf(lot) * CONFIG.rentCapCustomers; }
+function rentCap(lot) { return rentOf(lot) * CONFIG.rentCapCustomers * (1 + CONFIG.crew.guard.capPerLevel * up('guard')); }
 function tierOf(lv) { return CONFIG.tierLevels.filter(x => lv >= x).length; }
 function visitorRate() {
   const c = CONFIG.visitors, n = openCount();
   if (!n) return c.emptyMallRate;
-  return c.baseRate + n * c.ratePerShop + state.lots.reduce((a, l) => a + (l ? (l.dec - 1) * c.ratePerDecorLevel : 0), 0);
+  return (c.baseRate + n * c.ratePerShop + state.lots.reduce((a, l) => a + (l ? (l.dec - 1) * c.ratePerDecorLevel : 0), 0)) * (CONFIG.rating.rateBase + CONFIG.rating.ratePerStar * rating());
 }
 function cash(n, dec) {
   if (n >= 1e6) return 'RM' + (Math.floor(n / 1e4) / 100) + 'M';
@@ -159,14 +223,23 @@ function cash(n, dec) {
   return 'RM' + (dec ? n.toFixed(1) : Math.floor(n).toLocaleString('en-US'));
 }
 
+state = loadState();                                                          // after the economy, which it uses
+
 /* ============================ Layout (world units, 720 x 1280) ============================ */
 const W = 720, H = 1280, INK = '#4a2740', FONT = '"Baloo 2","Trebuchet MS",sans-serif';
-/* The mall is a floor plan seen from above: two shops over the hall, two under it. */
-const LOT = { w: 340, h: 300 }, HALL = { y: 490, h: 200 };
-const lotX = i => 20 + (i % 2) * LOT.w, lotY = i => i < 2 ? HALL.y - LOT.h : HALL.y + HALL.h;
-const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (i < 2 ? 200 + k * 24 : 214 - k * 24) });
+/* Each floor is a plan seen from above: two shops over the hall, two under it. Higher floors sit further up the map. */
+const LOT = { w: 340, h: 300 }, HALL = { y: 490, h: 280 }, STEP = 1010, Z = 4000;      // Z keeps depth = Z + y positive on every floor
+const floorY = f => -f * STEP, lotX = i => 20 + (i % 2) * LOT.w, lotY = i => floorY(floorOf(i)) + (i % PER_FLOOR < 2 ? HALL.y - LOT.h : HALL.y + HALL.h);
+const isTop = i => i % PER_FLOOR < 2;
+const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (isTop(i) ? 200 + k * 24 : 214 - k * 24) });
 const exitX = i => lotX(i) + 142;
-const ROAD = { far: 1090, near: 1149, bayY: 1232, edge: 1184, path: 1036, zebra: [318, 402], turn: 55 };
+const LANE = [612, 728], SIDE = 26;                                            // hall walkway, and how far outside the wall people walk
+const FAC = {                                                                  // facility footprints in the hall
+  lift: [18, 500, 70, 80], escalator: [190, 500, 240, 78], toilet: [532, 498, 82, 82], surau: [618, 498, 84, 82], aircond: [560, 694, 56, 72], info: [226, 704, 150, 66]
+};
+const ESC = { up: 530, down: 562, left: 202, right: 418, front: 600 };
+const ROAD = { far: 1170, near: 1229, bayY: 1312, edge: 1264, path: 1118, zebra: [318, 402], turn: 55, out: 420 };
+const BOTTOM = 1366;
 const CAR_COLORS = ['#57c8ff', '#fff8ea', '#b98cff', '#6fd08c', '#ff9f4a', '#ff86b3'];
 const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 let RES = 1, S = 2;                // canvas resolution and texture supersampling
@@ -226,6 +299,38 @@ function icon(c, type, x, y, s) {
   } else if (type === 'gear') {
     for (let i = 0; i < 8; i++) { c.save(); c.rotate(i * Math.PI / 4); box(c, -4, -18, 8, 10, 2, '#fff'); c.restore(); }
     oval(c, 0, 0, 13, 13, '#fff'); oval(c, 0, 0, 5, 5, INK);
+  } else if (type === 'telefon') {
+    box(c, -11, -18, 22, 36, 5, '#2d2438', INK, 3); box(c, -7.5, -13, 15, 24, 2, '#7cd8ff'); oval(c, 0, 14.5, 2, 2, '#fff'); star(c, 0, -1, 6, '#ffe169');
+  } else if (type === 'arked') {
+    box(c, -16, 6, 32, 12, 4, '#8b52d9', INK, 3); box(c, -2.5, -8, 5, 16, 1, '#dfe3ec', INK, 2.5); oval(c, 0, -11, 7.5, 7.5, '#ff5d5d', INK, 3); oval(c, 9, 11, 2.8, 2.8, '#ffe169');
+  } else if (type === 'foodcourt') {
+    for (const x of [3, 9]) { c.beginPath(); c.moveTo(x, -2); c.lineTo(x + 7, -19); fs(c, null, INK, 4.5); fs(c, null, '#d8a970', 2); } oval(c, -5, -4, 6, 5, '#ffe9a8', INK, 2.5); oval(c, 4, -4, 6, 5, '#8ccf4d', INK, 2.5); c.beginPath(); c.arc(0, -1, 17, 0, Math.PI); c.closePath(); fs(c, '#e8413a', INK, 3); box(c, -11, 5, 22, 3, 1, '#fff');
+  } else if (type === 'pawagam') {
+    for (const [x, y] of [[-8, -9], [0, -13], [8, -9], [-3, -7], [4, -6]]) oval(c, x, y, 5.5, 5, '#fff3c0', INK, 2); poly(c, [[-14, -5], [14, -5], [10, 18], [-10, 18]], '#fff', INK, 3); for (const x of [-7, 3]) poly(c, [[x, -3], [x + 5, -3], [x + 4, 16], [x + 1, 16]], '#e8413a');
+  } else if (type === 'parking') {
+    box(c, -17, -17, 34, 34, 8, '#2f8fd8', INK, 3); label(c, 'P', 0, 1, 27, '#fff');
+  } else if (type === 'escalator') {
+    c.beginPath(); c.moveTo(-17, 14); c.lineTo(-9, 14); c.lineTo(-9, 6); c.lineTo(-1, 6); c.lineTo(-1, -2); c.lineTo(7, -2); c.lineTo(7, -10); c.lineTo(17, -10); c.lineTo(17, 17); c.lineTo(-17, 17); c.closePath(); fs(c, '#8d93a5', INK, 3); c.beginPath(); c.moveTo(-15, 2); c.lineTo(3, -16); fs(c, null, INK, 7); fs(c, null, '#4fd07a', 3.5);
+  } else if (type === 'lift') {
+    box(c, -15, -17, 30, 34, 4, '#dfe3ec', INK, 3); c.beginPath(); c.moveTo(0, -17); c.lineTo(0, 17); fs(c, null, INK, 2.5); poly(c, [[-11, 3], [-7.5, -4], [-4, 3]], '#35b565'); poly(c, [[11, -3], [7.5, 4], [4, -3]], '#e8413a');
+  } else if (type === 'aircond') {
+    for (let k = 0; k < 3; k++) { c.save(); c.rotate(k * Math.PI / 3); box(c, -2.5, -17, 5, 34, 2, '#7cd8ff', INK, 5); c.restore(); } for (let k = 0; k < 3; k++) { c.save(); c.rotate(k * Math.PI / 3); box(c, -2.5, -17, 5, 34, 2, '#7cd8ff'); c.restore(); } oval(c, 0, 0, 5, 5, '#fff');
+  } else if (type === 'toilet') {
+    box(c, -12, -17, 24, 13, 4, '#fff', INK, 3); c.beginPath(); c.ellipse(0, 1, 14, 7, 0, 0, 7); fs(c, '#fff', INK, 3); poly(c, [[-10, 6], [10, 6], [6, 17], [-6, 17]], '#fff', INK, 3); oval(c, 0, 1, 8, 3.5, '#7cd8ff');
+  } else if (type === 'surau') {
+    box(c, -15, 1, 30, 16, 2, '#fff8ea', INK, 3); c.beginPath(); c.moveTo(-13, 1); c.quadraticCurveTo(-13, -13, 0, -18); c.quadraticCurveTo(13, -13, 13, 1); c.closePath(); fs(c, '#35b565', INK, 3); rr(c, -5, 5, 10, 12, [5, 5, 0, 0]); fs(c, '#1f7f5f');
+  } else if (type === 'cleaner') {
+    c.beginPath(); c.moveTo(9, -18); c.lineTo(-3, 5); fs(c, null, INK, 6); fs(c, null, '#d8a970', 3); poly(c, [[-9, 1], [4, 7], [0, 18], [-17, 11]], '#ffc83d', INK, 3);
+  } else if (type === 'guard') {
+    c.beginPath(); c.moveTo(0, -18); c.lineTo(15, -12); c.quadraticCurveTo(15, 10, 0, 18); c.quadraticCurveTo(-15, 10, -15, -12); c.closePath(); fs(c, '#3f5fb0', INK, 3); star(c, 0, -1, 9, '#ffe169');
+  } else if (type === 'technician') {
+    c.rotate(.7); box(c, -4, -6, 8, 24, 3, '#c6cdd8', INK, 3); c.beginPath(); c.arc(0, -10, 9, -1, Math.PI + 1); c.lineTo(-4, -10); c.lineTo(4, -10); c.closePath(); fs(c, '#c6cdd8', INK, 3);
+  } else if (type === 'info') {
+    oval(c, 0, 0, 17, 17, '#e24f8d', INK, 3); oval(c, 0, -8, 3, 3, '#fff'); box(c, -3, -3, 6, 13, 2, '#fff');
+  } else if (type === 'floor') {
+    for (const [y, col] of [[9, '#ff8a5c'], [0, '#ffd45e'], [-9, '#4fd07a']]) poly(c, [[0, y - 8], [17, y], [0, y + 8], [-17, y]], col, INK, 2.5);
+  } else if (type === 'rate') {
+    star(c, 0, 1, 18, '#ffc526', INK);
   } else if (type === 'person') {
     oval(c, 0, -8, 9, 9, '#ffd1a6', INK, 3); rr(c, -12, 3, 24, 14, [10, 10, 3, 3]); fs(c, '#57c8ff', INK, 3);
   }
@@ -234,7 +339,7 @@ function icon(c, type, x, y, s) {
 
 /* ============================ Chibi cutout parts (one atlas) ============================ */
 const CELL = 72, HEADS = 10, PARTS = [...Array(HEADS).keys()].map(i => 'head' + i)
-  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr']);
+  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr', 'gcap', 'helmet', 'broom', 'wrench', 'can', 'paper', 'cup']);
 const SKIN = ['#ffd9b5', '#f0b98a', '#c98a5b', '#8f5a3a'];
 const HEAD_SKIN = [0, 1, 1, 2, 0, 3, 2, 1, 0, 3];
 const TEES = [0xff6b5e, 0x4fb3ff, 0xffc83d, 0x6fd08c, 0xb98cff, 0xff8fc0, 0xffffff, 0x35c2b5, 0xff9f4a];
@@ -283,6 +388,13 @@ function drawPart(c, name) {
   if (name === 'cross') { oval(c, 0, 0, 15, 15, '#fff', INK, 3); for (const x of [-5, 5]) oval(c, x, -3, 2, 3, INK); c.beginPath(); c.arc(0, 9, 5, Math.PI + .3, -.3); fs(c, null, INK, 2.5); }
   if (name === 'coin') { oval(c, 0, 0, 24, 24, '#ffb81c', INK, 3); oval(c, -1, -2, 18, 18, '#ffe06e'); label(c, 'RM', 0, 0, 19, '#9a5d00'); c.beginPath(); c.arc(0, 0, 19, 3.6, 4.5); fs(c, null, '#fff', 3); }
   if (name === 'puff') { oval(c, 0, 0, 30, 30, '#fff'); oval(c, 4, 6, 20, 18, '#ffeedd'); oval(c, -3, -4, 21, 20, '#fff'); }
+  if (name === 'gcap') { c.beginPath(); c.arc(0, -7, 22, Math.PI, 0); c.closePath(); fs(c, '#2f4480', INK, 2.5); box(c, -23, -12, 50, 7, 3, '#1f2c58', INK, 2.5); star(c, 2, -18, 5.5, '#ffe169'); }
+  if (name === 'helmet') { c.beginPath(); c.arc(0, -7, 23, Math.PI, 0); c.closePath(); fs(c, '#ffc83d', INK, 2.5); box(c, -25, -11, 55, 6, 3, '#ffb01c', INK, 2.5); box(c, -3, -30, 6, 19, 2, '#ffe08a'); }
+  if (name === 'broom') icon(c, 'cleaner', 0, 4, 42);
+  if (name === 'wrench') icon(c, 'technician', 0, 4, 28);
+  if (name === 'can') { c.rotate(1.1); box(c, -6, -10, 12, 20, 3, '#e8413a', INK, 2.5); box(c, -6, -3, 12, 6, 0, '#fff'); }
+  if (name === 'paper') { poly(c, [[-11, -4], [-3, -10], [5, -7], [11, 1], [6, 9], [-5, 10], [-10, 5]], '#fff', INK, 2.5); c.beginPath(); c.moveTo(-4, -2); c.lineTo(4, 2); c.moveTo(-3, 4); c.lineTo(2, 6); fs(c, null, '#b9aeb8', 2); }
+  if (name === 'cup') { oval(c, 3, 7, 13, 5, 'rgba(138,90,60,.55)'); c.rotate(1.2); poly(c, [[-6, -9], [6, -9], [4, 9], [-4, 9]], '#fff', INK, 2.5); box(c, -5, -3, 10, 6, 0, '#35c2b5'); }
   if (name === 'shadow') oval(c, 0, 0, 19, 6, 'rgba(60,20,50,.22)');
 }
 function makeAtlas(scene) {
@@ -314,6 +426,7 @@ function pose(c, phase, moving) {
   const p = c.p, s = moving ? Math.sin(phase) : 0, b = moving ? Math.abs(Math.cos(phase)) * 3 : Math.sin(phase * .3) * .8;
   p.legF.rotation = s * .6; p.legB.rotation = -s * .6; p.armF.rotation = -s * .6 + .12; p.armB.rotation = s * .6 - .12;
   p.body.y = -32 - b; p.head.y = -64 - b * 1.3; p.head.rotation = s * .05; p.bag.y = -28 - b; p.armF.y = p.armB.y = -43 - b;
+  if (p.hat) { p.hat.y = p.head.y; p.hat.rotation = p.head.rotation; } if (p.tool) { p.tool.y = -24 - b; p.tool.rotation = s * .25; }
 }
 
 /* ============================ Scenery, seen from above ============================ */
@@ -322,41 +435,53 @@ function tree(c, x, y, r = 30) {
   for (let a = 0; a < 7; a++) oval(c, x + Math.cos(a * .9) * r * .55, y + Math.sin(a * .9) * r * .55, r * .52, r * .52, '#4f9a55', INK, 3);
   oval(c, x, y, r * .82, r * .82, '#4f9a55'); oval(c, x - r * .2, y - r * .22, r * .55, r * .5, '#6fbb64'); oval(c, x - r * .3, y - r * .36, r * .24, r * .2, '#93d57f');
 }
+const GX = 420, GH = 1480;                                                    // the ground reaches GX past the map on both sides
 function drawGround(c) {
-  c.fillStyle = '#86c965'; c.fillRect(0, 0, W, H); c.fillStyle = '#7dc05d'; for (let y = 0, r = 0; y < 200; y += 40, r++) for (let x = (r % 2) * 40; x < W; x += 80) c.fillRect(x, y, 40, 40);
-  c.fillStyle = '#ecd9ba'; c.fillRect(0, 166, W, 894); c.strokeStyle = '#d8bf98'; c.lineWidth = 2; for (let x = 0; x <= W; x += 36) { c.beginPath(); c.moveTo(x, 1006); c.lineTo(x, 1060); c.stroke(); } c.beginPath(); c.moveTo(0, 1033); c.lineTo(W, 1033); c.stroke();
-  c.fillStyle = '#6d6a7c'; c.fillRect(0, 1060, W, 220);
-  for (let x = 0; x < W; x += 40) { c.fillStyle = (x / 40) % 2 ? '#fff' : '#3d3a48'; c.fillRect(x, 1054, 40, 9); }
-  c.fillStyle = '#ffe9a8'; for (let x = 20; x < W; x += 90) { rr(c, x, 1118, 50, 6, 3); c.fill(); }
-  c.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { rr(c, 318, 1070 + i * 18, 84, 10, 2); c.fill(); }
-  // parking bays
-  c.fillStyle = '#7b788a'; c.fillRect(0, 1180, W, 100); c.fillStyle = '#fff';
-  for (const x of [30, 444]) { c.fillRect(x, 1178, 248, 4); for (let k = 0; k < 4; k++) c.fillRect(x + k * 82, 1180, 4, 100); }
-  for (const x of CONFIG.parking.bays) { c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 13, 1222); c.lineTo(x, 1236); c.lineTo(x + 13, 1222); c.stroke(); }
-  c.fillStyle = '#ecd9ba'; c.fillRect(282, 1180, 160, 100); c.strokeStyle = '#d8bf98'; c.lineWidth = 2; for (let x = 318; x < 440; x += 36) { c.beginPath(); c.moveTo(x, 1180); c.lineTo(x, 1280); c.stroke(); }
-  box(c, 336, 1210, 50, 54, 10, '#2f8fd8', INK, 4); box(c, 341, 1215, 40, 44, 6, null, '#fff', 2.5); label(c, 'P', 361, 1239, 40, '#fff');
-  for (const [x, y, r] of [[36, 128, 30], [98, 140, 23], [622, 138, 24], [684, 126, 31], [36, 40, 34], [330, 40, 34], [560, 36, 34]]) tree(c, x, y, r);
+  c.translate(GX, 0); const A = -GX, B = W + GX, fill = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  fill('#86c965', A, 0, B - A, GH); for (let y = 0, q = 0; y < GH; y += 40, q++) for (let x = A + (q % 2) * 40; x < B; x += 80) fill('#7dc05d', x, y, 40, 40);
+  fill('#ecd9ba', -64, 166, W + 128, 940); fill('#ecd9ba', A, 1086, B - A, 54); c.strokeStyle = '#d8bf98'; c.lineWidth = 2;
+  for (let x = A; x <= B; x += 36) { c.beginPath(); c.moveTo(x, 1086); c.lineTo(x, 1140); c.stroke(); } c.beginPath(); c.moveTo(A, 1113); c.lineTo(B, 1113); c.stroke();
+  for (const x of [-32, W + 32]) for (let y = 190; y < 1086; y += 36) { c.beginPath(); c.moveTo(x - 32, y); c.lineTo(x + 32, y); c.stroke(); }
+  fill('#6d6a7c', A, 1140, B - A, 140); for (let x = A; x < B; x += 40) fill(((x - A) / 40) % 2 ? '#fff' : '#3d3a48', x, 1134, 40, 9);
+  c.fillStyle = '#ffe9a8'; for (let x = A + 20; x < B; x += 90) { rr(c, x, 1198, 50, 6, 3); c.fill(); }
+  c.fillStyle = '#fff'; for (let k = 0; k < 6; k++) { rr(c, 318, 1150 + k * 18, 84, 10, 2); c.fill(); }
+  // car park
+  fill('#7b788a', 14, 1260, W - 28, 106); c.fillStyle = '#fff';
+  for (const x of [30, 444]) { c.fillRect(x, 1258, 248, 4); for (let k = 0; k < 4; k++) c.fillRect(x + k * 82, 1260, 4, 100); }
+  fill('#ecd9ba', 282, 1260, 160, 106); c.strokeStyle = '#d8bf98'; for (let x = 318; x < 440; x += 36) { c.beginPath(); c.moveTo(x, 1260); c.lineTo(x, 1366); c.stroke(); }
+  box(c, 336, 1290, 50, 54, 10, '#2f8fd8', INK, 4); box(c, 341, 1295, 40, 44, 6, null, '#fff', 2.5); label(c, 'P', 361, 1319, 40, '#fff');
+  for (const [x, y, q] of [[36, 128, 30], [98, 140, 23], [622, 138, 24], [684, 126, 31], [36, 40, 34], [330, 40, 34], [560, 36, 34], [190, 50, 28], [450, 48, 26]]) tree(c, x, y, q);
+  for (let k = 0; k < 9; k++) for (const x of [-110 - (k % 3) * 95, W + 110 + ((k + 1) % 3) * 95]) tree(c, x, 70 + k * 118, 28 + (k * 7) % 12);
+  for (const x of [-60, -150, -250, W + 60, W + 160, W + 255]) tree(c, x, 1330, 30);
+}
+/* Bay markings change with the parking level; closed bays have cones. */
+function drawBays(c) {
+  const T = tierOf(up('parking')), n = bayCount(), col = ['rgba(255,255,255,0)', '#4f8fe8', '#35b565', '#e0a51e'][T]; c.translate(0, -1260);
+  CONFIG.parking.bays.forEach((x, k) => {
+    if (k < n) { box(c, x - 37, 1264, 74, 98, 6, col); c.beginPath(); c.moveTo(x - 13, 1302); c.lineTo(x, 1316); c.lineTo(x + 13, 1302); fs(c, null, 'rgba(255,255,255,.6)', 4); if (T >= 2) { c.save(); c.translate(x, 1346); c.scale(.5, .5); icon(c, 'spd', 0, 0, 40); c.restore(); } }
+    else { box(c, x - 37, 1264, 74, 98, 6, 'rgba(60,50,70,.35)'); box(c, x - 33, 1296, 66, 12, 3, '#fff', INK, 3); for (let q = 0; q < 3; q++) box(c, x - 28 + q * 21, 1298, 11, 8, 1, '#e8413a'); for (const q of [-22, 22]) { poly(c, [[x + q - 9, 1346], [x + q, 1318], [x + q + 9, 1346]], '#ff8f3a', INK, 2.5); box(c, x + q - 12, 1344, 24, 6, 2, '#ff8f3a', INK, 2.5); } }
+  });
 }
 /* Floor plan of the mall. It gets its colour back as more lots open. */
-const FAC_Y = 100;
-function drawPlan(c) {
-  const k = openCount() / LOTS, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), pale = mix('#cfc6b8', '#fff4dc', k);
+const FAC_Y = 100, PLAN_H = 1000;
+function drawPlan(c, f) {
+  const k = openCount(f) / PER_FLOOR, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), pale = mix('#cfc6b8', '#fff4dc', k);
   c.translate(0, -FAC_Y);
-  box(c, 12, 186, 704, 832, 12, 'rgba(70,40,40,.25)'); box(c, 6, 176, 708, 830, 12, wall, INK, 5); box(c, 13, 183, 694, 816, 8, trim, INK, 3);
+  box(c, 12, 186, 704, 912, 12, 'rgba(70,40,40,.25)'); box(c, 6, 176, 708, 910, 12, wall, INK, 5); box(c, 13, 183, 694, 896, 8, trim, INK, 3);
   box(c, 130, 106, 460, 66, 18, mix('#7d747c', '#c22f5e', k), INK, 5); box(c, 140, 115, 440, 48, 11, mix('#5f5762', '#8e1c48', k), mix('#8c838b', '#ffd45e', k), 3);
   // hall floor: Peranakan-style tiles, running out through both side entrances
-  c.save(); c.beginPath(); c.rect(0, HALL.y, W, HALL.h); c.clip(); c.fillStyle = pale; c.fillRect(0, HALL.y, W, HALL.h);
+  c.save(); c.beginPath(); c.rect(f ? 20 : 0, HALL.y, f ? W - 40 : W, HALL.h); c.clip(); c.fillStyle = pale; c.fillRect(0, HALL.y, W, HALL.h);
   const a = mix('#a9a49b', '#46b3ae', k), b = mix('#b8aaa0', '#f49a7a', k), n = 40;
-  for (let r = 0; r < 5; r++) for (let q = 0; q < 18; q++) {
+  for (let r = 0; r < 7; r++) for (let q = 0; q < 18; q++) {
     const x = 20 + q * n, y = HALL.y + 20 + r * n; c.strokeStyle = mix(pale, a, .35); c.lineWidth = 1.5; c.strokeRect(x - 20, y - 20, n, n);
     poly(c, [[x, y - 16], [x + 16, y], [x, y + 16], [x - 16, y]], a); poly(c, [[x, y - 9], [x + 9, y], [x, y + 9], [x - 9, y]], pale); oval(c, x, y, 3.5, 3.5, b); oval(c, x + 20, y + 20, 5, 5, b);
   }
-  const cy = HALL.y + HALL.h / 2; oval(c, 360, cy, 74, 74, pale, INK, 3); oval(c, 360, cy, 66, 66, a); oval(c, 360, cy, 54, 54, pale); for (let i = 0; i < 8; i++) { const t0 = i * Math.PI / 4; oval(c, 360 + Math.cos(t0) * 38, cy + Math.sin(t0) * 38, 11, 11, b); } star(c, 360, cy, 30, mix('#aaa', '#ffd45e', k), INK);
+  const cy = 668; oval(c, 476, cy, 74, 74, pale, INK, 3); oval(c, 476, cy, 66, 66, a); oval(c, 476, cy, 54, 54, pale); for (let i = 0; i < 8; i++) { const t0 = i * Math.PI / 4; oval(c, 476 + Math.cos(t0) * 38, cy + Math.sin(t0) * 38, 11, 11, b); } star(c, 476, cy, 30, mix('#aaa', '#ffd45e', k), INK);
   c.fillStyle = 'rgba(70,30,50,.16)'; c.fillRect(0, HALL.y, W, 12); c.restore();
-  for (const x of [0, 706]) { box(c, x, HALL.y + 14, 14, HALL.h - 28, 3, '#bfeaf2', INK, 3); box(c, x + 3, cy - 2, 8, 4, 1, INK); }              // glass doors
-  for (const x of [200, 520]) { box(c, x - 36, HALL.y + 9, 72, 20, 6, '#c9965f', INK, 3); c.beginPath(); c.moveTo(x - 30, HALL.y + 19); c.lineTo(x + 30, HALL.y + 19); fs(c, null, '#a5733f', 2.5); } // benches
-  for (const x of [262, 458]) plant(c, x, HALL.y + 20, 15);
-  if (k < 1) { c.globalAlpha = .55 * (1 - k); for (const [x, y] of [[80, 530], [470, 640], [610, 560], [250, 655]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y + 9); c.lineTo(x + 9, y + 20); c.lineTo(x + 27, y + 30); fs(c, null, INK, 3); } c.globalAlpha = 1; }
+  if (!f) for (const x of [0, 706]) { box(c, x, 604, 14, 144, 3, '#bfeaf2', INK, 3); box(c, x + 3, 674, 8, 4, 1, INK); }      // glass doors
+  else label(c, t('floor').toUpperCase() + ' ' + (f + 1), 360, 140, 38, k ? '#ffe98a' : '#c9bfc6', 400, INK, 8);
+  plant(c, 452, 514, 15); plant(c, 210, 750, 15); plant(c, 396, 750, 15);
+  if (k < 1) { c.globalAlpha = .55 * (1 - k); for (const [x, y] of [[60, 690], [330, 640], [650, 620], [250, 655]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y + 9); c.lineTo(x + 9, y + 20); c.lineTo(x + 27, y + 30); fs(c, null, INK, 3); } c.globalAlpha = 1; }
 }
 function plant(c, x, y, r) { oval(c, x, y, r, r, '#fff', INK, 3); for (let a = 0; a < 6; a++) { c.save(); c.translate(x, y); c.rotate(a * Math.PI / 3); oval(c, r * .55, 0, r * .62, r * .3, '#4fb065', INK, 2); c.restore(); } oval(c, x, y, r * .25, r * .25, '#8fe08f'); }
 function drawCar(c, col, kind) {                                              // 124 x 68, nose to the right
@@ -366,6 +491,29 @@ function drawCar(c, col, kind) {                                              //
   if (kind === 'bus') { box(c, x + L - 18, 13, 11, 40, 4, '#bfeaf2', INK, 2.5); for (const wx of [14, 52]) box(c, x + wx, 20, 26, 26, 5, mix(col, '#ffffff', .3), INK, 2.5); }
   else { box(c, x + 18, 13, 58, 40, 12, '#bfeaf2', INK, 3); box(c, x + 29, 14, 32, 38, 8, mix(col, '#ffffff', .18), INK, 2.5); if (kind === 'taxi') { box(c, x + 39, 20, 12, 26, 3, '#ffe169', INK, 2.5); box(c, x + 82, 9, 6, 48, 0, '#fff'); } }
   for (const y of [14, 46]) oval(c, x + L - 5, y + 3, 3, 5, '#fff3a8', INK, 1.5);
+}
+
+/* Facilities in the hall. Level 0 is an empty, marked-out plot. */
+function drawFacility(c, k) {
+  const [, , w, h] = FAC[k], lv = up(k), T = tierOf(lv), gold = T === 3, metal = gold ? '#ffd45e' : '#dfe3ec';
+  if (!lv) { c.setLineDash([9, 7]); box(c, 4, 8, w - 8, h - 14, 10, 'rgba(255,255,255,.45)', 'rgba(74,39,64,.55)', 3); c.setLineDash([]); c.globalAlpha = .5; icon(c, k, w / 2, h / 2 + 1, 40); c.globalAlpha = 1; return; }
+  if (k === 'escalator') {
+    box(c, 2, 8, w - 4, h - 10, 10, ['#8d93a5', '#46b3ae', '#3f7fe0', '#ffd45e'][T], INK, 3.5);
+    for (const y of [15, 47]) box(c, 10, y, w - 20, 24, 4, '#4a4658', INK, 2.5); if (T >= 2) for (let x = 14; x < w; x += 17) oval(c, x, 42, 2.4, 2.4, '#fff');
+  } else if (k === 'lift') {
+    box(c, 3, 3, w - 6, h - 6, 6, [ '#8d93a5', '#46b3ae', '#3f7fe0', '#e0a51e'][T], INK, 3.5); box(c, 11, 22, w - 22, h - 27, 2, '#4a4658', INK, 3);
+    for (const x of [13, w / 2 + 1]) box(c, x, 24, w / 2 - 14, h - 31, 1, T >= 2 ? '#bfeaf2' : metal, INK, 2); box(c, w / 2 - 13, 8, 26, 11, 3, '#2d2438'); poly(c, [[w / 2 - 7, 16], [w / 2 - 2, 10], [w / 2 + 3, 16]], '#7cf0a0');
+  } else if (k === 'toilet') {
+    box(c, 3, 3, w - 6, h - 6, 6, ['#9aa3b5', '#57c8ff', '#2f8fd8', '#ffd45e'][T], INK, 3.5); box(c, 8, 26, w - 16, h - 32, 2, '#eefaff', INK, 2.5); if (T) { c.fillStyle = 'rgba(87,200,255,.3)'; for (let y = 28, q = 0; y < 74; y += 8, q++) for (let x = 10 + (q % 2) * 8; x < w - 12; x += 16) c.fillRect(x, y, 8, 8); }
+    for (const [x, col] of [[14, '#4f8fe8'], [w - 38, '#ff7fa8']]) { box(c, x, 34, 24, h - 41, 3, col, INK, 2.5); oval(c, x + 12, 43, 3.5, 3.5, '#fff'); box(c, x + 8, 48, 8, 12, 3, '#fff'); } icon(c, 'toilet', w / 2, 14, 20);
+  } else if (k === 'surau') {
+    box(c, 5, 30, w - 10, h - 34, 4, '#fff8ea', INK, 3.5); c.beginPath(); c.moveTo(14, 31); c.quadraticCurveTo(14, 6, w / 2, 3); c.quadraticCurveTo(w - 14, 6, w - 14, 31); c.closePath(); fs(c, ['#8fae9a', '#35b565', '#1f9d73', '#ffd45e'][T], INK, 3.5);
+    for (const x of T >= 2 ? [w / 2, 19, w - 19] : [w / 2]) { rr(c, x - (x === w / 2 ? 12 : 7), x === w / 2 ? 42 : 50, x === w / 2 ? 24 : 14, x === w / 2 ? h - 47 : 18, [12, 12, 1, 1]); fs(c, x === w / 2 ? '#1f7f5f' : '#bfeaf2', INK, 2.5); } oval(c, w / 2, 20, 5.5, 5.5, '#fff'); oval(c, w / 2 + 2.5, 19, 4.5, 4.5, ['#8fae9a', '#35b565', '#1f9d73', '#ffd45e'][T]);
+  } else if (k === 'aircond') {
+    const n = T >= 2 ? 2 : 1; for (let q = 0; q < n; q++) { const x = n === 2 ? q * 28 : 12; box(c, x + 1, 4, 27, h - 8, 5, gold ? '#ffe9a8' : '#fff', INK, 3); for (const y of [12, 18, 24]) box(c, x + 6, y, 17, 3, 1, '#8fb8cc'); box(c, x + 8, 34, 13, 8, 2, T ? '#7cf0d8' : '#c6cdd8', INK, 2); star(c, x + 14.5, 53, 6, T ? '#57c8ff' : '#dfe3ec'); }
+  } else if (k === 'info') {
+    c.beginPath(); c.moveTo(8, 26); c.quadraticCurveTo(w / 2, 48, w - 8, 26); c.lineTo(w - 8, 48); c.quadraticCurveTo(w / 2, 72, 8, 48); c.closePath(); fs(c, ['#9a8f98', '#e24f8d', '#c22f5e', '#8e1c48'][T], INK, 3.5); c.beginPath(); c.moveTo(4, 20); c.quadraticCurveTo(w / 2, 42, w - 4, 20); c.lineTo(w - 4, 29); c.quadraticCurveTo(w / 2, 51, 4, 29); c.closePath(); fs(c, gold ? '#ffd45e' : '#fff4e2', INK, 3); label(c, 'i', w / 2, 51, 24, '#fff');
+  }
 }
 
 /* ============================ Shop interiors, roof off ============================ */
@@ -380,10 +528,23 @@ function product(c, type, x, y, k) {                                          //
     if (k % 3 === 0) { rr(c, x - 7, y - 15, 14, 15, [2, 2, 6, 6]); fs(c, '#fff', INK, 2); box(c, x - 7, y - 10, 14, 4, 0, a); }
     else if (k % 3 === 1) { poly(c, [[x - 10, y], [x + 10, y], [x + 10, y - 12], [x - 10, y - 15]], '#ffd9a0', INK, 2); box(c, x - 9, y - 8, 18, 3, 0, '#ff86a6'); oval(c, x + 4, y - 17, 3.5, 3.5, '#e8413a', INK, 1.5); }
     else { box(c, x - 6, y - 22, 12, 22, 3, '#6b4028', INK, 2); box(c, x - 6, y - 14, 12, 8, 0, '#ffe4b8'); }
+  } else if (type === 'telefon') {
+    box(c, x - 7, y - 24, 14, 24, 3, '#2d2438', INK, 2); box(c, x - 4.5, y - 20, 9, 15, 1, a); oval(c, x + 1, y - 15, 2, 2, '#fff');
   } else if (type === 'farmasi') {
     if (k % 2) { box(c, x - 6, y - 18, 12, 18, 3, a, INK, 2); box(c, x - 4, y - 23, 8, 6, 1.5, '#fff', INK, 2); box(c, x - 6, y - 11, 12, 6, 0, '#fff'); }
     else { box(c, x - 8, y - 17, 16, 17, 2, '#fff', INK, 2); c.fillStyle = b; c.fillRect(x - 1.7, y - 13, 3.4, 10); c.fillRect(x - 5, y - 9.7, 10, 3.4); }
   }
+}
+function cabinet(c, x, y, k, I) {
+  const a = ITEM_COL[(k * 2 + 1) % 6]; box(c, x - 13, y - 44, 26, 44, 4, a, INK, 2.5); box(c, x - 9, y - 32, 18, 14, 2, '#2d2438', INK, 2); oval(c, x - 3 + k % 3 * 3, y - 25, 3, 3, '#7cf0a0'); poly(c, [[x - 13, y - 15], [x + 13, y - 15], [x + 15, y - 8], [x - 15, y - 8]], '#fff', INK, 2); oval(c, x - 5, y - 13, 2.5, 2.5, '#e8413a'); oval(c, x + 5, y - 11, 2, 2, '#4f8fe8'); box(c, x - 11, y - 42, 22, 7, 2, I === 3 ? '#ffd45e' : '#fff');
+}
+function table(c, x, y, k, I) {
+  for (const d of [-20, 20]) oval(c, x + d, y + 2, 7, 7, '#e8413a', INK, 2.5); oval(c, x, y, 19, 16, I === 3 ? '#ffe9a8' : '#fff', INK, 3); oval(c, x - 5, y - 2, 7, 5.5, ITEM_COL[k % 6], INK, 2); oval(c, x - 5, y - 3, 4, 2.5, '#fff3c0'); box(c, x + 5, y - 7, 7, 10, 2, ITEM_COL[(k + 3) % 6], INK, 2);
+}
+function drawScreen(c, I) {
+  box(c, 176, 72, 146, 56, 5, '#2d2438', I === 3 ? '#ffd45e' : INK, 5); const g = c.createLinearGradient(0, 76, 0, 124); g.addColorStop(0, '#7cd8ff'); g.addColorStop(1, '#ffc8a0'); rr(c, 182, 78, 134, 44, 2); fs(c, g); poly(c, [[190, 122], [226, 94], [252, 122]], '#4f9a55'); oval(c, 288, 92, 8, 8, '#fff3c0');
+  poly(c, [[184, 130], [314, 130], [326, 250], [172, 250]], 'rgba(255,255,255,.12)');
+  for (let q = 0; q < Math.min(3, I + 1); q++) for (let k = 0; k < (I ? 5 : 3); k++) { const n = I ? 5 : 3, x = 176 + 146 * (k + .5) / n, y = 158 + q * 40; box(c, x - 11, y - 14, 22, 24, 7, I === 3 ? '#e0a51e' : '#d93c46', INK, 2.5); box(c, x - 11, y + 2, 22, 11, 4, I === 3 ? '#ffd45e' : '#ff7078', INK, 2.5); }
 }
 function garment(c, x, y, k) {                                                // hangs from x,y
   const a = ITEM_COL[(k * 2 + 5) % 6]; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 5); fs(c, null, INK, 2);
@@ -393,14 +554,14 @@ function garment(c, x, y, k) {                                                //
 /* A room: wall tops all round, the face of the back wall, and a door gap facing the hall. */
 const DOOR = [78, 162], WALL = 12, FACE = 62;
 function drawRoom(c, i, top, face, floor, glass, inside) {
-  const w = LOT.w, h = LOT.h, up = i < 2;                                     // upper shops open downwards
+  const w = LOT.w, h = LOT.h, top_ = isTop(i);                                // shops over the hall open downwards
   box(c, 2, 2, w - 4, h - 4, 5, top, INK, 4);
   box(c, WALL, WALL, w - WALL * 2, h - WALL * 2, 2, floor, INK, 3);
   c.save(); c.beginPath(); c.rect(WALL + 1, FACE, w - WALL * 2 - 2, h - FACE - WALL - 1); c.clip(); inside(); c.restore();
   box(c, WALL, WALL, w - WALL * 2, FACE - WALL, 1, face, INK, 3); c.fillStyle = 'rgba(70,30,50,.14)'; c.fillRect(WALL + 2, FACE + 1, w - WALL * 2 - 4, 9);
-  const [a, b] = DOOR, y = up ? h - WALL - 1 : 0, dh = up ? WALL + 1 : FACE + 1;
-  box(c, a, y - (up ? 2 : 0), b - a, dh + 2, 0, mix(floor, '#ffffff', .25)); for (const x of [a, b]) box(c, x - 4, y, 8, dh, 2, top, INK, 3);
-  if (up && glass) box(c, b + 8, h - 11, w - b - 24, 7, 3, '#bfeaf2', INK, 2);
+  const [a, b] = DOOR, y = top_ ? h - WALL - 1 : 0, dh = top_ ? WALL + 1 : FACE + 1;
+  box(c, a, y - (top_ ? 2 : 0), b - a, dh + 2, 0, mix(floor, '#ffffff', .25)); for (const x of [a, b]) box(c, x - 4, y, 8, dh, 2, top, INK, 3);
+  if (top_ && glass) box(c, b + 8, h - 11, w - b - 24, 7, 3, '#bfeaf2', INK, 2);
 }
 function drawEmptyLot(c, i) {
   const w = LOT.w, h = LOT.h;
@@ -411,7 +572,7 @@ function drawEmptyLot(c, i) {
   c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; for (let r = 16; r < 56; r += 12) { c.beginPath(); c.arc(w - 14, FACE, r, Math.PI / 2, Math.PI); c.stroke(); } for (const a of [1.8, 2.35, 2.9]) { c.beginPath(); c.moveTo(w - 14, FACE); c.lineTo(w - 14 + Math.cos(a) * 54, FACE + Math.sin(a) * 54); c.stroke(); }
   for (const [x, y, s] of [[268, 218, 46], [30, 104, 38], [286, 190, 30]]) { box(c, x, y, s, s * .8, 3, '#d8a970', INK, 3); box(c, x, y + s * .62, s, s * .36, 3, '#b98250', INK, 3); c.fillStyle = '#efcf9f'; c.fillRect(x + s * .4, y + 2, s * .2, s * .58); }
   box(c, 80, 92, w - 160, 84, 10, '#fff6df', INK, 4); label(c, t('forRent'), w / 2, 121, 33, '#d6354a', w - 180);
-  label(c, t('from') + ' ' + cash(Math.min(...SHOPS.filter(s => canPlace(s)).map(s => openCost(s, i)))), w / 2, 154, 22, INK, w - 180);
+  label(c, t('from') + ' ' + cash(Math.min(...SHOPS.filter(s => canPlace(s, i)).map(s => openCost(s, i)))), w / 2, 154, 22, INK, w - 180);
 }
 function drawShop(c, lot, i) {
   const w = LOT.w, h = LOT.h, q = CONFIG.shops[lot.type], I = tierOf(lot.inc), D = tierOf(lot.dec), butik = lot.type === 'butik';
@@ -419,15 +580,19 @@ function drawShop(c, lot, i) {
   drawRoom(c, i, D === 3 ? '#ffd45e' : D ? q.color : mix(q.color, '#a59aa0', .55), face, floor, true, () => {
     if (D === 0) { c.strokeStyle = mix(floor, INK, .14); c.lineWidth = 2; for (let y = 20; y < h; y += 26) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } }
     else { c.fillStyle = 'rgba(255,255,255,.3)'; for (let r = 0; r < 12; r++) for (let k = 0; k < 14; k++) if ((r + k) % 2) c.fillRect(k * 27, FACE + r * 27, 27, 27); }
-    if (D >= 2) { const y0 = i < 2 ? 160 : FACE - 10; box(c, 92, y0, 56, i < 2 ? 160 : 180, 8, mix(q.color, '#ffffff', .2), INK, 2.5); box(c, 98, y0 + 6, 44, i < 2 ? 160 : 168, 5, null, D === 3 ? '#ffe169' : '#fff', 3); }
+    if (D >= 2) { const y0 = isTop(i) ? 160 : FACE - 10; box(c, 92, y0, 56, isTop(i) ? 160 : 180, 8, mix(q.color, '#ffffff', .2), INK, 2.5); box(c, 98, y0 + 6, 44, isTop(i) ? 160 : 168, 5, null, D === 3 ? '#ffe169' : '#fff', 3); }
   });
   // stock: more rows as income grows
+  if (lot.type === 'pawagam') drawScreen(c, I); else {
   const rows = Math.min(3, I + 1), x0 = 176, sw = 146, n = I === 0 ? 3 : 5, shelf = I === 3 ? '#ffd45e' : mix(q.color, '#ffffff', .45);
   for (let r = 0; r < rows; r++) {
     const y = 116 + r * 58;
     box(c, x0 + 4, y + 6, sw, 20, 4, 'rgba(70,30,50,.2)');
     if (butik) { for (const x of [x0 + 4, x0 + sw - 4]) { c.beginPath(); c.moveTo(x, y - 26); c.lineTo(x, y + 18); fs(c, null, INK, 6); } c.beginPath(); c.moveTo(x0, y - 26); c.lineTo(x0 + sw, y - 26); fs(c, null, INK, 7); fs(c, null, I === 3 ? '#ffd45e' : '#f4eef4', 3.5); for (let k = 0; k < n; k++) { c.save(); c.translate(x0 + sw * (k + .5) / n, y - 26); c.scale(1.12, 1.12); garment(c, 0, 0, k + r * 3); c.restore(); } }
+    else if (lot.type === 'arked') for (let k = 0; k < (I ? 4 : 2); k++) cabinet(c, x0 + sw * (k + .5) / (I ? 4 : 2), y + 20, k + r * 2, I);
+    else if (lot.type === 'foodcourt') for (let k = 0; k < (I ? 3 : 2); k++) table(c, x0 + sw * (k + .5) / (I ? 3 : 2), y, k + r * 2, I);
     else { box(c, x0, y - 12, sw, 22, 4, shelf, INK, 3); box(c, x0, y + 7, sw, 15, 3, mix(shelf, INK, .22), INK, 3); for (let k = 0; k < n; k++) product(c, lot.type, x0 + sw * (k + .5) / n, y + 3, k + r * 2); }
+  }
   }
   if (I === 3) { oval(c, 300, 268, 21, 15, '#fff', INK, 3); star(c, 300, 262, 16, '#ffc526', INK); }
   if (D >= 1) plant(c, 32, h - 34, 16); if (D >= 2) plant(c, 190, h - 34, 16); if (D === 3) plant(c, 246, h - 34, 14);
@@ -443,7 +608,8 @@ function drawCounter(c, lot) {                                                //
   const till = ty => V ? (box(c, 9, ty, 26, 20, 4, '#4b5a7a', INK, 2.5), box(c, 12, ty + 3, 20, 8, 2, '#a8f0c8', INK, 1.5)) : box(c, 10, ty, 23, 17, 3, '#9a8f98', INK, 2.5);
   till(y + h - 34); if (V >= 2) till(y + 14); if (V === 3) star(c, 22, y + 54, 10, '#fff', INK);
 }
-const canPlace = type => state.lots.filter(l => l && l.type === type).length < CONFIG.maxSameShopPerFloor;
+const unlocked = type => (CONFIG.shops[type].needs || 1) <= state.floors;
+const canPlace = (type, i) => unlocked(type) && state.lots.filter((l, k) => l && l.type === type && floorOf(k) === floorOf(i)).length < CONFIG.maxSameShopPerFloor;
 
 /* ============================ Scenes ============================ */
 let world, ui;
@@ -458,30 +624,40 @@ function defineScenes() {
     constructor() { super('World'); }
     create() {
       world = this; makeAtlas(this);
-      const gs = Math.min(S, 2); this.add.image(0, 0, paint(this, 'ground', W, H, drawGround, gs)).setOrigin(0).setScale(1 / gs);
-      this.add.image(0, FAC_Y, paint(this, 'plan', W, 924, drawPlan)).setOrigin(0).setScale(1 / S).setDepth(5);
+      const gs = Math.min(S, 1.5); this.add.rectangle(W / 2, -3000, 3000, 6100, 0x8fd8ea).setDepth(-3); this.add.rectangle(W / 2, 3000, 3000, 3400, 0x86c965).setDepth(-3);
+      this.add.image(-GX, 0, paint(this, 'ground', W + GX * 2, GH, drawGround, gs)).setOrigin(0).setScale(1 / gs);
+      this.add.image(0, 1260, paint(this, 'bays', W, 106, drawBays)).setOrigin(0).setScale(1 / S).setDepth(2);
+      paint(this, 'sky', 170, 90, c => { for (const [x, y, q] of [[40, 56, 24], [76, 40, 34], [114, 48, 28], [142, 60, 18]]) oval(c, x, y, q, q * .8, '#fff'); });
+      for (let k = 0; k < 16; k++) this.add.image(k % 2 ? W + rand(60, 300) : -rand(60, 300), -120 - k * 170, 'sky').setScale(rand(.9, 1.6) / S).setAlpha(.85).setDepth(-2);
       this.letters = [...'MALL KITA'].map((ch, i) => ch === ' ' ? null : txt(this, 360 + (i - 4) * 44, 140, ch, 46, '#fff', { stroke: INK, sw: 7, res: 2 }).setDepth(6)).filter(Boolean);
       paint(this, 'cloud', 170, 90, c => { for (const [x, y, q] of [[40, 50, 26], [76, 38, 34], [114, 46, 30], [140, 56, 20]]) oval(c, x, y, q, q, '#2a2050'); });
-      this.clouds = [[80, 420, 2], [560, 860, 2.4]].map(([x, y, s]) => this.add.image(x, y, 'cloud').setScale(s / S).setAlpha(.07).setDepth(1700));   // drifting cloud shadows
-      this.cars = [['car', '#ff5d5d', 1090, 1, 84], ['bus', '#4f8fe8', 1149, -1, 70], ['taxi', '#e8413a', 1090, 1, 84], ['car', '#ffd045', 1149, -1, 70]].map(([k, col, y, d, v], i) =>
-        ({ im: this.add.image(i * 230, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setRotation(d < 0 ? Math.PI : 0).setDepth(4), d, v, half: k === 'bus' ? 50 : 42, mode: 'drive' }));
+      this.clouds = [[80, 420, 2], [560, 900, 2.4]].map(([x, y, s]) => this.add.image(x, y, 'cloud').setScale(s / S).setAlpha(.07).setDepth(Z + 2700));   // drifting cloud shadows
+      this.cars = [['car', '#ff5d5d', ROAD.far, 1, 84], ['bus', '#4f8fe8', ROAD.near, -1, 70], ['taxi', '#e8413a', ROAD.far, 1, 84], ['car', '#ffd045', ROAD.near, -1, 70]].map(([k, col, y, d, v], i) =>
+        ({ im: this.add.image(i * 250, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setRotation(d < 0 ? Math.PI : 0).setDepth(4), d, v, half: k === 'bus' ? 50 : 42, mode: 'drive' }));
       CAR_COLORS.forEach((col, i) => paint(this, 'park' + i, 124, 68, c => drawCar(c, col, 'car')));
-      this.bars = this.add.graphics().setDepth(1900);
-      this.lots = state.lots.map((_, i) => this.makeLot(i));
-      this.visitors = []; this.pool = []; this.spawnT = 1; this.saveT = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
-      this.hand = this.add.image(0, 0, paint(this, 'hand', 60, 70, c => { rr(c, 22, 4, 15, 40, 8); fs(c, '#ffe2c4', INK, 3.5); rr(c, 10, 30, 42, 34, 14); fs(c, '#ffe2c4', INK, 3.5); box(c, 24, 24, 11, 20, 4, '#ffe2c4'); box(c, 14, 56, 34, 12, 4, '#4fb3ff', INK, 3); })).setScale(1 / S).setOrigin(.5, .1).setDepth(2500).setVisible(false);
+      this.bars = this.add.graphics().setDepth(Z + 2900);
+      this.lots = []; this.plans = []; this.belts = []; for (let f = 0; f < state.floors; f++) this.makeFloor(f);
+      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
+      this.hand = this.add.image(0, 0, paint(this, 'hand', 60, 70, c => { rr(c, 22, 4, 15, 40, 8); fs(c, '#ffe2c4', INK, 3.5); rr(c, 10, 30, 42, 34, 14); fs(c, '#ffe2c4', INK, 3.5); box(c, 24, 24, 11, 20, 4, '#ffe2c4'); box(c, 14, 56, 34, 12, 4, '#4fb3ff', INK, 3); })).setScale(1 / S).setOrigin(.5, .1).setDepth(Z + 3500).setVisible(false);
       this.repaintAll();
       this.setupCamera();
       this.scene.launch('UI');
     }
+    makeFloor(f) {
+      const y = floorY(f), ps = Math.min(S, 2); this.plans[f] = this.add.image(0, y + FAC_Y, paint(this, 'plan' + f, W, PLAN_H, () => {}, ps)).setOrigin(0).setScale(1 / ps).setDepth(5);
+      for (const k in FAC) { const [fx, fy, w, h] = FAC[k]; if (k === 'info' && f) continue; this.add.image(fx, y + fy, paint(this, 'fac' + k, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(k === 'escalator' ? 11 : Z + y + fy + h - 4); }
+      paint(this, 'belt', 16, 20, c => { c.fillStyle = '#7b788a'; c.fillRect(0, 0, 16, 20); c.fillStyle = '#a9a6b8'; c.fillRect(0, 0, 8, 20); c.fillStyle = '#ffe169'; c.fillRect(0, 0, 1.6, 20); });
+      for (const [dy, d] of [[17, 1], [49, -1]]) this.belts.push({ im: this.add.tileSprite(FAC.escalator[0] + 12, y + FAC.escalator[1] + dy, 216 * S, 20 * S, 'belt').setOrigin(0).setScale(1 / S).setDepth(12), d });
+      for (let i = f * PER_FLOOR; i < (f + 1) * PER_FLOOR; i++) this.lots[i] = this.makeLot(i);
+    }
     makeLot(i) {
       const x = lotX(i), y = lotY(i), L = { queue: [], t: 0 };
       L.bg = this.add.image(x + LOT.w / 2, y + LOT.h / 2, paint(this, 'lot' + i, LOT.w, LOT.h, () => {})).setScale(1 / S).setDepth(10);
-      L.staff = [0, 1].map(k => { const c = makeChibi(this).setPosition(x + 29, y + 212 - k * 52).setDepth(100 + y + 212 - k * 52).setScale(.7); return c; });
-      L.fg = this.add.image(x + 46, y + 112, paint(this, 'ctr' + i, 50, 136, () => {})).setOrigin(0).setScale(1 / S).setDepth(100 + y + 226);
+      L.staff = [0, 1].map(k => { const c = makeChibi(this).setPosition(x + 29, y + 212 - k * 52).setDepth(Z + y + 212 - k * 52).setScale(.7); return c; });
+      L.fg = this.add.image(x + 46, y + 112, paint(this, 'ctr' + i, 50, 136, () => {})).setOrigin(0).setScale(1 / S).setDepth(Z + y + 226);
       L.plus = this.add.image(x + LOT.w / 2, y + 218, paint(this, 'plus', 64, 64, c => { oval(c, 32, 30, 26, 26, '#2c9c55', INK, 3.5); oval(c, 32, 28, 23, 22, '#4fd07a'); box(c, 27, 14, 10, 30, 4, '#fff'); box(c, 17, 24, 30, 10, 4, '#fff'); })).setScale(1 / S).setDepth(12);
       this.tweens.add({ targets: L.plus, scale: 1.14 / S, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      const b = L.coin = this.add.container(x + 52, y + 62).setDepth(2000).setVisible(false);
+      const b = L.coin = this.add.container(x + 52, y + 62).setDepth(Z + 3000).setVisible(false);
       paint(this, 'bubble', 92, 100, c => { c.beginPath(); c.moveTo(34, 76); c.lineTo(46, 96); c.lineTo(58, 76); fs(c, '#fff', INK, 4); oval(c, 46, 44, 40, 40, '#fff', INK, 4); c.beginPath(); c.moveTo(37, 78); c.lineTo(46, 91); c.lineTo(55, 78); fs(c, '#fff'); });
       L.coinImg = part(this, 'coin', 0, -4).setScale(1.25 / S);
       L.coinTxt = txt(this, 0, 27, '', 23, '#fff', { stroke: INK, sw: 7, res: 2 });
@@ -489,7 +665,7 @@ function defineScenes() {
       return L;
     }
     setupCamera() {
-      const cam = this.cameras.main; cam.setOrigin(0, 0); this.z = 1; this.pad = 0; cam.setZoom(RES); cam.setScroll(0, 0);
+      const cam = this.cameras.main; cam.setOrigin(0, 0); this.z = CONFIG.camera.homeZoom; this.pad = 0; this.floor = 0; cam.setZoom(RES * this.z); cam.setScroll(0, this.homeY(0)); this.clampCam();
       this.input.addPointer(1); let d = null, pinch = null;
       this.input.on('pointerdown', p => { d = { id: p.id, x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY, moved: false }; });
       this.input.on('pointermove', p => {
@@ -516,21 +692,34 @@ function defineScenes() {
       this.z = Phaser.Math.Clamp(z, CONFIG.camera.minZoom, CONFIG.camera.maxZoom); c.setZoom(RES * this.z);
       c.setScroll(w.x - px / (RES * this.z), w.y - py / (RES * this.z)); this.clampCam();
     }
-    clampCam() { const c = this.cameras.main, k = 1 - 1 / this.z; c.setScroll(Phaser.Math.Clamp(c.scrollX, 0, W * k), Phaser.Math.Clamp(c.scrollY, 0, H * k + this.pad)); }
+    homeY(f) { return floorY(f) + 104 - 102 / this.z; }
+    limitY(y) {
+      const lo = this.homeY(state.floors - 1), hi = BOTTOM - (H - 96) / this.z; if (hi < lo) return (lo + hi) / 2 + this.pad * .5; return Phaser.Math.Clamp(y, lo, hi + this.pad);
+    }
+    clampCam() {
+      const c = this.cameras.main, over = W - W / this.z; c.setScroll(over < 0 ? over / 2 : Phaser.Math.Clamp(c.scrollX, 0, over), this.limitY(c.scrollY));
+    }
+    slideTo(y) { const c = this.cameras.main; if (this.slide) this.slide.stop(); if (Math.abs(y - c.scrollY) > .5) this.slide = this.tweens.add({ targets: c, scrollY: y, duration: 300, ease: 'Sine.out' }); }
+    goFloor(f) { this.slideTo(this.limitY(this.homeY(f))); }
+    viewFloor() { const c = this.cameras.main, y = c.scrollY + H / this.z / 2; return Phaser.Math.Clamp(Math.round((640 - y) / STEP), 0, state.floors - 1); }
     /* Slide the map so an open sheet never hides its shop; focus(null) slides back. */
-    focus(i) {
-      const c = this.cameras.main, sheet = 470 / this.z, view = H / this.z; this.pad = i === null ? 0 : sheet; let y = c.scrollY;
-      if (i !== null) { const over = lotY(i) + LOT.h + 14 - (y + view - sheet); if (over > 0) y += over; } else y = Math.min(y, H - view);
-      if (this.slide) this.slide.stop(); if (y !== c.scrollY) this.slide = this.tweens.add({ targets: c, scrollY: y, duration: 260, ease: 'Sine.out' });
+    focus(i, h = 470) {
+      if (i === null) { this.pad = 0; this.slideTo(this.limitY(this.cameras.main.scrollY)); return; }
+      const sheet = h / this.z, view = H / this.z, y = this.cameras.main.scrollY; this.pad = sheet; const over = lotY(i) + LOT.h + 14 - (y + view - sheet); if (over > 0) this.slideTo(Math.min(y + over, lotY(i) - 102 / this.z));
     }
     hit(x, y) {
-      for (let i = 0; i < LOTS; i++) { const c = this.lots[i].coin; if (c.visible && Math.abs(x - c.x) < 52 && Math.abs(y - c.y) < 56) return { coin: i }; }
-      for (let i = 0; i < LOTS; i++) if (x > lotX(i) && x < lotX(i) + LOT.w && y > lotY(i) && y < lotY(i) + LOT.h) return { lot: i };
+      for (let i = 0; i < this.lots.length; i++) { const c = this.lots[i].coin; if (c.visible && Math.abs(x - c.x) < 52 && Math.abs(y - c.y) < 56) return { coin: i }; }
+      for (const l of this.litter) if (Math.hypot(x - l.im.x, y - l.im.y) < 30) return { litter: l };
+      for (let i = 0; i < this.lots.length; i++) if (x > lotX(i) && x < lotX(i) + LOT.w && y > lotY(i) && y < lotY(i) + LOT.h) return { lot: i };
+      for (let f = 0; f < state.floors; f++) for (const k in FAC) { const [a, b, w, h] = FAC[k]; if (k === 'info' && f) continue; if (x > a && x < a + w && y > b + floorY(f) && y < b + h + floorY(f)) return { fac: k }; }
+      if (y > 1260 && y < BOTTOM && x > 20 && x < 700) return { fac: 'parking' };
       return null;
     }
     tap(x, y) {
       if (!state.lang || !ui) return; const h = this.hit(x, y);
       if (!h) return ui.closeSheet(); if ('coin' in h) return this.collect(h.coin);
+      if (h.litter) { this.sweep(h.litter); return; }
+      if (h.fac) return CONFIG.crew[h.fac] ? ui.crewSheet(true) : ui.mallSheet(true);
       const b = this.lots[h.lot].bg; this.tweens.killTweensOf(b); b.setScale(1 / S);
       this.tweens.add({ targets: b, scaleX: 1.03 / S, scaleY: .97 / S, duration: 80, yoyo: true });
       ui.openLot(h.lot);
@@ -548,8 +737,12 @@ function defineScenes() {
       this.updateCoin(i);
     }
     repaintAll() {
-      paint(this, 'plan', W, 924, drawPlan); state.lots.forEach((_, i) => this.repaintLot(i)); const lit = openCount() * 2;
-      this.letters.forEach((l, i) => { l.lit = i < lit; l.setColor(l.lit ? '#ffe98a' : '#8b808a').setAlpha(1); });
+      this.plans.forEach((p, f) => paint(this, 'plan' + f, W, PLAN_H, c => drawPlan(c, f), Math.min(S, 2))); state.lots.forEach((_, i) => this.repaintLot(i)); const lit = openCount(0) * 2;
+      this.letters.forEach((l, i) => { l.lit = i < lit; l.setColor(l.lit ? '#ffe98a' : '#8b808a').setAlpha(1); }); this.repaintMall();
+    }
+    repaintMall() {
+      for (const k in FAC) paint(this, 'fac' + k, FAC[k][2], FAC[k][3], c => drawFacility(c, k)); paint(this, 'bays', W, 106, drawBays);
+      this.belts.forEach(b => b.im.setVisible(up('escalator') > 0)); this.syncCrew();
     }
     updateCoin(i) {
       const s = state.lots[i], L = this.lots[i], show = !!s && s.pending >= rentOf(s, 1) * .99;
@@ -561,8 +754,8 @@ function defineScenes() {
     /* ----- player actions ----- */
     openShop(i, type) {
       const cost = openCost(type, i);
-      if (state.lots[i] || !canPlace(type) || state.money < cost) return false;
-      state.money -= cost; state.lots[i] = { type, inc: 1, spd: 1, dec: 1, pending: 0 }; if (state.hint === 0) state.hint = 1;
+      if (state.lots[i] || !canPlace(type, i) || state.money < cost) return false;
+      state.money -= cost; state.lots[i] = { type, f: floorOf(i), inc: 1, spd: 1, dec: 1, pending: 0 }; if (state.hint === 0) state.hint = 1;
       save(); this.poof(i, () => this.repaintAll()); ui.toast(t(type) + ' ' + t('opened')); return true;
     }
     upgrade(i, track) {
@@ -573,109 +766,169 @@ function defineScenes() {
       else { const b = this.lots[i].bg; this.tweens.killTweensOf(b); b.setScale(1 / S); this.tweens.add({ targets: b, scaleY: 1.03 / S, duration: 90, yoyo: true }); this.sparkle(i); }
       return true;
     }
+    buyUp(k) {
+      if (up(k) >= CONFIG.maxLevel || ((CONFIG.mall[k] || {}).needs || 1) > state.floors) return false; const cost = mallCost(k); if (state.money < cost) return false;
+      const before = up(k) && tierOf(up(k)) + 1; state.money -= cost; state.up[k]++; save(); this.repaintMall();
+      if (tierOf(up(k)) + 1 > before) { ui.toast(before ? t('newLook') : t(k) + ' ' + t(CONFIG.crew[k] ? 'hired' : 'opened')); if (FAC[k]) { const [x, y, w, h] = FAC[k], f = k === 'info' ? 0 : this.viewFloor(); this.puff(x + w / 2, y + h / 2 + floorY(f), 60, 9); } }
+      return true;
+    }
+    buyFloor() {
+      const f = state.floors, q = CONFIG.floors[f]; if (!q || state.money < q.price) return false;
+      state.money -= q.price; state.floors++; for (let k = 0; k < PER_FLOOR; k++) state.lots.push(null); state.up.escalator = Math.max(1, up('escalator')); save();
+      this.makeFloor(f); this.repaintAll(); this.goFloor(f); this.time.delayedCall(320, () => { for (let k = 0; k < 4; k++) this.puff(190 + (k % 2) * 340, floorY(f) + 340 + (k >> 1) * 580, 150, 12); ui.confetti(); ui.toast(`${t('floor')} ${f + 1} ${t('floorOpen')}`); });
+      return true;
+    }
     collect(i) {
       const s = state.lots[i], L = this.lots[i]; if (!s || s.pending <= 0) return;
       const amount = s.pending; s.pending = 0; state.money += amount; if (state.hint === 1) state.hint = 2; save();
       L.coin.setVisible(false); const p = this.toScreen(L.coin.x, L.coin.y); ui.flyCoins(p.x, p.y, amount);
     }
-    poof(i, swap) {
-      const x = lotX(i) + LOT.w / 2, y = lotY(i) + LOT.h / 2, b = this.lots[i].bg;
-      for (let k = 0; k < 18; k++) {
-        const a = k / 18 * Math.PI * 2, r = rand(30, 110), im = part(this, 'puff', x + Math.cos(a) * r, y + Math.sin(a) * r).setScale(.2 / S).setDepth(1950);
-        this.tweens.add({ targets: im, scale: rand(2, 3.2) / S, duration: 190, ease: 'Quad.out', onComplete: () => this.tweens.add({ targets: im, x: x + Math.cos(a) * rand(150, 210), y: y + Math.sin(a) * rand(130, 190), scale: 0, alpha: .3, duration: rand(380, 620), ease: 'Quad.in', onComplete: () => im.destroy() }) });
+    puff(x, y, size, n) {
+      for (let k = 0; k < n; k++) {
+        const a = k / n * Math.PI * 2, d = rand(.15, .6) * size, big = size / 70 + .5, im = part(this, 'puff', x + Math.cos(a) * d, y + Math.sin(a) * d).setScale(.2 / S).setDepth(Z + 2950);
+        this.tweens.add({ targets: im, scale: rand(.8, 1.2) * big / S, duration: 190, ease: 'Quad.out', onComplete: () => this.tweens.add({ targets: im, x: x + Math.cos(a) * rand(.9, 1.3) * size, y: y + Math.sin(a) * rand(.8, 1.2) * size, scale: 0, alpha: .3, duration: rand(380, 620), ease: 'Quad.in', onComplete: () => im.destroy() }) });
       }
+    }
+    poof(i, swap) {
+      const b = this.lots[i].bg; this.puff(lotX(i) + LOT.w / 2, lotY(i) + LOT.h / 2, 165, 18);
       this.time.delayedCall(190, () => { swap(); this.tweens.killTweensOf(b); b.setScale(.9 / S); this.tweens.add({ targets: b, scaleX: 1 / S, scaleY: 1 / S, duration: 620, ease: 'Elastic.out' }); this.sparkle(i); });
     }
     sparkle(i) {
       paint(this, 'spark', 30, 30, c => star(c, 15, 15, 12, '#ffe169', INK));
-      for (let k = 0; k < 7; k++) { const im = this.add.image(lotX(i) + rand(20, LOT.w - 20), lotY(i) + rand(70, 260), 'spark').setScale(0).setDepth(1960); this.tweens.add({ targets: im, scale: rand(.8, 1.4) / S, y: '-=34', angle: 90, duration: 300, delay: k * 35, yoyo: true, onComplete: () => im.destroy() }); }
+      for (let k = 0; k < 7; k++) { const im = this.add.image(lotX(i) + rand(20, LOT.w - 20), lotY(i) + rand(70, 260), 'spark').setScale(0).setDepth(Z + 2960); this.tweens.add({ targets: im, scale: rand(.8, 1.4) / S, y: '-=34', angle: 90, duration: 300, delay: k * 35, yoyo: true, onComplete: () => im.destroy() }); }
     }
 
     /* ----- visitors ----- */
     spawn(car) {
       const c = this.pool.pop() || makeChibi(this), head = Phaser.Math.Between(0, HEADS - 1), girl = [1, 2, 4, 8, 9].includes(head);
       dress(c, head, girl && Math.random() < .6 ? 'dress' : 'tee', pick(TEES), pick(PANTS));
-      const left = Math.random() < .5, v = { c, x: left ? -30 : W + 30, y: rand(HALL.y + 56, HALL.y + HALL.h - 12), exit: Math.random() < .5 ? -40 : W + 40, speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), out: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8) };
-      v.lane = v.y; v.way = []; v.car = car || null;
-      if (car) { const side = v.x; v.x = car.bay + rand(-14, 14); v.y = ROAD.edge; const zx = 360 + rand(-22, 22); v.way = [{ x: zx, y: ROAD.edge }, { x: zx, y: ROAD.path, cross: true }, { x: side, y: ROAD.path }, { x: side, y: v.lane, jump: true }]; }
+      const left = Math.random() < .5, v = { c, f: 0, x: left ? -38 : W + 38, y: 0, exit: Math.random() < .5 ? -40 : W + 40, lane: rand(...LANE), speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), way: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8), car: car || null };
+      v.y = v.lane;
+      if (car) { const side = left ? -SIDE : W + SIDE, zx = 360 + rand(-22, 22); v.x = car.bay + rand(-14, 14); v.y = ROAD.edge; v.way = [{ x: zx, y: ROAD.edge, out: 1 }, { x: zx, y: ROAD.path, cross: true, out: 1 }, { x: side, y: ROAD.path, out: 1 }, { x: side, y: v.lane, out: 1 }]; }
       c.setVisible(true).setAlpha(1).setPosition(v.x, v.y); this.visitors.push(v);
     }
     plan() {
       const o = state.lots.map((l, i) => l ? { i, w: pullOf(l) } : null).filter(Boolean), out = [];
-      while (o.length && (!out.length || Math.random() < CONFIG.visitors.secondShopChance)) {
+      while (o.length && (!out.length || Math.random() < moreShops())) {
         let r = Math.random() * o.reduce((a, b) => a + b.w, 0), k = 0; while (k < o.length - 1 && (r -= o[k].w) > 0) k++;
         out.push(o.splice(k, 1)[0].i);
       }
-      return out;
+      return out.sort((a, b) => floorOf(a) - floorOf(b));                      // work up the building, floor by floor
     }
-    clearVisitors() { this.visitors = []; this.lots.forEach(L => { L.queue = []; }); }
-    emote(v, frame) { const im = part(this, frame, v.x, v.y - 84).setScale(0).setDepth(1800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
+    clearVisitors() { this.visitors = []; this.litter = []; litterCount = 0; this.crew = []; this.lots.forEach(L => { L.queue = []; }); }
+    emote(v, frame) { const im = part(this, frame, v.x, v.y - 84).setScale(0).setDepth(Z + 2800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
+    /* Move towards a point; true once there. */
+    move(v, tx, ty, speed, dt, walking = true) {
+      const dx = tx - v.x, dy = ty - v.y, d = Math.hypot(dx, dy), m = Math.min(d, speed * dt); if (d > .01) { v.x += dx / d * m; v.y += dy / d * m; }
+      if (Math.abs(dx) > 3) v.c.scaleX = dx < 0 ? -v.size : v.size; v.phase += dt * (walking && m ? speed * .13 : 5); pose(v.c, v.phase, walking && m > 0);
+      v.c.scaleY = v.size; v.c.setPosition(v.x, v.y).setDepth(Z + v.y); return d - m < 2;
+    }
+    /* Follow queued steps: walk, ride, wait in the lift, change floor or cross the road. False when there are none. */
+    follow(v, dt) {
+      const w = v.way[0]; if (!w) return false;
+      if (w.wait !== undefined) { w.wait -= dt; v.c.setAlpha(0); if (w.wait <= 0) v.way.shift(); return true; }
+      if (w.floor !== undefined) { v.f = w.floor; v.x = w.x; v.y = w.y; v.c.setAlpha(1); this.move(v, v.x, v.y, 0, dt); v.way.shift(); return true; }
+      if (w.cross && !v.crossing) { if (!this.canCross()) { this.move(v, v.x, v.y, 0, dt); return true; } v.crossing = true; }
+      if (this.move(v, w.x, w.y, w.ride ? rideSpeed() : v.speed * (w.out ? CONFIG.parking.outdoorWalk : 1), dt, !w.ride)) { v.way.shift(); v.crossing = false; }
+      return true;
+    }
+    route(v, g) {
+      const at = (f, x, y, o) => ({ x, y: floorY(f) + y, ...o }), q = CONFIG.ride;
+      if (Math.random() < liftShare()) { v.way.push(at(v.f, 53, 590), { wait: q.liftSec - q.liftSecPerLevel * up('lift') }, at(g, 53, 590, { floor: g }), at(g, rand(60, 110), v.lane)); return; }
+      const d = g > v.f ? 1 : -1, a = d > 0 ? ESC.left : ESC.right, b = d > 0 ? ESC.right : ESC.left, y = d > 0 ? ESC.up : ESC.down;
+      for (let f = v.f; f !== g; f += d) v.way.push(at(f, a, ESC.front), at(f, a, y), at(f, b, y, { ride: 1 }), at(f + d, b, y, { floor: f + d }), at(f + d, b, ESC.front));
+      v.way.push(at(g, b, v.lane));
+    }
     stepVisitor(v, dt) {
-      let tx = v.exit, ty = v.lane, walking = true, speed = v.speed;
-      if (v.way.length) {                                                     // outside, between the car and a side entrance
-        const w = v.way[0]; tx = w.x; ty = w.y; speed *= CONFIG.parking.outdoorWalk;
-        if (w.jump) { v.x = tx; v.y = ty; v.way.shift(); return; }            // round the side of the building, out of view
-        if (w.cross && !v.crossing) { if (this.canCross()) v.crossing = true; else walking = false; }
-        if (walking && Math.hypot(tx - v.x, ty - v.y) < 3) { v.way.shift(); v.crossing = false; if (!v.way.length && v.home) { v.gone = true; v.car.back++; return; } }
-      } else if (v.queued) {
-        const L = this.lots[v.lot], k = L.queue.indexOf(v), s = queueSpot(v.lot, k); tx = s.x; ty = s.y;
-        if (Math.hypot(tx - v.x, ty - v.y) < 2) {
-          walking = false; v.c.scaleX = -v.size;                               // face the counter
-          if (k === 0) { L.t += dt; if (L.t >= serveOf(state.lots[v.lot])) this.sale(v); }
-        }
-      } else if (v.out.length) {                                               // leave through the door, back to the hall
-        ({ x: tx, y: ty } = v.out[0]); if (Math.hypot(tx - v.x, ty - v.y) < 3) v.out.shift();
-      } else if (v.plan.length) {
-        const i = v.plan[0]; tx = queueSpot(i, 0).x;
-        if (Math.abs(tx - v.x) < 4) {
-          v.plan.shift(); const L = this.lots[i];
-          if (L.queue.length < CONFIG.visitors.queueMax) { v.lot = i; v.queued = true; L.queue.push(v); if (L.queue.length === 1) L.t = 0; }
-          else this.emote(v, 'cross');
-        }
-      } else if (Math.abs(tx - v.x) < 4) {
-        if (!v.car) { v.gone = true; return; }
-        const zx = 360 + rand(-22, 22); v.home = true; v.way = [{ x: v.exit, y: ROAD.path, jump: true }, { x: zx, y: ROAD.path }, { x: zx, y: ROAD.edge, cross: true }, { x: v.car.bay, y: ROAD.edge }]; return;
+      if (this.follow(v, dt)) { if (!v.way.length && v.home) { v.gone = true; v.car.back++; } return; }
+      if (v.queued) {
+        const L = this.lots[v.lot], k = L.queue.indexOf(v), s = queueSpot(v.lot, k);
+        if (this.move(v, s.x, s.y, v.speed, dt)) { v.c.scaleX = -v.size; if (k === 0) { L.t += dt; if (L.t >= serveOf(state.lots[v.lot])) this.sale(v); } }   // face the counter
+        return;
       }
-      if (walking) {
-        const dx = tx - v.x, dy = ty - v.y, d = Math.hypot(dx, dy), m = Math.min(d, speed * dt);
-        if (d > .01) { v.x += dx / d * m; v.y += dy / d * m; }
-        if (Math.abs(dx) > 3) v.c.scaleX = dx < 0 ? -v.size : v.size;
+      if (Math.random() < CONFIG.litter.perVisitorSec * dt && v.x > 40 && v.x < W - 40) this.drop(v);
+      const lane = floorY(v.f) + v.lane, goal = v.plan.length ? floorOf(v.plan[0]) : 0; if (goal !== v.f) return this.route(v, goal);
+      if (v.plan.length) {
+        const i = v.plan[0]; if (!this.move(v, queueSpot(i, 0).x, lane, v.speed, dt)) return;
+        v.plan.shift(); const L = this.lots[i];
+        if (L.queue.length < CONFIG.visitors.queueMax) { v.lot = i; v.queued = true; L.queue.push(v); if (L.queue.length === 1) L.t = 0; } else this.emote(v, 'cross');
+        return;
       }
-      v.phase += dt * (walking ? speed * .13 : 5); pose(v.c, v.phase, walking);
-      v.c.scaleY = v.size; v.c.setPosition(v.x, v.y).setDepth(100 + v.y);
+      const side = v.exit < 0 ? -SIDE : W + SIDE, there = this.move(v, v.car ? side : v.exit, lane, v.speed, dt);
+      if (!v.car) { const o = Math.max(-v.x, v.x - W) - 8; v.c.setAlpha(o > 0 ? Math.max(0, 1 - o / 30) : 1); if (there) v.gone = true; return; }
+      if (there) { const zx = 360 + rand(-22, 22); v.home = true; v.way = [{ x: side, y: ROAD.path, out: 1 }, { x: zx, y: ROAD.path, out: 1 }, { x: zx, y: ROAD.edge, cross: true, out: 1 }, { x: v.car.bay, y: ROAD.edge, out: 1 }]; }
+    }
+
+    /* ----- litter and staff ----- */
+    drop(v) {
+      if (this.litter.length >= CONFIG.litter.max) return; const im = part(this, pick(['can', 'paper', 'cup']), v.x, v.y).setScale(0).setDepth(Z + v.y - 30);
+      this.tweens.add({ targets: im, scale: 1 / S, duration: 200, ease: 'Back.out' }); this.litter.push({ im, x: v.x, y: v.y, f: v.f }); litterCount = this.litter.length;
+    }
+    sweep(l) {
+      const k = this.litter.indexOf(l); if (k < 0) return; this.litter.splice(k, 1); litterCount = this.litter.length; l.gone = true; this.tweens.killTweensOf(l.im);
+      this.tweens.add({ targets: l.im, scale: 0, angle: 200, y: '-=24', duration: 240, onComplete: () => l.im.destroy() });
+      const p = this.add.image(l.x, l.y - 14, paint(this, 'spark', 30, 30, c => star(c, 15, 15, 12, '#ffe169', INK))).setScale(0).setDepth(Z + 2960); this.tweens.add({ targets: p, scale: 1.3 / S, angle: 90, duration: 200, yoyo: true, onComplete: () => p.destroy() });
+    }
+    syncCrew() {
+      const LOOK = { cleaner: [9, 0x35c2b5, 'broom', null], guard: [3, 0x5f7fd0, null, 'gcap'], technician: [0, 0xff9f4a, 'wrench', 'helmet'], info: [1, 0xff8fc0, null, null] };
+      for (const k of CREW_UP) {
+        const want = k === 'info' ? Math.min(2, crewSize(k)) : crewSize(k), have = this.crew.filter(e => e.k === k);
+        for (let n = have.length; n < want; n++) {
+          const c = makeChibi(this), [head, col, tool, hat] = LOOK[k], e = { c, k, n, f: 0, size: .78, x: rand(150, 570), y: 0, lane: rand(...LANE), speed: 62, phase: n * 2, way: [], rest: 0 }; dress(c, head, k === 'info' ? 'dress' : 'staff', col, 0x3c4a7a);
+          if (tool) c.add(c.p.tool = part(this, tool, -19, -24)); if (hat) c.add(c.p.hat = part(this, hat, 1, -64)); e.y = e.lane; this.crew.push(e);
+        }
+      }
+      for (const e of this.crew) {                                            // fixed posts
+        if (e.k === 'guard') { e.f = e.n > 1 && state.floors > 1 ? 1 : 0; e.x = e.f || e.n < 2 ? (e.n % 2 ? W - 38 : 38) : (e.n % 2 ? 430 : 180); e.y = floorY(e.f) + 742; }
+        if (e.k === 'info') { const two = crewSize('info') > 2; e.x = 301 + (two ? (e.n ? 26 : -26) : 0); e.y = 744; }
+      }
+    }
+    stepCrew(e, dt) {
+      if (e.k === 'guard' || e.k === 'info') { this.move(e, e.x, e.y, 0, dt); e.c.scaleX = e.x > W / 2 ? -e.size : e.size; return; }
+      const q = CONFIG.litter; if (e.k === 'cleaner') e.speed = q.cleanerSpeed * (1 + q.speedPerLevel * up('cleaner')); if (this.follow(e, dt)) return;
+      if (e.job && e.job.gone) e.job = null;
+      if (e.job) {
+        if (e.job.f !== e.f) return this.route(e, e.job.f); if (!this.move(e, e.job.x + 16, e.job.y, e.speed, dt)) return;
+        e.rest += dt; pose(e.c, e.phase += dt * 14, true); if (e.rest >= q.cleanSec) { this.sweep(e.job); e.job = null; e.rest = 0; } return;
+      }
+      if (e.k === 'cleaner') {
+        let best = 1e9; for (const l of this.litter) if (!this.crew.some(o => o !== e && o.job === l)) { const d = Math.hypot(l.x - e.x, l.y - e.y) + Math.abs(l.f - e.f) * 600; if (d < best) { best = d; e.job = l; } } if (e.job) { e.rest = 0; return; }
+      }
+      this.move(e, e.x, e.y, 0, dt); if ((e.rest -= dt) > 0) return;             // nothing to do: stroll around
+      e.rest = rand(1, 4); e.lane = rand(...LANE); if (state.floors > 1 && Math.random() < .3) this.route(e, (e.f + 1) % state.floors); else e.way.push({ x: rand(60, W - 60), y: floorY(e.f) + e.lane });
     }
     sale(v) {
       const i = v.lot, L = this.lots[i], s = state.lots[i], got = Math.min(rentOf(s), Math.max(0, rentCap(s) - s.pending));
-      L.queue.shift(); L.t = 0; v.queued = false; v.lot = -1; v.out = [{ x: exitX(i), y: v.y }, { x: exitX(i), y: v.lane }]; s.pending += got; this.earned += got;
+      L.queue.shift(); L.t = 0; v.queued = false; v.lot = -1; v.way = [{ x: exitX(i), y: v.y }, { x: exitX(i), y: floorY(v.f) + v.lane }]; s.pending += got; this.earned += got;
       v.c.p.bag.setVisible(true).setTint(parseInt(CONFIG.shops[s.type].color.slice(1), 16)); this.emote(v, 'heart');
       const w = L.staff[L.staff[1].visible && Math.random() < .5 ? 1 : 0]; if (!this.tweens.isTweening(w)) this.tweens.add({ targets: w, y: '-=12', duration: 110, yoyo: true, ease: 'Quad.out' });
-      if (got > 0) { const im = part(this, 'coin', lotX(i) + 66, lotY(i) + 180).setScale(.45 / S).setDepth(1850); this.tweens.add({ targets: im, x: L.coin.x, y: L.coin.y, duration: 480, ease: 'Cubic.in', onComplete: () => { im.destroy(); this.updateCoin(i); if (L.coin.visible && !this.tweens.isTweening(L.coinImg)) this.tweens.add({ targets: L.coinImg, scale: 1.45 / S, duration: 90, yoyo: true }); } }); }
+      if (got > 0) { const im = part(this, 'coin', lotX(i) + 66, lotY(i) + 180).setScale(.45 / S).setDepth(Z + 2850); this.tweens.add({ targets: im, x: L.coin.x, y: L.coin.y, duration: 480, ease: 'Cubic.in', onComplete: () => { im.destroy(); this.updateCoin(i); if (L.coin.visible && !this.tweens.isTweening(L.coinImg)) this.tweens.add({ targets: L.coinImg, scale: 1.45 / S, duration: 90, yoyo: true }); } }); }
     }
 
     /* ----- cars: traffic, parking and the zebra crossing ----- */
-    onRoad(c) { return c.mode === 'drive' || ((c.mode === 'in' || c.mode === 'out') && c.im.y < 1200); }
+    onRoad(c) { return c.mode === 'drive' || ((c.mode === 'in' || c.mode === 'out') && c.im.y < ROAD.near + 51); }
     canCross() {                                                              // wait for cars on the zebra or too close to stop
       const [a, b] = ROAD.zebra; return !this.cars.some(c => { if (!this.onRoad(c)) return false; const l = c.im.x - c.half, r = c.im.x + c.half; return c.d < 0 ? r > a && l < b + 34 && !(c.held && l > b) : l < b && r > a - 34 && !(c.held && r < a); });
     }
     crossing() { return this.visitors.some(v => v.crossing); }
     arriveByCar() {
-      const P = CONFIG.parking, free = P.bays.filter(x => !this.cars.some(c => c.bay === x));
-      if (!free.length || this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + 40)) return 0;
+      const P = CONFIG.parking, free = P.bays.slice(0, bayCount()).filter(x => !this.cars.some(c => c.bay === x));
+      if (!free.length || this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + ROAD.out - 140)) return 0;
       const n = Phaser.Math.Between(...P.party);
-      this.cars.push({ im: this.add.image(W + 130, ROAD.near, 'park' + Phaser.Math.Between(0, CAR_COLORS.length - 1)).setScale(.84 / S).setRotation(Math.PI).setDepth(4), d: -1, v: P.driveSpeed, half: 42, mode: 'drive', bay: pick(free), party: n, left: n, back: 0, k: 0 });
+      this.cars.push({ im: this.add.image(W + ROAD.out, ROAD.near, 'park' + Phaser.Math.Between(0, CAR_COLORS.length - 1)).setScale(.84 / S).setRotation(Math.PI).setDepth(4), d: -1, v: P.driveSpeed, half: 42, mode: 'drive', bay: pick(free), party: n, left: n, back: 0, k: 0 });
       return n;
     }
     stepCar(c, dt) {
       const im = c.im, P = CONFIG.parking, walkers = this.crossing();
-      const mouth = () => this.visitors.some(v => v.y > 1170 && Math.abs(v.x - c.bay) < 46);
+      const mouth = () => this.visitors.some(v => v.y > ROAD.edge - 14 && Math.abs(v.x - c.bay) < 46);
       if (c.mode === 'drive') {
         const front = im.x + c.d * c.half, [a, b] = ROAD.zebra, toZebra = c.d < 0 ? front - b : a - front;
         c.held = (walkers && toZebra >= 0 && toZebra < 12) || this.cars.some(o => o !== c && o.d === c.d && this.onRoad(o) && (o.im.x - im.x) * c.d > 0 && (o.im.x - im.x) * c.d - o.half - c.half < 16);
         if (c.held) return;
         const stop = c.bay && !c.leaving ? c.bay + ROAD.turn : -1e4; im.x = c.d < 0 ? Math.max(stop, im.x - c.v * dt) : im.x + c.v * dt;
         if (im.x === stop && !mouth()) c.mode = 'in';
-        if (c.d > 0 && im.x > W + 160) im.x = -160;
-        if (c.d < 0 && im.x < -160) { if (c.leaving) c.gone = true; else if (!this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > W + 20)) im.x = W + 160; }
+        if (c.d > 0 && im.x > W + ROAD.out) im.x = -ROAD.out;
+        if (c.d < 0 && im.x < -ROAD.out) { if (c.leaving) c.gone = true; else if (!this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > W + ROAD.out - 130)) im.x = W + ROAD.out; }
       } else if (c.mode === 'parked') {
         while (c.left && this.visitors.length < CONFIG.visitors.max) { c.left--; this.spawn(c); }
         const busy = this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > c.bay - 60 && o.im.x < c.bay + 270);
@@ -691,12 +944,13 @@ function defineScenes() {
     step(dt) {
       if (state.lang) {
         this.spawnT -= dt; if (this.spawnT <= 0) { let n = 0;
-          if (this.visitors.length < CONFIG.visitors.max) { if (openCount() && Math.random() < CONFIG.parking.share) n = this.arriveByCar(); if (!n) this.spawn(); }
+          if (this.visitors.length < CONFIG.visitors.max) { if (openCount() && Math.random() < CONFIG.parking.share + CONFIG.parking.sharePerLevel * up('parking')) n = this.arriveByCar(); if (!n) this.spawn(); }
           this.spawnT = Math.max(1, n) * rand(.6, 1.4) / visitorRate(); }
       }
       for (const c of this.cars) this.stepCar(c, dt);
       if (this.cars.some(c => c.gone)) this.cars = this.cars.filter(c => !c.gone || c.im.destroy());
       for (const v of this.visitors) this.stepVisitor(v, dt);
+      for (const e of this.crew) this.stepCrew(e, dt);
       for (let i = this.visitors.length - 1; i >= 0; i--) if (this.visitors[i].gone) { this.pool.push(this.visitors[i].c.setVisible(false)); this.visitors.splice(i, 1); }
       this.rateT += dt; if (this.rateT >= 1) { this.rate += (this.earned / this.rateT * 60 - this.rate) * .06; this.earned = 0; this.rateT = 0; }
       this.saveT += dt; if (this.saveT >= CONFIG.saveEverySec) { this.saveT = 0; if (state.lang) save(); }
@@ -704,7 +958,8 @@ function defineScenes() {
     update(time, ms) {
       const dt = Math.min(ms, 100) / 1000; this.step(dt);
       for (const c of this.clouds) { c.x += dt * 7; if (c.x > W + 110) c.x = -110; }
-      this.letters.forEach((l, i) => { if (!l.lit && i === openCount() * 2) l.setColor(Math.sin(time / 130) + Math.sin(time / 47) > 1.1 ? '#ffe98a' : '#8b808a'); });
+      this.letters.forEach((l, i) => { if (!l.lit && i === openCount(0) * 2) l.setColor(Math.sin(time / 130) + Math.sin(time / 47) > 1.1 ? '#ffe98a' : '#8b808a'); });
+      for (const b of this.belts) b.im.tilePositionX -= b.d * rideSpeed() * dt * S;
       const g = this.bars.clear();
       this.lots.forEach((L, i) => {
         L.coin.y = lotY(i) + 62 + Math.sin(time / 320 + i) * 4; L.staff.forEach((c, k) => { if (c.visible) pose(c, time / 90 + k * 2 + i, false); });
@@ -717,7 +972,8 @@ function defineScenes() {
         if (state.hint === 1) { const L = this.lots.find(l => l.coin.visible); if (L) at = { x: L.coin.x + 12, y: L.coin.y + 44 }; }
         if (state.hint === 2) { const i = state.lots.findIndex(l => l && TRACKS.some(k => l[k] < CONFIG.maxLevel && state.money >= upgradeCost(l, k))); if (i >= 0) at = { x: lotX(i) + 250, y: lotY(i) + 170 }; }
       }
-      this.hand.setVisible(!!at); if (at) this.hand.setPosition(at.x, at.y + Math.abs(Math.sin(time / 260)) * 16); if (ui) ui.setHint(at ? t('hint' + state.hint) : '');
+      const tip = state.hint === 3 && state.lang && ui && !ui.sheetOpen && state.money >= mallCost('aircond');
+      this.hand.setVisible(!!at); if (at) this.hand.setPosition(at.x, at.y + Math.abs(Math.sin(time / 260)) * 16); if (ui) ui.setHint(at || tip ? t('hint' + state.hint) : '');
     }
   }
 
@@ -727,21 +983,25 @@ function defineScenes() {
     create() {
       ui = this; this.cameras.main.setOrigin(0, 0).setZoom(RES).setScroll(0, 0); this.sheet = null; this.sheetOpen = false; this.shown = state.money; this.live = [];
       const pill = (key, x, w) => this.add.image(x, 14, paint(this, key, w, 82, c => { box(c, 3, 5, w - 6, 72, 26, INK); box(c, 3, 3, w - 6, 68, 24, '#fff8ea', INK, 4); })).setOrigin(0).setScale(1 / S);
-      this.hud = this.add.container(0, 0); const m = pill('pillA', 12, 300), v = pill('pillB', 322, 150);
+      this.hud = this.add.container(0, 0); const m = pill('pillA', 10, 284), v = pill('pillB', 300, 142), rt = pill('pillC', 448, 160); rt.setInteractive({ useHandCursor: true }).on('pointerup', () => { if (state.lang) this.mallSheet(true); });
       this.wallet = part(this, 'coin', 54, 49).setScale(1.1 / S);
       this.moneyTxt = txt(this, 90, 38, '', 34, INK, { ox: 0 }); this.rateTxt = txt(this, 91, 67, '', 18, '#2c8a4b', { ox: 0 });
-      paint(this, 'icP', 44, 44, c => icon(c, 'person', 22, 22, 42)); this.visTxt = txt(this, 384, 50, '', 30, INK, { ox: 0 });
-      this.hud.add([m, v, this.wallet, this.moneyTxt, this.rateTxt, this.add.image(358, 49, 'icP').setScale(1 / S), this.visTxt]);
+      paint(this, 'icP', 44, 44, c => icon(c, 'person', 22, 22, 42)); this.visTxt = txt(this, 366, 50, '', 30, INK, { ox: 0 });
+      paint(this, 'icR', 50, 50, c => icon(c, 'rate', 25, 25, 44)); this.rateStar = txt(this, 522, 50, '', 30, INK, { ox: 0 });
+      this.hud.add([m, v, rt, this.add.image(490, 48, 'icR').setScale(1 / S), this.rateStar, this.wallet, this.moneyTxt, this.rateTxt, this.add.image(338, 49, 'icP').setScale(1 / S), this.visTxt]);
       const gear = this.button(664, 49, 80, 74, '', '#e24f8d', () => this.openSettings()); paint(this, 'icG', 50, 50, c => icon(c, 'gear', 25, 25, 46)); gear.add(this.add.image(0, -3, 'icG').setScale(1 / S)); this.hud.add(gear);
+      // bottom bar
+      const bar = this.add.image(0, 1188, paint(this, 'bar', W, 100, c => { box(c, -6, 3, W + 12, 120, 0, '#fff3dc', INK, 5); })).setOrigin(0).setScale(1 / S).setInteractive(), tab = (x, w, key, col, cb) => { const b = this.button(x, 1237, w, 76, '', col, cb, 30), q = this.add.image(-w / 2 + 42, -4, paint(this, 'tab' + key, 52, 52, c => icon(c, key, 26, 26, 46))).setScale(1 / S); b.add(q); b.tx.x = 22; return b; };
+      this.tabs = [tab(124, 224, 'dec', '#35b565', () => this.mallSheet(true)), tab(360, 224, 'person', '#2f8fd8', () => this.crewSheet(true)), tab(596, 224, 'floor', '#e24f8d', () => { if (state.floors < 2) return this.mallSheet(true); world.goFloor((world.viewFloor() + 1) % state.floors); })]; this.hud.add([bar, ...this.tabs]);
       // hint strip
-      this.hint = this.add.container(W / 2, 1222).setVisible(false); const h = this.add.image(0, 0, paint(this, 'hintbg', 660, 92, c => { box(c, 3, 7, 654, 80, 26, INK); box(c, 3, 3, 654, 78, 24, '#fff8ea', INK, 4); })).setScale(1 / S);
+      this.hint = this.add.container(W / 2, 1130).setVisible(false); const h = this.add.image(0, 0, paint(this, 'hintbg', 660, 92, c => { box(c, 3, 7, 654, 80, 26, INK); box(c, 3, 3, 654, 78, 24, '#fff8ea', INK, 4); })).setScale(1 / S);
       this.hintTxt = txt(this, 40, -4, '', 25, INK, { wrap: 530, ls: -8 }); this.hint.add([h, part(this, 'mgr', -282, -6).setScale(1.2 / S), this.hintTxt]);
       this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
     }
     update(time, ms) {
       const d = state.money - this.shown; this.shown = Math.abs(d) < 1 ? state.money : this.shown + d * Math.min(1, ms / 110);
       const set = (o, s) => { if (o.text !== s) o.setText(s); };
-      set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); this.live.forEach(f => f());
+      set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); set(this.rateStar, rating().toFixed(1)); set(this.tabs[0].tx, t('mall')); set(this.tabs[1].tx, t('crew')); set(this.tabs[2].tx, state.floors < 2 ? '+ ' + t('floor') : `${t('floor')} ${world.viewFloor() + 1}`); this.tabs[2].tx.setFontSize(t('floor').length > 5 ? 25 : 30); this.live.forEach(f => f());
     }
     setHint(s) { if (s && this.hintTxt.text !== s) this.hintTxt.setText(s); this.hint.setVisible(!!s && !this.sheetOpen); }
     plate(w, h, color, r = 20) {
@@ -759,15 +1019,16 @@ function defineScenes() {
       const bg = this.add.image(0, 0, paint(this, 'sheet' + h, W, h + 30, c => { box(c, 3, 3, W - 6, h + 60, 34, '#fff3dc', INK, 5); box(c, W / 2 - 40, 15, 80, 8, 4, '#dcbfa0'); })).setOrigin(0).setScale(1 / S).setInteractive();
       s.add(bg); s.add(this.button(W - 52, 50, 64, 62, '×', '#e8553a', () => this.closeSheet(), 38)); if (anim) this.tweens.add({ targets: s, y, duration: 260, ease: 'Back.out', easeParams: [.8] }); return s;
     }
-    closeSheet() { if (!this.sheetOpen) return; world.focus(null); const s = this.sheet; this.sheet = null; this.sheetOpen = false; this.live = []; this.tweens.add({ targets: s, y: H + 20, duration: 170, ease: 'Quad.in', onComplete: () => s.destroy() }); }
-    openLot(i) { world.focus(i); state.lots[i] ? this.shopSheet(i, true) : this.lotSheet(i); }
+    closeSheet(stay) { if (!this.sheetOpen) return; if (stay) world.pad = 0; else world.focus(null); const s = this.sheet; this.sheet = null; this.sheetOpen = false; this.live = []; this.tweens.add({ targets: s, y: H + 20, duration: 170, ease: 'Quad.in', onComplete: () => s.destroy() }); }
+    openLot(i) { world.focus(i, state.lots[i] ? 470 : this.lotSheetH()); state.lots[i] ? this.shopSheet(i, true) : this.lotSheet(i); }
 
+    lotSheetH() { return 102 + 184 * Math.ceil(SHOPS.filter(unlocked).length / 2); }
     lotSheet(i) {
-      const s = this.makeSheet(470, true); s.add(txt(this, 30, 50, t('pick'), 34, INK, { ox: 0 }));
-      SHOPS.forEach((type, k) => {
-        const q = CONFIG.shops[type], x = 20 + (k % 2) * 344, y = 92 + Math.floor(k / 2) * 184, cost = openCost(type, i), ok = canPlace(type);
+      const s = this.makeSheet(this.lotSheetH(), true); s.add(txt(this, 30, 50, t('pick'), 34, INK, { ox: 0 }));
+      SHOPS.filter(unlocked).forEach((type, k) => {
+        const q = CONFIG.shops[type], x = 20 + (k % 2) * 344, y = 92 + Math.floor(k / 2) * 184, cost = openCost(type, i), ok = canPlace(type, i);
         const card = this.add.image(x, y, paint(this, 'card' + type, 336, 174, c => { box(c, 3, 3, 330, 168, 22, q.wall, INK, 4); box(c, 14, 14, 84, 84, 18, q.color, INK, 3.5); icon(c, type, 56, 57, 66); })).setOrigin(0).setScale(1 / S).setAlpha(ok ? 1 : .55);
-        s.add([card, txt(this, x + 110, y + 34, t(type), 24, INK, { ox: 0, wrap: 220, align: 'left', ls: -10 }), txt(this, x + 110, y + 77, `${cash(q.rent)} ${t('perCust')}\n${q.serveSec}${t('secs')} · ${t('spd').toLowerCase()}`, 17, '#7a5566', { ox: 0, align: 'left', ls: -2 })]);
+        s.add([card, txt(this, x + 110, y + 34, t(type), 24, INK, { ox: 0, wrap: 220, align: 'left', ls: -10 }), txt(this, x + 110, y + 77, `${cash(q.rent * CONFIG.floors[floorOf(i)].rent)} ${t('perCust')}\n${q.serveSec}${t('secs')} · ${t('spd').toLowerCase()}`, 17, '#7a5566', { ox: 0, align: 'left', ls: -2 })]);
         if (!ok) { s.add(txt(this, x + 168, y + 136, t('owned'), 25, '#7a5566')); return; }
         const b = this.button(x + 168, y + 136, 304, 60, cash(cost), '#35b565', () => { if (!world.openShop(i, type)) return this.broke(b); this.closeSheet(); }); s.add(b);
         const f = () => b.enable(state.money >= cost); f(); this.live.push(f);
@@ -778,19 +1039,48 @@ function defineScenes() {
       s.add([this.add.image(54, 52, paint(this, 'ic' + lot.type, 72, 72, c => { box(c, 3, 3, 66, 66, 16, q.color, INK, 4); icon(c, lot.type, 36, 37, 52); })).setScale(1 / S), txt(this, 100, 51, t(lot.type), 34, INK, { ox: 0 })]);
       const info = { inc: v => cash(rentOf(lot, v), 1), spd: v => serveOf(lot, v).toFixed(1) + t('secs'), dec: v => '×' + pullOf(lot, v).toFixed(1) };
       TRACKS.forEach((k, r) => {
-        const y = 94 + r * 122, lv = lot[k], max = lv >= CONFIG.maxLevel, tail = { inc: t('perCust'), spd: '', dec: t('pull') }[k];
-        s.add([this.add.image(16, y, paint(this, 'row', 688, 116, c => box(c, 3, 3, 682, 110, 20, '#fffdf6', '#d9b891', 3))).setOrigin(0).setScale(1 / S), this.add.image(62, y + 56, paint(this, 'ic' + k, 68, 68, c => icon(c, k, 34, 34, 60))).setScale(1 / S),
-          txt(this, 108, y + 27, t(k), 26, INK, { ox: 0 }), txt(this, 482, y + 28, `${t('lvl')} ${lv}`, 20, '#a5556f', { ox: 1 }),
-          txt(this, 108, y + 90, (max ? info[k](lv) : `${info[k](lv)} > ${info[k](lv + 1)}`) + (tail ? ' ' + tail : ''), 19, '#7a5566', { ox: 0 })]);
-        // level track: stars mark the levels where the look changes
-        s.add(this.add.image(106, y + 44, paint(this, `lv${i}${k}`, 380, 30, c => { for (let n = 1; n <= CONFIG.maxLevel; n++) { const x = 4 + (n - 1) * 37.5, on = n <= lv; if (CONFIG.tierLevels.includes(n)) star(c, x + 17, 15, 14, on ? '#ffc526' : '#eadfce', on ? INK : '#c9b39a'); else box(c, x + 2, 9, 30, 12, 6, on ? '#4fd07a' : '#eadfce', on ? INK : '#c9b39a', 2.5); } })).setOrigin(0).setScale(1 / S));
-        if (max) { s.add(txt(this, 594, y + 56, t('max'), 32, '#d9930b')); return; }
-        const cost = upgradeCost(lot, k), b = this.button(594, y + 58, 184, 78, cash(cost), '#35b565', () => { if (!world.upgrade(i, k)) return this.broke(b); this.shopSheet(i, false); }, 28); s.add(b);
-        const f = () => b.enable(state.money >= cost); f(); this.live.push(f);
+        const lv = lot[k], tail = { inc: t('perCust'), spd: '', dec: t('pull') }[k];
+        this.upRow(s, 94 + r * 122, { key: k, name: t(k), lv, now: info[k](lv), next: info[k](lv + 1), tail, cost: upgradeCost(lot, k), buy: () => world.upgrade(i, k), again: () => this.shopSheet(i, false) });
       });
     }
+    /* One upgrade line: icon, name, ten level marks (stars = the look changes), effect, price. */
+    upRow(s, y, o) {
+      const max = o.lv >= CONFIG.maxLevel; s.add([this.add.image(16, y, paint(this, 'row', 688, 116, c => box(c, 3, 3, 682, 110, 20, '#fffdf6', '#d9b891', 3))).setOrigin(0).setScale(1 / S), this.add.image(62, y + 56, paint(this, 'ic' + o.key, 68, 68, c => icon(c, o.key, 34, 34, 60))).setScale(1 / S),
+        txt(this, 108, y + 27, o.name, 26, INK, { ox: 0 }), txt(this, 482, y + 28, `${t('lvl')} ${o.lv}`, 20, '#a5556f', { ox: 1 }), txt(this, 108, y + 90, (max || o.now === o.next ? o.now : `${o.now} > ${o.next}`) + (o.tail ? ' ' + o.tail : ''), 19, '#7a5566', { ox: 0 }),
+        this.add.image(106, y + 44, paint(this, 'lv' + o.lv, 380, 30, c => { for (let n = 1; n <= CONFIG.maxLevel; n++) { const x = 4 + (n - 1) * 37.5, on = n <= o.lv; if (CONFIG.tierLevels.includes(n)) star(c, x + 17, 15, 14, on ? '#ffc526' : '#eadfce', on ? INK : '#c9b39a'); else box(c, x + 2, 9, 30, 12, 6, on ? '#4fd07a' : '#eadfce', on ? INK : '#c9b39a', 2.5); } })).setOrigin(0).setScale(1 / S)]);
+      if (max) { s.add(txt(this, 594, y + 56, t('max'), 32, '#d9930b')); return; }
+      if (o.locked) { s.add(txt(this, 594, y + 56, t('needFloor'), 21, '#a08c98', { wrap: 170 })); return; }
+      const b = this.button(594, y + 58, 184, 78, cash(o.cost), '#35b565', () => { if (!o.buy()) return this.broke(b); o.again(); }, 28); s.add(b); const f = () => b.enable(state.money >= o.cost); f(); this.live.push(f);
+    }
+    mallSheet(anim) {
+      if (state.hint === 3) { state.hint = 4; save(); } world.focus(null); const s = this.makeSheet(1046, anim), pc = v => Math.round(v * 100) + '%'; s.add(txt(this, 30, 50, t('rating'), 34, INK, { ox: 0 }));
+      // rating: five stars, then its three parts
+      const g = this.add.graphics(), big = txt(this, 620, 50, '', 34, '#d9930b', { ox: 1 }); s.add([this.add.image(330, 27, paint(this, 'st0', 230, 46, c => { for (let k = 0; k < 5; k++) star(c, 23 + k * 45, 24, 19, '#eadfce', '#c9b39a'); })).setOrigin(0).setScale(1 / S)]);
+      const on = this.add.image(330, 27, paint(this, 'st1', 230, 46, c => { for (let k = 0; k < 5; k++) star(c, 23 + k * 45, 24, 19, '#ffc526', INK); })).setOrigin(0).setScale(1 / S); s.add([on, big, g]);
+      ['clean', 'comfort', 'variety'].forEach((k, q) => s.add(txt(this, 30 + q * 226, 100, t(k), 20, '#7a5566', { ox: 0 })));
+      this.live.push(() => { const p = ratingParts(), r = rating(); on.setCrop(0, 0, 230 * S * Math.min(1, r / 5), 46 * S); const z = r.toFixed(1); if (big.text !== z) big.setText(z); g.clear(); [p.clean, p.comfort, p.variety].forEach((v, q) => { const x = 30 + q * 226; g.fillStyle(0x4a2740).fillRoundedRect(x, 118, 208, 18, 9).fillStyle(0xeadfce).fillRoundedRect(x + 3, 121, 202, 12, 6); if (v > .04) g.fillStyle([0x57c8ff, 0x4fd07a, 0xff9ac0][q]).fillRoundedRect(x + 3, 121, 202 * v, 12, 6); }); });
+      // next floor
+      const f = state.floors, q = CONFIG.floors[f]; s.add([this.add.image(16, 148, paint(this, 'rowF', 688, 116, c => box(c, 3, 3, 682, 110, 20, '#ffe9a8', INK, 4))).setOrigin(0).setScale(1 / S), this.add.image(62, 205, paint(this, 'icfloor', 68, 68, c => icon(c, 'floor', 34, 34, 60))).setScale(1 / S)]);
+      if (!q) s.add(txt(this, 108, 205, t('allFloors'), 27, INK, { ox: 0 })); else {
+        const fresh = SHOPS.filter(k => CONFIG.shops[k].needs === f + 1).map(t).join(', '); s.add([txt(this, 108, 177, `${t('newFloor')} ${f + 1}`, 27, INK, { ox: 0 }), txt(this, 108, 220, t('newFloorInfo') + (fresh ? `\n${t('newShops')}: ${fresh}` : ''), 18, '#7a5566', { ox: 0, align: 'left', ls: -4 })]);
+        const b = this.button(594, 206, 184, 78, cash(q.price), '#e24f8d', () => { if (!world.buyFloor()) return this.broke(b); this.closeSheet(true); }, 28); s.add(b); const e = () => b.enable(state.money >= q.price); e(); this.live.push(e);
+      }
+      const info = { parking: [v => bayCount(v), 'bays'], escalator: [v => v ? '×' + (rideSpeed(v) / rideSpeed(1)).toFixed(1) : '-', 'speed'], lift: [v => pc(liftShare(v)), 'users'] }, comfort = [v => v * 10 + '%', 'comfort'];
+      MALL_UP.forEach((k, r) => { const v = up(k), [fn, tail] = info[k] || comfort; this.upRow(s, 268 + r * 112, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), locked: (CONFIG.mall[k].needs || 1) > state.floors, buy: () => world.buyUp(k), again: () => this.mallSheet(false) }); });
+    }
+    crewSheet(anim) {
+      world.focus(null); const s = this.makeSheet(596, anim), C = CONFIG.crew, pc = v => '+' + Math.round(v * 1000) / 10 + '%'; s.add(txt(this, 30, 50, t('crew'), 34, INK, { ox: 0 }));
+      const info = { cleaner: [v => crewSize('cleaner', v), 'people'], guard: [v => pc(v * C.guard.capPerLevel), 'capUp'], technician: [v => pc(v * C.technician.speedPerLevel), 'servUp'], info: [v => pc(v * C.info.chancePerLevel), 'moreShops'] };
+      CREW_UP.forEach((k, r) => { const v = up(k), [fn, tail] = info[k]; this.upRow(s, 94 + r * 122, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), buy: () => world.buyUp(k), again: () => this.crewSheet(false) }); });
+    }
+    confetti() {
+      for (let k = 0; k < 90; k++) {
+        const im = this.add.rectangle(rand(0, W), rand(-260, -20), rand(9, 16), rand(14, 24), pick(TEES)).setStrokeStyle(2, 0x4a2740).setDepth(60).setAngle(rand(0, 360)), ms = rand(1700, 3200);
+        this.tweens.add({ targets: im, y: H + 40, x: im.x + rand(-120, 120), angle: im.angle + rand(-700, 700), duration: ms, delay: rand(0, 500), ease: 'Sine.in', onComplete: () => { this.tweens.killTweensOf(im); im.destroy(); } }); this.tweens.add({ targets: im, scaleX: -1, duration: rand(160, 340), yoyo: true, repeat: -1 });
+      }
+    }
     openSettings() {
-      if (!state.lang) return; const s = this.makeSheet(470, true); s.add([txt(this, 30, 50, t('settings'), 34, INK, { ox: 0 }), txt(this, 30, 126, t('lang'), 26, INK, { ox: 0 })]);
+      if (!state.lang) return; world.focus(null); const s = this.makeSheet(470, true); s.add([txt(this, 30, 50, t('settings'), 34, INK, { ox: 0 }), txt(this, 30, 126, t('lang'), 26, INK, { ox: 0 })]);
       [['ms', 'Bahasa Malaysia', 190], ['en', 'English', 530]].forEach(([l, n, x]) => s.add(this.button(x, 192, 324, 76, n, state.lang === l ? '#35b565' : '#a08c98', () => { this.setLang(l); this.openSettings(); })));
       let armed = false; s.add([this.button(W / 2, 310, 664, 76, t('reset'), '#e8553a', b => { if (!armed) { armed = true; b.tx.setText(t('resetSure')); return; } world.clearVisitors(); state = freshState(state.lang); save(); this.scene.stop(); ui = null; world.scene.restart(); }), txt(this, W / 2, 374, t('resetNote'), 20, '#7a5566')]);
       if (saveFailed) s.add(txt(this, W / 2, 420, t('noSave'), 20, '#c0392b'));
