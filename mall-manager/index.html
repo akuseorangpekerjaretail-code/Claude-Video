@@ -235,6 +235,7 @@ const TEXT = {
     pick: 'Nak buka kedai apa?', owned: 'Dah ada', perCust: 'setiap pelanggan', perMin: '/min',
     inc: 'Pendapatan', spd: 'Kelajuan layan', dec: 'Hiasan', lvl: 'Tahap', max: 'MAX',
     secs: 's', pull: 'tarikan',
+    replay: 'Main semula cerita', replayNote: 'Untuk suka-suka: tiada ganjaran duit.', replayShop: 'Buka satu kedai dulu', replayGo: 'Main', replayGame: 'Mini game',
     settings: 'Tetapan', lang: 'Bahasa', reset: 'Mula semula', resetSure: 'Betul ke? Tekan lagi',
     resetNote: 'Semua duit dan kedai akan hilang.',
     intro: 'Mall ni dah nak tutup.\nJom selamatkan!',
@@ -284,6 +285,7 @@ const TEXT = {
     pick: 'Which shop goes here?', owned: 'Already open', perCust: 'per customer', perMin: '/min',
     inc: 'Income', spd: 'Service speed', dec: 'Decor', lvl: 'Level', max: 'MAX',
     secs: 's', pull: 'appeal',
+    replay: 'Replay stories', replayNote: 'Just for fun: no money is paid.', replayShop: 'Open a shop first', replayGo: 'Play', replayGame: 'Mini game',
     settings: 'Settings', lang: 'Language', reset: 'Start over', resetSure: 'Sure? Tap again',
     resetNote: 'You will lose all your money and shops.',
     intro: 'This mall is about to close.\nLet\'s save it!',
@@ -1719,15 +1721,21 @@ function defineScenes() {
     }
     /* Visitors allowed in now: story people count toward the same limit, so keep two places for them. */
     room() { return CONFIG.visitors.max - (this.story || this.storyT < 40 ? 2 : 0); }
-    startStory() {
-      const q = STORIES[state.tales % STORIES.length], st = this.story = { q, phase: 'wait', age: 0, n: 0, need: q.task.n || 1, lot: null }; st.who = this.actor(q.npc, 'teller'); this.setMark(st.who, true);
+    /* Play a story again from the settings. Nothing is paid, and the usual stories keep their turn. */
+    replay(n, gameOnly) {
+      const left = this.story && !this.story.replay ? 30 : Math.max(30, this.story ? this.story.left : this.storyT); this.endStory();
+      for (let i = this.visitors.length - 1; i >= 0 && this.visitors.length > CONFIG.visitors.max - 2; i--) { const v = this.visitors[i]; if (v.queued || v.car || v.lot >= 0) continue; this.pool.push(v.c.setVisible(false)); this.visitors.splice(i, 1); }
+      this.startStory(n); const st = this.story; st.replay = true; st.left = left; this.goFloor(st.who.f); if (gameOnly) { st.phase = 'end'; st.gameOnly = true; this.openShelf(); } else this.tapActor(st.who);
+    }
+    startStory(n = state.tales) {
+      const q = STORIES[n % STORIES.length], st = this.story = { q, phase: 'wait', age: 0, n: 0, need: q.task.n || 1, lot: null }; st.who = this.actor(q.npc, 'teller'); this.setMark(st.who, true);
       if (q.task.type === 'guide') { const a = state.lots.map((l, i) => l ? i : -1).filter(i => i >= 0), same = a.filter(i => floorOf(i) === st.who.f), fit = q.task.shops.map(k => a.find(i => state.lots[i].type === k)).find(i => i !== undefined); st.lot = fit ?? same[0] ?? a[0]; st.who.f = floorOf(st.lot); st.who.y = floorY(st.who.f) + 670; }
-      if (ui) ui.toast(t('needHelp'));
+      if (ui && n === state.tales) ui.toast(t('needHelp'));
     }
     storyText(s) { const st = this.story; return s.replace('{s}', st && st.lot !== null && state.lots[st.lot] ? t(state.lots[st.lot].type) : ''); }
     tapActor(a) {
       const st = this.story; if (!st) return; ui.closePhone(); ui.closeSheet(); const L = st.q[state.lang];
-      if (st.phase === 'wait' && a === st.who) return this.talk(L.intro, [[L.yes, () => this.talk([L.go], null, () => this.startTask())], [L.no, () => this.talk([L.bye], null, () => { state.mood = Math.max(0, state.mood - CONFIG.stories.refuse); state.tales++; this.endStory(); save(); })]]);
+      if (st.phase === 'wait' && a === st.who) return this.talk(L.intro, [[L.yes, () => this.talk([L.go], null, () => this.startTask())], [L.no, () => this.talk([L.bye], null, () => { if (st.replay) return this.endStory(); state.mood = Math.max(0, state.mood - CONFIG.stories.refuse); state.tales++; this.endStory(); save(); })]]);
       if (st.phase === 'task' && a.role === 'target') return this.storyStep('find'); if (st.phase === 'task') ui.toast(this.taskText());
     }
     talk(lines, choices, done) { this.scene.launch('Talk', { q: this.story.q, lines: lines.map(([m, s, who, name]) => [m, this.storyText(s), who, name]), choices, done }); this.scene.pause('World'); this.scene.pause('UI'); }
@@ -1754,15 +1762,16 @@ function defineScenes() {
     /* The medicine shelf: a word first, then the game, then the thank-you scene. */
     shelfGame() {
       const st = this.story; if (!st) return; ui.closePhone(); ui.closeSheet();
-      this.talk([st.q[state.lang].shelf], null, () => { this.scene.launch('Shelf', { q: st.q, again: Math.floor(state.tales / STORIES.length), done: n => this.thanks(n) }); this.scene.pause('World'); this.scene.pause('UI'); });
+      this.talk([st.q[state.lang].shelf], null, () => this.openShelf());
     }
+    openShelf() { const st = this.story; this.scene.launch('Shelf', { q: st.q, again: st.replay ? 0 : Math.floor(state.tales / STORIES.length), done: n => st.gameOnly ? this.endStory() : this.thanks(n) }); this.scene.pause('World'); this.scene.pause('UI'); }
     thanks(stars = 1) {
       if (!this.story) return; if (ui) { ui.closePhone(); ui.closeSheet(); } const q = CONFIG.stories, gift = Math.max(q.minGift, Math.round(offlineRate() * q.giftSec)) * (1 + Math.max(0, stars - 1) * CONFIG.shelf.bonus) | 0;
-      this.talk(this.story.q[state.lang].end, null, () => { state.money += gift; state.mood = Math.min(1, state.mood + q.mood); state.tales++; addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
+      this.talk(this.story.q[state.lang].end, null, () => { if (this.story.replay) { this.endStory(); return ui.confetti(40); } state.money += gift; state.mood = Math.min(1, state.mood + q.mood); state.tales++; addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
     }
     endStory() {
       for (const a of this.cast || []) { this.setMark(a, false); this.tweens.killTweensOf(a.c); this.tweens.add({ targets: a.c, alpha: 0, duration: 400, onComplete: () => a.c.destroy() }); } for (const o of this.items || []) { this.tweens.killTweensOf(o.c.list[0]); o.c.destroy(); }
-      this.cast = []; this.items = []; this.story = null; this.storyT = rand(...CONFIG.stories.everySec); if (this.pointer) this.pointer.setVisible(false);
+      this.cast = []; this.items = []; this.storyT = this.story && this.story.replay ? this.story.left : rand(...CONFIG.stories.everySec); this.story = null; if (this.pointer) this.pointer.setVisible(false);
     }
     /* Where the map should point, if anywhere. */
     storyAim() {
@@ -2233,8 +2242,18 @@ function defineScenes() {
     openSettings() {
       if (!state.lang) return; world.focus(null); const s = this.makeSheet(470, true); s.add([txt(this, 30, 50, t('settings'), 34, INK, { ox: 0 }), txt(this, 30, 126, t('lang'), 26, INK, { ox: 0 })]);
       [['ms', 'Bahasa Malaysia', 190], ['en', 'English', 530]].forEach(([l, n, x]) => s.add(this.button(x, 192, 324, 76, n, state.lang === l ? '#35b565' : '#a08c98', () => { this.setLang(l); this.openSettings(); })));
+      s.add(this.button(460, 50, 330, 62, t('replay'), '#e24f8d', () => this.openReplay(), 23));
       let armed = false; s.add([this.button(W / 2, 310, 664, 76, t('reset'), '#e8553a', b => { if (!armed) { armed = true; b.tx.setText(t('resetSure')); return; } world.clearVisitors(); state = freshState(state.lang); save(); this.scene.stop(); ui = null; world.scene.restart(); }), txt(this, W / 2, 374, t('resetNote'), 20, '#7a5566')]);
       if (saveFailed) s.add(txt(this, W / 2, 420, t('noSave'), 20, '#c0392b'));
+    }
+    /* Every story, ready to be played again. */
+    openReplay() {
+      const s = this.makeSheet(740, true); s.add([txt(this, 30, 50, t('replay'), 34, INK, { ox: 0 }), txt(this, 30, 96, t('replayNote'), 20, '#7a5566', { ox: 0 })]);
+      const go = (n, only) => { if (!openCount()) return this.toast(t('replayShop')); this.closeSheet(); world.replay(n, only); };
+      STORIES.forEach((q, n) => {
+        const y = 176 + n * 112, L = q[state.lang]; s.add([this.add.image(W / 2, y, paint(this, 'replayRow', 680, 104, c => box(c, 4, 4, 672, 94, 22, '#fff', INK, 4))).setScale(1 / S), part(this, 'head' + q.npc.head, 72, y).setScale(1 / S)]); if (q.npc.hat) s.add(part(this, q.npc.hat, 72, y).setScale(1 / S));
+        s.add([txt(this, 124, y - 16, L.title, 23, INK, { ox: 0 }), txt(this, 124, y + 17, L.name, 20, '#7a5566', { ox: 0 })]); if (L.shelf) s.add(this.button(484, y, 138, 64, t('replayGame'), '#3f8fd8', () => go(n, true), 20)); s.add(this.button(618, y, 112, 64, t('replayGo'), '#35b565', () => go(n), 23));
+      });
     }
     setLang(l) { state.lang = l; document.documentElement.lang = l; save(); world.repaintAll(); }
     title() {
