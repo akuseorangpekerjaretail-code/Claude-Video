@@ -95,6 +95,11 @@ floors: [                         // one entry per floor; cost and rent multiply
     turnSec: 1.5,                  // time to turn into or back out of a bay
     outdoorWalk: 1.5               // visitors walk faster outside
   },
+  phone: {
+    everySec: [22, 40],            // time between new posts or messages
+    keep: 5,                       // newest items kept in each tab
+    dirtyAt: 5, happyRating: 4     // litter that brings complaints, stars that bring praise
+  },
   camera: { minZoom: 0.5, homeZoom: 0.866, maxZoom: 2.4, wheelStep: 1.12, tapSlop: 12 }
 };
 
@@ -109,6 +114,10 @@ const TEXT = {
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Kaunter info',
     rating: 'Rating mall', clean: 'Kebersihan', comfort: 'Keselesaan', variety: 'Pilihan kedai',
     bays: 'petak', speed: 'laju', users: 'guna lif', people: 'orang', capUp: 'had sewa', servUp: 'laju layan', moreShops: 'singgah kedai lain', needFloor: 'Perlu Tingkat 2',
+    social: 'Sosmed', chat: 'Mesej', go: 'Tengok', now: 'baru', noPosts: 'Belum ada apa-apa lagi.', boss: 'Boss HQ', mum: 'Mak', tenant: 'Penyewa',
+    p_dirty: 'Eh, sampah bersepah kat Tingkat {f}. Tak lalu nak jalan.', p_queue: 'Beratur lama gila kat {s}! Aku blah je lah.', p_want: 'Bila nak ada {s} kat mall ni? Tak sabar!', p_hot: 'Panas giler dalam mall. Aircond tak ada ke?',
+    p_toilet: 'Serius mall ni tak ada tandas? Aku dah tak tahan.', p_surau: 'Bagus kalau ada surau. Senang nak solat.', p_park: 'Pusing tiga kali, parking penuh!', p_love: 'Baru lepas {s} Mall Kita. Best, nanti nak pergi lagi!', p_decor: 'Cantiknya hiasan {s}. Habis satu album gambar.', p_star: 'Mall Kita makin padu sekarang. Bagi 5 bintang!',
+    c_hello: 'Selamat datang, manager baru! Mall ni harapan terakhir kita. Jangan bagi tutup.', c_full: 'Boss, sewa {s} dah penuh. Bila nak kutip?', c_clean: 'Boss, sampah banyak ni. Saya sorang tak menang tangan.', c_hire: 'Lantai dah kotor. Cuba upah cleaner seorang.', c_floor: 'Duit dah cukup untuk Tingkat {f}. Jom buka!', c_rate: 'Rating kita rendah lagi. Cuba tambah kemudahan.', c_good: 'Syabas! Rating naik, HQ pun senyum.', c_mum: 'Dah makan ke belum? Jangan kerja kuat sangat, nak.',
     hint3: 'Naikkan rating! Tekan butang Mall di bawah.', floorOpen: 'dah buka!', hired: 'dah mula kerja!',
     runcitSign: 'RUNCIT', kafeSign: 'KAFE', farmasiSign: 'FARMASI', butikSign: 'BUTIK',
     forRent: 'KOSONG', from: 'Dari', full: 'PENUH!',
@@ -133,6 +142,10 @@ const TEXT = {
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Info counter',
     rating: 'Mall rating', clean: 'Cleanliness', comfort: 'Comfort', variety: 'Shop variety',
     bays: 'bays', speed: 'speed', users: 'use the lift', people: 'people', capUp: 'rent limit', servUp: 'service speed', moreShops: 'visit one more shop', needFloor: 'Needs Floor 2',
+    social: 'Social', chat: 'Messages', go: 'View', now: 'now', noPosts: 'Nothing here yet.', boss: 'Boss at HQ', mum: 'Mum', tenant: 'Tenant',
+    p_dirty: 'Ew, there is litter all over Floor {f}.', p_queue: 'The queue at {s} was so long that I gave up.', p_want: 'When is this mall getting a {s}? Can\'t wait!', p_hot: 'It is boiling in this mall. No air con?',
+    p_toilet: 'A mall with no toilets? I can\'t hold on!', p_surau: 'A prayer room here would really help.', p_park: 'Drove round three times. Car park is full!', p_love: 'Just visited {s} at Mall Kita. Going again!', p_decor: 'The decor at {s} is gorgeous. So many photos.', p_star: 'Mall Kita keeps getting better. Five stars!',
+    c_hello: 'Welcome, new manager! This mall is our last hope. Don\'t let it close.', c_full: 'Boss, the rent at {s} is full. Coming to collect?', c_clean: 'Boss, too much litter. I can\'t keep up alone.', c_hire: 'The floor is dirty. Try hiring a cleaner.', c_floor: 'You can afford Floor {f} now. Let\'s open it!', c_rate: 'Our rating is still low. Try adding facilities.', c_good: 'Well done! The rating is up and HQ is smiling.', c_mum: 'Have you eaten? Don\'t work too hard, dear.',
     hint3: 'Raise your rating! Tap the Mall button below.', floorOpen: 'is open!', hired: 'started work!',
     runcitSign: 'GROCER', kafeSign: 'CAFE', farmasiSign: 'PHARMACY', butikSign: 'BOUTIQUE',
     forRent: 'VACANT', from: 'From', full: 'FULL!',
@@ -154,7 +167,7 @@ const t = k => TEXT[state.lang || 'ms'][k];
 /* ============================ State and saving ============================ */
 const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew);
 const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP].map(k => [k, 0])), parking: 1 });
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0 });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } } });
 let litterCount = 0;
 let state = null, saveFailed = false;
 
@@ -170,6 +183,12 @@ function loadState() {
     s.floors = Math.min(CONFIG.floors.length, lv(d.floors)); s.lots = Array(s.floors * PER_FLOOR).fill(null);   // saves from version 1 have one floor and no upgrades
     for (const k in s.up) { const n = d.up && Math.floor(d.up[k]); if (n >= 0) s.up[k] = Math.min(CONFIG.maxLevel, n); }
     s.up.parking = Math.max(1, s.up.parking); if (s.floors > 1) s.up.escalator = Math.max(1, s.up.escalator);
+    for (const tab of ['social', 'chat']) {
+      const a = d.phone && d.phone[tab]; if (!Array.isArray(a)) continue;
+      s.phone[tab] = a.filter(m => m && POSTS[m.k] && POSTS[m.k].tab === tab && Number.isFinite(m.at) && (!m.s || SHOPS.includes(m.s))).slice(0, CONFIG.phone.keep)
+        .map(m => ({ k: m.k, at: m.at, who: Math.abs(Math.floor(m.who)) % FANS.length || 0, s: m.s || null, i: Number.isInteger(m.i) ? m.i : null, f: lv(m.f) }));
+      s.phone.unread[tab] = Math.min(s.phone[tab].length, Math.max(0, Math.floor(d.phone.unread && d.phone.unread[tab]) || 0));
+    }
     state = s;                                                                // rentCap reads the guard level
     if (Array.isArray(d.lots)) s.lots = s.lots.map((_, i) => {
       const l = d.lots[i];
@@ -187,6 +206,44 @@ function save() {
 }
 addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/* ============================ Phone: posts and messages ============================
+   Every item reports something true about the mall. when() returns null, or the details to fill in:
+   s = shop type, i = lot, f = floor number. go = what the button opens. */
+const FANS = ['encik_hafiz', 'ainaa.jpg', 'kaklong88', 'wak_jual', 'meiling.eats', 'kumar_gg', 'abg.rider', 'uncle_lim', 'adik_comel', 'nurul.ootd'];   // matches head 0-9
+const anyLot = f => { const a = state.lots.map((l, i) => l && f(l, i) ? { s: l.type, i } : null).filter(Boolean); return a.length ? pick(a) : null; };
+const POSTS = {
+  p_dirty:  { tab: 'social', go: 'floor', when: () => litterCount >= CONFIG.phone.dirtyAt ? { f: world.litter[0].f + 1 } : null },
+  p_queue:  { tab: 'social', go: 'lot', when: () => { const i = world.turnedAway; world.turnedAway = null; return Number.isInteger(i) && state.lots[i] ? { s: state.lots[i].type, i } : null; } },
+  p_want:   { tab: 'social', go: 'lot', when: () => { const i = state.lots.findIndex(l => !l), a = SHOPS.filter(k => unlocked(k) && !state.lots.some(l => l && l.type === k)); return i >= 0 && a.length ? { s: pick(a), i } : null; } },
+  p_hot:    { tab: 'social', go: 'mall', when: () => openCount() && !up('aircond') ? {} : null },
+  p_toilet: { tab: 'social', go: 'mall', when: () => openCount() && !up('toilet') ? {} : null },
+  p_surau:  { tab: 'social', go: 'mall', when: () => openCount() && !up('surau') ? {} : null },
+  p_park:   { tab: 'social', go: 'mall', when: () => up('parking') < CONFIG.maxLevel && world.cars.filter(c => c.bay).length >= bayCount() ? {} : null },
+  p_love:   { tab: 'social', when: () => anyLot(() => true) },
+  p_decor:  { tab: 'social', when: () => anyLot(l => l.dec >= CONFIG.tierLevels[0]) },
+  p_star:   { tab: 'social', when: () => rating() >= CONFIG.phone.happyRating ? {} : null },
+  c_hello:  { tab: 'chat', from: 'boss', once: true, when: () => ({}) },
+  c_full:   { tab: 'chat', from: 'tenant', go: 'lot', when: () => anyLot(l => l.pending >= rentCap(l) * .999) },
+  c_clean:  { tab: 'chat', from: 'cleaner', go: 'crew', when: () => up('cleaner') && up('cleaner') < CONFIG.maxLevel && litterCount >= CONFIG.phone.dirtyAt ? {} : null },
+  c_hire:   { tab: 'chat', from: 'boss', go: 'crew', when: () => !up('cleaner') && litterCount >= 3 ? {} : null },
+  c_floor:  { tab: 'chat', from: 'boss', go: 'mall', when: () => { const q = CONFIG.floors[state.floors]; return q && state.money >= q.price ? { f: state.floors + 1 } : null; } },
+  c_rate:   { tab: 'chat', from: 'boss', go: 'mall', when: () => openCount() > 1 && rating() < 3 ? {} : null },
+  c_good:   { tab: 'chat', from: 'boss', when: () => rating() >= CONFIG.phone.happyRating ? {} : null },
+  c_mum:    { tab: 'chat', from: 'mum', when: () => openCount() ? {} : null }
+};
+const SENDER = { boss: 'head7', mum: 'head2', tenant: 'head4', cleaner: 'head9' };
+function postText(m) { return t(m.k).replace('{s}', m.s ? t(m.s) : '').replace('{f}', m.f || 1); }
+function agoText(at) { const n = Math.max(0, Math.floor((Date.now() - at) / 60000)); return n < 1 ? t('now') : n < 60 ? n + 'm' : n < 1440 ? Math.floor(n / 60) + 'h' : Math.floor(n / 1440) + 'd'; }
+function addPost(k, d) {
+  const P = state.phone, tab = POSTS[k].tab; P[tab].unshift({ k, at: Date.now(), who: Math.floor(Math.random() * FANS.length), s: null, i: null, f: 1, ...d });
+  P[tab].length = Math.min(P[tab].length, CONFIG.phone.keep); P.unread[tab] = Math.min(P[tab].length, P.unread[tab] + 1); if (ui) ui.phoneRing(tab);
+}
+/* Pick something true that neither tab is already showing. */
+function nextPost() {
+  const P = state.phone, ready = []; for (const k in POSTS) { const q = POSTS[k]; if (q.once || P[q.tab].some(m => m.k === k)) continue; const d = q.when(); if (d) ready.push([k, d]); }
+  if (ready.length) addPost(...pick(ready));
+}
 
 /* ============================ Economy ============================ */
 const openCount = f => state.lots.filter((l, i) => l && (f === undefined || Math.floor(i / PER_FLOOR) === f)).length;
@@ -637,7 +694,7 @@ function defineScenes() {
       CAR_COLORS.forEach((col, i) => paint(this, 'park' + i, 124, 68, c => drawCar(c, col, 'car')));
       this.bars = this.add.graphics().setDepth(Z + 2900);
       this.lots = []; this.plans = []; this.belts = []; for (let f = 0; f < state.floors; f++) this.makeFloor(f);
-      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
+      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.postT = 12; this.turnedAway = null; this.earned = 0; this.rate = 0; this.rateT = 0;
       this.hand = this.add.image(0, 0, paint(this, 'hand', 60, 70, c => { rr(c, 22, 4, 15, 40, 8); fs(c, '#ffe2c4', INK, 3.5); rr(c, 10, 30, 42, 34, 14); fs(c, '#ffe2c4', INK, 3.5); box(c, 24, 24, 11, 20, 4, '#ffe2c4'); box(c, 14, 56, 34, 12, 4, '#4fb3ff', INK, 3); })).setScale(1 / S).setOrigin(.5, .1).setDepth(Z + 3500).setVisible(false);
       this.repaintAll();
       this.setupCamera();
@@ -717,7 +774,7 @@ function defineScenes() {
     }
     tap(x, y) {
       if (!state.lang || !ui) return; const h = this.hit(x, y);
-      if (!h) return ui.closeSheet(); if ('coin' in h) return this.collect(h.coin);
+      if (!h) { ui.closePhone(); return ui.closeSheet(); } if ('coin' in h) return this.collect(h.coin);
       if (h.litter) { this.sweep(h.litter); return; }
       if (h.fac) return CONFIG.crew[h.fac] ? ui.crewSheet(true) : ui.mallSheet(true);
       const b = this.lots[h.lot].bg; this.tweens.killTweensOf(b); b.setScale(1 / S);
@@ -851,7 +908,7 @@ function defineScenes() {
       if (v.plan.length) {
         const i = v.plan[0]; if (!this.move(v, queueSpot(i, 0).x, lane, v.speed, dt)) return;
         v.plan.shift(); const L = this.lots[i];
-        if (L.queue.length < CONFIG.visitors.queueMax) { v.lot = i; v.queued = true; L.queue.push(v); if (L.queue.length === 1) L.t = 0; } else this.emote(v, 'cross');
+        if (L.queue.length < CONFIG.visitors.queueMax) { v.lot = i; v.queued = true; L.queue.push(v); if (L.queue.length === 1) L.t = 0; } else { this.emote(v, 'cross'); this.turnedAway = i; }
         return;
       }
       const side = v.exit < 0 ? -SIDE : W + SIDE, there = this.move(v, v.car ? side : v.exit, lane, v.speed, dt);
@@ -953,6 +1010,7 @@ function defineScenes() {
       for (const e of this.crew) this.stepCrew(e, dt);
       for (let i = this.visitors.length - 1; i >= 0; i--) if (this.visitors[i].gone) { this.pool.push(this.visitors[i].c.setVisible(false)); this.visitors.splice(i, 1); }
       this.rateT += dt; if (this.rateT >= 1) { this.rate += (this.earned / this.rateT * 60 - this.rate) * .06; this.earned = 0; this.rateT = 0; }
+      if (state.lang && (this.postT -= dt) <= 0) { this.postT = rand(...CONFIG.phone.everySec); nextPost(); }
       this.saveT += dt; if (this.saveT >= CONFIG.saveEverySec) { this.saveT = 0; if (state.lang) save(); }
     }
     update(time, ms) {
@@ -967,7 +1025,7 @@ function defineScenes() {
       });
       // tutorial pointer
       let at = null;
-      if (state.lang && ui && !ui.sheetOpen) {
+      if (state.lang && ui && !ui.sheetOpen && !ui.phone) {
         if (state.hint === 0) at = { x: lotX(0) + LOT.w / 2, y: lotY(0) + 236 };
         if (state.hint === 1) { const L = this.lots.find(l => l.coin.visible); if (L) at = { x: L.coin.x + 12, y: L.coin.y + 44 }; }
         if (state.hint === 2) { const i = state.lots.findIndex(l => l && TRACKS.some(k => l[k] < CONFIG.maxLevel && state.money >= upgradeCost(l, k))); if (i >= 0) at = { x: lotX(i) + 250, y: lotY(i) + 170 }; }
@@ -996,14 +1054,49 @@ function defineScenes() {
       // hint strip
       this.hint = this.add.container(W / 2, 1130).setVisible(false); const h = this.add.image(0, 0, paint(this, 'hintbg', 660, 92, c => { box(c, 3, 7, 654, 80, 26, INK); box(c, 3, 3, 654, 78, 24, '#fff8ea', INK, 4); })).setScale(1 / S);
       this.hintTxt = txt(this, 40, -4, '', 25, INK, { wrap: 530, ls: -8 }); this.hint.add([h, part(this, 'mgr', -282, -6).setScale(1.2 / S), this.hintTxt]);
-      this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
+      this.makePhone(); this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
     }
     update(time, ms) {
       const d = state.money - this.shown; this.shown = Math.abs(d) < 1 ? state.money : this.shown + d * Math.min(1, ms / 110);
       const set = (o, s) => { if (o.text !== s) o.setText(s); };
       set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); set(this.rateStar, rating().toFixed(1)); set(this.tabs[0].tx, t('mall')); set(this.tabs[1].tx, t('crew')); set(this.tabs[2].tx, state.floors < 2 ? '+ ' + t('floor') : `${t('floor')} ${world.viewFloor() + 1}`); this.tabs[2].tx.setFontSize(t('floor').length > 5 ? 25 : 30); this.live.forEach(f => f());
     }
-    setHint(s) { if (s && this.hintTxt.text !== s) this.hintTxt.setText(s); this.hint.setVisible(!!s && !this.sheetOpen); }
+    /* ----- smartphone ----- */
+    makePhone() {
+      const b = this.phoneBtn = this.add.container(46, 1018); this.phone = null; this.phoneTab = 'social';
+      const im = this.add.image(0, 0, paint(this, 'phoneIc', 76, 112, c => { box(c, 7, 8, 64, 100, 14, 'rgba(70,40,60,.3)'); box(c, 4, 3, 64, 100, 14, '#2d2438', INK, 4); box(c, 10, 13, 52, 78, 5, '#7cd8ff'); box(c, 10, 52, 52, 39, 5, '#ff8fc0'); box(c, 26, 7, 20, 3, 1.5, '#8b808a'); rr(c, 17, 25, 38, 26, 9); fs(c, '#fff', INK, 3); poly(c, [[25, 49], [25, 59], [36, 50]], '#fff', INK, 2.5); box(c, 24, 42, 14, 8, 0, '#fff'); for (const x of [27, 36, 45]) oval(c, x, 38, 2.8, 2.8, '#e24f8d'); c.save(); c.translate(36, 75); c.scale(.62, .62); drawPart(c, 'heart'); c.restore(); box(c, 27, 95, 18, 4, 2, '#8b808a'); })).setScale(1 / S).setInteractive({ useHandCursor: true });
+      im.on('pointerup', () => this.time.delayedCall(0, () => this.phone ? this.closePhone() : this.openPhone()));
+      this.badge = this.add.container(27, -45, [this.add.image(0, 0, paint(this, 'badge', 42, 42, c => oval(c, 21, 21, 17, 17, '#e8303a', '#fff', 4))).setScale(1 / S), this.badgeTxt = txt(this, 0, 0, '', 23, '#fff')]);
+      b.add([im, this.badge]); this.hud.add(b); this.syncBadge();
+      if (state.lang && !state.phone.chat.length && !state.phone.social.length) addPost('c_hello', {});
+    }
+    syncBadge() { const u = state.phone.unread, n = u.social + u.chat; this.badge.setVisible(n > 0); this.badgeTxt.setText(String(n)); }
+    phoneRing(tab) {
+      if (this.phone) { if (tab === this.phoneTab) state.phone.unread[tab] = 0; this.time.delayedCall(0, () => this.phone && this.drawPhone(false)); }
+      else if (!this.tweens.isTweening(this.phoneBtn)) this.tweens.add({ targets: this.phoneBtn, angle: { from: -9, to: 9 }, duration: 60, yoyo: true, repeat: 5, onComplete: () => this.phoneBtn.setAngle(0) });
+      this.syncBadge();
+    }
+    openPhone() { const u = state.phone.unread; this.closeSheet(); this.phoneTab = !u.social && u.chat ? 'chat' : 'social'; this.drawPhone(true); }
+    closePhone() { const p = this.phone; if (!p) return; this.phone = null; this.tweens.killTweensOf(p); this.tweens.add({ targets: p, x: -500, duration: 190, ease: 'Quad.in', onComplete: () => p.destroy() }); }
+    drawPhone(anim) {
+      const PW = 470, PH = 890, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } P.unread[tab] = 0; this.syncBadge(); save();
+      const p = this.phone = this.add.container(anim ? -500 : 14, 112); p.add(this.add.image(0, 0, paint(this, 'phoneBody', PW + 10, PH + 10, c => { box(c, 9, 12, PW - 4, PH - 6, 46, 'rgba(50,25,50,.35)'); box(c, 3, 3, PW - 6, PH - 6, 46, '#2d2438', INK, 5); box(c, 17, 20, PW - 34, PH - 40, 30, '#fff3dc'); box(c, PW / 2 - 50, 8, 100, 7, 3.5, '#5f5762'); box(c, PW / 2 - 60, PH - 34, 120, 7, 3.5, '#c9b39a'); })).setOrigin(0).setScale(1 / S).setInteractive());
+      p.add(txt(this, 40, 54, 'Mall Kita', 30, INK, { ox: 0 })); p.add(this.button(PW - 54, 56, 58, 56, '×', '#e8553a', () => this.closePhone(), 34));
+      ['social', 'chat'].forEach((k, q) => { const b = this.button(132 + q * 206, 118, 200, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8'][q] : '#a08c98', () => { this.phoneTab = k; this.drawPhone(false); }, 25); p.add(b); if (P.unread[k]) b.add([this.add.image(84, -22, 'badge').setScale(.9 / S), txt(this, 84, -22, String(P.unread[k]), 20, '#fff')]); });
+      if (!P[tab].length) p.add(txt(this, PW / 2, 380, t('noPosts'), 23, '#7a5566'));
+      P[tab].forEach((m, q) => {
+        const y = 158 + q * 136, d = POSTS[m.k], soc = tab === 'social', lotGone = d.go === 'lot' && !(m.i >= 0 && m.i < state.lots.length), go = d.go && !lotGone;
+        p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, soc ? '#fffdf6' : '#e3f3ff', soc ? '#d9b891' : '#9cc4e0', 3); oval(c, 42, 42, 29, 29, soc ? '#ffd0e0' : '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, soc ? 'head' + m.who : SENDER[d.from], 67, y + 43).setScale(.86 / S),
+          txt(this, 108, y + 23, soc ? '@' + FANS[m.who] : t(d.from), 20, soc ? '#c22f5e' : '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
+        if (go) p.add(this.button(389, y + 88, 98, 60, t('go'), '#35b565', () => this.goPost(m), 20));
+      });
+      if (anim) this.tweens.add({ targets: p, x: 14, duration: 280, ease: 'Back.out', easeParams: [.9] });
+    }
+    goPost(m) {
+      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
+      const c = world.cameras.main; if (world.slide) world.slide.stop(); c.setScroll(c.scrollX, world.limitY(world.homeY(floorOf(m.i)))); this.openLot(m.i);
+    }
+    setHint(s) { if (s && this.hintTxt.text !== s) this.hintTxt.setText(s); this.hint.setVisible(!!s && !this.sheetOpen && !this.phone); }
     plate(w, h, color, r = 20) {
       return paint(this, `btn${w}x${h}${color}`, w, h, c => { box(c, 3, 6, w - 6, h - 9, r, mix(color, '#000000', .35), INK, 4); box(c, 3, 3, w - 6, h - 13, r, color, INK, 4); rr(c, 12, 9, w - 24, 8, 4); fs(c, 'rgba(255,255,255,.35)'); });
     }
@@ -1015,6 +1108,7 @@ function defineScenes() {
       b.enable = on => { if (b.on_ !== on) { b.on_ = on; im.setTexture(this.plate(w, h, on ? color : '#b3a7ae')); } }; return b;
     }
     makeSheet(h, anim) {
+      this.closePhone();
       if (this.sheet) this.sheet.destroy(); this.live = []; const y = H - h, s = this.sheet = this.add.container(0, anim ? H : y); this.sheetOpen = true;
       const bg = this.add.image(0, 0, paint(this, 'sheet' + h, W, h + 30, c => { box(c, 3, 3, W - 6, h + 60, 34, '#fff3dc', INK, 5); box(c, W / 2 - 40, 15, 80, 8, 4, '#dcbfa0'); })).setOrigin(0).setScale(1 / S).setInteractive();
       s.add(bg); s.add(this.button(W - 52, 50, 64, 62, '×', '#e8553a', () => this.closeSheet(), 38)); if (anim) this.tweens.add({ targets: s, y, duration: 260, ease: 'Back.out', easeParams: [.8] }); return s;
@@ -1097,7 +1191,7 @@ function defineScenes() {
       const m = makeChibi(this).setPosition(360, 598).setScale(1.85); dress(m, 0, 'shirt', 0xffffff, 0x3c4a7a); m.p.shadow.setVisible(false); m.p.armB.setAngle(-150); o.add(m); this.tweens.add({ targets: m.p.armB, angle: -115, duration: 330, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); this.tweens.add({ targets: m.p.head, angle: 5, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       o.bringToTop(m); o.add(this.add.image(360, 642, paint(this, 'mallTag', 250, 110, c => { c.translate(125, 55); c.rotate(-.05); box(c, -110, -42, 220, 80, 18, '#c22f5e', INK, 6); label(c, 'MALL', 0, 2, 60, '#ffe98a', 200, INK, 9); })).setScale(1 / S));
       o.add(txt(this, 360, 752, TEXT.ms.intro + '\n' + TEXT.en.intro.replace('\n', ' '), 25, INK, { wrap: 540, ls: -2 }));
-      [['ms', 'Bahasa Malaysia', '#35b565'], ['en', 'English', '#2f8fd8']].forEach(([l, n, col], k) => o.add(this.button(360, 868 + k * 94, 480, 84, n, col, () => { this.setLang(l); this.hud.setVisible(true); this.tweens.add({ targets: o, y: -H, duration: 420, ease: 'Back.in', onComplete: () => o.destroy() }); }, 34)));
+      [['ms', 'Bahasa Malaysia', '#35b565'], ['en', 'English', '#2f8fd8']].forEach(([l, n, col], k) => o.add(this.button(360, 868 + k * 94, 480, 84, n, col, () => { this.setLang(l); this.hud.setVisible(true); if (!state.phone.chat.length) addPost('c_hello', {}); this.tweens.add({ targets: o, y: -H, duration: 420, ease: 'Back.in', onComplete: () => o.destroy() }); }, 34)));
     }
     broke(b) { if (!this.tweens.isTweening(b)) this.tweens.add({ targets: b, x: '+=7', duration: 45, yoyo: true, repeat: 2 }); this.toast(t('noMoney')); }
     toast(s) {
