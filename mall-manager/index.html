@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Aku Seorang Manager: Mall</title>
-<meta name="claude:search" content="A 2D mall tycoon and idle management browser game in Bahasa Malaysia and English. The player rescues a nearly closed Malaysian mall: open shops in empty lots, serve cute chibi visitors, tap coins to collect rent and upgrade each shop. Bright cartoon dollhouse view, portrait, made with Phaser 3.">
+<meta name="claude:search" content="A 2D mall tycoon and idle management browser game in Bahasa Malaysia and English. The player rescues a nearly closed Malaysian mall: open shops in empty lots, serve cute chibi visitors, tap coins to collect rent and upgrade each shop. Bright cartoon top-down map view of the mall floor plan, portrait, made with Phaser 3.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;
-    color-scheme:light;background:linear-gradient(#58c7d8 0 50%,#5a9a4e 50%);
+    color-scheme:light;background:#86c965;
     font:700 18px/1.4 "Baloo 2","Trebuchet MS",sans-serif;color:#4a2740;
     -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   #game{position:fixed;inset:0}
@@ -153,10 +153,11 @@ function cash(n, dec) {
 
 /* ============================ Layout (world units, 720 x 1280) ============================ */
 const W = 720, H = 1280, INK = '#4a2740', FONT = '"Baloo 2","Trebuchet MS",sans-serif';
-const LOT = { x0: 20, w: 170, h: 330, y: 440 };
-const HALL = { y: 770, h: 134 };
-const lotX = i => LOT.x0 + i * LOT.w;
-const queueSpot = (i, k) => ({ x: lotX(i) + 112 + (k % 2 ? 12 : 0), y: 752 + k * 21 });
+/* The mall is a floor plan seen from above: two shops over the hall, two under it. */
+const LOT = { w: 340, h: 300 }, HALL = { y: 490, h: 200 };
+const lotX = i => 20 + (i % 2) * LOT.w, lotY = i => i < 2 ? HALL.y - LOT.h : HALL.y + HALL.h;
+const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (i < 2 ? 200 + k * 24 : 214 - k * 24) });
+const exitX = i => lotX(i) + 142;
 const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 let RES = 1, S = 2;                // canvas resolution and texture supersampling
 
@@ -305,80 +306,56 @@ function pose(c, phase, moving) {
   p.body.y = -32 - b; p.head.y = -64 - b * 1.3; p.head.rotation = s * .05; p.bag.y = -28 - b; p.armF.y = p.armB.y = -43 - b;
 }
 
-/* ============================ Scenery ============================ */
-function drawStreet(c) {
-  let g = c.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#58c7d8'); g.addColorStop(.6, '#ffe7b0'); c.fillStyle = g; c.fillRect(0, 0, W, 940);
-  oval(c, 590, 205, 74, 74, 'rgba(255,255,255,.28)'); oval(c, 590, 205, 52, 52, '#fff3c0');
-  // far skyline
-  c.fillStyle = '#9fd8d3'; [[0, 300, 60], [52, 345, 44], [180, 320, 54], [300, 355, 70], [452, 330, 46], [560, 345, 60], [664, 300, 56]].forEach(([x, y, w]) => c.fillRect(x, y, w, 300));
-  // twin towers
-  for (const x of [96, 150]) {
-    c.fillStyle = '#7cc3c6'; c.fillRect(x - 17, 260, 34, 240); c.fillRect(x - 13, 225, 26, 40); c.fillRect(x - 8, 198, 16, 30); c.fillRect(x - 1.5, 160, 3, 40);
-    c.fillStyle = '#94d3d1'; for (let y = 236; y < 440; y += 13) c.fillRect(x - 12, y, 24, 4);
-  }
-  c.fillStyle = '#7cc3c6'; c.fillRect(110, 312, 28, 7);
-  // KL tower
-  c.fillRect(497, 235, 9, 240); oval(c, 501, 232, 22, 12, '#7cc3c6'); c.fillRect(491, 212, 20, 12); c.fillRect(499.5, 165, 3, 50);
-  // pavement, road, verge
-  c.fillStyle = '#e8d3b4'; c.fillRect(0, 900, W, 90); c.strokeStyle = '#d3b78f'; c.lineWidth = 2;
-  for (let x = 0; x <= W; x += 48) { c.beginPath(); c.moveTo(x, 926); c.lineTo(x - 14, 982); c.stroke(); } c.beginPath(); c.moveTo(0, 953); c.lineTo(W, 953); c.stroke();
-  for (let x = 0; x < W; x += 40) { c.fillStyle = (x / 40) % 2 ? '#fff' : '#3d3a48'; c.fillRect(x, 980, 40, 12); }
-  c.fillStyle = '#6d6a7c'; c.fillRect(0, 992, W, 196); c.fillStyle = '#625f71'; c.fillRect(0, 992, W, 10);
-  c.fillStyle = '#ffe9a8'; for (let x = 20; x < W; x += 90) { rr(c, x, 1086, 50, 8, 3); c.fill(); }
-  c.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { rr(c, 318, 1006 + i * 30, 84, 16, 3); c.fill(); }   // zebra crossing
-  for (let x = 0; x < W; x += 40) { c.fillStyle = (x / 40) % 2 ? '#3d3a48' : '#fff'; c.fillRect(x, 1188, 40, 12); }
-  c.fillStyle = '#7cc25e'; c.fillRect(0, 1200, W, 80); c.fillStyle = '#5a9a4e'; c.fillRect(0, 1262, W, 18);
-  for (let x = 12; x < W; x += 58) { oval(c, x, 1262, 32, 24, '#4f9a55'); oval(c, x - 6, 1252, 17, 11, '#6fbb64'); if (x % 3) for (const [a, b] of [[-12, 0], [8, -6], [2, 8]]) { oval(c, x + a, 1256 + b, 4, 4, '#ff5d6e'); oval(c, x + a, 1256 + b, 1.5, 1.5, '#ffe169'); } }
+/* ============================ Scenery, seen from above ============================ */
+function tree(c, x, y, r = 30) {
+  oval(c, x + 6, y + 9, r, r * .95, 'rgba(40,60,30,.28)');
+  for (let a = 0; a < 7; a++) oval(c, x + Math.cos(a * .9) * r * .55, y + Math.sin(a * .9) * r * .55, r * .52, r * .52, '#4f9a55', INK, 3);
+  oval(c, x, y, r * .82, r * .82, '#4f9a55'); oval(c, x - r * .2, y - r * .22, r * .55, r * .5, '#6fbb64'); oval(c, x - r * .3, y - r * .36, r * .24, r * .2, '#93d57f');
 }
-function palm(c, x, y, s = 1) {
-  c.save(); c.translate(x, y); c.scale(s, s);
-  box(c, -19, -18, 38, 20, 5, '#d9694a', INK, 3); c.beginPath(); c.moveTo(-3, -18); c.quadraticCurveTo(-8, -50, 2, -76); fs(c, null, INK, 13); fs(c, null, '#b98358', 8);
-  for (const [dx, dy] of [[-36, 2], [-28, -14], [-15, -32], [15, -32], [28, -14], [36, 2]]) { c.beginPath(); c.moveTo(2, -76); c.quadraticCurveTo(2 + dx * .6, -84 + dy, 2 + dx, -68 + dy); c.quadraticCurveTo(2 + dx * .5, -70 + dy * .6, 2, -76); fs(c, '#4fb065', INK, 2.5); }
-  c.restore();
+function drawGround(c) {
+  c.fillStyle = '#86c965'; c.fillRect(0, 0, W, H); c.fillStyle = '#7dc05d'; for (let y = 0, r = 0; y < 200; y += 40, r++) for (let x = (r % 2) * 40; x < W; x += 80) c.fillRect(x, y, 40, 40);
+  c.fillStyle = '#ecd9ba'; c.fillRect(0, 166, W, 894); c.strokeStyle = '#d8bf98'; c.lineWidth = 2; for (let x = 0; x <= W; x += 36) { c.beginPath(); c.moveTo(x, 1006); c.lineTo(x, 1060); c.stroke(); } c.beginPath(); c.moveTo(0, 1033); c.lineTo(W, 1033); c.stroke();
+  c.fillStyle = '#6d6a7c'; c.fillRect(0, 1060, W, 220);
+  for (let x = 0; x < W; x += 40) { c.fillStyle = (x / 40) % 2 ? '#fff' : '#3d3a48'; c.fillRect(x, 1054, 40, 9); }
+  c.fillStyle = '#ffe9a8'; for (let x = 20; x < W; x += 90) { rr(c, x, 1118, 50, 6, 3); c.fill(); }
+  c.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { rr(c, 318, 1070 + i * 18, 84, 10, 2); c.fill(); }
+  // parking bays
+  c.fillStyle = '#7b788a'; c.fillRect(0, 1180, W, 100); c.fillStyle = '#fff'; c.fillRect(0, 1178, W, 4); for (let x = 30; x < W; x += 82) c.fillRect(x, 1180, 4, 100);
+  ['#57c8ff', null, '#fff8ea', '#b98cff', null, '#6fd08c', '#ff9f4a', null].forEach((col, i) => { if (col) { c.save(); c.translate(73 + i * 82, 1236); c.rotate(-Math.PI / 2); c.scale(.86, .86); c.translate(-62, -34); drawCar(c, col, 'car'); c.restore(); } });
+  for (const [x, y, r] of [[36, 128, 30], [98, 140, 23], [622, 138, 24], [684, 126, 31], [36, 40, 34], [330, 40, 34], [560, 36, 34]]) tree(c, x, y, r);
 }
-/* The building gets its colour back as more lots open. Drawn from world y 230 to 932. */
-const FAC_Y = 230;
-function drawFacade(c) {
-  const k = openCount() / LOTS, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), side = mix('#8f8680', '#d95f3b', k);
+/* Floor plan of the mall. It gets its colour back as more lots open. */
+const FAC_Y = 100;
+function drawPlan(c) {
+  const k = openCount() / LOTS, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), pale = mix('#cfc6b8', '#fff4dc', k);
   c.translate(0, -FAC_Y);
-  box(c, 168, 370, 12, 40, 2, '#7a6a74', INK, 3); box(c, 540, 370, 12, 40, 2, '#7a6a74', INK, 3);
-  box(c, 120, 268, 480, 108, 20, mix('#7d747c', '#c22f5e', k), INK, 5); box(c, 133, 281, 454, 82, 12, mix('#5f5762', '#8e1c48', k), mix('#8c838b', '#ffd45e', k), 3);
-  box(c, 4, 400, 712, 530, 10, wall, INK, 5);                                  // shell
-  box(c, -2, 394, 724, 30, 8, trim, INK, 5);
-  for (let x = 14; x < W - 10; x += 29) { c.beginPath(); c.arc(x + 9, 424, 9, 0, Math.PI); fs(c, mix('#a79d97', '#fff1c9', k), INK, 2); }
-  // hall floor: Peranakan-style tiles
-  c.save(); c.beginPath(); c.rect(18, HALL.y, W - 36, HALL.h); c.clip();
-  c.fillStyle = mix('#cfc6b8', '#fff4dc', k); c.fillRect(0, HALL.y, W, HALL.h);
-  const a = mix('#a9a49b', '#46b3ae', k), b = mix('#b8aaa0', '#f49a7a', k);
-  for (let r = 0; r < 5; r++) for (let q = 0; q < 20; q++) {
-    const x = 20 + q * 38, y = HALL.y + 14 + r * 28;
-    poly(c, [[x, y - 12], [x + 16, y], [x, y + 12], [x - 16, y]], a); poly(c, [[x, y - 6], [x + 8, y], [x, y + 6], [x - 8, y]], mix('#cfc6b8', '#fff4dc', k)); oval(c, x, y, 3, 2.2, b);
-    oval(c, x + 19, y + 14, 5, 3.6, b);
+  box(c, 12, 186, 704, 832, 12, 'rgba(70,40,40,.25)'); box(c, 6, 176, 708, 830, 12, wall, INK, 5); box(c, 13, 183, 694, 816, 8, trim, INK, 3);
+  box(c, 130, 106, 460, 66, 18, mix('#7d747c', '#c22f5e', k), INK, 5); box(c, 140, 115, 440, 48, 11, mix('#5f5762', '#8e1c48', k), mix('#8c838b', '#ffd45e', k), 3);
+  // hall floor: Peranakan-style tiles, running out through both side entrances
+  c.save(); c.beginPath(); c.rect(0, HALL.y, W, HALL.h); c.clip(); c.fillStyle = pale; c.fillRect(0, HALL.y, W, HALL.h);
+  const a = mix('#a9a49b', '#46b3ae', k), b = mix('#b8aaa0', '#f49a7a', k), n = 40;
+  for (let r = 0; r < 5; r++) for (let q = 0; q < 18; q++) {
+    const x = 20 + q * n, y = HALL.y + 20 + r * n; c.strokeStyle = mix(pale, a, .35); c.lineWidth = 1.5; c.strokeRect(x - 20, y - 20, n, n);
+    poly(c, [[x, y - 16], [x + 16, y], [x, y + 16], [x - 16, y]], a); poly(c, [[x, y - 9], [x + 9, y], [x, y + 9], [x - 9, y]], pale); oval(c, x, y, 3.5, 3.5, b); oval(c, x + 20, y + 20, 5, 5, b);
   }
-  const g = c.createLinearGradient(0, HALL.y, 0, HALL.y + 30); g.addColorStop(0, 'rgba(70,30,50,.28)'); g.addColorStop(1, 'rgba(70,30,50,0)'); c.fillStyle = g; c.fillRect(0, HALL.y, W, 30);
-  c.restore();
-  for (const x of [4, 702]) box(c, x, 424, 14, 346, 3, side, INK, 4);
-  box(c, 0, 902, W, 26, 6, trim, INK, 5);
-  if (k < 1) {                                                                // wear and tear
-    c.strokeStyle = 'rgba(74,39,64,' + (.55 * (1 - k)) + ')'; c.lineWidth = 3;
-    for (const [x, y, d] of [[66, 404, 1], [640, 402, -1], [610, 906, 1]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 8 * d, y + 8); c.lineTo(x + 3 * d, y + 14); c.lineTo(x + 14 * d, y + 22); c.stroke(); }
-  }
+  const cy = HALL.y + HALL.h / 2; oval(c, 360, cy, 74, 74, pale, INK, 3); oval(c, 360, cy, 66, 66, a); oval(c, 360, cy, 54, 54, pale); for (let i = 0; i < 8; i++) { const t0 = i * Math.PI / 4; oval(c, 360 + Math.cos(t0) * 38, cy + Math.sin(t0) * 38, 11, 11, b); } star(c, 360, cy, 30, mix('#aaa', '#ffd45e', k), INK);
+  c.fillStyle = 'rgba(70,30,50,.16)'; c.fillRect(0, HALL.y, W, 12); c.restore();
+  for (const x of [0, 706]) { box(c, x, HALL.y + 14, 14, HALL.h - 28, 3, '#bfeaf2', INK, 3); box(c, x + 3, cy - 2, 8, 4, 1, INK); }              // glass doors
+  for (const x of [200, 520]) { box(c, x - 36, HALL.y + 9, 72, 20, 6, '#c9965f', INK, 3); c.beginPath(); c.moveTo(x - 30, HALL.y + 19); c.lineTo(x + 30, HALL.y + 19); fs(c, null, '#a5733f', 2.5); } // benches
+  for (const x of [262, 458]) plant(c, x, HALL.y + 20, 15);
+  if (k < 1) { c.globalAlpha = .55 * (1 - k); for (const [x, y] of [[80, 530], [470, 640], [610, 560], [250, 655]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y + 9); c.lineTo(x + 9, y + 20); c.lineTo(x + 27, y + 30); fs(c, null, INK, 3); } c.globalAlpha = 1; }
 }
-function drawCar(c, col, kind) {
-  oval(c, 75, 70, 68, 8, 'rgba(40,20,40,.25)');
-  if (kind === 'bus') {
-    box(c, 4, 4, 142, 60, 10, col, INK, 4); box(c, 6, 40, 138, 9, 1, '#fff');
-    for (let i = 0; i < 4; i++) box(c, 14 + i * 30, 13, 24, 20, 4, '#bfeaf2', INK, 3); box(c, 132, 13, 13, 24, 3, '#bfeaf2', INK, 3);
-  } else {
-    c.beginPath(); c.moveTo(28, 34); c.quadraticCurveTo(40, 8, 60, 8); c.lineTo(88, 8); c.quadraticCurveTo(104, 10, 116, 34); c.closePath(); fs(c, col, INK, 4);
-    c.beginPath(); c.moveTo(39, 32); c.quadraticCurveTo(46, 15, 60, 15); c.lineTo(70, 15); c.lineTo(70, 32); c.closePath(); fs(c, '#bfeaf2', INK, 2.5);
-    c.beginPath(); c.moveTo(77, 15); c.lineTo(88, 15); c.quadraticCurveTo(97, 18, 105, 32); c.lineTo(77, 32); c.closePath(); fs(c, '#bfeaf2', INK, 2.5);
-    rr(c, 8, 32, 134, 30, [12, 16, 8, 8]); fs(c, col, INK, 4); if (kind === 'taxi') { box(c, 10, 46, 130, 7, 1, '#fff'); box(c, 64, -1, 22, 10, 3, '#ffe169', INK, 2.5); }
-  }
-  oval(c, 138, kind === 'bus' ? 54 : 43, 4, 5, '#fff3a8', INK, 2); for (const x of [38, 112]) { oval(c, x, 63, 13, 13, '#3a3040', INK, 3); oval(c, x, 63, 5, 5, '#e9e2ea'); }
+function plant(c, x, y, r) { oval(c, x, y, r, r, '#fff', INK, 3); for (let a = 0; a < 6; a++) { c.save(); c.translate(x, y); c.rotate(a * Math.PI / 3); oval(c, r * .55, 0, r * .62, r * .3, '#4fb065', INK, 2); c.restore(); } oval(c, x, y, r * .25, r * .25, '#8fe08f'); }
+function drawCar(c, col, kind) {                                              // 124 x 68, nose to the right
+  const L = kind === 'bus' ? 120 : 100, x = (124 - L) / 2; box(c, x + 4, 12, L, 52, 14, 'rgba(40,20,40,.28)');
+  for (const wx of [x + 16, x + L - 34]) for (const wy of [4, 54]) box(c, wx, wy, 18, 8, 3, '#3a3040', INK, 2);
+  box(c, x, 7, L, 52, kind === 'bus' ? 9 : 17, col, INK, 4);
+  if (kind === 'bus') { box(c, x + L - 18, 13, 11, 40, 4, '#bfeaf2', INK, 2.5); for (const wx of [14, 52]) box(c, x + wx, 20, 26, 26, 5, mix(col, '#ffffff', .3), INK, 2.5); }
+  else { box(c, x + 18, 13, 58, 40, 12, '#bfeaf2', INK, 3); box(c, x + 29, 14, 32, 38, 8, mix(col, '#ffffff', .18), INK, 2.5); if (kind === 'taxi') { box(c, x + 39, 20, 12, 26, 3, '#ffe169', INK, 2.5); box(c, x + 82, 9, 6, 48, 0, '#fff'); } }
+  for (const y of [14, 46]) oval(c, x + L - 5, y + 3, 3, 5, '#fff3a8', INK, 1.5);
 }
 
-/* ============================ Shop interiors ============================ */
+/* ============================ Shop interiors, roof off ============================ */
 const ITEM_COL = ['#ff6b5e', '#ffc83d', '#4fb3ff', '#6fd08c', '#b98cff', '#ff9f4a'];
 function product(c, type, x, y, k) {                                          // x,y = base centre on the shelf
   const a = ITEM_COL[k % 6], b = ITEM_COL[(k + 2) % 6];
@@ -400,61 +377,58 @@ function garment(c, x, y, k) {                                                //
   if (k % 2) poly(c, [[x - 5, y + 5], [x + 5, y + 5], [x + 5, y + 16], [x + 11, y + 35], [x - 11, y + 35], [x - 5, y + 16]], a, INK, 2);
   else poly(c, [[x - 5, y + 5], [x + 5, y + 5], [x + 12, y + 12], [x + 8, y + 17], [x + 7, y + 31], [x - 7, y + 31], [x - 8, y + 17], [x - 12, y + 12]], a, INK, 2);
 }
+/* A room: wall tops all round, the face of the back wall, and a door gap facing the hall. */
+const DOOR = [78, 162], WALL = 12, FACE = 62;
+function drawRoom(c, i, top, face, floor, glass, inside) {
+  const w = LOT.w, h = LOT.h, up = i < 2;                                     // upper shops open downwards
+  box(c, 2, 2, w - 4, h - 4, 5, top, INK, 4);
+  box(c, WALL, WALL, w - WALL * 2, h - WALL * 2, 2, floor, INK, 3);
+  c.save(); c.beginPath(); c.rect(WALL + 1, FACE, w - WALL * 2 - 2, h - FACE - WALL - 1); c.clip(); inside(); c.restore();
+  box(c, WALL, WALL, w - WALL * 2, FACE - WALL, 1, face, INK, 3); c.fillStyle = 'rgba(70,30,50,.14)'; c.fillRect(WALL + 2, FACE + 1, w - WALL * 2 - 4, 9);
+  const [a, b] = DOOR, y = up ? h - WALL - 1 : 0, dh = up ? WALL + 1 : FACE + 1;
+  box(c, a, y - (up ? 2 : 0), b - a, dh + 2, 0, mix(floor, '#ffffff', .25)); for (const x of [a, b]) box(c, x - 4, y, 8, dh, 2, top, INK, 3);
+  if (up && glass) box(c, b + 8, h - 11, w - b - 24, 7, 3, '#bfeaf2', INK, 2);
+}
 function drawEmptyLot(c, i) {
   const w = LOT.w, h = LOT.h;
-  box(c, 2, 2, w - 4, h - 2, 4, '#8d8189', INK, 4);
-  poly(c, [[2, h], [18, 250], [w - 18, 250], [w - 2, h]], '#a3968f', INK, 2); c.fillStyle = '#756a75'; c.fillRect(18, 60, w - 36, 190);
-  c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.5;                  // cobweb
-  for (let r = 14; r < 52; r += 12) { c.beginPath(); c.arc(18, 62, r, 0, 1.57); c.stroke(); } for (const a of [.3, .8, 1.3]) { c.beginPath(); c.moveTo(18, 62); c.lineTo(18 + Math.cos(a) * 54, 62 + Math.sin(a) * 54); c.stroke(); }
-  box(c, 6, 6, w - 12, 52, 6, '#b7aba6', INK, 3); for (let y = 16; y < 56; y += 10) { c.beginPath(); c.moveTo(8, y); c.lineTo(w - 8, y); fs(c, null, '#958a86', 2); }
-  box(c, 106, 232, 42, 34, 3, '#c9965f', INK, 3); c.fillStyle = '#e3bd8c'; c.fillRect(123, 234, 8, 30); box(c, 114, 208, 28, 24, 3, '#d8a970', INK, 3);
-  // for rent board
-  c.beginPath(); c.moveTo(52, 92); c.lineTo(w / 2, 72); c.lineTo(w - 52, 92); fs(c, null, INK, 3);
-  box(c, 22, 92, w - 44, 76, 8, '#fff6df', INK, 4); label(c, t('forRent'), w / 2, 116, 25, '#d6354a', w - 56);
-  label(c, t('from') + ' ' + cash(Math.min(...SHOPS.filter(s => canPlace(s)).map(s => openCost(s, i)))), w / 2, 146, 19, INK, w - 56);
+  drawRoom(c, i, '#8d8189', '#a59aa0', '#90858c', false, () => {
+    c.strokeStyle = '#81767d'; c.lineWidth = 2; for (let x = 0; x < w; x += 42) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 20; y < h; y += 42) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+    for (const [x, y, r] of [[60, 250, 26], [280, 110, 30], [130, 110, 18]]) oval(c, x, y, r, r * .6, 'rgba(60,45,60,.16)');
+  });
+  c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; for (let r = 16; r < 56; r += 12) { c.beginPath(); c.arc(w - 14, FACE, r, Math.PI / 2, Math.PI); c.stroke(); } for (const a of [1.8, 2.35, 2.9]) { c.beginPath(); c.moveTo(w - 14, FACE); c.lineTo(w - 14 + Math.cos(a) * 54, FACE + Math.sin(a) * 54); c.stroke(); }
+  for (const [x, y, s] of [[268, 218, 46], [30, 104, 38], [286, 190, 30]]) { box(c, x, y, s, s * .8, 3, '#d8a970', INK, 3); box(c, x, y + s * .62, s, s * .36, 3, '#b98250', INK, 3); c.fillStyle = '#efcf9f'; c.fillRect(x + s * .4, y + 2, s * .2, s * .58); }
+  box(c, 80, 92, w - 160, 84, 10, '#fff6df', INK, 4); label(c, t('forRent'), w / 2, 121, 33, '#d6354a', w - 180);
+  label(c, t('from') + ' ' + cash(Math.min(...SHOPS.filter(s => canPlace(s)).map(s => openCost(s, i)))), w / 2, 154, 22, INK, w - 180);
 }
-function drawShop(c, lot) {
-  const w = LOT.w, h = LOT.h, q = CONFIG.shops[lot.type], I = tierOf(lot.inc), D = tierOf(lot.dec);
-  const floorY = 248, wall = D ? q.wall : mix(q.wall, '#b9b0aa', .35);
-  box(c, 2, 2, w - 4, h - 2, 4, mix(wall, q.dark, .18), INK, 4);
-  c.fillStyle = wall; c.fillRect(16, 40, w - 32, floorY - 40);
-  c.save(); c.beginPath(); c.rect(16, 40, w - 32, floorY - 40); c.clip();
-  if (D === 1) { c.fillStyle = mix(wall, q.color, .14); for (let x = 16; x < w; x += 24) c.fillRect(x, 40, 12, 220); }
-  if (D >= 2) { c.fillStyle = mix(wall, q.color, .22); for (let y = 50, r = 0; y < 260; y += 20, r++) for (let x = 16 + (r % 2) * 12; x < w; x += 24) { c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); } }
-  c.restore();
-  // floor
-  const fl = [[4, h - 1], [16, floorY], [w - 16, floorY], [w - 4, h - 1]]; poly(c, fl, D ? q.floor : mix(q.floor, '#a8a09a', .4), INK, 2.5);
-  if (D >= 1) { c.save(); c.beginPath(); fl.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.clip(); c.fillStyle = 'rgba(255,255,255,.28)'; for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) if ((r + k) % 2) c.fillRect(k * 21 - 4, floorY + 2 + r * 21, 21, 21); c.restore(); }
-  if (D >= 2) { oval(c, 108, 303, 46, 17, mix(q.color, '#ffffff', .25), INK, 2.5); oval(c, 108, 303, 36, 11, null, D === 3 ? '#ffe169' : '#fff', 3); }
+function drawShop(c, lot, i) {
+  const w = LOT.w, h = LOT.h, q = CONFIG.shops[lot.type], I = tierOf(lot.inc), D = tierOf(lot.dec), butik = lot.type === 'butik';
+  const floor = D ? q.floor : mix(q.floor, '#a8a09a', .4), face = D ? q.wall : mix(q.wall, '#b9b0aa', .35);
+  drawRoom(c, i, D === 3 ? '#ffd45e' : D ? q.color : mix(q.color, '#a59aa0', .55), face, floor, true, () => {
+    if (D === 0) { c.strokeStyle = mix(floor, INK, .14); c.lineWidth = 2; for (let y = 20; y < h; y += 26) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } }
+    else { c.fillStyle = 'rgba(255,255,255,.3)'; for (let r = 0; r < 12; r++) for (let k = 0; k < 14; k++) if ((r + k) % 2) c.fillRect(k * 27, FACE + r * 27, 27, 27); }
+    if (D >= 2) { const y0 = i < 2 ? 160 : FACE - 10; box(c, 92, y0, 56, i < 2 ? 160 : 180, 8, mix(q.color, '#ffffff', .2), INK, 2.5); box(c, 98, y0 + 6, 44, i < 2 ? 160 : 168, 5, null, D === 3 ? '#ffe169' : '#fff', 3); }
+  });
   // stock: more rows as income grows
-  const rows = Math.min(3, I + 1), gap = I === 0 ? 40 : 28;
+  const rows = Math.min(3, I + 1), x0 = 176, sw = 146, n = I === 0 ? 3 : 5, shelf = I === 3 ? '#ffd45e' : mix(q.color, '#ffffff', .45);
   for (let r = 0; r < rows; r++) {
-    const y = (lot.type === 'butik' ? 178 : 204) - r * (lot.type === 'butik' ? 41 : 42), n = Math.floor((w - 40) / gap);
-    if (lot.type === 'butik') {
-      c.beginPath(); c.moveTo(24, y); c.lineTo(w - 24, y); fs(c, null, INK, 6); fs(c, null, I === 3 ? '#ffd45e' : '#e9e2ea', 3);
-      for (let k = 0; k < n; k++) garment(c, 20 + (w - 40) * (k + .5) / n, y, k + r * 3);
-    } else {
-      for (let k = 0; k < n; k++) product(c, lot.type, 20 + (w - 40) * (k + .5) / n, y, k + r * 2);
-      box(c, 20, y, w - 40, 7, 2, I === 3 ? '#ffd45e' : mix(q.color, '#ffffff', .35), INK, 2.5);
-    }
+    const y = 116 + r * 58;
+    box(c, x0 + 4, y + 6, sw, 20, 4, 'rgba(70,30,50,.2)');
+    if (butik) { for (const x of [x0 + 4, x0 + sw - 4]) { c.beginPath(); c.moveTo(x, y - 26); c.lineTo(x, y + 18); fs(c, null, INK, 6); } c.beginPath(); c.moveTo(x0, y - 26); c.lineTo(x0 + sw, y - 26); fs(c, null, INK, 7); fs(c, null, I === 3 ? '#ffd45e' : '#f4eef4', 3.5); for (let k = 0; k < n; k++) { c.save(); c.translate(x0 + sw * (k + .5) / n, y - 26); c.scale(1.12, 1.12); garment(c, 0, 0, k + r * 3); c.restore(); } }
+    else { box(c, x0, y - 12, sw, 22, 4, shelf, INK, 3); box(c, x0, y + 7, sw, 15, 3, mix(shelf, INK, .22), INK, 3); for (let k = 0; k < n; k++) product(c, lot.type, x0 + sw * (k + .5) / n, y + 3, k + r * 2); }
   }
-  if (I >= 2) { const bx = w - 32; box(c, bx - 17, 222, 34, 32, 4, mix(q.color, '#ffffff', .3), INK, 3); if (lot.type === 'butik') { c.save(); c.translate(bx, 184); c.scale(1.1, 1.1); garment(c, 0, 0, 3); c.restore(); } else { product(c, lot.type, bx - 8, 222, 1); product(c, lot.type, bx + 8, 222, 4); } if (I === 3) star(c, bx, 238, 11, '#ffe169', INK); }
-  if (D >= 2) for (const x of [14, w - 14]) { box(c, x - 9, 262, 18, 16, 3, '#fff', INK, 2.5); for (const a of [-9, 0, 9]) { c.beginPath(); c.ellipse(x + a * .8, 252, 5, 12, a * .06, 0, 7); fs(c, '#4fb065', INK, 2); } }
-  // sign: plank > awning > bulbs > gold
-  if (D >= 1) { const n = 8, aw = (w - 8) / n; for (let k = 0; k < n; k++) { c.beginPath(); c.moveTo(4 + k * aw, 52); c.lineTo(4 + (k + 1) * aw, 52); c.lineTo(4 + (k + 1) * aw, 68); c.arc(4 + (k + .5) * aw, 68, aw / 2, 0, Math.PI); c.closePath(); fs(c, k % 2 ? '#fff' : q.color, INK, 2.5); } }
-  else for (const x of [36, w - 36]) { c.beginPath(); c.moveTo(x, 54); c.lineTo(x, 64); fs(c, null, INK, 2.5); oval(c, x, 69, 7, 6, '#fff0b0', INK, 2.5); }
-  box(c, 5, 5, w - 10, 50, 10, D ? q.color : mix(q.color, '#c8b8a8', .45), INK, 4);
-  if (D === 3) { box(c, 9, 9, w - 18, 42, 7, null, '#ffd45e', 4); }
-  if (D >= 2) for (let k = 0; k < 10; k++) for (const y of [10, 50]) oval(c, 16 + k * (w - 32) / 9, y, 3, 3, k % 2 ? '#fff' : '#ffe169');
-  icon(c, lot.type, 30, 31, 34); label(c, t(lot.type + 'Sign'), 98, 32, 24, '#fff', 100, q.dark, 5);
+  if (I === 3) { oval(c, 300, 268, 21, 15, '#fff', INK, 3); star(c, 300, 262, 16, '#ffc526', INK); }
+  if (D >= 1) plant(c, 32, h - 34, 16); if (D >= 2) plant(c, 190, h - 34, 16); if (D === 3) plant(c, 246, h - 34, 14);
+  // sign on the back wall: plank > stripes > bulbs > gold
+  if (D >= 1) { const aw = 14; for (let k = 0; ; k++) { const x = DOOR[1] + 8 + k * aw; if (x + aw > w - WALL) break; c.beginPath(); c.moveTo(x, 54); c.lineTo(x + aw, 54); c.lineTo(x + aw, 62); c.arc(x + aw / 2, 62, aw / 2, 0, Math.PI); c.closePath(); fs(c, k % 2 ? '#fff' : q.color, INK, 2); } }
+  box(c, 168, 7, 164, 49, 11, D ? q.color : mix(q.color, '#c8b8a8', .45), INK, 4); if (D === 3) box(c, 173, 12, 154, 39, 7, null, '#ffd45e', 4);
+  if (D >= 2) for (let k = 0; k < 9; k++) for (const y of [13, 50]) oval(c, 181 + k * 17.3, y, 2.8, 2.8, k % 2 ? '#fff' : '#ffe169');
+  icon(c, lot.type, 194, 32, 34); label(c, t(lot.type + 'Sign'), 265, 33, 25, '#fff', 104, q.dark, 5);
 }
-function drawCounter(c, lot) {                                                // 90 x 84, sits at lot + (6, 222)
-  const q = CONFIG.shops[lot.type], V = tierOf(lot.spd), top = V === 3 ? '#ffd45e' : '#fff4e2', w = V >= 2 ? 84 : 66;
-  box(c, 4, 36, w - 4, 44, 5, V ? q.color : mix(q.color, '#b9a898', .45), INK, 3); box(c, 1, 30, w + 2, 11, 4, top, INK, 3);
-  for (let x = 14; x < w - 8; x += 14) box(c, x, 48, 6, 24, 2, 'rgba(255,255,255,.28)');
-  if (V === 0) { box(c, 40, 17, 20, 13, 2, '#9a8f98', INK, 2.5); }
-  else { poly(c, [[w - 29, 30], [w - 26, 14], [w - 8, 14], [w - 5, 30]], '#4b5a7a', INK, 2.5); box(c, w - 24, 4, 16, 12, 2, '#a8f0c8', INK, 2.5); }
-  if (V === 3) star(c, w / 2, 60, 11, '#ffe169', INK);
+function drawCounter(c, lot) {                                                // 50 x 136, sits at lot + (46, 112)
+  const q = CONFIG.shops[lot.type], V = tierOf(lot.spd), y = V >= 2 ? 4 : 34, h = V >= 2 ? 104 : 74, top = V === 3 ? '#ffd45e' : '#fff4e2';
+  box(c, 6, y + 8, 40, h + 20, 6, 'rgba(70,30,50,.2)'); box(c, 3, y + h - 8, 38, 28, 5, V ? q.color : mix(q.color, '#b9a898', .45), INK, 3); box(c, 3, y, 38, h, 6, top, INK, 3);
+  const till = ty => V ? (box(c, 9, ty, 26, 20, 4, '#4b5a7a', INK, 2.5), box(c, 12, ty + 3, 20, 8, 2, '#a8f0c8', INK, 1.5)) : box(c, 10, ty, 23, 17, 3, '#9a8f98', INK, 2.5);
+  till(y + h - 34); if (V >= 2) till(y + 14); if (V === 3) star(c, 22, y + 54, 10, '#fff', INK);
 }
 const canPlace = type => state.lots.filter(l => l && l.type === type).length < CONFIG.maxSameShopPerFloor;
 
@@ -471,19 +445,13 @@ function defineScenes() {
     constructor() { super('World'); }
     create() {
       world = this; makeAtlas(this);
-      paint(this, 'street', W, H, drawStreet, Math.min(S, 2));
-      paint(this, 'trees', W, 130, c => { palm(c, 52, 128, .9); palm(c, 250, 128, .8); palm(c, 470, 128, .8); palm(c, 668, 128, .9); });
-      paint(this, 'cloud', 170, 70, c => { c.globalAlpha = .9; for (const [x, y, r] of [[40, 46, 22], [72, 34, 30], [110, 40, 26], [138, 50, 17]]) oval(c, x, y, r, r * .85, '#fff'); });
-      this.add.image(0, 0, 'street').setOrigin(0).setScale(1 / Math.min(S, 2));
-      this.clouds = [[80, 150, .9], [400, 190, .65], [640, 130, 1]].map(([x, y, s]) => this.add.image(x, y, 'cloud').setScale(s / S).setAlpha(.9));
-      this.facade = this.add.image(0, FAC_Y, paint(this, 'facade', W, 702, drawFacade)).setOrigin(0).setScale(1 / S).setDepth(5);
-      this.letters = [...'MALL KITA'].map((ch, i) => ch === ' ' ? null : txt(this, 360 + (i - 4) * 48, 324, ch, 62, '#fff', { stroke: INK, sw: 8, res: 2 }).setDepth(6)).filter(Boolean);
-      this.add.image(0, 858, 'trees').setOrigin(0).setScale(1 / S).setDepth(1200);
-      this.cars = [];
-      [['car', '#ff5d5d', 1050, 1, 84], ['bus', '#4f8fe8', 1152, -1, 70], ['taxi', '#e8413a', 1050, 1, 84], ['car', '#ffd045', 1152, -1, 70]].forEach(([k, col, y, d, v], i) => {
-        const im = this.add.image(i * 230, y, paint(this, 'car' + i, 150, 80, c => { c.translate(0, 1); drawCar(c, col, k); })).setScale(1.15 / S).setFlipX(d < 0).setDepth(1300 + y).setOrigin(.5, .85);
-        this.cars.push({ im, d, v, y });
-      });
+      const gs = Math.min(S, 2); this.add.image(0, 0, paint(this, 'ground', W, H, drawGround, gs)).setOrigin(0).setScale(1 / gs);
+      this.add.image(0, FAC_Y, paint(this, 'plan', W, 924, drawPlan)).setOrigin(0).setScale(1 / S).setDepth(5);
+      this.letters = [...'MALL KITA'].map((ch, i) => ch === ' ' ? null : txt(this, 360 + (i - 4) * 44, 140, ch, 46, '#fff', { stroke: INK, sw: 7, res: 2 }).setDepth(6)).filter(Boolean);
+      paint(this, 'cloud', 170, 90, c => { for (const [x, y, q] of [[40, 50, 26], [76, 38, 34], [114, 46, 30], [140, 56, 20]]) oval(c, x, y, q, q, '#2a2050'); });
+      this.clouds = [[80, 420, 2], [560, 860, 2.4]].map(([x, y, s]) => this.add.image(x, y, 'cloud').setScale(s / S).setAlpha(.07).setDepth(1700));   // drifting cloud shadows
+      this.cars = [['car', '#ff5d5d', 1090, 1, 84], ['bus', '#4f8fe8', 1149, -1, 70], ['taxi', '#e8413a', 1090, 1, 84], ['car', '#ffd045', 1149, -1, 70]].map(([k, col, y, d, v], i) =>
+        ({ im: this.add.image(i * 230, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setFlipX(d < 0).setDepth(4), d, v, y }));
       this.bars = this.add.graphics().setDepth(1900);
       this.lots = state.lots.map((_, i) => this.makeLot(i));
       this.visitors = []; this.pool = []; this.spawnT = 1; this.saveT = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
@@ -493,13 +461,13 @@ function defineScenes() {
       this.scene.launch('UI');
     }
     makeLot(i) {
-      const x = lotX(i), L = { queue: [], t: 0 };
-      L.bg = this.add.image(x + LOT.w / 2, LOT.y + LOT.h, paint(this, 'lot' + i, LOT.w, LOT.h, () => {})).setOrigin(.5, 1).setScale(1 / S).setDepth(10);
-      L.staff = [0, 1].map(k => { const c = makeChibi(this).setPosition(x + 28 + k * 32, LOT.y + 290).setDepth(11 + k * .1).setScale(.82); c.p.shadow.setVisible(false); return c; });
-      L.fg = this.add.image(x + 6, LOT.y + 222, paint(this, 'ctr' + i, 92, 84, () => {})).setOrigin(0).setScale(1 / S).setDepth(12);
-      L.plus = this.add.image(x + LOT.w / 2, LOT.y + 205, paint(this, 'plus', 64, 64, c => { oval(c, 32, 30, 26, 26, '#2c9c55', INK, 3.5); oval(c, 32, 28, 23, 22, '#4fd07a'); box(c, 27, 14, 10, 30, 4, '#fff'); box(c, 17, 24, 30, 10, 4, '#fff'); })).setScale(1 / S).setDepth(12);
+      const x = lotX(i), y = lotY(i), L = { queue: [], t: 0 };
+      L.bg = this.add.image(x + LOT.w / 2, y + LOT.h / 2, paint(this, 'lot' + i, LOT.w, LOT.h, () => {})).setScale(1 / S).setDepth(10);
+      L.staff = [0, 1].map(k => { const c = makeChibi(this).setPosition(x + 29, y + 212 - k * 52).setDepth(100 + y + 212 - k * 52).setScale(.7); return c; });
+      L.fg = this.add.image(x + 46, y + 112, paint(this, 'ctr' + i, 50, 136, () => {})).setOrigin(0).setScale(1 / S).setDepth(100 + y + 226);
+      L.plus = this.add.image(x + LOT.w / 2, y + 218, paint(this, 'plus', 64, 64, c => { oval(c, 32, 30, 26, 26, '#2c9c55', INK, 3.5); oval(c, 32, 28, 23, 22, '#4fd07a'); box(c, 27, 14, 10, 30, 4, '#fff'); box(c, 17, 24, 30, 10, 4, '#fff'); })).setScale(1 / S).setDepth(12);
       this.tweens.add({ targets: L.plus, scale: 1.14 / S, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      const b = L.coin = this.add.container(x + LOT.w / 2, LOT.y - 50).setDepth(2000).setVisible(false);
+      const b = L.coin = this.add.container(x + 52, y + 62).setDepth(2000).setVisible(false);
       paint(this, 'bubble', 92, 100, c => { c.beginPath(); c.moveTo(34, 76); c.lineTo(46, 96); c.lineTo(58, 76); fs(c, '#fff', INK, 4); oval(c, 46, 44, 40, 40, '#fff', INK, 4); c.beginPath(); c.moveTo(37, 78); c.lineTo(46, 91); c.lineTo(55, 78); fs(c, '#fff'); });
       L.coinImg = part(this, 'coin', 0, -4).setScale(1.25 / S);
       L.coinTxt = txt(this, 0, 27, '', 23, '#fff', { stroke: INK, sw: 7, res: 2 });
@@ -507,7 +475,7 @@ function defineScenes() {
       return L;
     }
     setupCamera() {
-      const cam = this.cameras.main; cam.setOrigin(0, 0); this.z = 1; cam.setZoom(RES); cam.setScroll(0, 0);
+      const cam = this.cameras.main; cam.setOrigin(0, 0); this.z = 1; this.pad = 0; cam.setZoom(RES); cam.setScroll(0, 0);
       this.input.addPointer(1); let d = null, pinch = null;
       this.input.on('pointerdown', p => { d = { id: p.id, x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY, moved: false }; });
       this.input.on('pointermove', p => {
@@ -521,7 +489,7 @@ function defineScenes() {
         if (d && p.isDown && p.id === d.id) {
           const dx = (p.x - d.x) / RES, dy = (p.y - d.y) / RES;
           if (Math.hypot(dx, dy) > CONFIG.camera.tapSlop) d.moved = true;
-          if (d.moved) { cam.setScroll(d.sx - dx / this.z, d.sy - dy / this.z); this.clampCam(); }
+          if (d.moved) { if (this.slide) this.slide.stop(); cam.setScroll(d.sx - dx / this.z, d.sy - dy / this.z); this.clampCam(); }
         } else if (!p.wasTouch) { const w = this.toWorld(p); this.game.canvas.style.cursor = this.hit(w.x, w.y) ? 'pointer' : 'default'; }
       });
       this.input.on('pointerup', p => { if (d && p.id === d.id && !d.moved) { const w = this.toWorld(p); this.tap(w.x, w.y); } d = null; pinch = null; });
@@ -534,10 +502,16 @@ function defineScenes() {
       this.z = Phaser.Math.Clamp(z, CONFIG.camera.minZoom, CONFIG.camera.maxZoom); c.setZoom(RES * this.z);
       c.setScroll(w.x - px / (RES * this.z), w.y - py / (RES * this.z)); this.clampCam();
     }
-    clampCam() { const c = this.cameras.main, k = 1 - 1 / this.z; c.setScroll(Phaser.Math.Clamp(c.scrollX, 0, W * k), Phaser.Math.Clamp(c.scrollY, 0, H * k)); }
+    clampCam() { const c = this.cameras.main, k = 1 - 1 / this.z; c.setScroll(Phaser.Math.Clamp(c.scrollX, 0, W * k), Phaser.Math.Clamp(c.scrollY, 0, H * k + this.pad)); }
+    /* Slide the map so an open sheet never hides its shop; focus(null) slides back. */
+    focus(i) {
+      const c = this.cameras.main, sheet = 470 / this.z, view = H / this.z; this.pad = i === null ? 0 : sheet; let y = c.scrollY;
+      if (i !== null) { const over = lotY(i) + LOT.h + 14 - (y + view - sheet); if (over > 0) y += over; } else y = Math.min(y, H - view);
+      if (this.slide) this.slide.stop(); if (y !== c.scrollY) this.slide = this.tweens.add({ targets: c, scrollY: y, duration: 260, ease: 'Sine.out' });
+    }
     hit(x, y) {
       for (let i = 0; i < LOTS; i++) { const c = this.lots[i].coin; if (c.visible && Math.abs(x - c.x) < 52 && Math.abs(y - c.y) < 56) return { coin: i }; }
-      if (y > LOT.y && y < LOT.y + LOT.h) { const i = Math.floor((x - LOT.x0) / LOT.w); if (i >= 0 && i < LOTS) return { lot: i }; }
+      for (let i = 0; i < LOTS; i++) if (x > lotX(i) && x < lotX(i) + LOT.w && y > lotY(i) && y < lotY(i) + LOT.h) return { lot: i };
       return null;
     }
     tap(x, y) {
@@ -551,16 +525,16 @@ function defineScenes() {
     /* ----- painting ----- */
     repaintLot(i) {
       const s = state.lots[i], L = this.lots[i];
-      paint(this, 'lot' + i, LOT.w, LOT.h, c => s ? drawShop(c, s) : drawEmptyLot(c, i));
+      paint(this, 'lot' + i, LOT.w, LOT.h, c => s ? drawShop(c, s, i) : drawEmptyLot(c, i));
       L.plus.setVisible(!s); L.fg.setVisible(!!s); L.staff.forEach((c, k) => c.setVisible(!!s && (k === 0 || tierOf(s.spd) >= 2)));
       if (s) {
-        paint(this, 'ctr' + i, 92, 84, c => drawCounter(c, s)); const col = parseInt(CONFIG.shops[s.type].color.slice(1), 16);
+        paint(this, 'ctr' + i, 50, 136, c => drawCounter(c, s)); const col = parseInt(CONFIG.shops[s.type].color.slice(1), 16);
         L.staff.forEach((c, k) => dress(c, (SHOPS.indexOf(s.type) * 2 + k * 5 + 1) % HEADS, 'staff', col, 0x3c4a7a));
       }
       this.updateCoin(i);
     }
     repaintAll() {
-      paint(this, 'facade', W, 702, drawFacade); state.lots.forEach((_, i) => this.repaintLot(i)); const lit = openCount() * 2;
+      paint(this, 'plan', W, 924, drawPlan); state.lots.forEach((_, i) => this.repaintLot(i)); const lit = openCount() * 2;
       this.letters.forEach((l, i) => { l.lit = i < lit; l.setColor(l.lit ? '#ffe98a' : '#8b808a').setAlpha(1); });
     }
     updateCoin(i) {
@@ -591,23 +565,23 @@ function defineScenes() {
       L.coin.setVisible(false); const p = this.toScreen(L.coin.x, L.coin.y); ui.flyCoins(p.x, p.y, amount);
     }
     poof(i, swap) {
-      const x = lotX(i) + LOT.w / 2, y = LOT.y + LOT.h / 2, b = this.lots[i].bg;
+      const x = lotX(i) + LOT.w / 2, y = lotY(i) + LOT.h / 2, b = this.lots[i].bg;
       for (let k = 0; k < 18; k++) {
-        const a = k / 18 * Math.PI * 2, r = rand(20, 60), im = part(this, 'puff', x + Math.cos(a) * r, y + Math.sin(a) * r * 1.7).setScale(.2 / S).setDepth(1950);
-        this.tweens.add({ targets: im, scale: rand(1.6, 2.6) / S, duration: 190, ease: 'Quad.out', onComplete: () => this.tweens.add({ targets: im, x: x + Math.cos(a) * rand(90, 130), y: y + Math.sin(a) * rand(140, 210), scale: 0, alpha: .3, duration: rand(380, 620), ease: 'Quad.in', onComplete: () => im.destroy() }) });
+        const a = k / 18 * Math.PI * 2, r = rand(30, 110), im = part(this, 'puff', x + Math.cos(a) * r, y + Math.sin(a) * r).setScale(.2 / S).setDepth(1950);
+        this.tweens.add({ targets: im, scale: rand(2, 3.2) / S, duration: 190, ease: 'Quad.out', onComplete: () => this.tweens.add({ targets: im, x: x + Math.cos(a) * rand(150, 210), y: y + Math.sin(a) * rand(130, 190), scale: 0, alpha: .3, duration: rand(380, 620), ease: 'Quad.in', onComplete: () => im.destroy() }) });
       }
-      this.time.delayedCall(190, () => { swap(); this.tweens.killTweensOf(b); b.setScale(.9 / S, 1.1 / S); this.tweens.add({ targets: b, scaleX: 1 / S, scaleY: 1 / S, duration: 620, ease: 'Elastic.out' }); this.sparkle(i); });
+      this.time.delayedCall(190, () => { swap(); this.tweens.killTweensOf(b); b.setScale(.9 / S); this.tweens.add({ targets: b, scaleX: 1 / S, scaleY: 1 / S, duration: 620, ease: 'Elastic.out' }); this.sparkle(i); });
     }
     sparkle(i) {
       paint(this, 'spark', 30, 30, c => star(c, 15, 15, 12, '#ffe169', INK));
-      for (let k = 0; k < 7; k++) { const im = this.add.image(lotX(i) + rand(20, LOT.w - 20), LOT.y + rand(70, 260), 'spark').setScale(0).setDepth(1960); this.tweens.add({ targets: im, scale: rand(.8, 1.4) / S, y: '-=34', angle: 90, duration: 300, delay: k * 35, yoyo: true, onComplete: () => im.destroy() }); }
+      for (let k = 0; k < 7; k++) { const im = this.add.image(lotX(i) + rand(20, LOT.w - 20), lotY(i) + rand(70, 260), 'spark').setScale(0).setDepth(1960); this.tweens.add({ targets: im, scale: rand(.8, 1.4) / S, y: '-=34', angle: 90, duration: 300, delay: k * 35, yoyo: true, onComplete: () => im.destroy() }); }
     }
 
     /* ----- visitors ----- */
     spawn() {
       const c = this.pool.pop() || makeChibi(this), head = Phaser.Math.Between(0, HEADS - 1), girl = [1, 2, 4, 8, 9].includes(head);
       dress(c, head, girl && Math.random() < .6 ? 'dress' : 'tee', pick(TEES), pick(PANTS));
-      const left = Math.random() < .5, v = { c, x: left ? -30 : W + 30, y: rand(HALL.y + 60, HALL.y + HALL.h - 10), exit: Math.random() < .5 ? -40 : W + 40, speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), lot: -1, queued: false, size: head === 8 ? .78 : rand(.9, 1) };
+      const left = Math.random() < .5, v = { c, x: left ? -30 : W + 30, y: rand(HALL.y + 56, HALL.y + HALL.h - 12), exit: Math.random() < .5 ? -40 : W + 40, speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), out: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8) };
       v.lane = v.y; c.setVisible(true).setAlpha(1).setPosition(v.x, v.y); this.visitors.push(v);
     }
     plan() {
@@ -619,7 +593,7 @@ function defineScenes() {
       return out;
     }
     clearVisitors() { this.visitors = []; this.lots.forEach(L => { L.queue = []; }); }
-    emote(v, frame) { const im = part(this, frame, v.x, v.y - 100).setScale(0).setDepth(1800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
+    emote(v, frame) { const im = part(this, frame, v.x, v.y - 84).setScale(0).setDepth(1800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
     stepVisitor(v, dt) {
       let tx = v.exit, ty = v.lane, walking = true;
       if (v.queued) {
@@ -628,6 +602,8 @@ function defineScenes() {
           walking = false; v.c.scaleX = -v.size;                               // face the counter
           if (k === 0) { L.t += dt; if (L.t >= serveOf(state.lots[v.lot])) this.sale(v); }
         }
+      } else if (v.out.length) {                                               // leave through the door, back to the hall
+        ({ x: tx, y: ty } = v.out[0]); if (Math.hypot(tx - v.x, ty - v.y) < 3) v.out.shift();
       } else if (v.plan.length) {
         const i = v.plan[0]; tx = queueSpot(i, 0).x;
         if (Math.abs(tx - v.x) < 4) {
@@ -646,10 +622,10 @@ function defineScenes() {
     }
     sale(v) {
       const i = v.lot, L = this.lots[i], s = state.lots[i], got = Math.min(rentOf(s), Math.max(0, rentCap(s) - s.pending));
-      L.queue.shift(); L.t = 0; v.queued = false; v.lot = -1; s.pending += got; this.earned += got;
+      L.queue.shift(); L.t = 0; v.queued = false; v.lot = -1; v.out = [{ x: exitX(i), y: v.y }, { x: exitX(i), y: v.lane }]; s.pending += got; this.earned += got;
       v.c.p.bag.setVisible(true).setTint(parseInt(CONFIG.shops[s.type].color.slice(1), 16)); this.emote(v, 'heart');
       const w = L.staff[L.staff[1].visible && Math.random() < .5 ? 1 : 0]; if (!this.tweens.isTweening(w)) this.tweens.add({ targets: w, y: '-=12', duration: 110, yoyo: true, ease: 'Quad.out' });
-      if (got > 0) { const im = part(this, 'coin', lotX(i) + 62, LOT.y + 225).setScale(.45 / S).setDepth(1850); this.tweens.add({ targets: im, x: L.coin.x, y: L.coin.y, duration: 480, ease: 'Cubic.in', onComplete: () => { im.destroy(); this.updateCoin(i); if (L.coin.visible && !this.tweens.isTweening(L.coinImg)) this.tweens.add({ targets: L.coinImg, scale: 1.45 / S, duration: 90, yoyo: true }); } }); }
+      if (got > 0) { const im = part(this, 'coin', lotX(i) + 66, lotY(i) + 180).setScale(.45 / S).setDepth(1850); this.tweens.add({ targets: im, x: L.coin.x, y: L.coin.y, duration: 480, ease: 'Cubic.in', onComplete: () => { im.destroy(); this.updateCoin(i); if (L.coin.visible && !this.tweens.isTweening(L.coinImg)) this.tweens.add({ targets: L.coinImg, scale: 1.45 / S, duration: 90, yoyo: true }); } }); }
     }
 
     /* One simulation step. Kept apart from rendering so it can be tested at speed. */
@@ -669,15 +645,15 @@ function defineScenes() {
       this.letters.forEach((l, i) => { if (!l.lit && i === openCount() * 2) l.setColor(Math.sin(time / 130) + Math.sin(time / 47) > 1.1 ? '#ffe98a' : '#8b808a'); });
       const g = this.bars.clear();
       this.lots.forEach((L, i) => {
-        L.coin.y = LOT.y - 50 + Math.sin(time / 320 + i) * 4; L.staff.forEach((c, k) => { if (c.visible) pose(c, time / 90 + k * 2 + i, false); });
-        if (L.queue.length && L.t > 0 && state.lots[i]) { const x = lotX(i) + 12, y = LOT.y + 308, f = Math.min(1, L.t / serveOf(state.lots[i])); g.fillStyle(0x4a2740).fillRoundedRect(x, y, 62, 12, 6).fillStyle(0xffffff).fillRoundedRect(x + 2.5, y + 2.5, 57, 7, 3.5).fillStyle(0x4fd07a).fillRoundedRect(x + 2.5, y + 2.5, Math.max(7, 57 * f), 7, 3.5); }
+        L.coin.y = lotY(i) + 62 + Math.sin(time / 320 + i) * 4; L.staff.forEach((c, k) => { if (c.visible) pose(c, time / 90 + k * 2 + i, false); });
+        if (L.queue.length && L.t > 0 && state.lots[i]) { const x = lotX(i) + 36, y = lotY(i) + 244, f = Math.min(1, L.t / serveOf(state.lots[i])); g.fillStyle(0x4a2740).fillRoundedRect(x, y, 62, 12, 6).fillStyle(0xffffff).fillRoundedRect(x + 2.5, y + 2.5, 57, 7, 3.5).fillStyle(0x4fd07a).fillRoundedRect(x + 2.5, y + 2.5, Math.max(7, 57 * f), 7, 3.5); }
       });
       // tutorial pointer
       let at = null;
       if (state.lang && ui && !ui.sheetOpen) {
-        if (state.hint === 0) at = { x: lotX(0) + LOT.w / 2, y: LOT.y + 222 };
+        if (state.hint === 0) at = { x: lotX(0) + LOT.w / 2, y: lotY(0) + 236 };
         if (state.hint === 1) { const L = this.lots.find(l => l.coin.visible); if (L) at = { x: L.coin.x + 12, y: L.coin.y + 44 }; }
-        if (state.hint === 2) { const i = state.lots.findIndex(l => l && TRACKS.some(k => l[k] < CONFIG.maxLevel && state.money >= upgradeCost(l, k))); if (i >= 0) at = { x: lotX(i) + 90, y: LOT.y + 150 }; }
+        if (state.hint === 2) { const i = state.lots.findIndex(l => l && TRACKS.some(k => l[k] < CONFIG.maxLevel && state.money >= upgradeCost(l, k))); if (i >= 0) at = { x: lotX(i) + 250, y: lotY(i) + 170 }; }
       }
       this.hand.setVisible(!!at); if (at) this.hand.setPosition(at.x, at.y + Math.abs(Math.sin(time / 260)) * 16); if (ui) ui.setHint(at ? t('hint' + state.hint) : '');
     }
@@ -721,8 +697,8 @@ function defineScenes() {
       const bg = this.add.image(0, 0, paint(this, 'sheet' + h, W, h + 30, c => { box(c, 3, 3, W - 6, h + 60, 34, '#fff3dc', INK, 5); box(c, W / 2 - 40, 15, 80, 8, 4, '#dcbfa0'); })).setOrigin(0).setScale(1 / S).setInteractive();
       s.add(bg); s.add(this.button(W - 52, 50, 64, 62, '×', '#e8553a', () => this.closeSheet(), 38)); if (anim) this.tweens.add({ targets: s, y, duration: 260, ease: 'Back.out', easeParams: [.8] }); return s;
     }
-    closeSheet() { if (!this.sheetOpen) return; const s = this.sheet; this.sheet = null; this.sheetOpen = false; this.live = []; this.tweens.add({ targets: s, y: H + 20, duration: 170, ease: 'Quad.in', onComplete: () => s.destroy() }); }
-    openLot(i) { state.lots[i] ? this.shopSheet(i, true) : this.lotSheet(i); }
+    closeSheet() { if (!this.sheetOpen) return; world.focus(null); const s = this.sheet; this.sheet = null; this.sheetOpen = false; this.live = []; this.tweens.add({ targets: s, y: H + 20, duration: 170, ease: 'Quad.in', onComplete: () => s.destroy() }); }
+    openLot(i) { world.focus(i); state.lots[i] ? this.shopSheet(i, true) : this.lotSheet(i); }
 
     lotSheet(i) {
       const s = this.makeSheet(470, true); s.add(txt(this, 30, 50, t('pick'), 34, INK, { ox: 0 }));
