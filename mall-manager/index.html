@@ -117,6 +117,11 @@ floors: [                         // one entry per floor; cost and rent multiply
     mood: 0.06, refuse: 0.03,        // customer satisfaction gained by helping, lost by refusing
     hintSec: 30                      // after this long the map starts to point at what is missing
   },
+  shelf: {                           // the medicine shelf game in Makcik Senah's story
+    rounds: [[4, 5, 6], [5, 6, 8]],  // medicines on each shelf: first time, then every time after
+    lookSec: 1, peeks: 1, peekSec: 1.5,   // seconds to look per medicine, extra looks per shelf and how long they last
+    bonus: 0.25                      // extra thanks for each star after the first
+  },
   offline: { maxHours: 4, minSec: 120, share: 0.2, visits: 2, maxSalesPerSec: 1.8 },
   crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
   plaza: {                         // one open space to the right of the mall; the player picks what to hold there
@@ -209,6 +214,7 @@ const TEXT = {
     tag_student: 'Bajet student je ni.', tag_family: 'Anak dah merengek.', tag_elder: 'Kesian orang tua, nak.', tag_office: 'Lunch sejam je, boss.', tag_rider: 'Order dah menunggu!', tag_tourist: 'I love Malaysia!', tag_influencer: 'Nanti I post, tau.', tag_vip: 'I biasa yang terbaik.',
     w_shop: 'Takde {s} ke kat sini?', w_floor: 'Kedai sikit sangat. Tambahlah tingkat.', w_parking: 'Susah betul nak cari parking!', w_escalator: 'Escalator macam siput.', w_lift: 'Kaki sakit. Perlu lif yang bagus.', w_aircond: 'Panasnya dalam mall ni!', w_toilet: 'Tandas tak selesa langsung.', w_surau: 'Perlu surau yang selesa.', w_cleaner: 'Sampah merata-rata!', w_guard: 'Tak rasa selamat. Mana guard?', w_info: 'Saya sesat. Nak tanya siapa?', w_speed: 'Beratur lama gila kat {s}!', w_decor: '{s} nampak biasa je. Hiaslah sikit.', w_ok: 'Seronok datang sini!',
     needHelp: 'Ada orang perlukan bantuan!', helped: 'Terima kasih!', skip: 'Langkau', p_help: 'Manager Mall Kita tolong saya tadi. Baik betul orangnya!',
+    shelfLook: 'Ingat kedudukan ubat!', shelfFall: 'Alamak! Tongkat makcik terlanggar rak!', shelfPut: 'Letak semua ikut susunan asal', shelfWrong: '{n} salah tempat. Cuba lagi!', shelfRight: 'Betul semua!', shelfPeek: 'Tengok sekali lagi', shelfN: 'Rak {n}/{m}', shelfDone: 'Siap',
     board: 'Carta Top Mall', boardNote: 'Mall lain dalam carta ini rekaan, bukan pemain sebenar', boardHow: 'Mata naik ikut sewa dikutip dan rating', you: 'AWAK', points: 'mata', placeUp: 'Naik ke tempat #{n}!', placeTop: 'Mall Kita No. 1 di Malaysia!', toNext: 'Lagi {n} mata untuk potong {s}', p_place: 'Mall Kita makin naik dalam Carta Top Mall! Bangga jadi pelanggan.',
     p_thanks: 'Mall ni dengar komplen kami! Terbaik, Mall Kita.',
     marketing: 'Pemasaran', banner: 'Banner', sosmed: 'Media sosial', atrium: 'Event atrium', rank: 'Pangkat', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
@@ -257,6 +263,7 @@ const TEXT = {
     tag_student: 'I am on a student budget.', tag_family: 'The kids are fussing.', tag_elder: 'Have pity on old folks.', tag_office: 'I only get an hour.', tag_rider: 'My order is waiting!', tag_tourist: 'I love Malaysia!', tag_influencer: 'I will post about it.', tag_vip: 'I expect the best.',
     w_shop: 'Is there no {s} here?', w_floor: 'So few shops. Add another floor.', w_parking: 'It is so hard to park here!', w_escalator: 'The escalator is so slow.', w_lift: 'My legs hurt. We need a good lift.', w_aircond: 'It is so hot in here!', w_toilet: 'The toilets are not nice at all.', w_surau: 'We need a comfortable surau.', w_cleaner: 'Rubbish everywhere!', w_guard: 'I do not feel safe. Any guards?', w_info: 'I am lost. Who can I ask?', w_speed: 'The queue at {s} is so long!', w_decor: '{s} looks so plain. Decorate it.', w_ok: 'I love coming here!',
     needHelp: 'Someone needs your help!', helped: 'Thank you!', skip: 'Skip', p_help: 'The manager of Mall Kita helped me today. So kind!',
+    shelfLook: 'Remember where each one goes!', shelfFall: 'Oh no! Her cane hit the shelf!', shelfPut: 'Put them all back in order', shelfWrong: '{n} in the wrong place. Try again!', shelfRight: 'All correct!', shelfPeek: 'Look once more', shelfN: 'Shelf {n}/{m}', shelfDone: 'Done',
     board: 'Top Mall Chart', boardNote: 'The other malls are made up, not real players', boardHow: 'Points grow with rent collected and rating', you: 'YOU', points: 'points', placeUp: 'Up to place #{n}!', placeTop: 'Mall Kita is No. 1 in Malaysia!', toNext: '{n} more points to pass {s}', p_place: 'Mall Kita is climbing the Top Mall Chart! Proud to shop here.',
     p_thanks: 'This mall listens to our complaints! Well done, Mall Kita.',
     marketing: 'Marketing', banner: 'Banner', sosmed: 'Social media', atrium: 'Atrium events', rank: 'Career', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
@@ -295,7 +302,7 @@ const lotCount = floors => Math.min(floors, FUN_FLOOR) * PER_FLOOR;            /
 const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP, ...FUN_UP].map(k => [k, 0])), parking: 1 });
 const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null, tales: 0 });
 let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
-let state = null, saveFailed = false, refunded = 0, talk = null;       // talk: the conversation on screen
+let state = null, saveFailed = false, refunded = 0, talk = null, shelf = null;       // talk: the conversation on screen; shelf: the shelf game
 
 function loadState() {
   let s = freshState();
@@ -1196,15 +1203,30 @@ function drawBack(c, warm, col) {
   c.globalAlpha = .2; for (const x of [300, 420]) poly(c, [[x, 360], [x + 60, 360], [x - 200, H], [x - 460, H]], '#fff8d0'); c.globalAlpha = 1; const g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, 'rgba(120,20,90,0)'); g.addColorStop(1, 'rgba(120,20,90,.4)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
 }
 
+function ribbon(c) { poly(c, [[6, 30], [74, 30], [74, 96], [6, 96], [28, 63]], '#c22f5e', INK, 4.5); poly(c, [[574, 30], [506, 30], [506, 96], [574, 96], [552, 63]], '#c22f5e', INK, 4.5); box(c, 46, 8, 488, 78, 16, '#ff5d9a', INK, 5); rr(c, 56, 17, 468, 60, 10); fs(c, null, '#ffd9e6', 3.5); for (const x of [46, 534]) star(c, x, 47, 17, '#ffd02e', INK); }
+function skipPlate(c) { box(c, 5, 5, 140, 58, 29, '#ff5d9a', '#fff', 7); for (const x of [104, 118]) poly(c, [[x, 23], [x + 14, 34], [x, 45]], '#fff'); }
+/* Things on the medicine shelf, each with its own shape and colour. 120 x 130, standing on the bottom edge. */
+const MEDS = {
+  syrup: c => { box(c, 44, 8, 32, 24, 6, '#fff', INK, 4); curve(c, [[46, 32], [74, 32], [74, 44], [94, 50, 94, 68], [94, 124], [26, 124], [26, 68], [26, 50, 46, 44]], '#a8562c', INK, 4.5); box(c, 27, 70, 66, 38, 0, '#ff6b5e', INK, 3); oval(c, 60, 89, 12, 12, '#fff'); stroke(c, [[36, 62], [36, 58, 42, 54]], '#e0a070', 5); },
+  pills: c => { box(c, 30, 14, 60, 26, 7, '#fff', INK, 4.5); for (const x of [42, 54, 66, 78]) stroke(c, [[x, 20], [x, 34]], '#c9cfdd', 3); box(c, 34, 40, 52, 84, 10, '#ffa23a', INK, 4.5); box(c, 35, 62, 50, 36, 0, '#fff7e0', INK, 3); box(c, 54, 68, 12, 24, 0, '#35b5a5'); box(c, 48, 74, 24, 12, 0, '#35b5a5'); },
+  carton: c => { box(c, 20, 34, 80, 90, 6, '#4f8fe8', INK, 4.5); box(c, 20, 34, 80, 20, 5, '#3568b8', INK, 4); oval(c, 60, 86, 25, 25, '#fff'); box(c, 54, 70, 12, 32, 2, '#e8303f'); box(c, 44, 80, 32, 12, 2, '#e8303f'); },
+  tube: c => { poly(c, [[32, 12], [88, 12], [80, 96], [40, 96]], '#6fd08c', INK, 4.5); stroke(c, [[32, 20], [88, 20]], '#3a9a5c', 5); box(c, 42, 96, 36, 28, 5, '#fff', INK, 4.5); oval(c, 60, 54, 15, 19, '#fff', INK, 3); stroke(c, [[60, 66], [60, 50, 68, 42]], '#3a9a5c', 4); },
+  strip: c => { box(c, 26, 18, 68, 106, 9, '#dfe4ee', INK, 4.5); for (const y of [38, 71, 104]) for (const x of [44, 76]) { oval(c, x, y, 11, 12, '#ff8fb5', INK, 3); oval(c, x - 3, y - 4, 3.5, 3, '#fff'); } },
+  plaster: c => { box(c, 14, 50, 92, 74, 10, '#ffd45e', INK, 4.5); box(c, 14, 50, 92, 22, 9, '#f0b429', INK, 4); c.save(); c.translate(60, 98); c.rotate(-.35); box(c, -34, -12, 68, 24, 12, '#eebb90', INK, 3.5); box(c, -11, -11, 22, 22, 3, '#ffe6cc', INK, 2.5); c.restore(); },
+  balm: c => { box(c, 26, 58, 68, 24, 7, '#d83a4a', INK, 4.5); box(c, 30, 82, 60, 42, 10, '#2f9e6a', INK, 4.5); star(c, 60, 103, 15, '#ffe169', INK); },
+  drops: c => { curve(c, [[52, 34], [50, 8, 60, 6], [70, 8, 68, 34]], '#8b62d9', INK, 4); box(c, 44, 32, 32, 16, 4, '#8b62d9', INK, 4); box(c, 34, 48, 52, 76, 14, '#a9e4f5', INK, 4.5); curve(c, [[60, 68], [78, 92, 60, 104], [42, 92, 60, 68]], '#3b8fd0', INK, 3); },
+  vitamin: c => { box(c, 36, 10, 48, 20, 6, '#2d2438', INK, 4); curve(c, [[36, 30], [84, 30], [100, 42, 100, 60], [100, 124], [20, 124], [20, 60], [20, 42, 36, 30]], '#fff', INK, 4.5); box(c, 21, 62, 78, 44, 0, '#8ed04a', INK, 3); oval(c, 60, 84, 16, 16, '#ff9d2e', INK, 3); for (const a of [0, 1.05, 2.1]) stroke(c, [[60 - Math.cos(a) * 11, 84 - Math.sin(a) * 11], [60 + Math.cos(a) * 11, 84 + Math.sin(a) * 11]], '#ffe169', 2.5); }
+};
+
 /* ============================ Side stories ============================ */
 /* who walks the mall with a "!", what they say, and what the player then does for them.
    task: guide = take them to a shop, find = spot someone in the crowd, items = pick things up, sweep = clear rubbish */
 const STORIES = [
   { k: 'makcik', warm: 1, npc: { head: 11, body: 'dress', col: 0x8f6bd1, tool: 'cane', x: -21, pace: 24, size: .8 }, task: { type: 'guide', shops: ['farmasi', 'runcit'] },
     ms: { name: 'Makcik Senah', title: 'Ubat Untuk Cucu', intro: [['tired', 'Aduh... penatnya kaki makcik ni, nak.'], ['tired', 'Makcik datang naik bas sorang-sorang. Dah tiga kali pusing, tak jumpa-jumpa kedai.'], ['sad', 'Cucu makcik demam kat rumah. Makcik nak cari barang kat {s} je. Boleh tolong tunjukkan?']],
-      yes: 'Jom makcik, saya bawakan', no: 'Maaf, saya sibuk', go: ['happy', 'Alhamdulillah, baiknya kamu! Jalan perlahan-lahan ya, nak.'], bye: ['sad', 'Takpelah, nak. Makcik cari sendiri.'], task: 'Tap {s} untuk bawa Makcik Senah', end: [['happy', 'Ha, jumpa pun! Terima kasih banyak, nak.'], ['happy', 'Manager mall lain tak pernah tegur makcik. Kamu lain. Nah, ambil ni buat belanja!']] },
+      yes: 'Jom makcik, saya bawakan', no: 'Maaf, saya sibuk', go: ['happy', 'Alhamdulillah, baiknya kamu! Jalan perlahan-lahan ya, nak.'], bye: ['sad', 'Takpelah, nak. Makcik cari sendiri.'], task: 'Tap {s} untuk bawa Makcik Senah', shelf: ['happy', 'Ha, ni pun rak ubatnya! Tengok elok-elok susunan dia ya, nak.'], end: [['happy', 'Ubat cucu makcik pun dah jumpa! Terima kasih banyak, nak.'], ['happy', 'Manager mall lain tak pernah tegur makcik. Kamu lain. Nah, ambil ni buat belanja!']] },
     en: { name: 'Makcik Senah', title: 'Medicine for a Grandchild', intro: [['tired', 'Oh dear... my poor old legs.'], ['tired', 'I came here alone by bus. I have been round three times and still cannot find the shop.'], ['sad', 'My grandchild has a fever at home. I only need a few things from {s}. Could you show me the way?']],
-      yes: 'Come, I will take you', no: 'Sorry, I am busy', go: ['happy', 'Bless you, how kind! Let us walk slowly, dear.'], bye: ['sad', 'Never mind, dear. I will look for it myself.'], task: 'Tap {s} to take Makcik Senah there', end: [['happy', 'Here it is! Thank you so much, dear.'], ['happy', 'No other manager ever stopped for me. You are different. Here, a little something for you!']] } },
+      yes: 'Come, I will take you', no: 'Sorry, I am busy', go: ['happy', 'Bless you, how kind! Let us walk slowly, dear.'], bye: ['sad', 'Never mind, dear. I will look for it myself.'], task: 'Tap {s} to take Makcik Senah there', shelf: ['happy', 'Ah, here is the medicine shelf! Look carefully at how it is arranged, dear.'], end: [['happy', 'I have my grandchild\'s medicine now! Thank you so much, dear.'], ['happy', 'No other manager ever stopped for me. You are different. Here, a little something for you!']] } },
   { k: 'adik', warm: 0, npc: { head: 8, body: 'tee', col: 0xffd45e, pace: 34, size: .56 }, task: { type: 'find', who: 'ibu', npc: { head: 2, body: 'dress', col: 0x8d5fd0, pace: 46, size: .8 } },
     ms: { name: 'Adik Comel', title: 'Ibu Kat Mana?', intro: [['sad', 'Uwaaa... Ibu! Ibu kat mana?'], ['sad', 'Adik tengok belon je tadi. Bila pusing, Ibu dah takde...'], ['sad', 'Ibu pakai tudung pink, baju ungu. Abang Manager tolong cari Ibu, boleh?']],
       yes: 'Jangan nangis, kita cari Ibu', no: 'Tunggu sini dulu ya', go: ['happy', 'Betul ke? Teddy pun nak ikut cari!'], bye: ['sad', 'Okey... Adik tunggu sini.'], task: 'Cari Ibu: tudung pink, baju ungu', end: [['happy', 'Ya Allah, anak Ibu! Puas Ibu cari merata tempat!', 'ibu', 'Ibu'], ['happy', 'Terima kasih, Abang Manager! Teddy pun cakap terima kasih!'], ['happy', 'Mall ni memang jaga pelanggan. Nanti saya cerita kat semua kawan saya.', 'ibu', 'Ibu']] },
@@ -1729,8 +1751,13 @@ function defineScenes() {
       st.phase = 'end'; this.time.delayedCall(500, () => this.thanks());
     }
     walkThere() { const st = this.story, i = st.lot, a = st.who, y0 = lotY(i); st.phase = 'walk'; a.way = [[exitX(i), a.y], [exitX(i), isTop(i) ? y0 + LOT.h - 26 : y0 + 60]]; ui.toast(t(state.lots[i].type) + '!'); }
-    thanks() {
-      if (!this.story) return; if (ui) { ui.closePhone(); ui.closeSheet(); } const q = CONFIG.stories, gift = Math.max(q.minGift, Math.round(offlineRate() * q.giftSec));
+    /* The medicine shelf: a word first, then the game, then the thank-you scene. */
+    shelfGame() {
+      const st = this.story; if (!st) return; ui.closePhone(); ui.closeSheet();
+      this.talk([st.q[state.lang].shelf], null, () => { this.scene.launch('Shelf', { q: st.q, again: Math.floor(state.tales / STORIES.length), done: n => this.thanks(n) }); this.scene.pause('World'); this.scene.pause('UI'); });
+    }
+    thanks(stars = 1) {
+      if (!this.story) return; if (ui) { ui.closePhone(); ui.closeSheet(); } const q = CONFIG.stories, gift = Math.max(q.minGift, Math.round(offlineRate() * q.giftSec)) * (1 + Math.max(0, stars - 1) * CONFIG.shelf.bonus) | 0;
       this.talk(this.story.q[state.lang].end, null, () => { state.money += gift; state.mood = Math.min(1, state.mood + q.mood); state.tales++; addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
     }
     endStory() {
@@ -1748,7 +1775,7 @@ function defineScenes() {
       if (st.phase === 'task' && st.q.task.type === 'sweep' && this.litter.length < st.need - st.n) this.drop({ x: rand(90, 630), y: floorY(st.who.f) + rand(610, 730), f: st.who.f });   // staff may have swept some: keep enough to finish
       for (const a of this.cast) {
         a.phase += dt * (3 + a.npc.pace / 9); let moving = true;
-        if (a.way) { const [x, y] = a.way[0], d = Math.hypot(x - a.x, y - a.y), m = Math.max(70, a.npc.pace) * dt; if (d <= m) { a.x = x; a.y = y; a.way.shift(); if (!a.way.length) { a.way = null; st.phase = 'end'; this.time.delayedCall(250, () => this.thanks()); } } else { a.x += (x - a.x) / d * m; a.y += (y - a.y) / d * m; if (Math.abs(x - a.x) > 2) a.dir = Math.sign(x - a.x); } }
+        if (a.way) { const [x, y] = a.way[0], d = Math.hypot(x - a.x, y - a.y), m = Math.max(70, a.npc.pace) * dt; if (d <= m) { a.x = x; a.y = y; a.way.shift(); if (!a.way.length) { a.way = null; st.phase = 'end'; this.time.delayedCall(250, () => this.shelfGame()); } } else { a.x += (x - a.x) / d * m; a.y += (y - a.y) / d * m; if (Math.abs(x - a.x) > 2) a.dir = Math.sign(x - a.x); } }
         else if (st.phase === 'end') moving = false; else if (a.rest > 0) { a.rest -= dt; moving = false; } else { a.x += a.dir * a.npc.pace * dt; if (a.x < 80 || a.x > 640) { a.dir = a.x < 80 ? 1 : -1; a.rest = 1; } else if (Math.random() < dt * .16) a.rest = rand(.8, 2); }
         pose(a.c, a.phase, moving); a.c.setPosition(a.x, a.y).setDepth(Z + a.y); a.c.scaleX = a.npc.size * a.dir; a.c.scaleY = a.npc.size; if (a.mark) a.mark.setPosition(a.x, a.y - 92 * a.npc.size - 8);
       }
@@ -2251,9 +2278,9 @@ function defineScenes() {
       this.line = txt(this, 66, 980, '', 33, '#fff', { ox: 0, oy: 0, wrap: 588, align: 'left', ls: -2 }).setShadow(0, 2, 'rgba(90,0,40,.6)', 3);
       this.more = this.add.image(640, 1146, fresh('talkMore', 40, 34, c => poly(c, [[5, 5], [35, 5], [20, 29]], '#fff', '#d81b70', 4))).setScale(1 / S).setVisible(false); this.tweens.add({ targets: this.more, y: 1154, duration: 420, yoyo: true, repeat: -1 });
       // the name of the story, on a ribbon across the top
-      { const c = this.add.container(W / 2, 148), im = this.add.image(0, 0, fresh('talkTitle', 580, 104, c => { poly(c, [[6, 30], [74, 30], [74, 96], [6, 96], [28, 63]], '#c22f5e', INK, 4.5); poly(c, [[574, 30], [506, 30], [506, 96], [574, 96], [552, 63]], '#c22f5e', INK, 4.5); box(c, 46, 8, 488, 78, 16, '#ff5d9a', INK, 5); rr(c, 56, 17, 468, 60, 10); fs(c, null, '#ffd9e6', 3.5); for (const x of [46, 534]) star(c, x, 47, 17, '#ffd02e', INK); })).setScale(1 / S);
+      { const c = this.add.container(W / 2, 148), im = this.add.image(0, 0, fresh('talkTitle', 580, 104, c => ribbon(c))).setScale(1 / S);
         this.title = txt(this, 0, -6, q[state.lang].title, 34, '#fff', { stroke: '#b01d58', sw: 8 }); c.add([im, this.title]).setScale(.6).setAlpha(0); this.tweens.add({ targets: c, scale: 1, alpha: 1, delay: 160, duration: 300, ease: 'Back.out' }); }
-      const sk = this.add.container(634, 54), im = this.add.image(0, 0, fresh('talkSkip', 150, 70, c => { box(c, 5, 5, 140, 58, 29, '#ff5d9a', '#fff', 7); for (const x of [104, 118]) poly(c, [[x, 23], [x + 14, 34], [x, 45]], '#fff'); })).setScale(1 / S).setInteractive({ useHandCursor: true }); im.on('pointerup', () => this.time.delayedCall(0, () => this.skip())); sk.add([im, txt(this, -21, -2, t('skip'), 21, '#fff', { stroke: '#c22f5e', sw: 5 })]);
+      const sk = this.add.container(634, 54), im = this.add.image(0, 0, fresh('talkSkip', 150, 70, c => skipPlate(c))).setScale(1 / S).setInteractive({ useHandCursor: true }); im.on('pointerup', () => this.time.delayedCall(0, () => this.skip())); sk.add([im, txt(this, -21, -2, t('skip'), 21, '#fff', { stroke: '#c22f5e', sw: 5 })]);
       this.cameras.main.fadeIn(220, 255, 240, 246); this.next();
     }
     show(who, mood, shut) { const key = `hero_${who}_${mood}${shut ? '_z' : ''}`; if (this.face === key) return; this.face = key; this.hero.setTexture(this.textures.exists(key) ? key : paint(this, key, HERO.w, HERO.h, c => drawHero(c, who, mood, shut), Math.min(S, 1.6))).setDisplaySize(HERO.w, HERO.h); const small = who === 'adik'; this.hero.setY(small ? H + 110 : H + 30); this.baseY = this.hero.y; this.baseS = this.hero.scaleY; }
@@ -2274,7 +2301,78 @@ function defineScenes() {
       this.hero.setScale(this.hero.scaleX, this.baseS * (1 + Math.sin(time / 620) * .004)); this.blinkT -= dt; if (this.blinkT < 0) { this.show(this.who, this.mood, true); if (this.blinkT < -.13) { this.show(this.who, this.mood, false); this.blinkT = rand(1.8, 4); } }
     }
   }
-  return [World, UI, Talk];
+  /* ============================ Shelf: remember where the medicines stood, then put them back ============================ */
+  class Shelf extends Phaser.Scene {
+    constructor() { super('Shelf'); }
+    create(d) {
+      shelf = this; this.d = d; this.round = 0; this.miss = 0; this.meds = []; this.slots = []; this.held = null; this.picked = null; this.mode = ''; this.closing = false; const k = Math.min(S, 2), q = CONFIG.shelf;
+      this.rounds = q.rounds[Math.min(q.rounds.length - 1, d.again)]; this.cameras.main.setOrigin(0, 0).setZoom(RES).setScroll(0, 0); this.input.setTopOnly(true);
+      this.add.image(0, 0, paint(this, 'shelf_back', W, H, c => {
+        const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#c9f2ea'); g.addColorStop(1, '#8fdccf'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = .35; for (let y = 60, r = 0; y < H; y += 110, r++) for (let x = (r % 2) * 60 + 30; x < W + 40; x += 120) { box(c, x - 6, y - 17, 12, 34, 3, '#fff'); box(c, x - 17, y - 6, 34, 12, 3, '#fff'); } c.globalAlpha = 1;
+        box(c, 26, 298, 668, 506, 26, '#9a5a34', INK, 6); box(c, 46, 318, 628, 466, 14, '#ffe9c9', INK, 5); for (const y of [522, 752]) { box(c, 46, y, 628, 32, 0, '#c9803f', INK, 5); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(50, y + 4, 620, 6); c.fillStyle = 'rgba(90,40,30,.12)'; c.fillRect(49, y - 196 < 320 ? 321 : y - 196, 622, 14); }
+        box(c, 26, 852, 668, 300, 30, '#fff7e6', INK, 6); box(c, 42, 868, 636, 268, 20, '#ffdff0', '#f3a3c8', 4);
+      }, Math.min(k, 1.5))).setOrigin(0).setDisplaySize(W, H);
+      this.add.image(W / 2, 128, paint(this, 'shelf_title', 580, 104, c => ribbon(c))).setScale(1 / S); txt(this, W / 2, 122, d.q[state.lang].title, 34, '#fff', { stroke: '#b01d58', sw: 8 });
+      // the person you are helping, and what to do now
+      this.add.image(92, 236, paint(this, 'shelf_who', 124, 124, c => { c.save(); oval(c, 62, 62, 55, 55, '#ffd9e6'); c.beginPath(); c.arc(62, 62, 55, 0, 7); c.clip(); c.translate(62 - 340 * .29, 66 - 236 * .29); c.scale(.29, .29); drawHero(c, d.q.k, 'happy', false); c.restore(); oval(c, 62, 62, 55, 55, null, '#fff', 8); oval(c, 62, 62, 59, 59, null, INK, 3.5); })).setScale(1 / S).setDepth(3);
+      this.add.image(154, 196, paint(this, 'shelf_say', 540, 82, c => box(c, 4, 4, 532, 74, 24, '#fff', INK, 5))).setOrigin(0).setScale(1 / S); this.say = txt(this, 424, 234, '', 27, INK, { wrap: 490 }); this.bar = this.add.rectangle(184, 263, 480, 7, 0xff5d9a).setOrigin(0, .5);
+      this.count = txt(this, 40, 54, '', 28, '#fff', { ox: 0, stroke: INK, sw: 7 });
+      const sk = this.add.container(634, 48), im = this.add.image(0, 0, paint(this, 'talkSkip', 150, 70, c => skipPlate(c))).setScale(1 / S).setInteractive({ useHandCursor: true }); im.on('pointerup', () => this.time.delayedCall(0, () => this.finish(0))); sk.add([im, txt(this, -21, -2, t('skip'), 21, '#fff', { stroke: '#c22f5e', sw: 5 })]);
+      this.peekBtn = ui.button.call(this, W / 2, 1212, 380, 78, t('shelfPeek'), '#3f8fd8', () => this.peek(), 27).setVisible(false);
+      const at = p => this.cameras.main.getWorldPoint(p.x, p.y); this.input.on('pointerdown', p => { const a = at(p); this.down(a.x, a.y); }); this.input.on('pointermove', p => { if (this.held) { const a = at(p); this.drag(a.x, a.y); } }); const up = p => { const a = at(p); this.up(a.x, a.y); }; this.input.on('pointerup', up); this.input.on('pointerupoutside', up);
+      this.cameras.main.fadeIn(220, 230, 255, 250); this.start();
+    }
+    plate(...a) { return ui.plate.apply(this, a); }
+    start() {
+      for (const m of this.meds) m.im.destroy(); for (const s of this.slots) s.im.destroy(); const n = this.rounds[this.round], top = Math.ceil(n / 2), big = n > 6 ? .94 : 1; this.meds = []; this.slots = []; this.peeks = CONFIG.shelf.peeks; this.picked = this.held = null; this.peekBtn.setVisible(false);
+      for (let i = 0; i < n; i++) { const r = i < top ? 0 : 1, per = r ? n - top : top, x = 360 + ((r ? i - top : i) - (per - 1) / 2) * 610 / Math.max(3, per); this.slots.push({ x, y: r ? 752 : 522, med: null, im: this.add.image(x, r ? 748 : 518, paint(this, 'shelf_slot', 132, 150, c => { c.setLineDash([11, 9]); rr(c, 5, 5, 122, 140, 18); fs(c, 'rgba(255,255,255,.55)', '#c99a6a', 4); c.setLineDash([]); })).setOrigin(.5, 1).setScale(big / S).setVisible(false) }); }
+      const kinds = Phaser.Utils.Array.Shuffle(Object.keys(MEDS)).slice(0, n), rows = n > 4 ? 2 : 1, spots = []; for (let i = 0; i < n; i++) { const r = rows > 1 && i >= top ? 1 : 0, per = rows > 1 ? (r ? n - top : top) : n; spots.push([360 + ((r ? i - top : i) - (per - 1) / 2) * 150, rows > 1 ? 992 + r * 130 : 1066]); } Phaser.Utils.Array.Shuffle(spots);
+      kinds.forEach((k, i) => { const s = this.slots[i], im = this.add.image(s.x, s.y, paint(this, 'shelf_med_' + k, 120, 130, c => MEDS[k](c))).setOrigin(.5, 126 / 130).setDepth(5); this.meds.push({ k, im, home: i, slot: null, spot: spots[i], size: rows > 1 ? .9 : 1, fixed: false }); im.setScale(big / S); }); this.big = big;
+      this.mode = 'look'; this.left = this.total = n * CONFIG.shelf.lookSec; this.say.setText(t('shelfLook')); this.count.setText(t('shelfN').replace('{n}', this.round + 1).replace('{m}', this.rounds.length)); this.bar.setVisible(true);
+    }
+    fall() {
+      this.mode = 'fall'; this.bar.setVisible(false); this.say.setText(t('shelfFall')); this.cameras.main.shake(380, .008); let n = this.meds.length;
+      this.meds.forEach((m, i) => { const [x, y] = m.spot; this.tweens.add({ targets: m.im, x, y, scale: m.size / S, angle: 360 * (i % 2 ? 1 : -1), delay: 260 + i * 60, duration: 620, ease: 'Bounce.out', onComplete: () => { m.im.angle = 0; if (!--n) this.play(); } }); });
+    }
+    play() { this.mode = 'play'; this.say.setText(t('shelfPut')); this.slots.forEach(s => s.im.setVisible(true)); this.peekBtn.setVisible(this.peeks > 0); }
+    /* Another short look at the right places. */
+    peek() {
+      if (this.mode !== 'play' || this.held || this.peeks < 1) return; this.peeks--; this.pick(null); this.mode = 'peek'; this.peekBtn.setVisible(false); const g = this.meds.map(m => { const s = this.slots[m.home]; return this.add.image(s.x, s.y, 'shelf_med_' + m.k).setOrigin(.5, 126 / 130).setScale(this.big / S).setDepth(7); }); this.meds.forEach(m => m.im.setVisible(false)); this.say.setText(t('shelfLook'));
+      this.time.delayedCall(CONFIG.shelf.peekSec * 1000, () => { g.forEach(i => i.destroy()); this.meds.forEach(m => m.im.setVisible(true)); this.play(); });
+    }
+    medAt(x, y) { return this.meds.find(m => !m.fixed && Math.abs(x - m.im.x) < 62 && y < m.im.y + 12 && y > m.im.y - 130); }
+    slotAt(x, y) { let best = null, far = 115; for (const s of this.slots) { const d = Math.hypot(x - s.x, y - (s.y - 65)); if (d < far && !(s.med && s.med.fixed)) { far = d; best = s; } } return best; }
+    pick(m) { if (this.picked) this.picked.im.clearTint(); this.picked = m; if (m) m.im.setTint(0xfff0a0); }
+    down(x, y) { if (this.mode !== 'play') return; const m = this.medAt(x, y); this.from = [x, y]; this.moved = false; if (m && !(this.picked && m.slot && m !== this.picked)) { this.held = m; m.im.setDepth(9); this.tweens.killTweensOf(m.im); } }
+    drag(x, y) { if (!this.moved && Math.hypot(x - this.from[0], y - this.from[1]) < 14) return; if (!this.moved) { this.moved = true; this.pick(null); this.held.im.setScale(1.12 * this.big / S); } this.held.im.setPosition(x, y + 50); }
+    up(x, y) {
+      const m = this.held; this.held = null; if (this.mode !== 'play' || !this.from) return; if (m) m.im.setDepth(5);
+      if (m && this.moved) return this.put(m, this.slotAt(x, y)); const s = this.slotAt(x, y);          // dragged
+      if (this.picked && s && (!m || m.slot)) { const q = this.picked; this.pick(null); return this.put(q, s); } if (m) this.pick(this.picked === m ? null : m);   // tapped: first the medicine, then the place
+    }
+    put(m, s) {
+      const old = m.slot; if (old) old.med = null; m.slot = null; if (s) { const q = s.med; if (q && q !== m) { q.slot = old; if (old) old.med = q; this.settle(q); } s.med = m; m.slot = s; } this.settle(m);
+      if (this.slots.every(q => q.med)) { this.mode = 'check'; this.peekBtn.setVisible(false); this.time.delayedCall(420, () => this.check()); }
+    }
+    settle(m) { const s = m.slot; this.tweens.add({ targets: m.im, x: s ? s.x : m.spot[0], y: s ? s.y : m.spot[1], scale: (s ? this.big : m.size) / S, duration: 170, ease: 'Sine.out' }); }
+    check() {
+      let bad = 0; this.meds.forEach(m => {
+        if (this.slots[m.home] === m.slot) { if (!m.fixed) { m.fixed = true; const ok = this.add.image(m.slot.x + 44, m.slot.y - 112, paint(this, 'shelf_ok', 46, 46, c => { oval(c, 23, 23, 19, 19, '#37b36a', '#fff', 4); stroke(c, [[14, 24], [21, 31], [33, 16]], '#fff', 5); })).setDepth(8).setScale(0); this.tweens.add({ targets: ok, scale: 1 / S, duration: 200, ease: 'Back.out' }); m.slot.im.once('destroy', () => ok.destroy()); } }
+        else { bad++; m.slot.med = null; m.slot = null; this.tweens.add({ targets: m.im, x: m.im.x + 10, duration: 50, yoyo: true, repeat: 3, onComplete: () => this.settle(m) }); }
+      });
+      if (bad) { this.miss++; this.say.setText(t('shelfWrong').replace('{n}', bad)); this.time.delayedCall(800, () => { this.mode = 'play'; this.peekBtn.setVisible(this.peeks > 0); }); return; }
+      this.mode = 'done'; this.say.setText(t('shelfRight')); this.meds.forEach((m, i) => this.tweens.add({ targets: m.im, y: m.im.y - 26, delay: i * 60, duration: 160, yoyo: true, ease: 'Sine.out' })); this.time.delayedCall(1300, () => { if (++this.round < this.rounds.length) this.start(); else this.result(); });
+    }
+    result() {
+      const n = this.miss ? this.miss < 3 ? 2 : 1 : 3; this.mode = 'result'; const c = this.add.container(W / 2, 560).setDepth(20); this.add.rectangle(0, 0, W, H, 0x4a2740, .55).setOrigin(0).setDepth(19).setInteractive();
+      c.add([this.add.image(0, 0, paint(this, 'shelf_card', 560, 400, c => { box(c, 8, 8, 544, 384, 36, '#fff7e6', INK, 7); box(c, 24, 24, 512, 352, 24, '#ffe3ef', '#ff8fb5', 5); })).setScale(1 / S), txt(this, 0, -126, t('shelfRight'), 42, '#fff', { stroke: '#d81b70', sw: 9 })]);
+      for (let i = 0; i < 3; i++) { const s = this.add.image((i - 1) * 140, i === 1 ? -22 : -6, paint(this, i < n ? 'shelf_star1' : 'shelf_star0', 130, 130, c => star(c, 65, 68, 54, i < n ? '#ffd02e' : '#e3d3dc', INK))).setScale(0); c.add(s); this.tweens.add({ targets: s, scale: 1 / S, delay: 150 + i * 220, duration: 260, ease: 'Back.out' }); }
+      this.okBtn = ui.button.call(this, 0, 120, 320, 84, t('shelfDone'), '#37b36a', () => this.finish(n), 30); c.add(this.okBtn);
+    }
+    finish(stars) { if (this.closing) return; this.closing = true; shelf = null; this.scene.resume('World'); this.scene.resume('UI'); this.scene.stop(); this.d.done(stars); ui.time.delayedCall(900, () => { if (!shelf) for (const k of ui.textures.getTextureKeys()) if (k.startsWith('shelf_')) ui.textures.remove(k); }); }
+    update(time, ms) { if (this.mode !== 'look') return; this.left -= Math.min(ms, 100) / 1000; this.bar.scaleX = Math.max(0, this.left / this.total); if (this.left <= 0) this.fall(); }
+  }
+  return [World, UI, Talk, Shelf];
 }
 
 /* ============================ Boot ============================ */
