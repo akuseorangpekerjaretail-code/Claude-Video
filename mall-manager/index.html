@@ -111,6 +111,12 @@ floors: [                         // one entry per floor; cost and rent multiply
       ['Batik Lane', 'Kuantan', 126, '#3f7fe0'], ['Kuih Lapis Galeri', 'Seremban', 88, '#ff86b3'], ['Kedai Hujung', 'Taiping', 56, '#8a86a0'], ['Kompleks Lama', 'Gemas', 28, '#a59aa0']
     ]
   },
+  stories: {                         // people with a "!" who need help; see STORIES for what they say
+    firstSec: 60, everySec: [300, 420], waitSec: 150,   // first one, time between them, how long they wait for a tap
+    giftSec: 45, minGift: 60,        // thanks for helping: seconds of income, and the least they give
+    mood: 0.06, refuse: 0.03,        // customer satisfaction gained by helping, lost by refusing
+    hintSec: 30                      // after this long the map starts to point at what is missing
+  },
   offline: { maxHours: 4, minSec: 120, share: 0.2, visits: 2, maxSalesPerSec: 1.8 },
   crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
   plaza: {                         // one open space to the right of the mall; the player picks what to hold there
@@ -202,6 +208,7 @@ const TEXT = {
     student: 'Pelajar', family: 'Keluarga', elder: 'Warga emas', office: 'Pekerja pejabat', rider: 'Abang rider', tourist: 'Pelancong', influencer: 'Influencer', vip: 'Datin VIP',
     tag_student: 'Bajet student je ni.', tag_family: 'Anak dah merengek.', tag_elder: 'Kesian orang tua, nak.', tag_office: 'Lunch sejam je, boss.', tag_rider: 'Order dah menunggu!', tag_tourist: 'I love Malaysia!', tag_influencer: 'Nanti I post, tau.', tag_vip: 'I biasa yang terbaik.',
     w_shop: 'Takde {s} ke kat sini?', w_floor: 'Kedai sikit sangat. Tambahlah tingkat.', w_parking: 'Susah betul nak cari parking!', w_escalator: 'Escalator macam siput.', w_lift: 'Kaki sakit. Perlu lif yang bagus.', w_aircond: 'Panasnya dalam mall ni!', w_toilet: 'Tandas tak selesa langsung.', w_surau: 'Perlu surau yang selesa.', w_cleaner: 'Sampah merata-rata!', w_guard: 'Tak rasa selamat. Mana guard?', w_info: 'Saya sesat. Nak tanya siapa?', w_speed: 'Beratur lama gila kat {s}!', w_decor: '{s} nampak biasa je. Hiaslah sikit.', w_ok: 'Seronok datang sini!',
+    needHelp: 'Ada orang perlukan bantuan!', helped: 'Terima kasih!', skip: 'Langkau', p_help: 'Manager Mall Kita tolong saya tadi. Baik betul orangnya!',
     board: 'Carta Top Mall', boardNote: 'Mall lain dalam carta ini rekaan, bukan pemain sebenar', boardHow: 'Mata naik ikut sewa dikutip dan rating', you: 'AWAK', points: 'mata', placeUp: 'Naik ke tempat #{n}!', placeTop: 'Mall Kita No. 1 di Malaysia!', toNext: 'Lagi {n} mata untuk potong {s}', p_place: 'Mall Kita makin naik dalam Carta Top Mall! Bangga jadi pelanggan.',
     p_thanks: 'Mall ni dengar komplen kami! Terbaik, Mall Kita.',
     marketing: 'Pemasaran', banner: 'Banner', sosmed: 'Media sosial', atrium: 'Event atrium', rank: 'Pangkat', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
@@ -249,6 +256,7 @@ const TEXT = {
     student: 'Student', family: 'Family', elder: 'Senior', office: 'Office worker', rider: 'Delivery rider', tourist: 'Tourist', influencer: 'Influencer', vip: 'VIP',
     tag_student: 'I am on a student budget.', tag_family: 'The kids are fussing.', tag_elder: 'Have pity on old folks.', tag_office: 'I only get an hour.', tag_rider: 'My order is waiting!', tag_tourist: 'I love Malaysia!', tag_influencer: 'I will post about it.', tag_vip: 'I expect the best.',
     w_shop: 'Is there no {s} here?', w_floor: 'So few shops. Add another floor.', w_parking: 'It is so hard to park here!', w_escalator: 'The escalator is so slow.', w_lift: 'My legs hurt. We need a good lift.', w_aircond: 'It is so hot in here!', w_toilet: 'The toilets are not nice at all.', w_surau: 'We need a comfortable surau.', w_cleaner: 'Rubbish everywhere!', w_guard: 'I do not feel safe. Any guards?', w_info: 'I am lost. Who can I ask?', w_speed: 'The queue at {s} is so long!', w_decor: '{s} looks so plain. Decorate it.', w_ok: 'I love coming here!',
+    needHelp: 'Someone needs your help!', helped: 'Thank you!', skip: 'Skip', p_help: 'The manager of Mall Kita helped me today. So kind!',
     board: 'Top Mall Chart', boardNote: 'The other malls are made up, not real players', boardHow: 'Points grow with rent collected and rating', you: 'YOU', points: 'points', placeUp: 'Up to place #{n}!', placeTop: 'Mall Kita is No. 1 in Malaysia!', toNext: '{n} more points to pass {s}', p_place: 'Mall Kita is climbing the Top Mall Chart! Proud to shop here.',
     p_thanks: 'This mall listens to our complaints! Well done, Mall Kita.',
     marketing: 'Marketing', banner: 'Banner', sosmed: 'Social media', atrium: 'Atrium events', rank: 'Career', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
@@ -285,9 +293,9 @@ const t = k => TEXT[state.lang || 'ms'][k];
 const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew), MKT_UP = Object.keys(CONFIG.marketing), EVENTS = Object.keys(CONFIG.events.list), PERSONAS = Object.keys(CONFIG.personas), PLAZA_UP = Object.keys(CONFIG.plaza.shows), FUN_UP = Object.keys(CONFIG.fun.shows), FUN_FLOOR = CONFIG.floors.findIndex(q => !q.lots);
 const lotCount = floors => Math.min(floors, FUN_FLOOR) * PER_FLOOR;            // the entertainment floor has no lots
 const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP, ...FUN_UP].map(k => [k, 0])), parking: 1 });
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null, tales: 0 });
 let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
-let state = null, saveFailed = false, refunded = 0;
+let state = null, saveFailed = false, refunded = 0, talk = null;       // talk: the conversation on screen
 
 function loadState() {
   let s = freshState();
@@ -333,6 +341,7 @@ function loadState() {
     });
     refunded = Math.round(refunded); s.money += refunded;
     if (Number.isInteger(d.place) && d.place >= 1 && d.place <= CONFIG.board.rivals.length + 1) s.place = d.place;
+    if (Number.isInteger(d.tales) && d.tales >= 0) s.tales = d.tales;
     if (d.mood >= 0 && d.mood <= 1) s.mood = d.mood;
     for (const k in d.wants || {}) { const w = d.wants[k]; if (w && wantLevel(k) !== null && PERSONAS.includes(w.p) && w.n >= 1 && Number.isFinite(w.n)) s.wants[k] = { n: Math.min(999, Math.floor(w.n)), p: w.p, lv: Number.isFinite(w.lv) ? w.lv : wantLevel(k), seen: !!w.seen }; }
   } catch (e) { s = freshState(s.lang); /* missing, corrupt or blocked storage: start fresh */ }
@@ -373,7 +382,7 @@ const POSTS = {
   x_aircond: { tab: 'chat', from: 'technician', go: 'floor', once: true }, x_toilet: { tab: 'social', go: 'floor', once: true }, x_parking: { tab: 'social', go: 'floor', once: true }, x_late: { tab: 'chat', from: 'guard', go: 'floor', once: true },
   c_fun:    { tab: 'chat', from: 'boss', go: 'fun', when: () => state.floors > FUN_FLOOR && !state.fun ? {} : null },
   c_plaza:  { tab: 'chat', from: 'boss', go: 'plaza', when: () => !state.plaza && state.money >= CONFIG.plaza.price ? {} : null },
-  p_mine:   { tab: 'social', once: true, mine: true }, p_thanks: { tab: 'social', once: true }, p_place: { tab: 'social', go: 'board', once: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
+  p_mine:   { tab: 'social', once: true, mine: true }, p_thanks: { tab: 'social', once: true }, p_place: { tab: 'social', go: 'board', once: true }, p_help: { tab: 'social', once: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
   c_super:  { tab: 'chat', from: 'boss', go: 'crew', when: () => staffUnlocked('supervisor') && !up('supervisor') ? {} : null },
   c_mum:    { tab: 'chat', from: 'mum', when: () => openCount() ? {} : null }
 };
@@ -1081,6 +1090,143 @@ function drawCounter(c, lot) {                                                //
   const till = ty => V ? (box(c, 9, ty, 26, 20, 4, '#4b5a7a', INK, 2.5), box(c, 12, ty + 3, 20, 8, 2, '#a8f0c8', INK, 1.5)) : box(c, 10, ty, 23, 17, 3, '#9a8f98', INK, 2.5);
   till(y + h - 34); if (V >= 2) till(y + 14); if (V === 3) star(c, 22, y + 54, 10, '#fff', INK);
 }
+/* ============================ Story people, drawn large ============================ */
+/* Each is HERO.w x HERO.h, head near the top, body running off the bottom. mood: happy, sad, tired, shock. shut: eyes closed */
+const HERO = { w: 680, h: 1060 };
+const HERO_LOOK = {
+  makcik:     { skin: '#eebb90', eye: '#6b4a3a', old: true },
+  adik:       { skin: '#ffd9b5', eye: '#7a4a2a' },
+  ibu:        { skin: '#eebb90', eye: '#5a3a2a' },
+  rider:      { skin: '#d99a6a', eye: '#3c2a22', man: true },
+  influencer: { skin: '#ffd9b5', eye: '#8a5a2a', lips: '#e2436f' },
+  pakcik:     { skin: '#e5aa7c', eye: '#4a3a34', man: true, old: true }
+};
+function curve(c, pts, fill, line, lw) {                                       // closed path: [x, y] = line to, [cx, cy, x, y] = curve to
+  c.beginPath(); pts.forEach((p, n) => n ? (p.length > 2 ? c.quadraticCurveTo(...p) : c.lineTo(...p)) : c.moveTo(...p)); c.closePath(); fs(c, fill, line, lw);
+}
+function stroke(c, pts, col, lw) { c.beginPath(); pts.forEach((p, n) => n ? (p.length > 2 ? c.quadraticCurveTo(...p) : c.lineTo(...p)) : c.moveTo(...p)); fs(c, null, col, lw); }
+function bloom(c, x, y, r, col, mid) { for (let k = 0; k < 5; k++) { const a = k * 1.257 - .4; oval(c, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, r * .46, r * .46, col); } oval(c, x, y, r * .3, r * .3, mid); }
+function heroFace(c, who, mood, shut) {                                        // centre of the face at 340, 270
+  const q = HERO_LOOK[who], dark = mix(q.skin, '#a04a3a', .32), line = '#5a2c34';
+  curve(c, [[232, 232], [228, 330, 282, 378], [340, 420, 398, 378], [452, 330, 448, 232], [440, 140, 340, 136], [240, 140, 232, 232]], q.skin, INK, 5);
+  c.save(); curve(c, [[232, 232], [228, 330, 282, 378], [340, 420, 398, 378], [452, 330, 448, 232], [440, 140, 340, 136], [240, 140, 232, 232]]); c.clip();
+  oval(c, 462, 290, 62, 150, 'rgba(170,80,70,.16)'); c.globalAlpha = .5; oval(c, 268, 322, 27, 16, '#ff8a8a'); oval(c, 412, 322, 27, 16, '#ff8a8a'); c.globalAlpha = 1; c.restore();
+  for (const d of [-1, 1]) {
+    const x = 340 + d * 52, y = 276; if (shut || (mood === 'happy' && q.old)) { stroke(c, [[x - 27, y + 4], [x, y + (mood === 'happy' ? -22 : 22), x + 27, y + 4]], line, 7); }
+    else {
+      const low = mood === 'tired' ? 9 : 0, big = mood === 'shock' ? 1.12 : 1, rx = (q.man ? 23 : 27) * big, ry = (q.man ? 25 : 33) * big - low; c.save(); c.beginPath(); c.ellipse(x, y + low, rx, ry, 0, 0, 7); c.fillStyle = '#fff'; c.fill(); c.clip();
+      oval(c, x + 2, y + 5, rx * .74, 27 * big, q.eye); oval(c, x + 2, y + 14, rx * .5, 15, mix(q.eye, '#ffc27a', .5)); oval(c, x + 2, y + 3, rx * .36, 13, '#21121c'); oval(c, x - 7, y - 7 + low, 8, 9, '#fff'); oval(c, x + 10, y + 13, 4, 5, '#fff'); c.fillStyle = 'rgba(60,20,40,.18)'; c.fillRect(x - 34, y - 36, 68, 15 + low); c.restore();
+      stroke(c, [[x - rx - 1, y - 3 + low], [x - rx * .5, y - ry - 4 + low, x + 2, y - ry - 2 + low], [x + rx * .8, y - ry + low, x + rx + 2, y + low]], '#3a1c28', q.man ? 6 : 8); if (!q.man) stroke(c, [[x + d * rx, y - 6 + low], [x + d * (rx + 11), y - 17 + low]], '#3a1c28', 6);
+      stroke(c, [[x - rx * .6, y + 33 - (q.man ? 6 : 0)], [x, y + 39 - (q.man ? 6 : 0), x + rx * .6, y + 33 - (q.man ? 6 : 0)]], dark, 3);
+    }
+    const up = { happy: [-5, -4], sad: [-16, 6], tired: [-11, 5], shock: [-12, -12] }[mood], by = y - 54, col = q.old ? '#a7a3b5' : '#4a2a2a'; stroke(c, [[x + d * 28, by + up[1] + 6], [x, by - 11 + (up[0] + up[1]) / 2, x - d * 26, by + up[0] + 3]], col, q.man ? 11 : 7);
+  }
+  stroke(c, [[342, 306], [353, 324, 338, 328]], dark, 5); if (q.old) { for (const d of [-1, 1]) { stroke(c, [[340 + d * 34, 328], [340 + d * 48, 344, 340 + d * 44, 362]], dark, 3.5); stroke(c, [[340 + d * 88, 268], [340 + d * 98, 272, 340 + d * 102, 282]], dark, 3); } }
+  const lip = q.lips || '#9a3446';
+  if (mood === 'happy') { curve(c, [[306, 344], [340, 354, 374, 344], [368, 382, 340, 383], [312, 382, 306, 344]], '#8a2438', line, 4.5); c.save(); curve(c, [[306, 344], [340, 354, 374, 344], [368, 382, 340, 383], [312, 382, 306, 344]]); c.clip(); box(c, 312, 342, 56, 13, 3, '#fff'); oval(c, 340, 382, 20, 11, '#ff7f8f'); c.restore(); }
+  else if (mood === 'shock') oval(c, 340, 362, 15, 19, '#8a2438', line, 4.5); else if (mood === 'tired') { stroke(c, [[316, 362], [328, 352, 340, 361], [352, 369, 364, 358]], lip, 6); } else stroke(c, [[314, 370], [340, 350, 366, 370]], lip, 6.5);
+  const drop = (x, y, s) => { c.save(); c.translate(x, y); c.scale(s, s); curve(c, [[0, -18], [15, 4, 0, 13], [-15, 4, 0, -18]], '#8fdcff', '#3b8fc0', 3); oval(c, -3, 4, 3, 4, '#fff'); c.restore(); };
+  if (mood === 'tired') { drop(246, 196, 1.3); drop(440, 222, 1); } if (mood === 'sad' && who === 'adik') { drop(272, 322, 1.3); drop(410, 330, 1.4); } if (mood === 'shock') drop(446, 200, 1.3);
+}
+function heroHand(c, x, y, skin, a = 0) { c.save(); c.translate(x, y); c.rotate(a); rr(c, -30, -26, 60, 56, 24); fs(c, skin, INK, 5); for (const q of [-12, 2, 16]) stroke(c, [[q, 4], [q + 1, 26]], mix(skin, '#a04a3a', .4), 3); rr(c, -42, -18, 24, 40, 12); fs(c, skin, INK, 4.5); c.restore(); }
+function heroBody(c, skin, col, wide = 0) {                                    // neck, shoulders and sleeves, down to the bottom
+  box(c, 300, 360, 80, 100, 24, mix(skin, '#a04a3a', .16), INK, 5); const a = 148 - wide, b = 532 + wide;
+  curve(c, [[292, 424], [210, 440, a + 26, 484], [a - 24, 560, a - 30, 800], [a - 20, 1070], [b + 20, 1070], [b + 30, 800], [b + 24, 560, b - 26, 484], [470, 440, 388, 424], [340, 470, 292, 424]], col, INK, 5.5);
+}
+function heroSleeves(c, col, wide = 0) { const a = 148 - wide, b = 532 + wide; for (const [x, d] of [[a, 1], [b, -1]]) { stroke(c, [[x + d * 62, 590], [x + d * 66, 760, x + d * 48, 1060]], mix(col, INK, .55), 4.5); curve(c, [[x + d * 62, 600], [x + d * 92, 800, x + d * 50, 1060], [x + d * 130, 1060], [x + d * 118, 780, x + d * 62, 600]], 'rgba(60,20,60,.1)'); } }
+function drawHero(c, who, mood, shut) {
+  const q = HERO_LOOK[who], skin = q.skin;
+  if (who === 'makcik') {
+    oval(c, 340, 92, 62, 54, '#c5c4d2', INK, 5); stroke(c, [[300, 88], [340, 52, 380, 88]], '#9d9bb0', 4); stroke(c, [[312, 108], [340, 84, 370, 108]], '#9d9bb0', 4); oval(c, 340, 236, 136, 142, '#c5c4d2', INK, 5);
+    heroBody(c, skin, '#8f6bd1', 18); c.save(); curve(c, [[292, 424], [180, 440, 130, 520], [90, 700, 110, 1070], [570, 1070], [590, 700, 550, 520], [500, 440, 388, 424], [340, 470, 292, 424]]); c.clip(); for (const [x, y, r] of [[190, 560, 40], [470, 610, 44], [300, 700, 38], [160, 760, 36], [540, 800, 40], [400, 850, 42], [250, 900, 40], [340, 560, 30]]) bloom(c, x, y, r, '#ffc2dd', '#ffe169'); c.restore(); heroSleeves(c, '#8f6bd1', 18);
+    curve(c, [[262, 428], [340, 520, 418, 428], [470, 470, 440, 560], [380, 640, 350, 800], [300, 790], [300, 620, 250, 560], [210, 480, 262, 428]], '#ffe9c9', INK, 5); for (const [x, y] of [[300, 520], [372, 524], [330, 590], [326, 690]]) bloom(c, x, y, 17, '#ff9fb8', '#e8430f');
+    heroFace(c, who, mood, shut); curve(c, [[226, 250], [214, 120, 340, 112], [466, 120, 454, 250], [440, 176, 366, 164], [300, 166, 262, 196], [236, 210, 226, 250]], '#c5c4d2', INK, 5); stroke(c, [[262, 178], [310, 140, 360, 150]], '#e6e6ef', 6); stroke(c, [[380, 142], [424, 160, 438, 200]], '#9d9bb0', 4);
+    for (const d of [-1, 1]) { oval(c, 340 + d * 52, 278, 41, 39, 'rgba(255,255,255,.14)', '#b3323f', 6.5); oval(c, 340 + d * 112, 336, 8, 8, '#ffd45e', INK, 3); } stroke(c, [[330, 272], [340, 265, 350, 272]], '#b3323f', 6.5);
+    stroke(c, [[566, 620], [566, 1060]], INK, 27); stroke(c, [[566, 620], [566, 1060]], '#b8742a', 17); stroke(c, [[566, 630], [566, 566, 514, 566], [486, 570, 486, 596]], INK, 27); stroke(c, [[566, 630], [566, 566, 514, 566], [486, 570, 486, 596]], '#b8742a', 17); heroHand(c, 556, 600, skin, -.3);
+  }
+  if (who === 'adik') {
+    const hair = '#5a3320'; for (const d of [-1, 1]) { curve(c, [[340 + d * 118, 210], [340 + d * 226, 176, 340 + d * 220, 300], [340 + d * 214, 380, 340 + d * 168, 392], [340 + d * 176, 320, 340 + d * 112, 290]], hair, INK, 5); stroke(c, [[340 + d * 190, 246], [340 + d * 196, 310, 340 + d * 182, 350]], '#8a5a38', 5); oval(c, 340 + d * 124, 232, 19, 19, '#ff5d7c', INK, 4); } oval(c, 340, 232, 134, 130, hair, INK, 5);
+    heroBody(c, skin, '#ffd45e', -44); heroSleeves(c, '#ffd45e', -44); curve(c, [[252, 560], [428, 560], [452, 1070], [228, 1070]], '#4f9fe8', INK, 5); for (const x of [266, 388]) { box(c, x, 448, 26, 128, 6, '#4f9fe8', INK, 5); oval(c, x + 13, 578, 12, 12, '#fff', INK, 3.5); } star(c, 340, 640, 34, '#fff3a8', INK);
+    heroFace(c, who, mood, shut); curve(c, [[216, 262], [204, 116, 340, 108], [476, 116, 464, 262], [448, 210, 420, 192], [380, 226, 300, 196], [250, 210, 216, 262]], hair, INK, 5); stroke(c, [[270, 150], [320, 124, 366, 136]], '#8a5a38', 7);
+    oval(c, 262, 720, 24, 24, '#c98a5b', INK, 4.5); oval(c, 340, 720, 24, 24, '#c98a5b', INK, 4.5); oval(c, 301, 850, 66, 78, '#d99a66', INK, 5); oval(c, 301, 862, 38, 48, '#f5d3a8'); oval(c, 301, 762, 58, 52, '#d99a66', INK, 5); oval(c, 301, 778, 24, 18, '#f5d3a8'); for (const x of [281, 321]) oval(c, x, 756, 6, 7, INK); oval(c, 301, 770, 7, 5, INK); heroHand(c, 246, 826, skin, .5); heroHand(c, 362, 836, skin, -.4);
+  }
+  if (who === 'ibu') {
+    heroBody(c, skin, '#8d5fd0', 6); heroSleeves(c, '#8d5fd0', 6); for (const [x, y] of [[200, 640], [470, 700], [250, 820], [420, 900], [160, 900], [520, 560]]) star(c, x, y, 15, '#d9c2ff', null);
+    curve(c, [[340, 96], [486, 100, 482, 270], [478, 380, 500, 470], [470, 590, 360, 650], [230, 600, 176, 480], [204, 380, 198, 270], [194, 100, 340, 96]], '#ff9fc0', INK, 5.5); heroFace(c, who, mood, shut); curve(c, [[228, 260], [226, 128, 340, 124], [454, 128, 452, 260], [440, 168, 340, 164], [240, 168, 228, 260]], '#ff86b0', INK, 4.5);
+    stroke(c, [[246, 396], [330, 470, 436, 396]], '#d9608f', 5); stroke(c, [[214, 470], [330, 560, 470, 480]], '#d9608f', 5); stroke(c, [[290, 420], [320, 520, 352, 620]], '#d9608f', 4.5); star(c, 420, 452, 15, '#ffe169', INK); heroHand(c, 340, 640, skin, -.2);
+  }
+  if (who === 'rider') {
+    heroBody(c, skin, '#35a866', 26); heroSleeves(c, '#35a866', 26); stroke(c, [[340, 470], [340, 1060]], '#1f6f44', 7); for (const x of [-1, 1]) curve(c, [[340 + x * 12, 456], [340 + x * 86, 428], [340 + x * 100, 500], [340 + x * 20, 540]], '#2a8a54', INK, 5); for (const y of [640, 700]) { c.fillStyle = y === 640 ? '#ffe169' : '#f0f4f8'; c.beginPath(); c.moveTo(178, y); c.lineTo(502, y); c.lineTo(504, y + 36); c.lineTo(176, y + 36); c.fill(); }
+    heroFace(c, who, mood, shut); stroke(c, [[236, 290], [262, 392, 340, 406], [418, 392, 444, 290]], INK, 15); stroke(c, [[236, 290], [262, 392, 340, 406], [418, 392, 444, 290]], '#4a4658', 7);
+    curve(c, [[206, 246], [196, 80, 340, 74], [484, 80, 474, 246], [430, 206, 340, 206], [250, 206, 206, 246]], '#ff5fa2', INK, 6); curve(c, [[312, 78], [340, 72, 368, 78], [372, 206], [308, 206]], '#fff', INK, 4); stroke(c, [[236, 160], [250, 116, 288, 102]], '#ffc2dd', 9); curve(c, [[222, 206], [340, 158, 458, 206], [470, 244], [340, 190, 210, 244]], '#7cd8ff', INK, 5);
+    box(c, 214, 800, 252, 210, 10, '#d8a970', INK, 6); box(c, 214, 800, 252, 46, 8, '#c49358', INK, 5); box(c, 318, 800, 44, 210, 0, '#f3dcae', INK, 4); icon(c, 'foodcourt', 412, 920, 66); heroHand(c, 218, 900, skin, 1.3); heroHand(c, 464, 900, skin, -1.3);
+  }
+  if (who === 'influencer') {
+    const hair = '#7a4426'; curve(c, [[340, 92], [500, 96, 494, 280], [500, 420, 548, 560], [556, 680, 480, 700], [470, 560, 340, 560], [210, 560, 200, 700], [124, 680, 132, 560], [180, 420, 186, 280], [180, 96, 340, 92]], hair, INK, 5.5); for (const d of [-1, 1]) stroke(c, [[340 + d * 142, 380], [340 + d * 150, 520, 340 + d * 176, 640]], '#a8683f', 7);
+    heroBody(c, skin, '#ff8fc0', -14); heroSleeves(c, '#ff8fc0', -14); curve(c, [[262, 438], [340, 560, 418, 438], [388, 424], [340, 462, 292, 424]], skin, INK, 5); for (let k = 0; k < 9; k++) oval(c, 208 + (k * 97) % 264, 590 + k * 50, 9, 9, '#fff'); oval(c, 340, 500, 11, 11, '#ffd45e', INK, 3.5); stroke(c, [[290, 430], [340, 490, 390, 430]], '#e0a51e', 4);
+    heroFace(c, who, mood, shut); curve(c, [[206, 300], [190, 104, 350, 104], [490, 108, 474, 300], [462, 220, 404, 168], [330, 232, 240, 226], [216, 250, 206, 300]], hair, INK, 5); stroke(c, [[256, 176], [310, 132, 380, 140]], '#a8683f', 8); for (const d of [-1, 1]) oval(c, 340 + d * 116, 350, 16, 20, null, '#ffc526', 6); for (const [x, y] of [[236, 190], [262, 168]]) bloom(c, x, y, 22, '#fff', '#ffc526');
+    curve(c, [[480, 760], [560, 700, 560, 560], [610, 560], [620, 760, 530, 850]], skin, INK, 5); c.save(); c.translate(580, 500); c.rotate(.14); oval(c, 0, -20, 66, 66, null, INK, 21); oval(c, 0, -20, 66, 66, null, '#fff7d6', 12); box(c, -34, -84, 68, 130, 11, '#2d2438', INK, 5); oval(c, -14, -64, 8, 8, '#7cd8ff'); oval(c, 8, -64, 8, 8, '#7cd8ff'); c.restore(); heroHand(c, 584, 566, skin, .1);
+  }
+  if (who === 'pakcik') {
+    for (const d of [-1, 1]) { oval(c, 340 + d * 112, 290, 20, 28, skin, INK, 5); oval(c, 340 + d * 106, 232, 27, 50, '#b5b2c2', INK, 5); } heroBody(c, skin, '#2f7fa8', 24);
+    c.save(); curve(c, [[292, 424], [180, 440, 124, 520], [84, 700, 104, 1070], [576, 1070], [596, 700, 556, 520], [500, 440, 388, 424], [340, 470, 292, 424]]); c.clip(); for (let y = 500, n = 0; y < 1060; y += 92, n++) for (let x = 100 + (n % 2) * 56; x < 600; x += 112) { for (const a of [0, 1.57, 3.14, 4.71]) { c.save(); c.translate(x, y); c.rotate(a); oval(c, 0, -20, 9, 19, '#ffd45e'); c.restore(); } oval(c, x, y, 8, 8, '#ff8a5c'); } c.restore(); heroSleeves(c, '#2f7fa8', 24);
+    curve(c, [[292, 424], [236, 452], [318, 548], [340, 500]], '#256a8e', INK, 5); curve(c, [[388, 424], [444, 452], [362, 548], [340, 500]], '#256a8e', INK, 5); stroke(c, [[340, 510], [340, 1060]], '#1c5270', 5); for (const y of [600, 710, 820]) oval(c, 340, y, 9, 9, '#fff', INK, 3.5); box(c, 406, 620, 92, 104, 8, '#256a8e', INK, 5);
+    heroFace(c, who, mood, shut); curve(c, [[286, 340], [312, 318, 340, 332], [368, 318, 394, 340], [368, 352, 340, 344], [312, 352, 286, 340]], '#c9c7d4', INK, 4.5); stroke(c, [[290, 168], [320, 150, 350, 154]], 'rgba(255,255,255,.6)', 9);
+    if (mood === 'happy') { box(c, 196, 790, 132, 96, 12, '#8a4a2a', INK, 5.5); stroke(c, [[206, 812], [318, 812]], '#c9854f', 4); box(c, 292, 822, 46, 32, 9, '#a85c34', INK, 4.5); oval(c, 312, 838, 6, 6, '#ffd45e', INK, 3); heroHand(c, 204, 860, skin, .5); } else { curve(c, [[418, 722], [486, 722], [498, 800, 452, 806], [410, 800, 418, 722]], '#f5efe2', INK, 4.5); heroHand(c, 440, 820, skin, .2); }
+  }
+}
+/* The mall behind them, in perspective. warm: 0 = cool morning, 1 = evening sun */
+function drawBack(c, warm, col) {
+  const wall = mix('#dfe6f7', '#ffdcb5', warm), L = (u, v) => [220 * u, (330 * u) * (1 - v) + (1010 - 250 * u) * v], RR = (u, v) => { const [x, y] = L(u, v); return [W - x, y]; };
+  c.fillStyle = mix('#c3cbe4', '#f0bd98', warm); c.fillRect(0, 0, W, H); poly(c, [[0, 0], [W, 0], [500, 330], [220, 330]], mix('#f0f3fb', '#ffeeda', warm));
+  for (const u of [0, .34, .6, .8]) { const a = L(u, 0), b = RR(u, 0); stroke(c, [a, b], mix('#c5cde0', '#e8b894', warm), 3); } for (const x of [180, 360, 540]) stroke(c, [[x * 1.5 - 180, 0], [220 + (x - 180) * .777, 330]], mix('#c5cde0', '#e8b894', warm), 3);
+  for (const [u, v] of [[.12, .3], [.42, .58], [.66, .8]]) for (const s of [.3, .7]) { const p = (k, z) => { const a = L(k, 0), b = RR(k, 0); return [a[0] + (b[0] - a[0]) * z, a[1]]; }; poly(c, [p(u, s - .09), p(u, s + .09), p(v - .12, s + .09), p(v - .12, s - .09)], '#fffbe0', '#fff', 5); }
+  // window at the far end
+  box(c, 220, 330, 280, 430, 0, wall, INK, 3); const sky = c.createLinearGradient(0, 350, 0, 700); sky.addColorStop(0, mix('#8fd0f5', '#ff9f7a', warm)); sky.addColorStop(1, mix('#e5f6ff', '#ffe3a0', warm)); rr(c, 240, 356, 240, 330, [120, 120, 0, 0]); fs(c, sky, INK, 4); oval(c, 420, 470, 32, 32, mix('#fffbe0', '#fff1b0', warm));
+  c.save(); rr(c, 240, 356, 240, 330, [120, 120, 0, 0]); c.clip(); for (const [x, y, r] of [[270, 690, 52], [350, 706, 66], [440, 694, 56]]) oval(c, x, y, r, r * .8, mix('#7cc06a', '#b08a4a', warm)); c.restore(); for (const x of [320, 400]) stroke(c, [[x, 360], [x, 686]], INK, 4); stroke(c, [[240, 500], [480, 500]], INK, 4); box(c, 226, 700, 268, 14, 3, mix('#a9b4cf', '#c98a66', warm), INK, 3);
+  // shops down both sides
+  const side = (P, cols) => cols.forEach((k, n) => {
+    const u = n * .33, v = u + .3; poly(c, [P(u, 0), P(v, 0), P(v, 1), P(u, 1)], mix(wall, k, .16), INK, 3); poly(c, [P(u + .02, .1), P(v - .02, .1), P(v - .02, .24), P(u + .02, .24)], k, INK, 4);
+    for (let q = 0; q < 6; q++) { const a = u + .02 + q * .0433; poly(c, [P(a, .27), P(a + .0433, .27), P(a + .0433, .36), P(a, .36)], q % 2 ? '#fff' : k, INK, 2); } poly(c, [P(u + .03, .4), P(v - .03, .4), P(v - .03, .96), P(u + .03, .96)], mix('#bfeaf2', '#ffe6b8', warm), INK, 4);
+    for (const z of [.58, .76]) { stroke(c, [P(u + .04, z), P(v - .04, z)], mix(k, INK, .3), 7); for (let q = 0; q < 4; q++) { const [x, y] = P(u + .06 + q * .058, z), s = 1 - u * .7; oval(c, x, y - 17 * s, 11 * s, 15 * s, ['#ff6b5e', '#ffc83d', '#4fb3ff', '#6fd08c'][(q + n) % 4], INK, 2); } } stroke(c, [P(u + .08, .42), P(u + .05, .8)], 'rgba(255,255,255,.7)', 8);
+  }); side(L, [col, '#35b5a5', '#8b62d9']); side(RR, ['#f09a3a', '#e25f8d', '#4f8fe8']);
+  // floor
+  poly(c, [[0, 1010], [220, 760], [500, 760], [W, 1010], [W, H], [0, H]], mix('#eceff8', '#ffe8cc', warm), INK, 3); c.save(); poly(c, [[0, 1010], [220, 760], [500, 760], [W, 1010], [W, H], [0, H]]); c.clip(); const ys = [760, 790, 832, 890, 970, 1080, 1230, 1420]; for (let r = 0; r < 7; r++) for (let k = -8; k < 8; k++) if ((r + k) % 2 === 0) { const X = (q, y) => 360 + q * (y - 560) * .36; poly(c, [[X(k, ys[r]), ys[r]], [X(k + 1, ys[r]), ys[r]], [X(k + 1, ys[r + 1]), ys[r + 1]], [X(k, ys[r + 1]), ys[r + 1]]], mix('#c9d6ee', '#f5c79a', warm)); } c.restore();
+  for (const [x, y, s] of [[176, 838, 1], [548, 838, 1], [60, 1000, 1.7], [662, 1000, 1.7]]) { box(c, x - 20 * s, y - 20 * s, 40 * s, 38 * s, 6 * s, '#c9783a', INK, 3); for (const a of [-1.1, -.55, 0, .55, 1.1]) { c.save(); c.translate(x, y - 18 * s); c.rotate(a); oval(c, 0, -32 * s, 10 * s, 34 * s, mix('#4fb36a', '#8a9a3a', warm * .5), INK, 2.5); c.restore(); } }
+  c.globalAlpha = .2; for (const x of [300, 420]) poly(c, [[x, 360], [x + 60, 360], [x - 200, H], [x - 460, H]], '#fff8d0'); c.globalAlpha = 1; const g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, 'rgba(120,20,90,0)'); g.addColorStop(1, 'rgba(120,20,90,.4)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+
+/* ============================ Side stories ============================ */
+/* who walks the mall with a "!", what they say, and what the player then does for them.
+   task: guide = take them to a shop, find = spot someone in the crowd, items = pick things up, sweep = clear rubbish */
+const STORIES = [
+  { k: 'makcik', warm: 1, npc: { head: 11, body: 'dress', col: 0x8f6bd1, tool: 'cane', x: -21, pace: 24, size: .8 }, task: { type: 'guide', shops: ['farmasi', 'runcit'] },
+    ms: { name: 'Makcik Senah', intro: [['tired', 'Aduh... penatnya kaki makcik ni, nak.'], ['tired', 'Makcik datang naik bas sorang-sorang. Dah tiga kali pusing, tak jumpa-jumpa kedai.'], ['sad', 'Cucu makcik demam kat rumah. Makcik nak cari barang kat {s} je. Boleh tolong tunjukkan?']],
+      yes: 'Jom makcik, saya bawakan', no: 'Maaf, saya sibuk', go: ['happy', 'Alhamdulillah, baiknya kamu! Jalan perlahan-lahan ya, nak.'], bye: ['sad', 'Takpelah, nak. Makcik cari sendiri.'], task: 'Tap {s} untuk bawa Makcik Senah', end: [['happy', 'Ha, jumpa pun! Terima kasih banyak, nak.'], ['happy', 'Manager mall lain tak pernah tegur makcik. Kamu lain. Nah, ambil ni buat belanja!']] },
+    en: { name: 'Makcik Senah', intro: [['tired', 'Oh dear... my poor old legs.'], ['tired', 'I came here alone by bus. I have been round three times and still cannot find the shop.'], ['sad', 'My grandchild has a fever at home. I only need a few things from {s}. Could you show me the way?']],
+      yes: 'Come, I will take you', no: 'Sorry, I am busy', go: ['happy', 'Bless you, how kind! Let us walk slowly, dear.'], bye: ['sad', 'Never mind, dear. I will look for it myself.'], task: 'Tap {s} to take Makcik Senah there', end: [['happy', 'Here it is! Thank you so much, dear.'], ['happy', 'No other manager ever stopped for me. You are different. Here, a little something for you!']] } },
+  { k: 'adik', warm: 0, npc: { head: 8, body: 'tee', col: 0xffd45e, pace: 34, size: .56 }, task: { type: 'find', who: 'ibu', npc: { head: 2, body: 'dress', col: 0x8d5fd0, pace: 46, size: .8 } },
+    ms: { name: 'Adik Comel', intro: [['sad', 'Uwaaa... Ibu! Ibu kat mana?'], ['sad', 'Adik tengok belon je tadi. Bila pusing, Ibu dah takde...'], ['sad', 'Ibu pakai tudung pink, baju ungu. Abang Manager tolong cari Ibu, boleh?']],
+      yes: 'Jangan nangis, kita cari Ibu', no: 'Tunggu sini dulu ya', go: ['happy', 'Betul ke? Teddy pun nak ikut cari!'], bye: ['sad', 'Okey... Adik tunggu sini.'], task: 'Cari Ibu: tudung pink, baju ungu', end: [['happy', 'Ya Allah, anak Ibu! Puas Ibu cari merata tempat!', 'ibu', 'Ibu'], ['happy', 'Terima kasih, Abang Manager! Teddy pun cakap terima kasih!'], ['happy', 'Mall ni memang jaga pelanggan. Nanti saya cerita kat semua kawan saya.', 'ibu', 'Ibu']] },
+    en: { name: 'Adik Comel', intro: [['sad', 'Waaah... Mummy! Where are you?'], ['sad', 'I only looked at the balloons. When I turned round, Mummy was gone...'], ['sad', 'Mummy has a pink scarf and a purple dress. Can you help me find her, please?']],
+      yes: 'Do not cry, let us find her', no: 'Wait here for now', go: ['happy', 'Really? Teddy wants to help too!'], bye: ['sad', 'Okay... I will wait here.'], task: 'Find Mummy: pink scarf, purple dress', end: [['happy', 'My darling! I have been looking for you everywhere!', 'ibu', 'Mummy'], ['happy', 'Thank you, Manager! Teddy says thank you too!'], ['happy', 'This mall really looks after people. I will tell all my friends.', 'ibu', 'Mummy']] } },
+  { k: 'rider', warm: 1, npc: { head: 0, body: 'staff', col: 0x35a866, hat: 'rhelmet', pace: 70, size: .78 }, task: { type: 'items', item: 'parcel', n: 3 },
+    ms: { name: 'Abang Rider', intro: [['shock', 'Boss! Boss! Tolong saya, boss!'], ['shock', 'Beg saya terkoyak masa lari tadi. Tiga bungkusan jatuh entah kat mana!'], ['sad', 'Kalau lambat, kena potong gaji lagi. Anak saya nak masuk sekolah minggu depan...']],
+      yes: 'Tenang bang, saya tolong cari', no: 'Abang cari dulu ya', go: ['happy', 'Terbaik, boss! Bungkusan tu kotak coklat ada reben.'], bye: ['sad', 'Takpe boss... saya cuba cari sendiri.'], task: 'Cari bungkusan yang jatuh', end: [['happy', 'Cukup tiga! Sempat lagi hantar ni, boss!'], ['happy', 'Customer bagi tip lebih tadi. Kita kongsi, boss. Jasa boss saya ingat!']] },
+    en: { name: 'Delivery Rider', intro: [['shock', 'Boss! Boss! Please help me!'], ['shock', 'My bag tore while I was running. Three parcels fell out somewhere!'], ['sad', 'If I am late they cut my pay again. My kid starts school next week...']],
+      yes: 'Stay calm, I will help', no: 'Have a look yourself first', go: ['happy', 'You are the best, boss! They are brown boxes with a ribbon.'], bye: ['sad', 'It is okay, boss... I will try on my own.'], task: 'Find the dropped parcels', end: [['happy', 'All three! I can still make it in time, boss!'], ['happy', 'The customer tipped me extra, so let us share it. I will not forget this!']] } },
+  { k: 'influencer', warm: 0, npc: { head: 1, body: 'dress', col: 0xff8fc0, tool: 'selfie', x: -20, pace: 44, size: .78 }, task: { type: 'sweep', n: 5 },
+    ms: { name: 'Ainaa', intro: [['shock', 'Alamak! You ni manager mall ni, kan?'], ['sad', 'I nak live lima minit lagi. Tiga ratus ribu orang tunggu tau!'], ['sad', 'Tapi tengoklah background ni... sampah! Kalau masuk video, habis nama mall you.']],
+      yes: 'Bagi saya seminit, saya kemas', no: 'Guna filter jelah', go: ['happy', 'Serius? Okay, I touch up dulu. Cepat tau!'], bye: ['sad', 'Hmm. Okay, I cari mall lain jelah.'], task: 'Kutip sampah', end: [['happy', 'Wah, bersih berkilat! Cantik gila background ni!'], ['happy', 'Guys, ini mall paling best I pernah pergi! Okay, ini bayaran tempat untuk you.']] },
+    en: { name: 'Ainaa', intro: [['shock', 'Oh no! You are the manager here, right?'], ['sad', 'I go live in five minutes. Three hundred thousand people are waiting!'], ['sad', 'But look at this background... rubbish! If that gets in my video, your mall is finished.']],
+      yes: 'Give me a minute to tidy up', no: 'Just use a filter', go: ['happy', 'Seriously? Okay, I will touch up first. Be quick!'], bye: ['sad', 'Hmm. Fine, I will find another mall.'], task: 'Pick up the litter', end: [['happy', 'Wow, it is sparkling! This background is gorgeous!'], ['happy', 'Guys, this is the best mall I have ever been to! Okay, here is your venue fee.']] } },
+  { k: 'pakcik', warm: 0, npc: { head: 7, body: 'tee', col: 0x2f7fa8, pace: 28, size: .8 }, task: { type: 'items', item: 'wallet', n: 1 },
+    ms: { name: 'Uncle Lim', intro: [['tired', 'Aiyo... mana pergi dompet uncle ni?'], ['sad', 'Duit boleh cari lagi. Tapi dalam tu ada gambar isteri uncle. Satu-satunya gambar yang tinggal.'], ['sad', 'Dulu kami selalu minum kopi kat mall ni, masa mula-mula kahwin. Tolong uncle, boleh?']],
+      yes: 'Mesti boleh, uncle. Saya cari', no: 'Cuba tanya kaunter', go: ['happy', 'Terima kasih, anak muda. Dompet coklat, dah lama sikit.'], bye: ['sad', 'Okeylah... uncle tanya kat sana.'], task: 'Cari dompet coklat Uncle Lim', end: [['happy', 'Ini dia! Gambar dia pun ada lagi... Tengok, cantik kan isteri uncle?'], ['happy', 'Uncle ingat mall ni dah nak tutup. Nasib baik ada kamu. Jaga mall ni baik-baik ya.']] },
+    en: { name: 'Uncle Lim', intro: [['tired', 'Aiyo... where did my wallet go?'], ['sad', 'Money I can earn again. But my wife\'s photo is inside. It is the only one I have left.'], ['sad', 'We used to have coffee in this mall when we were newly married. Can you help me?']],
+      yes: 'Of course, uncle. I will look', no: 'Try asking the counter', go: ['happy', 'Thank you, young one. It is brown and a bit old.'], bye: ['sad', 'All right... I will ask over there.'], task: 'Find Uncle Lim\'s brown wallet', end: [['happy', 'This is it! And her photo is still here... Look, isn\'t she lovely?'], ['happy', 'I thought this mall was closing down. Lucky it has you. Take good care of it.']] } }
+];
+
 /* ============================ Photos in the feed ============================ */
 const PIC = { w: 330, h: 186 };
 /* A customer from the chest up. x, y = middle of the face. mood: happy, sad or hot */
@@ -1156,7 +1302,7 @@ function drawPic(c, kind, q) {
   c.restore(); rr(c, 1, 1, PIC.w - 2, PIC.h - 2, 15); fs(c, null, 'rgba(74,39,64,.35)', 2);
 }
 /* Which photo goes with a post (k = its key) or a complaint (k = 'toilet', 'speed:3', ...) */
-const PHOTO = { p_dirty: 'litter', p_queue: 'queue', p_want: 'empty', p_hot: 'hot', p_toilet: 'toilet', p_park: 'park', p_love: 'love', p_decor: 'love', p_star: 'star', p_place: 'star', x_toilet: 'toilet', x_parking: 'park', p_mine: 'mine', p_thanks: 'thanks', parking: 'park', aircond: 'hot', toilet: 'toilet', cleaner: 'litter', speed: 'queue', decor: 'plain', escalator: 'escalator', lift: 'lift', guard: 'guard', info: 'info', floor: 'floor' };
+const PHOTO = { p_dirty: 'litter', p_queue: 'queue', p_want: 'empty', p_hot: 'hot', p_toilet: 'toilet', p_park: 'park', p_love: 'love', p_decor: 'love', p_star: 'star', p_place: 'star', p_help: 'thanks', x_toilet: 'toilet', x_parking: 'park', p_mine: 'mine', p_thanks: 'thanks', parking: 'park', aircond: 'hot', toilet: 'toilet', cleaner: 'litter', speed: 'queue', decor: 'plain', escalator: 'escalator', lift: 'lift', guard: 'guard', info: 'info', floor: 'floor' };
 const photos = [];                                                            // newest last; old ones are dropped to save memory
 function photo(scene, k, head, hat, shop, i) {
   const [base, n] = k.split(':'), kind = PHOTO[base] || (SHOPS.includes(base) ? 'empty' : 'wish'), at = n === undefined ? i : +n, own = state.lots[at], s = n !== undefined && own ? own.type : SHOPS.includes(base) ? base : shop || 'runcit';
@@ -1203,7 +1349,7 @@ function defineScenes() {
       CAR_COLORS.forEach((col, i) => paint(this, 'park' + i, 124, 68, c => drawCar(c, col, 'car')));
       this.bars = this.add.graphics().setDepth(Z + 2900);
       this.lots = []; this.plans = []; this.belts = []; this.decor = []; for (let f = 0; f < state.floors; f++) this.makeFloor(f);
-      this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.postT = 12; this.turnedAway = null; this.clock = 0; this.problems = []; this.problemT = CONFIG.problems.everySec[0] / 2; broken = {}; promoLeft = promoWait = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
+      this.pointer = null; this.story = null; this.cast = []; this.items = []; this.storyT = CONFIG.stories.firstSec; this.visitors = []; this.pool = []; this.crew = []; this.litter = []; litterCount = 0; this.spawnT = 1; this.saveT = 0; this.postT = 12; this.turnedAway = null; this.clock = 0; this.problems = []; this.problemT = CONFIG.problems.everySec[0] / 2; broken = {}; promoLeft = promoWait = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
       this.hand = this.add.image(0, 0, paint(this, 'hand', 60, 70, c => { rr(c, 22, 4, 15, 40, 8); fs(c, '#ffe2c4', INK, 3.5); rr(c, 10, 30, 42, 34, 14); fs(c, '#ffe2c4', INK, 3.5); box(c, 24, 24, 11, 20, 4, '#ffe2c4'); box(c, 14, 56, 34, 12, 4, '#4fb3ff', INK, 3); })).setScale(1 / S).setOrigin(.5, .1).setDepth(Z + 3500).setVisible(false);
       this.repaintAll();
       this.setupCamera();
@@ -1308,6 +1454,8 @@ function defineScenes() {
       const sheet = h / this.z, view = H / this.z, y = this.cameras.main.scrollY; this.pad = sheet; const over = lotY(i) + LOT.h + 14 - (y + view - sheet); if (over > 0) this.slideTo(Math.min(y + over, lotY(i) - 102 / this.z));
     }
     hit(x, y) {
+      for (const a of this.cast) if (Math.abs(x - a.x) < 42 && y < a.y + 12 && y > a.y - (a.mark ? 150 : 84)) return { actor: a };
+      for (const o of this.items) if (Math.hypot(x - o.x, y - o.y) < 44) return { item: o };
       for (const p of this.problems) if (Math.hypot(x - p.x, y - p.y) < 54) return { problem: p };
       for (let i = 0; i < this.lots.length; i++) { const c = this.lots[i].coin; if (c.visible && Math.abs(x - c.x) < 52 && Math.abs(y - c.y) < 56) return { coin: i }; }
       for (const l of this.litter) if (Math.hypot(x - l.im.x, y - l.im.y) < 30) return { litter: l };
@@ -1322,6 +1470,7 @@ function defineScenes() {
     tap(x, y) {
       if (!state.lang || !ui) return; const h = this.hit(x, y);
       if (!h) { ui.closePhone(); return ui.closeSheet(); } if ('coin' in h) return this.collect(h.coin);
+      if (h.actor) return this.tapActor(h.actor); if (h.item) return this.takeItem(h.item); if (this.story && this.story.phase === 'task' && this.story.lot === h.lot && h.lot !== undefined) return this.walkThere();
       if (h.problem) return this.pokeProblem(h.problem);
       if (h.litter) { this.sweep(h.litter); return; }
       if (h.plaza) return ui.plazaSheet(true); if (h.fun) return ui.funSheet(true);
@@ -1481,7 +1630,7 @@ function defineScenes() {
       }
       return out.sort((a, b) => floorOf(a) - floorOf(b));                      // work up the building, floor by floor
     }
-    clearVisitors() { this.visitors = []; this.litter = []; litterCount = 0; this.crew = []; this.problems = []; broken = {}; this.lots.forEach(L => { L.queue = []; }); }
+    clearVisitors() { this.endStory(); this.visitors = []; this.litter = []; litterCount = 0; this.crew = []; this.problems = []; broken = {}; this.lots.forEach(L => { L.queue = []; }); }
     emote(v, frame, key) {
       if (frame === 'say') {                                                  // a speech bubble that follows the customer
         const k = key.split(':')[0], kind = { speed: 'spd', decor: 'dec' }[k] || k, im = this.add.image(v.x, v.y, paint(this, 'say_' + kind, 64, 68, c => { rr(c, 4, 4, 56, 48, 18); fs(c, '#fff', INK, 3.5); poly(c, [[24, 50], [30, 63], [38, 50]], '#fff', INK, 3.5); box(c, 23, 46, 16, 6, 0, '#fff'); icon(c, kind, 30, 28, 34); oval(c, 53, 11, 9, 9, '#ff3b47', INK, 2.5); label(c, '!', 53, 12, 14, '#fff'); })).setScale(0).setDepth(Z + 2850);
@@ -1536,12 +1685,81 @@ function defineScenes() {
       if (there) { const zx = 360 + rand(-22, 22); v.home = true; v.way = [{ x: side, y: ROAD.path, out: 1 }, { x: zx, y: ROAD.path, out: 1 }, { x: zx, y: ROAD.edge, cross: true, out: 1 }, { x: v.car.bay, y: ROAD.edge, out: 1 }]; }
     }
 
+    /* ----- side stories ----- */
+    actor(npc, role) {
+      const f = Math.floor(Math.random() * Math.min(state.floors, FUN_FLOOR)), c = makeChibi(this).setScale(npc.size); dress(c, npc.head, npc.body, npc.col, 0x3c4a7a); if (npc.hat) c.add(c.p.hat = part(this, npc.hat, 1, -64)); if (npc.tool) c.add(c.p.tool = part(this, npc.tool, npc.x, -24));
+      const a = { c, npc, role, f, x: rand(140, 580), y: floorY(f) + rand(640, 690), dir: pick([-1, 1]), phase: 0, rest: 0, way: null, mark: null }; this.cast.push(a); c.setAlpha(0); this.tweens.add({ targets: c, alpha: 1, duration: 300 }); return a;
+    }
+    setMark(a, on) {
+      if (a.mark) { this.tweens.killTweensOf(a.mark); a.mark.destroy(); a.mark = null; } if (!on) return;
+      a.mark = this.add.image(a.x, a.y - 118, paint(this, 'bang', 74, 86, c => { oval(c, 37, 36, 32, 32, '#ffd02e', INK, 5); poly(c, [[27, 63], [37, 82], [47, 63]], '#ffd02e', INK, 5); box(c, 27, 56, 20, 9, 0, '#ffd02e'); label(c, '!', 37, 38, 50, '#e8303f', 40, '#fff', 7); })).setOrigin(.5, 1).setDepth(Z + 3040).setScale(0);
+      this.tweens.add({ targets: a.mark, scale: 1 / S, duration: 260, ease: 'Back.out', onComplete: () => { if (a.mark) this.tweens.add({ targets: a.mark, scaleX: 1.14 / S, scaleY: 1.14 / S, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); } });
+    }
+    /* Visitors allowed in now: story people count toward the same limit, so keep two places for them. */
+    room() { return CONFIG.visitors.max - (this.story || this.storyT < 40 ? 2 : 0); }
+    startStory() {
+      const q = STORIES[state.tales % STORIES.length], st = this.story = { q, phase: 'wait', age: 0, n: 0, need: q.task.n || 1, lot: null }; st.who = this.actor(q.npc, 'teller'); this.setMark(st.who, true);
+      if (q.task.type === 'guide') { const a = state.lots.map((l, i) => l ? i : -1).filter(i => i >= 0), same = a.filter(i => floorOf(i) === st.who.f), fit = q.task.shops.map(k => a.find(i => state.lots[i].type === k)).find(i => i !== undefined); st.lot = fit ?? same[0] ?? a[0]; st.who.f = floorOf(st.lot); st.who.y = floorY(st.who.f) + 670; }
+      if (ui) ui.toast(t('needHelp'));
+    }
+    storyText(s) { const st = this.story; return s.replace('{s}', st && st.lot !== null && state.lots[st.lot] ? t(state.lots[st.lot].type) : ''); }
+    tapActor(a) {
+      const st = this.story; if (!st) return; ui.closePhone(); ui.closeSheet(); const L = st.q[state.lang];
+      if (st.phase === 'wait' && a === st.who) return this.talk(L.intro, [[L.yes, () => this.talk([L.go], null, () => this.startTask())], [L.no, () => this.talk([L.bye], null, () => { state.mood = Math.max(0, state.mood - CONFIG.stories.refuse); state.tales++; this.endStory(); save(); })]]);
+      if (st.phase === 'task' && a.role === 'target') return this.storyStep('find'); if (st.phase === 'task') ui.toast(this.taskText());
+    }
+    talk(lines, choices, done) { this.scene.launch('Talk', { q: this.story.q, lines: lines.map(([m, s, who, name]) => [m, this.storyText(s), who, name]), choices, done }); this.scene.pause('World'); this.scene.pause('UI'); }
+    taskText() { const st = this.story; return this.storyText(st.q[state.lang].task) + (st.need > 1 ? ` (${st.n}/${st.need})` : ''); }
+    startTask() {
+      const st = this.story, k = st.q.task; st.phase = 'task'; st.age = 0; this.setMark(st.who, false);
+      if (k.type === 'find') { st.target = this.actor(k.npc, 'target'); if (st.target.f === st.who.f) { st.target.x = st.who.x < 360 ? 600 : 120; } }
+      if (k.type === 'items') for (let n = 0; n < k.n; n++) {
+        const f = Math.floor(Math.random() * Math.min(state.floors, FUN_FLOOR)); let x, y, go = 0; do { x = rand(60, 660); y = rand(600, 745); } while (++go < 60 && (this.items.some(o => o.f === f && Math.abs(o.x - x) < 90) || Object.keys(FAC).some(q => { const [a, b, w, h] = FAC[q]; return x > a - 26 && x < a + w + 26 && y > b - 26 && y < b + h + 26; })));
+        const c = this.add.container(x, y + floorY(f)).setDepth(Z + y + floorY(f) - 20), glow = this.add.image(0, 0, paint(this, 'itGlow', 90, 90, g => { const r = g.createRadialGradient(45, 45, 8, 45, 45, 44); r.addColorStop(0, 'rgba(255,240,140,.95)'); r.addColorStop(1, 'rgba(255,240,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 90, 90); })).setScale(1 / S);
+        c.add([glow, this.add.image(0, 0, paint(this, 'it_' + k.item, 54, 50, g => { if (k.item === 'parcel') { box(g, 5, 7, 44, 37, 4, '#d8a970', INK, 3.5); box(g, 21, 7, 12, 37, 0, '#ff5d7c', INK, 2.5); oval(g, 20, 8, 7, 5, '#ff5d7c', INK, 2.5); oval(g, 34, 8, 7, 5, '#ff5d7c', INK, 2.5); } else { box(g, 5, 9, 44, 32, 6, '#8a4a2a', INK, 3.5); stroke(g, [[10, 17], [44, 17]], '#c9854f', 2.5); box(g, 33, 20, 17, 12, 4, '#a85c34', INK, 3); oval(g, 40, 26, 2.5, 2.5, '#ffd45e'); } })).setScale(1 / S)]);
+        this.tweens.add({ targets: glow, scale: 1.3 / S, duration: 560, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); this.items.push({ c, x, y: y + floorY(f), f });
+      }
+      if (k.type === 'sweep') { const f = st.who.f; for (let n = this.litter.length; n < k.n; n++) this.drop({ x: rand(90, 630), y: floorY(f) + rand(610, 730), f }); }
+      ui.toast(this.taskText());
+    }
+    takeItem(o) { this.items.splice(this.items.indexOf(o), 1); this.tweens.killTweensOf(o.c.list[0]); this.tweens.add({ targets: o.c, y: '-=70', alpha: 0, scale: 1.5, duration: 380, onComplete: () => o.c.destroy() }); this.storyStep('items'); }
+    /* One more piece of the task done. The last piece brings the thank-you scene. */
+    storyStep(type) {
+      const st = this.story; if (!st || st.phase !== 'task' || st.q.task.type !== type) return; st.n++; if (st.n < st.need) { if (type !== 'sweep' || st.n % 2) ui.toast(this.taskText()); return; }
+      st.phase = 'end'; this.time.delayedCall(500, () => this.thanks());
+    }
+    walkThere() { const st = this.story, i = st.lot, a = st.who, y0 = lotY(i); st.phase = 'walk'; a.way = [[exitX(i), a.y], [exitX(i), isTop(i) ? y0 + LOT.h - 26 : y0 + 60]]; ui.toast(t(state.lots[i].type) + '!'); }
+    thanks() {
+      if (!this.story) return; if (ui) { ui.closePhone(); ui.closeSheet(); } const q = CONFIG.stories, gift = Math.max(q.minGift, Math.round(offlineRate() * q.giftSec));
+      this.talk(this.story.q[state.lang].end, null, () => { state.money += gift; state.mood = Math.min(1, state.mood + q.mood); state.tales++; addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
+    }
+    endStory() {
+      for (const a of this.cast || []) { this.setMark(a, false); this.tweens.killTweensOf(a.c); this.tweens.add({ targets: a.c, alpha: 0, duration: 400, onComplete: () => a.c.destroy() }); } for (const o of this.items || []) { this.tweens.killTweensOf(o.c.list[0]); o.c.destroy(); }
+      this.cast = []; this.items = []; this.story = null; this.storyT = rand(...CONFIG.stories.everySec); if (this.pointer) this.pointer.setVisible(false);
+    }
+    /* Where the map should point, if anywhere. */
+    storyAim() {
+      const st = this.story; if (!st || st.phase !== 'task') return null; if (st.lot !== null) return { x: lotX(st.lot) + LOT.w / 2, y: lotY(st.lot) + 150, f: floorOf(st.lot) }; if (st.age < CONFIG.stories.hintSec) return null;
+      const o = st.target || this.items[0] || (st.q.task.type === 'sweep' && this.litter[0]); return o ? { x: o.x, y: o.y - (st.target ? 92 : 34), f: o.f } : null;
+    }
+    stepStory(dt) {
+      const st = this.story; if (!st) { if (openCount() && state.hint > 1 && (this.storyT -= dt) <= 0 && this.visitors.length <= this.room()) this.startStory(); return; }
+      st.age += dt; if (st.phase === 'wait' && st.age > CONFIG.stories.waitSec) return this.endStory();
+      if (st.phase === 'task' && st.q.task.type === 'sweep' && this.litter.length < st.need - st.n) this.drop({ x: rand(90, 630), y: floorY(st.who.f) + rand(610, 730), f: st.who.f });   // staff may have swept some: keep enough to finish
+      for (const a of this.cast) {
+        a.phase += dt * (3 + a.npc.pace / 9); let moving = true;
+        if (a.way) { const [x, y] = a.way[0], d = Math.hypot(x - a.x, y - a.y), m = Math.max(70, a.npc.pace) * dt; if (d <= m) { a.x = x; a.y = y; a.way.shift(); if (!a.way.length) { a.way = null; st.phase = 'end'; this.time.delayedCall(250, () => this.thanks()); } } else { a.x += (x - a.x) / d * m; a.y += (y - a.y) / d * m; if (Math.abs(x - a.x) > 2) a.dir = Math.sign(x - a.x); } }
+        else if (st.phase === 'end') moving = false; else if (a.rest > 0) { a.rest -= dt; moving = false; } else { a.x += a.dir * a.npc.pace * dt; if (a.x < 80 || a.x > 640) { a.dir = a.x < 80 ? 1 : -1; a.rest = 1; } else if (Math.random() < dt * .16) a.rest = rand(.8, 2); }
+        pose(a.c, a.phase, moving); a.c.setPosition(a.x, a.y).setDepth(Z + a.y); a.c.scaleX = a.npc.size * a.dir; a.c.scaleY = a.npc.size; if (a.mark) a.mark.setPosition(a.x, a.y - 92 * a.npc.size - 8);
+      }
+    }
     /* ----- litter and staff ----- */
     drop(v) {
       if (this.litter.length >= CONFIG.litter.max) return; const im = part(this, pick(['can', 'paper', 'cup']), v.x, v.y).setScale(0).setDepth(Z + v.y - 30);
       this.tweens.add({ targets: im, scale: 1 / S, duration: 200, ease: 'Back.out' }); this.litter.push({ im, x: v.x, y: v.y, f: v.f }); litterCount = this.litter.length;
     }
     sweep(l) {
+      if (this.litter.includes(l)) this.storyStep('sweep');
       const k = this.litter.indexOf(l); if (k < 0) return; this.litter.splice(k, 1); litterCount = this.litter.length; l.gone = true; this.tweens.killTweensOf(l.im);
       this.tweens.add({ targets: l.im, scale: 0, angle: 200, y: '-=24', duration: 240, onComplete: () => l.im.destroy() });
       const p = this.add.image(l.x, l.y - 14, paint(this, 'spark', 30, 30, c => star(c, 15, 15, 12, '#ffe169', INK))).setScale(0).setDepth(Z + 2960); this.tweens.add({ targets: p, scale: 1.3 / S, angle: 90, duration: 200, yoyo: true, onComplete: () => p.destroy() });
@@ -1669,7 +1887,7 @@ function defineScenes() {
         if (c.d > 0 && im.x > ROAD.east) im.x = -ROAD.out;
         if (c.d < 0 && im.x < -ROAD.out) { if (c.leaving) c.gone = true; else if (!this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > ROAD.east - 130)) im.x = ROAD.east; }
       } else if (c.mode === 'parked') {
-        while (c.left && this.visitors.length < CONFIG.visitors.max) { c.left--; this.spawn(c); }
+        while (c.left && this.visitors.length < this.room()) { c.left--; this.spawn(c); }
         const busy = this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > c.bay - 60 && o.im.x < c.bay + 270);
         if (c.back === c.party && !busy && !walkers && !mouth()) c.mode = 'out';
       } else {                                                                // curve between the lane and the bay, tail first on the way out
@@ -1684,7 +1902,7 @@ function defineScenes() {
       this.clock += dt;
       if (state.lang) {
         this.spawnT -= dt; if (this.spawnT <= 0) { let n = 0;
-          if (this.visitors.length < CONFIG.visitors.max) { if (openCount() && Math.random() < CONFIG.parking.share + CONFIG.parking.sharePerLevel * up('parking')) n = this.arriveByCar(); if (!n) this.spawn(); }
+          if (this.visitors.length < this.room()) { if (openCount() && Math.random() < CONFIG.parking.share + CONFIG.parking.sharePerLevel * up('parking')) n = this.arriveByCar(); if (!n) this.spawn(); }
           this.spawnT = Math.max(1, n) * rand(.6, 1.4) / (visitorRate() * demand()); }
       }
       for (const c of this.cars) this.stepCar(c, dt);
@@ -1694,7 +1912,7 @@ function defineScenes() {
       for (let i = this.visitors.length - 1; i >= 0; i--) if (this.visitors[i].gone) { this.pool.push(this.visitors[i].c.setVisible(false)); this.visitors.splice(i, 1); }
       this.rateT += dt; if (this.rateT >= 1) { this.rate += (this.earned / this.rateT * 60 - this.rate) * .06; this.earned = 0; this.rateT = 0; }
       if (state.lang) {
-        this.stepProblems(dt); this.stepEvents(dt); promoLeft = Math.max(0, promoLeft - dt); promoWait = Math.max(0, promoWait - dt);
+        this.stepProblems(dt); this.stepEvents(dt); this.stepStory(dt); promoLeft = Math.max(0, promoLeft - dt); promoWait = Math.max(0, promoWait - dt);
         const ready = rankReady(); if (ready && !this.wasReady) addPost('c_promo', {}); this.wasReady = ready;
       }
       if (state.lang && (this.postT -= dt) <= 0) { this.postT = rand(...CONFIG.phone.everySec); nextPost(); }
@@ -1714,6 +1932,7 @@ function defineScenes() {
       if (this.fx) this.playFun(time);
       for (const b of this.bubbles || []) if (b.active) b.follow();
       for (const p of this.problems) p.c.y = p.y + Math.sin(time / 150) * 5;
+      { const a = this.storyAim(); if (!this.pointer) this.pointer = this.add.image(0, 0, paint(this, 'aim', 60, 66, c => poly(c, [[18, 4], [42, 4], [42, 30], [56, 30], [30, 60], [4, 30], [18, 30]], '#ffd02e', INK, 4.5))).setScale(1 / S).setOrigin(.5, 1).setDepth(Z + 3060); this.pointer.setVisible(!!a); if (a) this.pointer.setPosition(a.x, a.y - Math.abs(Math.sin(time / 260)) * 18); }
       // tutorial pointer
       let at = null;
       if (state.lang && ui && !ui.sheetOpen && !ui.phone) {
@@ -1747,6 +1966,9 @@ function defineScenes() {
       this.hintTxt = txt(this, 40, -4, '', 25, INK, { wrap: 530, ls: -8 }); this.hint.add([h, part(this, 'mgr', -282, -6).setScale(1.2 / S), this.hintTxt]);
       const side = this.sideBtn = this.add.container(686, 560), sb = this.add.image(0, 0, paint(this, 'sideBg', 62, 104, c => { box(c, 3, 6, 56, 94, 18, INK); box(c, 3, 3, 56, 92, 18, '#35b565', INK, 4); })).setScale(1 / S).setInteractive({ useHandCursor: true }), arrow = this.sideArrow = this.add.image(0, 20, paint(this, 'sideArrow', 34, 34, c => poly(c, [[9, 5], [27, 17], [9, 29]], '#fff', INK, 3))).setScale(1 / S);
       sb.on('pointerup', () => { this.closePhone(); this.closeSheet(true); if (world.atPlaza()) world.goFloor(0); else world.goPlaza(); }); paint(this, 'sideMall', 50, 50, c => icon(c, 'butik', 25, 25, 38)); side.add([sb, this.sideIcon = this.add.image(0, -20, paint(this, 'sidePlaza', 50, 50, c => icon(c, 'plaza', 25, 25, 42))).setScale(1 / S), arrow]); this.hud.add(side);
+      { const b = this.helpBtn = this.add.container(46, 790).setVisible(false), im = this.add.image(0, 0, paint(this, 'helpIc', 84, 84, c => { oval(c, 45, 46, 36, 36, 'rgba(70,40,60,.3)'); oval(c, 42, 42, 36, 36, '#fff3c4', INK, 4.5); })).setScale(1 / S).setInteractive({ useHandCursor: true }); this.helpHead = part(this, 'head0', 0, 2).setScale(.92 / S); this.helpHat = part(this, 'shades', 0, 2).setScale(.92 / S);
+        im.on('pointerup', () => this.time.delayedCall(0, () => { const st = world.story; if (!st) return; this.closePhone(); this.closeSheet(); const aim = world.storyAim(); world.goFloor(st.phase === 'wait' || !aim ? st.who.f : aim.f); this.toast(st.phase === 'wait' ? t('needHelp') : world.taskText()); }));
+        b.add([im, this.helpHead, this.helpHat, this.helpTxt = txt(this, 0, 42, '', 22, '#fff', { stroke: INK, sw: 6 }), this.helpBang = this.add.image(28, -28, paint(this, 'helpBang', 40, 40, c => { oval(c, 20, 20, 16, 16, '#ff1f2e', '#fff', 4); label(c, '!', 20, 21, 24, '#fff'); })).setScale(1 / S)]); this.hud.add(b); this.tweens.add({ targets: this.helpBang, scale: 1.2 / S, duration: 420, yoyo: true, repeat: -1 }); }
       this.makePhone(); { const b = this.boardBtn = this.add.container(46, 900), im = this.add.image(0, 0, paint(this, 'boardIc', 80, 92, c => {
         box(c, 6, 8, 70, 80, 16, 'rgba(70,40,60,.3)'); box(c, 4, 3, 70, 80, 16, '#8b52d9', INK, 4); for (const d of [-1, 1]) { c.beginPath(); c.arc(39 + d * 17, 25, 9, 0, 7); fs(c, null, INK, 7); fs(c, null, '#ffd45e', 3.5); }
         rr(c, 22, 12, 34, 32, [4, 4, 17, 17]); fs(c, '#ffc526', INK, 3); box(c, 35, 43, 8, 8, 0, '#ffb01c', INK, 2.5); box(c, 27, 49, 24, 7, 3, '#ffc526', INK, 2.5); star(c, 39, 26, 9, '#fff', null); })).setScale(1 / S).setInteractive({ useHandCursor: true });
@@ -1761,6 +1983,7 @@ function defineScenes() {
       const d = state.money - this.shown; this.shown = Math.abs(d) < 1 ? state.money : this.shown + d * Math.min(1, ms / 110);
       const set = (o, s) => { if (o.text !== s) o.setText(s); };
       set(this.moneyTxt, cash(this.shown)); set(this.rateTxt, '+' + cash(world.rate) + t('perMin')); set(this.visTxt, String(world.visitors.length)); set(this.rateStar, rating().toFixed(1)); set(this.tabs[0].tx, t('mall')); set(this.tabs[1].tx, t('crew')); set(this.tabs[2].tx, t('rank')); set(this.tabs[3].tx, state.floors < 2 ? '+ ' + t('floor') : `${t('floor')} ${world.viewFloor() + 1}`);
+      { const st = world.story, on = !!st && st.phase !== 'end'; this.helpBtn.setVisible(on); if (on) { const q = st.q.npc; this.helpHead.setFrame('head' + q.head); this.helpHat.setVisible(!!q.hat); if (q.hat) this.helpHat.setFrame(q.hat); this.helpBang.setVisible(st.phase === 'wait'); set(this.helpTxt, st.phase === 'task' && st.need > 1 ? `${st.n}/${st.need}` : ''); } }
       this.rankDot.setVisible(rankReady()); { const there = world.atPlaza(); this.sideBtn.setVisible(!this.sheetOpen && world.viewFloor() === 0).setX(there ? 34 : 686); this.sideArrow.setFlipX(there); this.sideIcon.setTexture(there ? 'sideMall' : 'sidePlaza'); } const E = state.event; this.evBtn.setVisible(!!E.k); if (E.k) { if (this.evKey !== E.k) { this.evKey = E.k; paint(this, 'evIc', 70, 70, c => motif(c, E.k, 35, 34, 58)); } set(this.evTxt, Math.ceil(E.left) + 's'); } if (this.phone && this.phoneLive) this.phoneLive(); this.live.forEach(f => f());
     }
     /* ----- smartphone ----- */
@@ -2015,7 +2238,40 @@ function defineScenes() {
       }
     }
   }
-  return [World, UI];
+  /* ============================ Talk: a full-screen conversation ============================ */
+  class Talk extends Phaser.Scene {
+    constructor() { super('Talk'); }
+    create(d) {
+      const fresh = (key, w, h, draw, z) => paint(this, key, w, h, draw, z), q = d.q, k = Math.min(S, 2); talk = this; this.d = d; this.n = -1; this.open = this.closing = false; this.shown = this.full = 0; this.text = ''; this.who = null; this.cameras.main.setOrigin(0, 0).setZoom(RES).setScroll(0, 0); this.input.setTopOnly(true);
+      this.add.image(0, 0, fresh('talkBack', W, H, c => drawBack(c, q.warm, CONFIG.shops.runcit.color), Math.min(k, 1.5))).setOrigin(0).setDisplaySize(W, H).setInteractive().on('pointerup', () => this.next());
+      this.hero = this.add.image(W / 2, H + 30, '__DEFAULT').setOrigin(.5, 1); this.face = ''; this.blinkT = 2; this.clock = 0;
+      // the box, see-through so the person shows behind the words
+      this.add.image(28, 928, fresh('talkBox', 664, 252, c => { box(c, 8, 8, 648, 236, 34, 'rgba(206,28,104,.72)', '#fff', 12); rr(c, 14, 14, 636, 224, 29); fs(c, null, '#ff2f86', 5); const g = c.createLinearGradient(0, 14, 0, 238); g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); rr(c, 17, 17, 630, 218, 27); fs(c, g); })).setOrigin(0).setScale(1 / S);
+      this.pill = this.add.image(16, 884, fresh('talkPill', 340, 82, c => { const g = c.createLinearGradient(0, 8, 0, 74); g.addColorStop(0, '#ffd9e6'); g.addColorStop(1, '#ff8fb5'); box(c, 6, 6, 328, 70, 35, g, '#fff', 9); for (const [x, y, r] of [[50, 22, 5], [286, 60, 6], [306, 24, 4]]) star(c, x, y, r, '#fff', null); })).setOrigin(0).setScale(1 / S); this.nameTxt = txt(this, 186, 924, '', 31, '#fff', { stroke: '#d81b70', sw: 9 });
+      this.line = txt(this, 66, 980, '', 33, '#fff', { ox: 0, oy: 0, wrap: 588, align: 'left', ls: -2 }).setShadow(0, 2, 'rgba(90,0,40,.6)', 3);
+      this.more = this.add.image(640, 1146, fresh('talkMore', 40, 34, c => poly(c, [[5, 5], [35, 5], [20, 29]], '#fff', '#d81b70', 4))).setScale(1 / S).setVisible(false); this.tweens.add({ targets: this.more, y: 1154, duration: 420, yoyo: true, repeat: -1 });
+      const sk = this.add.container(634, 54), im = this.add.image(0, 0, fresh('talkSkip', 150, 70, c => { box(c, 5, 5, 140, 58, 29, '#ff5d9a', '#fff', 7); for (const x of [104, 118]) poly(c, [[x, 23], [x + 14, 34], [x, 45]], '#fff'); })).setScale(1 / S).setInteractive({ useHandCursor: true }); im.on('pointerup', () => this.time.delayedCall(0, () => this.skip())); sk.add([im, txt(this, -21, -2, t('skip'), 21, '#fff', { stroke: '#c22f5e', sw: 5 })]);
+      this.cameras.main.fadeIn(220, 255, 240, 246); this.next();
+    }
+    show(who, mood, shut) { const key = `hero_${who}_${mood}${shut ? '_z' : ''}`; if (this.face === key) return; this.face = key; this.hero.setTexture(this.textures.exists(key) ? key : paint(this, key, HERO.w, HERO.h, c => drawHero(c, who, mood, shut), Math.min(S, 1.6))).setDisplaySize(HERO.w, HERO.h); const small = who === 'adik'; this.hero.setY(small ? H + 110 : H + 30); this.baseY = this.hero.y; this.baseS = this.hero.scaleY; }
+    next() {
+      if (this.open || this.closing) return; if (this.shown < this.full) { this.shown = this.full; this.line.setText(this.text); return this.ready(); }
+      if (++this.n >= this.d.lines.length) return this.close(this.d.done); const [mood, text, who, name] = this.d.lines[this.n], was = this.who; this.who = who || this.d.q.k; this.mood = mood; this.show(this.who, mood, false); this.text = text; this.full = text.length; this.shown = 0; this.line.setText(''); this.more.setVisible(false); this.nameTxt.setText(name || this.d.q[state.lang].name);
+      if (was !== this.who) { this.hero.x = W / 2 + 90; this.hero.alpha = 0; this.tweens.add({ targets: this.hero, x: W / 2, alpha: 1, duration: 260, ease: 'Sine.out' }); } else if (mood === 'shock') this.tweens.add({ targets: this.hero, x: W / 2 + 9, duration: 45, yoyo: true, repeat: 3, onComplete: () => { this.hero.x = W / 2; } });
+    }
+    ready() {
+      if (this.n < this.d.lines.length - 1 || !this.d.choices) { this.more.setVisible(true); return; } if (this.open) return; this.open = true;
+      this.d.choices.forEach(([s, cb], n) => { const b = ui.button.call(this, W / 2, 716 + n * 96, 560, 84, s, n ? '#8a7f9a' : '#e24f8d', () => this.close(cb), 28); b.setScale(.6).setAlpha(0); this.tweens.add({ targets: b, scale: 1, alpha: 1, delay: n * 70, duration: 200, ease: 'Back.out' }); });
+    }
+    skip() { if (this.closing || this.open) return; if (this.d.choices) { this.n = this.d.lines.length - 2; this.shown = this.full; this.next(); this.shown = this.full; this.line.setText(this.text); this.ready(); } else this.close(this.d.done); }
+    plate(...a) { return ui.plate.apply(this, a); }
+    close(cb) { if (this.closing) return; this.closing = true; talk = null; this.scene.resume('World'); this.scene.resume('UI'); this.scene.stop(); if (cb) cb(); if (!talk) ui.time.delayedCall(900, () => { if (!talk) for (const k of ui.textures.getTextureKeys()) if (k.startsWith('hero_') || k === 'talkBack') ui.textures.remove(k); }); }
+    update(time, ms) {
+      const dt = Math.min(ms, 100) / 1000; if (this.shown < this.full) { this.shown = Math.min(this.full, this.shown + dt * 46); const s = this.text.slice(0, Math.floor(this.shown)); if (this.line.text !== s) this.line.setText(s); if (this.shown >= this.full) this.ready(); }
+      this.hero.setScale(this.hero.scaleX, this.baseS * (1 + Math.sin(time / 620) * .004)); this.blinkT -= dt; if (this.blinkT < 0) { this.show(this.who, this.mood, true); if (this.blinkT < -.13) { this.show(this.who, this.mood, false); this.blinkT = rand(1.8, 4); } }
+    }
+  }
+  return [World, UI, Talk];
 }
 
 /* ============================ Boot ============================ */
