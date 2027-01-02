@@ -1053,6 +1053,91 @@ function drawCounter(c, lot) {                                                //
   const till = ty => V ? (box(c, 9, ty, 26, 20, 4, '#4b5a7a', INK, 2.5), box(c, 12, ty + 3, 20, 8, 2, '#a8f0c8', INK, 1.5)) : box(c, 10, ty, 23, 17, 3, '#9a8f98', INK, 2.5);
   till(y + h - 34); if (V >= 2) till(y + 14); if (V === 3) star(c, 22, y + 54, 10, '#fff', INK);
 }
+/* ============================ Photos in the feed ============================ */
+const PIC = { w: 330, h: 186 };
+/* A customer from the chest up. x, y = middle of the face. mood: happy, sad or hot */
+function drawFan(c, head, x, y, s, mood, hat, col = '#4fb3ff') {
+  c.save(); c.translate(x, y); c.scale(s, s); rr(c, -25, 19, 50, 60, [20, 20, 4, 4]); fs(c, col, INK, 2.5); drawHead(c, head); if (hat) drawPart(c, hat);
+  if (mood !== 'happy') {
+    oval(c, 3, 11, 6.5, 4.5, SKIN[HEAD_SKIN[head]]); c.beginPath(); c.arc(3, 14.5, 4, Math.PI + .3, -.3); fs(c, null, '#7a2f3a', 2.2);
+    if (hat !== 'shades') for (const [a, b] of [[-10, -1], [16, 7]]) { c.beginPath(); c.moveTo(a, -6); c.lineTo(b, -3); fs(c, null, INK, 2.2); }
+    for (const [dx, dy] of mood === 'hot' ? [[-17, -3], [21, -1], [-27, -14], [28, -16]] : [[-18, -4]]) { c.beginPath(); c.moveTo(dx, dy - 6); c.quadraticCurveTo(dx + 5, dy + 2, dx, dy + 3); c.quadraticCurveTo(dx - 5, dy + 2, dx, dy - 6); fs(c, '#7cd8ff', INK, 1.3); }
+  }
+  c.restore();
+}
+function picRoom(c, wall, floor) {
+  c.fillStyle = wall; c.fillRect(0, 0, PIC.w, 130); c.fillStyle = mix(wall, '#ffffff', .35); for (let x = 10; x < PIC.w; x += 64) c.fillRect(x, 0, 30, 130);
+  c.fillStyle = floor; c.fillRect(0, 130, PIC.w, 56); c.strokeStyle = mix(floor, INK, .25); c.lineWidth = 2; for (let k = -4; k < 12; k++) { c.beginPath(); c.moveTo(165 + (k - 4) * 34, 130); c.lineTo(165 + (k - 4) * 70, 186); c.stroke(); } for (const y of [146, 166]) { c.beginPath(); c.moveTo(0, y); c.lineTo(PIC.w, y); c.stroke(); }
+  box(c, -5, 124, PIC.w + 10, 8, 0, mix(wall, INK, .3), INK, 2);
+}
+function picFlies(c, pts) { for (const [x, y] of pts) { oval(c, x - 4, y - 3, 4, 2.5, '#fff', INK, 1); oval(c, x + 4, y - 3, 4, 2.5, '#fff', INK, 1); oval(c, x, y, 3.5, 3, INK); } }
+function picBubble(c, type, x, y) { for (const [dx, dy, r] of [[-62, 48, 6], [-50, 36, 9]]) oval(c, x + dx, y + dy, r, r, '#fff', INK, 2.5); oval(c, x, y, 62, 46, '#fff', INK, 3); icon(c, type, x, y, 58); }
+function picMall(c, x, y, floors, plans = 0) {                                 // x = middle, y = ground
+  for (let f = 0; f < floors + plans; f++) { const top = y - (f + 1) * 38, plan = f >= floors; if (plan) c.setLineDash([7, 6]); box(c, x - 78, top, 156, 38, 3, plan ? 'rgba(255,255,255,.35)' : ['#ffe1b0', '#ffc9d8', '#d9c8ff'][f % 3], INK, 3); c.setLineDash([]); if (!plan) for (let k = 0; k < 4; k++) if (f || (k !== 1 && k !== 2)) box(c, x - 69 + k * 36, top + 9, 29, 20, 3, '#bfeaf2', INK, 2); }
+  box(c, x - 18, y - 28, 36, 28, [8, 8, 0, 0], '#7cd8ff', INK, 3); const r = y - floors * 38; if (!plans) { box(c, x - 60, r - 24, 120, 26, 7, '#8e1c48', INK, 3); label(c, 'MALL KITA', x, r - 10, 17, '#ffe98a', 108); }
+}
+function picSnow(c) { ['#ff4f6e', '#ffc83d', '#4fb3ff', '#6fd08c', '#b98cff'].forEach((col, q) => { for (let k = 0; k < 6; k++) { c.save(); c.translate((k * 61 + q * 23) % 330, (k * 37 + q * 41) % 110 + 6); c.rotate(k + q); c.fillStyle = col; c.fillRect(-4, -2.5, 8, 5); c.restore(); } }); }
+function picStars(c, pts, type) { for (const [x, y, s] of pts) { c.save(); c.translate(x, y); c.scale(s, s); if (type) drawPart(c, type); else star(c, 0, 0, 13, '#fff3a8', INK); c.restore(); } }
+/* kind: what the photo shows. q: { s: shop, lot, i: lot number, head, hat, icon } */
+function drawPic(c, kind, q) {
+  rr(c, 0, 0, PIC.w, PIC.h, 16); c.save(); c.clip(); const fan = (x, y, s, mood, col) => drawFan(c, q.head, x, y, s, mood, q.hat, col), sky = col => { c.fillStyle = col; c.fillRect(0, 0, PIC.w, PIC.h); };
+  if (kind === 'litter') {
+    picRoom(c, '#f6dfc4', '#e2c9a2'); oval(c, 150, 166, 120, 14, 'rgba(110,80,40,.3)'); for (const [x, y, r] of [[62, 128, 34], [112, 142, 27]]) { c.beginPath(); c.moveTo(x - 7, y - r); c.quadraticCurveTo(x - r * 1.5, y + r, x - r * .7, y + r); c.lineTo(x + r * .7, y + r); c.quadraticCurveTo(x + r * 1.5, y + r, x + 7, y - r); c.closePath(); fs(c, '#4a4658', INK, 3); box(c, x - 8, y - r - 9, 16, 11, 3, '#6a6478', INK, 2.5); }
+    for (const [n, x, y, s, a] of [['can', 160, 158, 1.3, 0], ['cup', 198, 166, 1.3, .3], ['paper', 30, 166, 1.2, 0], ['paper', 148, 128, .9, 1], ['can', 90, 174, 1, 2]]) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); drawPart(c, n); c.restore(); }
+    for (const x of [46, 84, 124]) { c.beginPath(); c.moveTo(x, 78); c.bezierCurveTo(x - 12, 62, x + 12, 50, x, 34); fs(c, null, 'rgba(100,140,60,.7)', 4); } picFlies(c, [[28, 74], [104, 82], [146, 68]]); fan(264, 104, 1.75, 'sad', '#ff9f4a');
+  } else if (kind === 'queue') {
+    const p = CONFIG.shops[q.s]; picRoom(c, p.wall, p.floor); box(c, -8, 30, 104, 130, 4, mix(p.color, '#ffffff', .25), INK, 3); box(c, 12, 74, 54, 86, 3, '#5a4650', INK, 3); box(c, -8, 20, 118, 38, 8, p.color, INK, 3.5); icon(c, q.s, 20, 39, 28); label(c, t(q.s + 'Sign'), 72, 40, 19, '#fff', 66, p.dark, 4);
+    const line = [3, 9, 0, 5, 1].filter(h => h !== q.head).slice(0, 4); line.forEach((h, k) => drawFan(c, h, 98 + k * 42, 102 + k * 3, .95 + k * .08, 'sad', null, ['#ffc83d', '#6fd08c', '#b98cff', '#ff8fc0'][k])); fan(276, 116, 1.5, 'sad', '#4fb3ff'); icon(c, 'late', 210, 32, 46); for (const x of [246, 262, 278]) oval(c, x, 34, 4, 4, INK);
+  } else if (kind === 'empty') {
+    picRoom(c, '#c9c0c6', '#a59aa0'); box(c, 8, 18, 176, 132, 4, '#8d8189', INK, 3.5); for (let y = 30; y < 140; y += 13) box(c, 18, y, 156, 11, 2, '#b9afb6', INK, 1.5); box(c, 42, 66, 108, 38, 7, '#fff6df', INK, 3); label(c, t('forRent'), 96, 86, 24, '#d6354a', 92); picBubble(c, q.icon, 262, 52); fan(178, 130, 1.5, 'happy', '#35c2b5');
+  } else if (kind === 'hot') {
+    sky('#ffb35c'); for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; poly(c, [[165, 110], [165 + Math.cos(a) * 320, 110 + Math.sin(a) * 320], [165 + Math.cos(a + .2) * 320, 110 + Math.sin(a + .2) * 320]], 'rgba(255,225,105,.5)'); }
+    box(c, 16, 16, 124, 44, 9, '#fff', INK, 3.5); box(c, 26, 42, 104, 9, 3, '#8b95a5', INK, 2); oval(c, 122, 28, 4, 4, '#ff3b3b'); for (const [x, y] of [[42, 72], [78, 84], [112, 70]]) oval(c, x, y, 4, 7, '#7cd8ff', INK, 2); box(c, 282, 30, 18, 90, 9, '#fff', INK, 3); box(c, 287, 48, 8, 72, 4, '#ff3b3b'); oval(c, 291, 126, 16, 16, '#ff3b3b', INK, 3); fan(186, 104, 1.9, 'hot', '#ff6b5e');
+  } else if (kind === 'toilet') {
+    c.fillStyle = '#d9f2f8'; c.fillRect(0, 0, 330, 186); c.strokeStyle = '#a9d5e2'; c.lineWidth = 2; for (let x = 0; x < 330; x += 30) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 140); c.stroke(); } for (let y = 20; y < 140; y += 30) { c.beginPath(); c.moveTo(0, y); c.lineTo(330, y); c.stroke(); } box(c, -5, 140, 340, 60, 0, '#9cc4cf', INK, 2.5);
+    oval(c, 104, 164, 92, 15, '#c9b35a', INK, 2); icon(c, 'toilet', 104, 100, 128); for (const [x, y, r] of [[82, 58, 8], [126, 116, 7], [98, 128, 5], [40, 168, 6]]) oval(c, x, y, r, r * .7, '#8a6a3a'); for (const [x, y] of [[178, 166], [26, 152]]) { c.save(); c.translate(x, y); drawPart(c, 'paper'); c.restore(); } picFlies(c, [[44, 52], [164, 62], [146, 34], [70, 24]]); fan(254, 102, 1.8, 'hot', '#6fd08c');
+  } else if (kind === 'park') {
+    sky('#7a7684'); c.fillStyle = '#fff'; for (let k = 0; k < 5; k++) { c.fillRect(4 + k * 80, 0, 4, 74); c.fillRect(4 + k * 80, 130, 4, 60); }
+    CAR_COLORS.slice(0, 4).forEach((col, k) => { for (const [y, a, n] of [[16, Math.PI / 2, 0], [176, -Math.PI / 2, 2]]) { c.save(); c.translate(46 + k * 80, y); c.rotate(a); c.translate(-62, -34); drawCar(c, CAR_COLORS[(k + n) % 6], k === 2 && !n ? 'taxi' : 'car'); c.restore(); } });
+    c.save(); c.translate(58, 68); drawCar(c, '#ff5d5d', 'car'); c.restore(); for (const r of [14, 24, 34]) { c.beginPath(); c.arc(174, 102, r, -.6, .6); fs(c, null, '#ffe169', 4); } oval(c, 262, 98, 42, 42, '#fff', '#e8413a', 9); label(c, 'P', 262, 100, 50, '#2f6fd8'); c.beginPath(); c.moveTo(234, 70); c.lineTo(290, 126); fs(c, null, '#e8413a', 8);
+  } else if (kind === 'love' || kind === 'plain') {
+    c.save(); c.translate(-8, -4); c.scale(1.02, 1.02); drawShop(c, q.lot, q.i); c.restore();
+    if (kind === 'love') { fan(64, 120, 1.6, 'happy', '#ff8fc0'); picStars(c, [[122, 84, 1.1], [30, 52, .8], [150, 128, .8]], 'heart'); picStars(c, [[308, 90, 1], [228, 82, .8], [300, 166, .9]]); }
+    else { c.fillStyle = 'rgba(70,60,80,.22)'; c.fillRect(0, 0, 330, 186); fan(64, 120, 1.6, 'sad', '#b98cff'); for (const x of [112, 130, 148]) oval(c, x, 88, 5, 5, '#fff', INK, 2); }
+  } else if (kind === 'escalator') {
+    picRoom(c, '#d5dcf0', '#b4bdd6'); const n = 9, sx = 22, sy = 15; c.beginPath(); c.moveTo(20, 166); for (let k = 0; k < n; k++) { c.lineTo(20 + k * sx, 166 - (k + 1) * sy); c.lineTo(20 + (k + 1) * sx, 166 - (k + 1) * sy); } c.lineTo(20 + n * sx, 166); c.closePath(); fs(c, '#8d93a5', INK, 3.5); c.beginPath(); c.moveTo(16, 112); c.lineTo(20 + n * sx - 6, -12); fs(c, null, INK, 12); fs(c, null, '#e8413a', 6);
+    c.save(); c.translate(98, 100); c.rotate(-.5); rr(c, -30, 2, 66, 13, 7); fs(c, '#ffd9a0', INK, 2.5); oval(c, -4, -6, 19, 18, '#c9783a', INK, 3); c.beginPath(); c.arc(-4, -6, 10, 0, 4.6); fs(c, null, '#7a4320', 3); for (const x of [28, 35]) { c.beginPath(); c.moveTo(x - 2, 4); c.lineTo(x, -10); fs(c, null, INK, 2.5); oval(c, x, -11, 3, 3, INK); } c.restore(); fan(268, 106, 1.75, 'sad', '#ffc83d');
+  } else if (kind === 'lift') {
+    picRoom(c, '#f0e2c8', '#d9bd92'); box(c, 34, 22, 124, 128, 5, '#8d93a5', INK, 3.5); for (const x of [44, 97]) box(c, x, 44, 51, 104, 1, '#dfe3ec', INK, 3); box(c, 74, 27, 44, 14, 3, '#2d2438'); oval(c, 96, 34, 4, 4, '#ff3b3b'); c.save(); c.translate(96, 96); c.rotate(-.12); box(c, -48, -19, 96, 38, 4, '#ffd45e', INK, 3); c.beginPath(); c.moveTo(-13, -11); c.lineTo(13, 11); c.moveTo(13, -11); c.lineTo(-13, 11); fs(c, null, '#d6354a', 7); c.restore(); icon(c, 'lift', 196, 62, 30); fan(252, 106, 1.75, 'sad', '#b9a58c');
+  } else if (kind === 'guard') {
+    picRoom(c, '#4a4470', '#38325a'); box(c, 26, 18, 76, 66, 4, '#1f1a3c', INK, 3.5); oval(c, 74, 42, 13, 13, '#fff3a8'); oval(c, 80, 38, 12, 12, '#1f1a3c'); oval(c, 136, 96, 31, 30, '#1a1630'); rr(c, 100, 118, 72, 80, 24); fs(c, '#1a1630'); box(c, 110, 84, 52, 17, 8, '#4a4658'); for (const x of [124, 148]) oval(c, x, 92, 6, 5, '#fff'); for (const x of [126, 150]) oval(c, x, 92, 2.5, 2.5, INK); fan(256, 104, 1.8, 'hot', '#ff8fc0'); label(c, '!', 206, 50, 52, '#ffd45e', 60, INK, 7);
+  } else if (kind === 'info') {
+    picRoom(c, '#cfeee6', '#a9d5c8'); box(c, 84, 24, 11, 140, 2, '#a66a3a', INK, 3); [['toilet', 30, 1], ['surau', 70, -1], ['lift', 110, 1]].forEach(([k, y, d], n) => { const x = 90 + d * 6; poly(c, [[x - d * 48, y - 16], [x + d * 44, y - 16], [x + d * 64, y], [x + d * 44, y + 16], [x - d * 48, y + 16]], ['#ffc83d', '#ff8fc0', '#7cd8ff'][n], INK, 3); icon(c, k, x, y, 25); });
+    fan(238, 110, 1.75, 'sad', '#ff9f4a'); for (const [x, y, z] of [[180, 48, 42], [298, 42, 54], [240, 34, 36]]) label(c, '?', x, y, z, '#e24f8d', 60, '#fff', 7);
+  } else if (kind === 'floor') {
+    sky('#a8e0f2'); oval(c, 60, 34, 32, 13, '#fff'); oval(c, 92, 42, 26, 10, '#fff'); box(c, -5, 158, 340, 40, 0, '#8ccf6a', INK, 2.5); picMall(c, 112, 160, Math.min(2, state.floors), 1); poly(c, [[206, 64], [226, 34], [246, 64], [234, 64], [234, 88], [218, 88], [218, 64]], '#4fd07a', INK, 3); fan(266, 128, 1.45, 'sad', '#ff6b5e');
+  } else if (kind === 'star' || kind === 'thanks' || kind === 'mine') {
+    sky({ star: '#a8e0f2', thanks: '#ffd3e0', mine: '#ffe08a' }[kind]); picSnow(c); box(c, -5, 158, 340, 40, 0, '#8ccf6a', INK, 2.5); picMall(c, kind === 'mine' ? 110 : 226, 160, Math.min(2, state.floors));
+    if (kind === 'star') { fan(70, 116, 1.7, 'happy', '#ffc83d'); for (let k = 0; k < 5; k++) star(c, 148 + k * 38, 24 - Math.abs(k - 2) * -4, 15, '#ffc526', INK); }
+    else if (kind === 'thanks') { drawFan(c, (q.head + 3) % 10, 116, 128, 1.25, 'happy', null, '#6fd08c'); fan(58, 116, 1.6, 'happy', '#4fb3ff'); picStars(c, [[110, 50, 1.2], [26, 46, .9], [152, 96, .8]], 'heart'); }
+    else { icon(c, 'sosmed', 262, 72, 92); for (const [x, y, col] of [[226, 138, '#ff5d7c'], [270, 130, '#4fb3ff'], [304, 142, '#b98cff']]) { box(c, x - 17, y - 2, 34, 30, 3, col, INK, 2.5); box(c, x - 3, y - 2, 6, 30, 0, '#fff'); oval(c, x - 6, y - 6, 7, 5, '#fff', INK, 2); oval(c, x + 6, y - 6, 7, 5, '#fff', INK, 2); } }
+  } else {                                                                     // someone dreaming of q.icon
+    sky({ surau: '#bfe8cf', plaza: '#a8e0f2' }[q.icon] || '#cdb9f5'); if (q.icon === 'plaza') { box(c, -5, 128, 340, 70, 0, '#8ccf6a', INK, 2.5); for (const [x, y] of [[36, 142], [150, 166], [300, 148]]) { c.beginPath(); c.moveTo(x - 6, y - 8); c.lineTo(x, y); c.lineTo(x + 6, y - 8); fs(c, null, '#5fa544', 3); } } else for (let k = 0; k < 24; k++) oval(c, (k * 53) % 330, (k * 71) % 186, 5, 5, 'rgba(255,255,255,.45)');
+    picBubble(c, q.icon, 226, 62); fan(96, 110, 1.8, 'happy', '#35c2b5');
+  }
+  c.restore(); rr(c, 1, 1, PIC.w - 2, PIC.h - 2, 15); fs(c, null, 'rgba(74,39,64,.35)', 2);
+}
+/* Which photo goes with a post (k = its key) or a complaint (k = 'toilet', 'speed:3', ...) */
+const PHOTO = { p_dirty: 'litter', p_queue: 'queue', p_want: 'empty', p_hot: 'hot', p_toilet: 'toilet', p_park: 'park', p_love: 'love', p_decor: 'love', p_star: 'star', x_toilet: 'toilet', x_parking: 'park', p_mine: 'mine', p_thanks: 'thanks', parking: 'park', aircond: 'hot', toilet: 'toilet', cleaner: 'litter', speed: 'queue', decor: 'plain', escalator: 'escalator', lift: 'lift', guard: 'guard', info: 'info', floor: 'floor' };
+const photos = [];                                                            // newest last; old ones are dropped to save memory
+function photo(scene, k, head, hat, shop, i) {
+  const [base, n] = k.split(':'), kind = PHOTO[base] || (SHOPS.includes(base) ? 'empty' : 'wish'), at = n === undefined ? i : +n, own = state.lots[at], s = n !== undefined && own ? own.type : SHOPS.includes(base) ? base : shop || 'runcit';
+  const lot = own && own.type === s ? own : { type: s, inc: 1, spd: 1, dec: 1 }, looks = kind === 'love' || kind === 'plain' ? [tierOf(lot.inc), tierOf(lot.dec), at % PER_FLOOR < 2] : [], ic = kind === 'empty' ? s : base.replace('p_', '');
+  const key = ['pic', kind, kind === 'wish' ? ic : s, head, hat, state.lang, Math.min(2, state.floors), ...looks].join('_'), old = photos.indexOf(key);
+  if (old >= 0) photos.splice(old, 1); else paint(scene, key, PIC.w, PIC.h, c => drawPic(c, kind, { s, lot, i: at >= 0 ? at : 0, head, hat, icon: ic }), Math.min(S, 2));
+  photos.push(key); if (photos.length > 24) { const gone = photos.shift(); scene.time.delayedCall(600, () => { if (!photos.includes(gone)) scene.textures.remove(gone); }); } return key;   // wait: a closing phone may still show it
+}
+
 const unlocked = type => (CONFIG.shops[type].needs || 1) <= state.floors;
 const canPlace = (type, i) => unlocked(type) && state.lots.filter((l, k) => l && l.type === type && floorOf(k) === floorOf(i)).length < CONFIG.maxSameShopPerFloor;
 
@@ -1647,6 +1732,10 @@ function defineScenes() {
     }
     /* ----- smartphone ----- */
     makePhone() {
+      this.feedInput(); const act = (k, draw) => paint(this, k, 30, 30, c => { c.translate(15, 15); draw(c); }), ink = '#7a5566';
+      act('feedLike', c => { c.beginPath(); c.moveTo(0, 10); c.bezierCurveTo(-22, -4, -10, -17, 0, -6); c.bezierCurveTo(10, -17, 22, -4, 0, 10); fs(c, '#ff5d7c', '#d93c5c', 2); });
+      act('feedTalk', c => { c.beginPath(); c.ellipse(0, -1, 11, 10, 0, 0, 7); fs(c, null, ink, 2.5); poly(c, [[5, 7], [10, 11], [9, 3]], ink); });
+      act('feedSend', c => { poly(c, [[-11, -8], [11, -8], [0, 11], [-3, 1]], null, ink, 2.5); c.beginPath(); c.moveTo(-3, 1); c.lineTo(11, -8); fs(c, null, ink, 2.5); });
       const b = this.phoneBtn = this.add.container(46, 1018); this.phone = null; this.phoneTab = 'social';
       const im = this.add.image(0, 0, paint(this, 'phoneIc', 76, 112, c => { box(c, 7, 8, 64, 100, 14, 'rgba(70,40,60,.3)'); box(c, 4, 3, 64, 100, 14, '#2d2438', INK, 4); box(c, 10, 13, 52, 78, 5, '#7cd8ff'); box(c, 10, 52, 52, 39, 5, '#ff8fc0'); box(c, 26, 7, 20, 3, 1.5, '#8b808a'); rr(c, 17, 25, 38, 26, 9); fs(c, '#fff', INK, 3); poly(c, [[25, 49], [25, 59], [36, 50]], '#fff', INK, 2.5); box(c, 24, 42, 14, 8, 0, '#fff'); for (const x of [27, 36, 45]) oval(c, x, 38, 2.8, 2.8, '#e24f8d'); c.save(); c.translate(36, 75); c.scale(.62, .62); drawPart(c, 'heart'); c.restore(); box(c, 27, 95, 18, 4, 2, '#8b808a'); })).setScale(1 / S).setInteractive({ useHandCursor: true });
       im.on('pointerup', () => this.time.delayedCall(0, () => this.phone ? this.closePhone() : this.openPhone()));
@@ -1663,21 +1752,23 @@ function defineScenes() {
       else if (!this.tweens.isTweening(this.phoneBtn)) this.tweens.add({ targets: this.phoneBtn, angle: { from: -9, to: 9 }, duration: 60, yoyo: true, repeat: 5, onComplete: () => this.phoneBtn.setAngle(0) });
       this.syncBadge();
     }
-    openPhone() { const u = state.phone.unread; this.closeSheet(); this.fresh = { social: 0, chat: 0 }; this.phoneTab = u.social ? 'social' : u.chat ? 'chat' : newWants() ? 'wants' : 'social'; this.drawPhone(true); }
-    closePhone() { const p = this.phone; if (!p) return; this.phone = null; this.tweens.killTweensOf(p); this.tweens.add({ targets: p, x: -500, duration: 190, ease: 'Quad.in', onComplete: () => p.destroy() }); }
+    openPhone() { const u = state.phone.unread; this.closeSheet(); this.feedY = 0; this.fresh = { social: 0, chat: 0 }; this.phoneTab = u.social ? 'social' : u.chat ? 'chat' : newWants() ? 'wants' : 'social'; this.drawPhone(true); }
+    closePhone() { const p = this.phone; if (!p) return; this.phone = this.feed = null; this.tweens.killTweensOf(p); this.tweens.add({ targets: p, x: -500, duration: 190, ease: 'Quad.in', onComplete: () => p.destroy() }); }
     drawPhone(anim) {
       const PW = 470, PH = 950, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } if (tab !== 'wants') { this.fresh[tab] = Math.min(P[tab].length, this.fresh[tab] + P.unread[tab]); P.unread[tab] = 0; }
-      const fresh = tab === 'wants' ? topWants().filter(k => !state.wants[k].seen) : []; fresh.forEach(k => { state.wants[k].seen = true; }); this.syncBadge(); save();
+      this.feed = null; const fresh = tab === 'wants' ? topWants().filter(k => !state.wants[k].seen) : []; fresh.forEach(k => { state.wants[k].seen = true; }); this.syncBadge(); save();
       const p = this.phone = this.add.container(anim ? -500 : 14, 112); p.add(this.add.image(0, 0, paint(this, 'phoneBody', PW + 10, PH + 10, c => { box(c, 9, 12, PW - 4, PH - 6, 46, 'rgba(50,25,50,.35)'); box(c, 3, 3, PW - 6, PH - 6, 46, '#2d2438', INK, 5); box(c, 17, 20, PW - 34, PH - 40, 30, '#fff3dc'); box(c, PW / 2 - 50, 8, 100, 7, 3.5, '#5f5762'); box(c, PW / 2 - 60, PH - 34, 120, 7, 3.5, '#c9b39a'); })).setOrigin(0).setScale(1 / S).setInteractive());
       p.add(txt(this, 40, 54, 'Mall Kita', 30, INK, { ox: 0 })); p.add(this.button(PW - 54, 56, 58, 56, '×', '#e8553a', () => this.closePhone(), 34));
-      ['social', 'chat', 'wants'].forEach((k, q) => { const n = k === 'wants' ? newWants() : P.unread[k], b = this.button(95 + q * 140, 118, 136, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8', '#e8930c'][q] : '#a08c98', () => { this.phoneTab = k; this.drawPhone(false); }, 22); p.add(b); if (n) b.add([this.add.image(56, -20, 'badge').setScale(1.05 / S), txt(this, 56, -20, String(n), 23, '#fff')]); });
+      ['social', 'chat', 'wants'].forEach((k, q) => { const n = k === 'wants' ? newWants() : P.unread[k], b = this.button(95 + q * 140, 118, 136, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8', '#e8930c'][q] : '#a08c98', () => { this.phoneTab = k; this.feedY = 0; this.drawPhone(false); }, 22); p.add(b); if (n) b.add([this.add.image(56, -20, 'badge').setScale(1.05 / S), txt(this, 56, -20, String(n), 23, '#fff')]); });
       if (tab === 'wants') this.drawWants(p, PW, fresh); else if (!P[tab].length) p.add(txt(this, PW / 2, 380, t('noPosts'), 23, '#7a5566'));
       this.phoneLive = null;
       if (tab === 'social') { const b = this.button(PW / 2, 878, 410, 64, '', '#e24f8d', () => { world.postPromo(); }, 23); p.add(b); this.phoneLive = () => { const x = !up('sosmed') ? t('promoNeed') : promoLeft > 0 ? `${t('promoOn')} ${Math.ceil(promoLeft)}s` : promoWait > 0 ? `${t('promoWait')} ${Math.ceil(promoWait)}s` : t('promo'); if (b.tx.text !== x) b.tx.setText(x); b.enable(up('sosmed') > 0 && !promoWait); }; this.phoneLive(); }
-      (P[tab] || []).forEach((m, q) => {
-        const y = 158 + q * 136, d = POSTS[m.k], soc = tab === 'social', lotGone = d.go === 'lot' && !(m.i >= 0 && m.i < state.lots.length), go = d.go && !lotGone;
-        p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, soc ? '#fffdf6' : '#e3f3ff', soc ? '#d9b891' : '#9cc4e0', 3); oval(c, 42, 42, 29, 29, soc ? '#ffd0e0' : '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, d.mine ? 'mgr' : soc ? 'head' + m.who : SENDER[d.from], 67, y + 43).setScale(.86 / S),
-          txt(this, 108, y + 23, d.mine ? '@mall.kita' : soc ? '@' + FANS[m.who] : t(d.from), 20, soc ? '#c22f5e' : '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
+      if (tab === 'social') this.makeFeed(p, 156, 840, P.social.map((m, q) => ({ head: POSTS[m.k].mine ? 0 : m.who, part: POSTS[m.k].mine ? 'mgr' : 'head' + m.who, name: POSTS[m.k].mine ? 'mall.kita' : FANS[m.who], mine: POSTS[m.k].mine, time: agoText(m.at), text: postText(m), pic: [m.k, m.s, m.i], likes: 9 + (m.at % 997 + m.who * 61 + m.k.length * 89) % 290, replies: 1 + (m.at % 991 + m.who * 7 + m.k.length * 5) % 24, fresh: q < this.fresh.social,
+        go: POSTS[m.k].go && !(POSTS[m.k].go === 'lot' && !(m.i >= 0 && m.i < state.lots.length)) && [t('go'), () => this.goPost(m)] })));
+      if (tab === 'chat') P.chat.forEach((m, q) => {
+        const y = 158 + q * 136, d = POSTS[m.k], lotGone = d.go === 'lot' && !(m.i >= 0 && m.i < state.lots.length), go = d.go && !lotGone;
+        p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, '#e3f3ff', '#9cc4e0', 3); oval(c, 42, 42, 29, 29, '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, SENDER[d.from], 67, y + 43).setScale(.86 / S),
+          txt(this, 108, y + 23, t(d.from), 20, '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
         if (q < this.fresh[tab]) p.add(this.add.image(91, y + 20, 'badge').setScale(.62 / S));
         if (go) p.add(this.button(389, y + 88, 98, 60, t('go'), '#35b565', () => this.goPost(m), 20));
       });
@@ -1687,13 +1778,40 @@ function defineScenes() {
     drawWants(p, PW, fresh) {
       const mood = Math.round(state.mood * 100), g = this.add.graphics(); g.fillStyle(0x4a2740).fillRoundedRect(30, 196, 410, 20, 10).fillStyle(0xeadfce).fillRoundedRect(33, 199, 404, 14, 7); if (mood > 3) g.fillStyle(mood < 40 ? 0xff6b5e : mood < 65 ? 0xffc526 : 0x4fd07a).fillRoundedRect(33, 199, 4.04 * mood, 14, 7);
       p.add([txt(this, 32, 177, t('mood'), 21, INK, { ox: 0 }), txt(this, 438, 177, mood + '%', 23, INK, { ox: 1 }), g]); const list = topWants(); if (!list.length) p.add(txt(this, PW / 2, 400, t('noWants'), 23, '#7a5566', { wrap: 340 }));
-      list.forEach((k, q) => {
-        const y = 228 + q * 134, w = state.wants[k], L = LOOKS[w.p], kind = k.split(':')[0], ic = { speed: 'spd', decor: 'dec' }[kind] || kind;
-        p.add([this.add.image(26, y, paint(this, 'wantRow', 418, 130, c => { box(c, 3, 3, 412, 124, 20, '#fff6e0', '#e3b566', 3); oval(c, 44, 44, 31, 31, '#ffe0a3', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, 'head' + L.heads[0], 69, y + 47).setScale(.86 / S)]); if (L.hat) p.add(part(this, L.hat, 69, y + 47).setScale(.86 / S));
-        p.add([this.add.image(70, y + 98, paint(this, 'wi_' + ic, 50, 50, c => icon(c, ic, 25, 25, 38))).setScale(1 / S), txt(this, 112, y + 23, t(w.p), 20, '#b0640a', { ox: 0 }), txt(this, 430, y + 23, `${w.n} ${t('voices')}`, 19, '#c22f5e', { ox: 1 }),
-          txt(this, 112, y + 42, wantText(k), 19, INK, { ox: 0, oy: 0, wrap: 218, align: 'left', ls: -7 }), this.button(386, y + 88, 104, 60, t('addIt'), '#35b565', () => this.goWant(k), 20)]);
-        if (fresh.includes(k)) p.add(this.add.image(94, y + 20, 'badge').setScale(.62 / S));
-      });
+      this.makeFeed(p, 226, 908, list.map(k => { const w = state.wants[k], L = LOOKS[w.p], kind = k.split(':')[0]; return { head: L.heads[0], part: 'head' + L.heads[0], hat: L.hat, name: t(w.p), icon: { speed: 'spd', decor: 'dec' }[kind] || kind, text: wantText(k), pic: [k], likes: `${w.n} ${t('voices')}`, fresh: fresh.includes(k), go: [t('addIt'), () => this.goWant(k)] }; }));
+    }
+    /* A scrolling list of posts with photos, seen through the window from y = top to y = bottom of the phone. */
+    makeFeed(p, top, bottom, posts) {
+      const feed = this.feed = { p, top, bottom, posts: [], h: 0 }, L = feed.box = this.add.container(0, 0), X = 92; if (!posts.length) return; p.add(L);
+      p.addAt(this.add.image(20, top - 2, paint(this, 'feed' + top, 430, bottom - top + 4, c => { box(c, 0, 0, 430, bottom - top + 4, 12, '#fff'); })).setOrigin(0).setScale(1 / S), p.getIndex(L));
+      for (const m of posts) {
+        const b = this.add.container(0, 0), tx = txt(this, X, 36, m.text, 20, INK, { ox: 0, oy: 0, wrap: 334, align: 'left', ls: -6 }), y = 36 + tx.height + 8, row = y + PIC.h + 34, h = row + 42; L.add(b);
+        b.add([this.add.rectangle(56, 74, 3, row - 92, 0xe2d8de).setOrigin(.5, 0), this.add.image(28, 8, paint(this, 'feedAv', 56, 56, c => oval(c, 28, 28, 26, 26, '#ffe3ec', INK, 2.5))).setOrigin(0).setScale(1 / S), part(this, m.part, 55, 38).setScale(.78 / S)]); if (m.hat) b.add(part(this, m.hat, 55, 38).setScale(.78 / S));
+        const name = txt(this, X, 20, m.name, 21, INK, { ox: 0 }); b.add([name, tx]); if (m.mine) b.add(this.add.image(X + name.width + 16, 20, paint(this, 'feedTick', 24, 24, c => { for (let k = 0; k < 8; k++) oval(c, 12 + Math.cos(k * .785) * 7, 12 + Math.sin(k * .785) * 7, 4, 4, '#2f8fd8'); oval(c, 12, 12, 8, 8, '#2f8fd8'); c.beginPath(); c.moveTo(8, 12); c.lineTo(11, 15); c.lineTo(16, 9); fs(c, null, '#fff', 2.5); })).setScale(1 / S));
+        b.add(m.icon ? this.add.image(414, 20, paint(this, 'wi_' + m.icon, 50, 50, c => icon(c, m.icon, 25, 25, 38))).setScale(.72 / S) : txt(this, 428, 20, m.time, 17, '#a08c98', { ox: 1 }));
+        b.add(this.add.image(X, y, photo(this, m.pic[0], m.head, m.hat, m.pic[1], m.pic[2])).setOrigin(0).setDisplaySize(PIC.w, PIC.h));
+        // replies: two small faces at the end of the thread line
+        [1, 4].forEach((n, k) => b.add(part(this, 'head' + (m.head + n) % HEADS, 46 + k * 19, row).setScale(.36 / S)));
+        const like = this.add.image(X + 12, row, 'feedLike').setScale(1 / S), n = txt(this, X + 29, row, String(m.likes), 18, '#7a5566', { ox: 0 }), x = X + 29 + n.width + 24; b.add([like, n, this.add.image(x, row, 'feedTalk').setScale(1 / S)]);
+        if (m.replies) b.add(txt(this, x + 17, row, String(m.replies), 18, '#7a5566', { ox: 0 })); b.add(this.add.image(m.replies ? x + 62 : x + 34, row, 'feedSend').setScale(1 / S));
+        let go = null; if (m.go) b.add(go = this.button(374, row, 98, 56, m.go[0], '#35b565', () => { if (!this.feedMoved) m.go[1](); }, 20));
+        if (m.fresh) b.add(this.add.image(77, 18, 'badge').setScale(.62 / S)); b.add(this.add.rectangle(26, h - 2, 418, 2, 0xeee4ea).setOrigin(0)); b.y = top + 4 + feed.h; feed.posts.push({ b, y: feed.h, h, go, row }); feed.h += h + 4;
+      }
+      const g = this.make.graphics({}, false); g.fillStyle(0xffffff).fillRect(-W, 112 + top, W * 3, bottom - top); L.setMask(g.createGeometryMask()); L.once('destroy', () => g.destroy());
+      p.add(feed.bar = this.add.rectangle(446, top, 4, 40, 0xc9b39a).setOrigin(.5, 0)); this.scrollFeed(this.feedY || 0);
+    }
+    scrollFeed(y) {
+      const f = this.feed; if (!f || !f.posts.length) return; const view = f.bottom - f.top, max = Math.max(0, f.h - view + 8); y = this.feedY = Math.min(max, Math.max(0, y)); f.box.y = -y;
+      for (const q of f.posts) { q.b.setVisible(q.y + q.h > y && q.y < y + view); if (q.go) q.go.im.input.enabled = q.y + q.row - y > 0 && q.y + q.row - y < view; }   // nothing outside the window can be tapped
+      const size = Math.max(50, view * view / f.h); f.bar.setVisible(max > 0).setSize(4, size).setY(f.top + (view - size) * (max ? y / max : 0));
+    }
+    /* Drag, flick or wheel. Listens on the scene, so a drag may start on a photo or a button. */
+    feedInput() {
+      const at = p => this.cameras.main.getWorldPoint(p.x, p.y), inside = q => this.feed && this.feed.posts.length && q.x > 30 && q.x < 470 && q.y > 112 + this.feed.top && q.y < 112 + this.feed.bottom; let d = null;
+      this.input.on('pointerdown', p => { const q = at(p); if (d) return; this.feedMoved = false; if (this.feedRun) { this.feedRun.stop(); this.feedRun = null; } if (inside(q)) d = { id: p.id, y: q.y, from: this.feedY, last: q.y, v: 0 }; });
+      this.input.on('pointermove', p => { if (!d || p.id !== d.id) return; if (!p.isDown || !this.feed) { d = null; return; } const q = at(p), now = performance.now(); if (!this.feedMoved && Math.abs(q.y - d.y) < 9) return; this.feedMoved = true; d.v = (d.last - q.y) / Math.max(8, now - (d.t || now - 16)); d.t = now; d.last = q.y; this.scrollFeed(d.from + d.y - q.y); });
+      const end = p => { if (!d || p.id !== d.id) return; const v = d.v; if (this.feedMoved && this.feed && performance.now() - d.t < 150 && Math.abs(v) > .15) { const o = { y: this.feedY }; this.feedRun = this.tweens.add({ targets: o, y: o.y + v * 320, duration: 650, ease: 'Cubic.out', onUpdate: () => this.scrollFeed(o.y) }); } d = null; };
+      this.input.on('pointerup', end); this.input.on('pointerupoutside', end); this.input.on('wheel', (p, o, dx, dy) => { if (inside(at(p))) this.scrollFeed(this.feedY + dy * .8); });
     }
     goWant(key) {
       const [k, n] = key.split(':'); this.closePhone(); if (!wantOpen(key)) return; if (k === 'floor' || MALL_UP.includes(k)) return this.mallSheet(true); if (CREW_UP.includes(k)) return this.crewSheet(true); if (k === 'plaza' || PLAZA_UP.includes(k)) return this.plazaSheet(true); if (FUN_UP.includes(k)) return this.funSheet(true); this.showLot(n === undefined ? freeLot(k) : +n);
