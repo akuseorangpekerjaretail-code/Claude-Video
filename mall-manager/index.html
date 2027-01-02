@@ -98,6 +98,19 @@ floors: [                         // one entry per floor; cost and rent multiply
     { key: 'areaManager', rent: 1.25, collected: 420000,  stars: 3.8, floors: 2 },
     { key: 'ceo',         rent: 1.5,  collected: 4000000, stars: 4.5, floors: 3 }
   ],
+  /* The chart of famous malls. The rivals are made up and live in the game, not other players.
+     Points = root of all rent collected x rating / 5. giftSec: a better place pays this many seconds of income. */
+  board: {
+    giftSec: 60, drift: 0.02,        // drift: how far rival points move from hour to hour
+    rivals: [                        // [name, town, points, colour]
+      ['Mega Durian', 'Kuala Lumpur', 2600, '#8ccf4d'], ['Teh Tarik Square', 'George Town', 2250, '#e8a317'], ['Wau Bulan City', 'Kota Bharu', 1950, '#e24f8d'],
+      ['Orang Utan Walk', 'Kota Kinabalu', 1680, '#ff8a5c'], ['Kucing Sentral', 'Kuching', 1440, '#b98cff'], ['Nasi Lemak Plaza', 'Shah Alam', 1220, '#35b565'],
+      ['Laksa Point', 'Ipoh', 1030, '#ff5d5d'], ['Satay Avenue', 'Kajang', 860, '#c9783a'], ['Penyu Bay Mall', 'Kuala Terengganu', 710, '#35c2b5'],
+      ['Cendol Corner', 'Melaka', 580, '#6fd08c'], ['Sawah Padi Mall', 'Alor Setar', 470, '#d4b32f'], ['Pisang Goreng Park', 'Johor Bahru', 375, '#ffc83d'],
+      ['Ikan Patin Hub', 'Temerloh', 295, '#4f8fe8'], ['Cempedak Centre', 'Kluang', 228, '#e8930c'], ['Harum Manis Mall', 'Kangar', 172, '#a8c93a'],
+      ['Batik Lane', 'Kuantan', 126, '#3f7fe0'], ['Kuih Lapis Galeri', 'Seremban', 88, '#ff86b3'], ['Kedai Hujung', 'Taiping', 56, '#8a86a0'], ['Kompleks Lama', 'Gemas', 28, '#a59aa0']
+    ]
+  },
   offline: { maxHours: 4, minSec: 120, share: 0.2, visits: 2, maxSalesPerSec: 1.8 },
   crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
   plaza: {                         // one open space to the right of the mall; the player picks what to hold there
@@ -189,6 +202,7 @@ const TEXT = {
     student: 'Pelajar', family: 'Keluarga', elder: 'Warga emas', office: 'Pekerja pejabat', rider: 'Abang rider', tourist: 'Pelancong', influencer: 'Influencer', vip: 'Datin VIP',
     tag_student: 'Bajet student je ni.', tag_family: 'Anak dah merengek.', tag_elder: 'Kesian orang tua, nak.', tag_office: 'Lunch sejam je, boss.', tag_rider: 'Order dah menunggu!', tag_tourist: 'I love Malaysia!', tag_influencer: 'Nanti I post, tau.', tag_vip: 'I biasa yang terbaik.',
     w_shop: 'Takde {s} ke kat sini?', w_floor: 'Kedai sikit sangat. Tambahlah tingkat.', w_parking: 'Susah betul nak cari parking!', w_escalator: 'Escalator macam siput.', w_lift: 'Kaki sakit. Perlu lif yang bagus.', w_aircond: 'Panasnya dalam mall ni!', w_toilet: 'Tandas tak selesa langsung.', w_surau: 'Perlu surau yang selesa.', w_cleaner: 'Sampah merata-rata!', w_guard: 'Tak rasa selamat. Mana guard?', w_info: 'Saya sesat. Nak tanya siapa?', w_speed: 'Beratur lama gila kat {s}!', w_decor: '{s} nampak biasa je. Hiaslah sikit.', w_ok: 'Seronok datang sini!',
+    board: 'Carta Top Mall', boardNote: 'Mall lain dalam carta ini rekaan, bukan pemain sebenar', boardHow: 'Mata naik ikut sewa dikutip dan rating', you: 'AWAK', points: 'mata', placeUp: 'Naik ke tempat #{n}!', placeTop: 'Mall Kita No. 1 di Malaysia!', toNext: 'Lagi {n} mata untuk potong {s}', p_place: 'Mall Kita makin naik dalam Carta Top Mall! Bangga jadi pelanggan.',
     p_thanks: 'Mall ni dengar komplen kami! Terbaik, Mall Kita.',
     marketing: 'Pemasaran', banner: 'Banner', sosmed: 'Media sosial', atrium: 'Event atrium', rank: 'Pangkat', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
     moreVisitors: 'pengunjung', promoUp: 'kuasa post', eventUp: 'kuasa event', rankBonus: 'sewa semua kedai', nextRank: 'Seterusnya', collected: 'Sewa dikutip', stars: 'Rating', floors: 'Tingkat', promote: 'Naik pangkat!', promoted: 'Tahniah! Kini', topRank: 'Anda di puncak. Mall Kita paling terkenal!',
@@ -235,6 +249,7 @@ const TEXT = {
     student: 'Student', family: 'Family', elder: 'Senior', office: 'Office worker', rider: 'Delivery rider', tourist: 'Tourist', influencer: 'Influencer', vip: 'VIP',
     tag_student: 'I am on a student budget.', tag_family: 'The kids are fussing.', tag_elder: 'Have pity on old folks.', tag_office: 'I only get an hour.', tag_rider: 'My order is waiting!', tag_tourist: 'I love Malaysia!', tag_influencer: 'I will post about it.', tag_vip: 'I expect the best.',
     w_shop: 'Is there no {s} here?', w_floor: 'So few shops. Add another floor.', w_parking: 'It is so hard to park here!', w_escalator: 'The escalator is so slow.', w_lift: 'My legs hurt. We need a good lift.', w_aircond: 'It is so hot in here!', w_toilet: 'The toilets are not nice at all.', w_surau: 'We need a comfortable surau.', w_cleaner: 'Rubbish everywhere!', w_guard: 'I do not feel safe. Any guards?', w_info: 'I am lost. Who can I ask?', w_speed: 'The queue at {s} is so long!', w_decor: '{s} looks so plain. Decorate it.', w_ok: 'I love coming here!',
+    board: 'Top Mall Chart', boardNote: 'The other malls are made up, not real players', boardHow: 'Points grow with rent collected and rating', you: 'YOU', points: 'points', placeUp: 'Up to place #{n}!', placeTop: 'Mall Kita is No. 1 in Malaysia!', toNext: '{n} more points to pass {s}', p_place: 'Mall Kita is climbing the Top Mall Chart! Proud to shop here.',
     p_thanks: 'This mall listens to our complaints! Well done, Mall Kita.',
     marketing: 'Marketing', banner: 'Banner', sosmed: 'Social media', atrium: 'Atrium events', rank: 'Career', supervisor: 'Supervisor', mallManager: 'Mall Manager', areaManager: 'Area Manager', ceo: 'CEO',
     moreVisitors: 'visitors', promoUp: 'post power', eventUp: 'event power', rankBonus: 'rent from every shop', nextRank: 'Next', collected: 'Rent collected', stars: 'Rating', floors: 'Floors', promote: 'Get promoted!', promoted: 'Congrats! You are now', topRank: 'You made it. Mall Kita is the most famous of all!',
@@ -270,7 +285,7 @@ const t = k => TEXT[state.lang || 'ms'][k];
 const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew), MKT_UP = Object.keys(CONFIG.marketing), EVENTS = Object.keys(CONFIG.events.list), PERSONAS = Object.keys(CONFIG.personas), PLAZA_UP = Object.keys(CONFIG.plaza.shows), FUN_UP = Object.keys(CONFIG.fun.shows), FUN_FLOOR = CONFIG.floors.findIndex(q => !q.lots);
 const lotCount = floors => Math.min(floors, FUN_FLOOR) * PER_FLOOR;            // the entertainment floor has no lots
 const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP, ...FUN_UP].map(k => [k, 0])), parking: 1 });
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null });
 let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
 let state = null, saveFailed = false, refunded = 0;
 
@@ -317,6 +332,7 @@ function loadState() {
       for (const k of TRACKS) for (let n = 1; n < lv(l[k]); n++) refunded += Math.round(upgrade * m * CONFIG.tracks[k].cost * CONFIG.costGrowth ** (n - 1));
     });
     refunded = Math.round(refunded); s.money += refunded;
+    if (Number.isInteger(d.place) && d.place >= 1 && d.place <= CONFIG.board.rivals.length + 1) s.place = d.place;
     if (d.mood >= 0 && d.mood <= 1) s.mood = d.mood;
     for (const k in d.wants || {}) { const w = d.wants[k]; if (w && wantLevel(k) !== null && PERSONAS.includes(w.p) && w.n >= 1 && Number.isFinite(w.n)) s.wants[k] = { n: Math.min(999, Math.floor(w.n)), p: w.p, lv: Number.isFinite(w.lv) ? w.lv : wantLevel(k), seen: !!w.seen }; }
   } catch (e) { s = freshState(s.lang); /* missing, corrupt or blocked storage: start fresh */ }
@@ -357,7 +373,7 @@ const POSTS = {
   x_aircond: { tab: 'chat', from: 'technician', go: 'floor', once: true }, x_toilet: { tab: 'social', go: 'floor', once: true }, x_parking: { tab: 'social', go: 'floor', once: true }, x_late: { tab: 'chat', from: 'guard', go: 'floor', once: true },
   c_fun:    { tab: 'chat', from: 'boss', go: 'fun', when: () => state.floors > FUN_FLOOR && !state.fun ? {} : null },
   c_plaza:  { tab: 'chat', from: 'boss', go: 'plaza', when: () => !state.plaza && state.money >= CONFIG.plaza.price ? {} : null },
-  p_mine:   { tab: 'social', once: true, mine: true }, p_thanks: { tab: 'social', once: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
+  p_mine:   { tab: 'social', once: true, mine: true }, p_thanks: { tab: 'social', once: true }, p_place: { tab: 'social', go: 'board', once: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
   c_super:  { tab: 'chat', from: 'boss', go: 'crew', when: () => staffUnlocked('supervisor') && !up('supervisor') ? {} : null },
   c_mum:    { tab: 'chat', from: 'mum', when: () => openCount() ? {} : null }
 };
@@ -397,6 +413,18 @@ const isOn = k => state.show === k || state.fun === k;
 const ticketOf = (k, lv = up(k)) => lv ? CONFIG.fun.shows[k].ticket * CONFIG.incomeGrowth ** (lv - 1) * CONFIG.ranks[state.rank].rent : 0;
 const showLv = k => state.show === k ? up(k) : 0;                             // only the show that is on counts
 const demand = () => (1 + CONFIG.marketing.banner.ratePerLevel * up('banner')) * eventGain('visitors') * (promoLeft > 0 ? 1 + promoPower() : 1) * (1 + CONFIG.plaza.shows.concert.ratePerLevel * showLv('concert')) * (1 + CONFIG.feedback.moodGain * (state.mood - .5));
+/* The chart, best first. Rival points drift by the hour; ours are the row with you: true. */
+const points = () => Math.round(Math.sqrt(state.collected) * rating() / 5);
+function chart() {
+  const h = Date.now() / 3600000, B = CONFIG.board, a = B.rivals.map(([name, town, pts, col], n) => ({ name, town, col, pts: Math.round(pts * (1 + B.drift * Math.sin(h * .7 + n * 2.1))) }));
+  a.push({ name: 'Mall Kita', town: '', col: '#e24f8d', pts: points(), you: true }); return a.sort((x, y) => y.pts - x.pts || (x.you ? -1 : 1));
+}
+/* Our best place so far: reaching a better one pays a gift, once. */
+function checkPlace() {
+  const n = chart().findIndex(r => r.you) + 1, last = CONFIG.board.rivals.length + 1; if (n >= (state.place || last)) return;
+  state.place = n; const gift = Math.round(offlineRate() * CONFIG.board.giftSec); state.money += gift; addPost('p_place', {}); save();
+  ui.toast((n === 1 ? t('placeTop') : t('placeUp').replace('{n}', n)) + (gift ? ` +${cash(gift)}` : '')); ui.confetti(n === 1 ? 90 : 30);
+}
 function rankReady() { const q = CONFIG.ranks[state.rank + 1]; return !!q && state.collected >= q.collected && rating() >= q.stars && state.floors >= q.floors; }
 const marketRent = (lv = up('market')) => CONFIG.plaza.shows.market.rent * CONFIG.incomeGrowth ** (lv - 1) * CONFIG.plaza.floorRent[state.floors - 1] * CONFIG.ranks[state.rank].rent;
 /* A cautious estimate of rent per second with nobody watching: no events, no promotions. */
@@ -1128,7 +1156,7 @@ function drawPic(c, kind, q) {
   c.restore(); rr(c, 1, 1, PIC.w - 2, PIC.h - 2, 15); fs(c, null, 'rgba(74,39,64,.35)', 2);
 }
 /* Which photo goes with a post (k = its key) or a complaint (k = 'toilet', 'speed:3', ...) */
-const PHOTO = { p_dirty: 'litter', p_queue: 'queue', p_want: 'empty', p_hot: 'hot', p_toilet: 'toilet', p_park: 'park', p_love: 'love', p_decor: 'love', p_star: 'star', x_toilet: 'toilet', x_parking: 'park', p_mine: 'mine', p_thanks: 'thanks', parking: 'park', aircond: 'hot', toilet: 'toilet', cleaner: 'litter', speed: 'queue', decor: 'plain', escalator: 'escalator', lift: 'lift', guard: 'guard', info: 'info', floor: 'floor' };
+const PHOTO = { p_dirty: 'litter', p_queue: 'queue', p_want: 'empty', p_hot: 'hot', p_toilet: 'toilet', p_park: 'park', p_love: 'love', p_decor: 'love', p_star: 'star', p_place: 'star', x_toilet: 'toilet', x_parking: 'park', p_mine: 'mine', p_thanks: 'thanks', parking: 'park', aircond: 'hot', toilet: 'toilet', cleaner: 'litter', speed: 'queue', decor: 'plain', escalator: 'escalator', lift: 'lift', guard: 'guard', info: 'info', floor: 'floor' };
 const photos = [];                                                            // newest last; old ones are dropped to save memory
 function photo(scene, k, head, hat, shop, i) {
   const [base, n] = k.split(':'), kind = PHOTO[base] || (SHOPS.includes(base) ? 'empty' : 'wish'), at = n === undefined ? i : +n, own = state.lots[at], s = n !== undefined && own ? own.type : SHOPS.includes(base) ? base : shop || 'runcit';
@@ -1719,7 +1747,12 @@ function defineScenes() {
       this.hintTxt = txt(this, 40, -4, '', 25, INK, { wrap: 530, ls: -8 }); this.hint.add([h, part(this, 'mgr', -282, -6).setScale(1.2 / S), this.hintTxt]);
       const side = this.sideBtn = this.add.container(686, 560), sb = this.add.image(0, 0, paint(this, 'sideBg', 62, 104, c => { box(c, 3, 6, 56, 94, 18, INK); box(c, 3, 3, 56, 92, 18, '#35b565', INK, 4); })).setScale(1 / S).setInteractive({ useHandCursor: true }), arrow = this.sideArrow = this.add.image(0, 20, paint(this, 'sideArrow', 34, 34, c => poly(c, [[9, 5], [27, 17], [9, 29]], '#fff', INK, 3))).setScale(1 / S);
       sb.on('pointerup', () => { this.closePhone(); this.closeSheet(true); if (world.atPlaza()) world.goFloor(0); else world.goPlaza(); }); paint(this, 'sideMall', 50, 50, c => icon(c, 'butik', 25, 25, 38)); side.add([sb, this.sideIcon = this.add.image(0, -20, paint(this, 'sidePlaza', 50, 50, c => icon(c, 'plaza', 25, 25, 42))).setScale(1 / S), arrow]); this.hud.add(side);
-      this.makePhone(); this.rankDot = this.add.image(524, 1204, 'badge').setScale(.95 / S).setVisible(false); this.hud.add(this.rankDot);
+      this.makePhone(); { const b = this.boardBtn = this.add.container(46, 900), im = this.add.image(0, 0, paint(this, 'boardIc', 80, 92, c => {
+        box(c, 6, 8, 70, 80, 16, 'rgba(70,40,60,.3)'); box(c, 4, 3, 70, 80, 16, '#8b52d9', INK, 4); for (const d of [-1, 1]) { c.beginPath(); c.arc(39 + d * 17, 25, 9, 0, 7); fs(c, null, INK, 7); fs(c, null, '#ffd45e', 3.5); }
+        rr(c, 22, 12, 34, 32, [4, 4, 17, 17]); fs(c, '#ffc526', INK, 3); box(c, 35, 43, 8, 8, 0, '#ffb01c', INK, 2.5); box(c, 27, 49, 24, 7, 3, '#ffc526', INK, 2.5); star(c, 39, 26, 9, '#fff', null); })).setScale(1 / S).setInteractive({ useHandCursor: true });
+        im.on('pointerup', () => this.time.delayedCall(0, () => this.boardSheet(true))); this.placeTxt = txt(this, -1, 25, '', 22, '#fff', { stroke: INK, sw: 5 }); b.add([im, this.placeTxt]); this.hud.add(b);
+        const tick = () => { if (!state.lang) return; checkPlace(); this.placeTxt.setText('#' + (chart().findIndex(r => r.you) + 1)); }; this.time.addEvent({ delay: 2000, loop: true, callback: tick }); this.placeTxt.setText('#' + (chart().findIndex(r => r.you) + 1)); }
+      this.rankDot = this.add.image(524, 1204, 'badge').setScale(.95 / S).setVisible(false); this.hud.add(this.rankDot);
       const ev = this.evBtn = this.add.container(664, 1018).setVisible(false); this.evKey = null; const eb = this.add.image(0, 0, paint(this, 'evBg', 92, 116, c => { box(c, 3, 6, 86, 106, 22, INK); box(c, 3, 3, 86, 102, 20, '#fff8ea', INK, 4); })).setScale(1 / S).setInteractive({ useHandCursor: true });
       eb.on('pointerup', () => { const k = state.event.k; if (k) this.toast(`${t(k)}: ${t('visitorsX')} ×${eventGain('visitors').toFixed(1)}, ${t('rentX')} ×${eventGain('rent').toFixed(1)}`); }); ev.add([eb, this.add.image(0, -16, paint(this, 'evIc', 70, 70, () => {})).setScale(1 / S), this.evTxt = txt(this, 0, 34, '', 23, '#c22f5e')]); this.hud.add(ev); if (state.lang) this.time.delayedCall(400, () => this.welcomeBack());
       this.toastBox = null; if (!state.lang) this.title(); this.input.setTopOnly(true);
@@ -1817,7 +1850,7 @@ function defineScenes() {
       const [k, n] = key.split(':'); this.closePhone(); if (!wantOpen(key)) return; if (k === 'floor' || MALL_UP.includes(k)) return this.mallSheet(true); if (CREW_UP.includes(k)) return this.crewSheet(true); if (k === 'plaza' || PLAZA_UP.includes(k)) return this.plazaSheet(true); if (FUN_UP.includes(k)) return this.funSheet(true); this.showLot(n === undefined ? freeLot(k) : +n);
     }
     goPost(m) {
-      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'rank') return this.rankSheet(true); if (go === 'plaza') return this.plazaSheet(true); if (go === 'fun') return state.floors > FUN_FLOOR && this.funSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
+      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'rank') return this.rankSheet(true); if (go === 'board') return this.boardSheet(true); if (go === 'plaza') return this.plazaSheet(true); if (go === 'fun') return state.floors > FUN_FLOOR && this.funSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
       this.showLot(m.i);
     }
     showLot(i) { const c = world.cameras.main; if (world.slide) world.slide.stop(); const y = world.limitY(world.homeY(floorOf(i))); c.setScroll(world.rangeX(y)[0], y); this.openLot(i); }
@@ -1911,6 +1944,18 @@ function defineScenes() {
         if (isOn(k)) s.add([this.add.image(16, y + 114, paint(this, 'showOn', 688, 46, c => box(c, 3, 3, 682, 40, 16, '#c9f2c2', '#35b565', 3))).setOrigin(0).setScale(1 / S), txt(this, W / 2, y + 136, t(onText), 22, '#1f7f45')]);
         else if (v) s.add(this.button(W / 2, y + 138, 688, 50, t(useText), '#2f8fd8', () => { world.setShow(k); again(); }, 22)); else s.add(txt(this, W / 2, y + 136, t('d_' + k), 21, '#7a5566'));
       });
+    }
+    /* Top three on a podium, everyone else in one list: it all fits without scrolling. */
+    boardSheet(anim) {
+      world.focus(null); const HH = 1130, s = this.makeSheet(HH, anim), a = chart(), me = a.findIndex(r => r.you), mall = (x, y, r, k) => this.add.image(x, y, paint(this, 'bm' + r.col, 64, 56, c => { box(c, 4, 20, 56, 33, 3, mix(r.col, '#ffffff', .55), INK, 3); box(c, 9, 4, 46, 17, 5, r.col, INK, 3); for (const q of [10, 42]) box(c, q, 28, 12, 10, 2, '#bfeaf2', INK, 2); box(c, 26, 32, 12, 21, 2, '#7cd8ff', INK, 2); })).setScale(k / S);
+      s.add([txt(this, 30, 46, t('board'), 34, INK, { ox: 0 }), txt(this, 30, 84, me ? t('toNext').replace('{n}', a[me - 1].pts - a[me].pts + 1).replace('{s}', a[me - 1].name) : t('placeTop'), 21, '#c22f5e', { ox: 0 })]);
+      s.add(this.add.image(16, 106, paint(this, 'bdTop', 688, 236, c => { box(c, 3, 3, 682, 230, 24, '#8b52d9', INK, 4); for (let k = 0; k < 14; k++) star(c, 30 + k * 49, 26 + (k * 37) % 60, 6, 'rgba(255,255,255,.28)'); [[344, 138, '#ffc526'], [122, 162, '#dfe3ec'], [566, 174, '#e0955a']].forEach(([x, y, col], n) => { box(c, x - 104, y, 208, 240 - y, 8, col, INK, 4); }); box(c, 3, 3, 682, 230, 24, null, INK, 4); })).setOrigin(0).setScale(1 / S));
+      [[360, 244], [138, 268], [582, 280]].forEach(([x, y], n) => { const r = a[n]; s.add([mall(x, y - 42, r, 1.15), txt(this, x - 78, y + 22, String(n + 1), 42, '#fff', { stroke: INK, sw: 8 }), txt(this, x + 22, y + 16, r.name, 19, INK, { wrap: 148, ls: -7 }), txt(this, x + 22, y + (r.name.length > 14 ? 46 : 38), r.pts.toLocaleString('en-US'), 19, '#6a2f8f')]); if (r.you) s.add(txt(this, x, y - 88, t('you'), 20, '#ffe169', { stroke: INK, sw: 6 })); });
+      a.slice(3).forEach((r, q) => {
+        const y = 352 + q * 42; s.add(this.add.image(16, y, paint(this, r.you ? 'bdMe' : 'bdRow' + q % 2, 688, 40, c => box(c, 2, 1, 684, 38, 11, r.you ? '#ffe169' : q % 2 ? '#fffaf0' : '#f7e6c8', r.you ? INK : null, 3))).setOrigin(0).setScale(1 / S));
+        const nm = txt(this, 126, y + 20, r.name, 21, INK, { ox: 0 }); s.add([txt(this, 46, y + 20, String(q + 4), 22, r.you ? '#c22f5e' : '#a08c98'), mall(92, y + 20, r, .56), nm, txt(this, 126 + nm.width + 12, y + 21, r.you ? t('you') : r.town, 17, r.you ? '#c22f5e' : '#a08c98', { ox: 0 }), txt(this, 686, y + 20, `${r.pts.toLocaleString('en-US')} ${t('points')}`, 20, r.you ? '#c22f5e' : '#7a5566', { ox: 1 })]);
+      });
+      s.add([txt(this, W / 2, 1082, t('boardHow'), 19, '#7a5566'), txt(this, W / 2, 1107, t('boardNote'), 17, '#a08c98')]);
     }
     rankSheet(anim) {
       world.focus(null); const s = this.makeSheet(700, anim), now = CONFIG.ranks[state.rank], q = CONFIG.ranks[state.rank + 1]; s.add([txt(this, 30, 50, t('rank'), 34, INK, { ox: 0 }), this.add.image(16, 90, paint(this, 'rkbg', 688, 210, c => { box(c, 3, 3, 682, 204, 24, '#ffb648', INK, 4); oval(c, 110, 180, 74, 16, 'rgba(120,60,0,.25)'); })).setOrigin(0).setScale(1 / S)]);
