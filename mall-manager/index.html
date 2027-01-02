@@ -36,7 +36,7 @@ const CONFIG = {
 floors: [                         // one entry per floor; cost and rent multiply every shop on it
     { price: 0,     cost: 1, rent: 1,   lots: [0, 100, 400, 1000] },
     { price: 7000,  cost: 3, rent: 1.5, lots: [0, 500, 1500, 3000] },
-    { price: 38000, cost: 8, rent: 2.3, lots: [0, 2000, 5000, 9000] }
+    { price: 38000 }                // no lots: one big entertainment hall, see fun below
   ],
   maxSameShopPerFloor: 1,
   rentCapCustomers: 60,            // uncollected rent stops at this many sales
@@ -48,8 +48,7 @@ floors: [                         // one entry per floor; cost and rent multiply
     // needs: how many floors the mall must have before this shop can open
     telefon:   { needs: 2, open: 2400, rent: 38, serveSec: 3.8, upgrade: 800,  color: '#3f7fe0', dark: '#234c92', wall: '#dfeaff', floor: '#b4c8ea' },
     arked:     { needs: 2, open: 3400, rent: 48, serveSec: 4.0, upgrade: 1000, color: '#8b52d9', dark: '#542a90', wall: '#e9dcff', floor: '#6b5a9a' },
-    foodcourt: { needs: 3, open: 3600, rent: 58, serveSec: 3.6, upgrade: 1200, color: '#e8a317', dark: '#94600a', wall: '#fff0c9', floor: '#efd09a' },
-    pawagam:   { needs: 3, open: 5200, rent: 80, serveSec: 4.6, upgrade: 1600, color: '#b8283c', dark: '#6e1322', wall: '#f5d3d6', floor: '#8a4a58' }
+    foodcourt: { needs: 2, open: 3600, rent: 58, serveSec: 3.6, upgrade: 1200, color: '#e8a317', dark: '#94600a', wall: '#fff0c9', floor: '#efd09a' }
   },
   tracks: {                        // price multiplier for each upgrade track
     inc: { cost: 1.0 },
@@ -109,16 +108,25 @@ floors: [                         // one entry per floor; cost and rent multiply
       stage:   { cost: 2500, visit: 0.3,  soonerPerLevel: 0.05 }                   // shorter wait for the next event
     }
   },
+  fun: {                           // the top floor: one space; the player picks what it is. Tickets are paid on the spot
+    asShops: 4,                    // draws people to the mall like this many shops, its level counting as their decor
+    likePull: 1.4,                 // how much more often fans of it go up
+    shows: {                       // visit: share of customers who go up after shopping
+      karaoke: { cost: 14000, visit: 0.50, ticket: 90,  staySec: [4, 7] },
+      bowling: { cost: 20000, visit: 0.42, ticket: 125, staySec: [5, 8] },
+      wayang:  { cost: 28000, visit: 0.36, ticket: 170, staySec: [7, 11] }
+    }
+  },
   /* Customer types. share: how common, spend: × rent, pace: × walking speed, queue: longest queue they will join,
      likes: favourite shops, needs: what they complain about ('decor' = plain shops), stars: rating needed before they come */
   personas: {
-    student:    { share: 3,   spend: 0.7,  pace: 1.15, queue: 5, likes: ['arked', 'kafe'],      needs: ['escalator', 'aircond', 'plaza'] },
-    family:     { share: 3,   spend: 1.15, pace: 0.85, queue: 4, likes: ['runcit', 'foodcourt'], needs: ['toilet', 'parking', 'cleaner', 'plaza'] },
+    student:    { share: 3,   spend: 0.7,  pace: 1.15, queue: 5, likes: ['arked', 'kafe', 'karaoke'],      needs: ['escalator', 'aircond', 'plaza'] },
+    family:     { share: 3,   spend: 1.15, pace: 0.85, queue: 4, likes: ['runcit', 'foodcourt', 'bowling'], needs: ['toilet', 'parking', 'cleaner', 'plaza'] },
     elder:      { share: 2,   spend: 0.9,  pace: 0.65, queue: 5, likes: ['farmasi', 'runcit'],   needs: ['lift', 'surau', 'info'] },
-    office:     { share: 3,   spend: 1.0,  pace: 1.2,  queue: 3, likes: ['kafe', 'telefon'],     needs: ['aircond', 'surau'] },
-    rider:      { share: 2,   spend: 0.9,  pace: 1.3,  queue: 3, likes: ['foodcourt', 'kafe'],   needs: ['parking', 'toilet'] },
-    tourist:    { share: 2,   spend: 1.2,  pace: 0.9,  queue: 5, likes: ['butik', 'arked'],      needs: ['info', 'guard'] },
-    influencer: { share: 1.5, spend: 1.1,  pace: 1,    queue: 4, likes: ['butik', 'pawagam'],    needs: ['decor', 'aircond'] },
+    office:     { share: 3,   spend: 1.0,  pace: 1.2,  queue: 3, likes: ['kafe', 'telefon', 'karaoke'],     needs: ['aircond', 'surau', 'fun'] },
+    rider:      { share: 2,   spend: 0.9,  pace: 1.3,  queue: 3, likes: ['foodcourt', 'kafe', 'bowling'],   needs: ['parking', 'toilet'] },
+    tourist:    { share: 2,   spend: 1.2,  pace: 0.9,  queue: 5, likes: ['butik', 'arked'],      needs: ['info', 'guard', 'fun'] },
+    influencer: { share: 1.5, spend: 1.1,  pace: 1,    queue: 4, likes: ['butik', 'wayang'],    needs: ['decor', 'aircond'] },
     vip:        { share: 1,   spend: 2.0,  pace: 0.9,  queue: 2, likes: ['butik', 'telefon'],    needs: ['decor', 'guard', 'lift'], stars: 3 }
   },
   feedback: {
@@ -165,14 +173,17 @@ floors: [                         // one entry per floor; cost and rent multiply
 const TEXT = {
   ms: {
     runcit: 'Kedai Runcit', kafe: 'Kafe', farmasi: 'Farmasi', butik: 'Butik Pakaian',
-    telefon: 'Kedai Telefon', arked: 'Arked', foodcourt: 'Food Court', pawagam: 'Pawagam',
-    telefonSign: 'TELEFON', arkedSign: 'ARKED', foodcourtSign: 'FOOD COURT', pawagamSign: 'PAWAGAM',
+    telefon: 'Kedai Telefon', arked: 'Arked', foodcourt: 'Food Court',
+    telefonSign: 'TELEFON', arkedSign: 'ARKED', foodcourtSign: 'FOOD COURT',
     mall: 'Mall', crew: 'Staf', floor: 'Tingkat', newFloor: 'Buka Tingkat', newFloorInfo: '4 lot baru, sewa lebih tinggi', allFloors: 'Semua tingkat dah buka', newShops: 'Kedai baru',
     parking: 'Parking', escalator: 'Eskalator', lift: 'Lif', aircond: 'Aircond', toilet: 'Tandas', surau: 'Surau',
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Kaunter info',
     rating: 'Rating mall', clean: 'Kebersihan', comfort: 'Keselesaan', variety: 'Pilihan kedai',
     bays: 'petak', speed: 'laju', users: 'guna lif', people: 'orang', capUp: 'had sewa', servUp: 'laju layan', moreShops: 'singgah kedai lain', needFloor: 'Perlu Tingkat 2',
     plaza: 'Dataran', concert: 'Konsert', market: 'Pasar malam', stage: 'Stage busker', landSale: 'TANAH KOSONG', buyLand: 'Beli tanah', plazaInfo: 'Tanah lapang sebelah mall. Beli, kemudian pilih: konsert, pasar malam atau stage.', plazaOpen: 'Dataran dah dibuka!',
+    karaoke: 'Karaoke', bowling: 'Bowling', wayang: 'Wayang', funHall: 'Ruang hiburan', funInfo: 'Satu ruang besar. Pilih:\nkaraoke, bowling atau wayang', pickFun: 'Nak buat apa kat sini?', perTicket: 'setiap tiket', useFun: 'Tukar ke ini', funOn: 'Sedang dibuka',
+    d_karaoke: 'Tiket murah, paling ramai naik', d_bowling: 'Keluarga suka, tiket sederhana', d_wayang: 'Tiket paling mahal, orang duduk lama', w_karaoke: 'Teringin nak karaoke yang best!', w_bowling: 'Nak main bowling yang best!', w_wayang: 'Nak tengok wayang yang best!',
+    c_fun: 'Tingkat 3 dah siap, boss! Nak buat karaoke, bowling atau wayang?', funRefund: 'Tingkat 3 dah jadi ruang hiburan. Duit kedai lama dipulangkan:',
     perVisit: 'setiap singgah', sooner: 'event lebih cepat', pickShow: 'Pilih acara', showOn: 'Sedang berlangsung', useShow: 'Tukar ke acara ini', d_concert: 'Tarik ramai orang datang ke mall', d_market: 'Dapat duit setiap kali pelanggan singgah', d_stage: 'Event datang lebih cepat', c_plaza: 'Tanah di kanan mall dijual, boss. Jom buat dataran!', w_plaza: 'Takde tempat lepak kat luar ke?', w_concert: 'Konsert kat luar tu kecil sangat!', w_market: 'Gerai pasar malam sikit sangat.', w_stage: 'Stage kat luar tu nampak biasa je.',
     wants: 'Komplen', mood: 'Pelanggan puas hati', noWants: 'Belum ada komplen. Bagus, boss!', voices: 'orang', addIt: 'Tambah', thanks: 'Komplen selesai! Hadiah',
     student: 'Pelajar', family: 'Keluarga', elder: 'Warga emas', office: 'Pekerja pejabat', rider: 'Abang rider', tourist: 'Pelancong', influencer: 'Influencer', vip: 'Datin VIP',
@@ -208,14 +219,17 @@ const TEXT = {
   },
   en: {
     runcit: 'Grocery Store', kafe: 'Cafe', farmasi: 'Pharmacy', butik: 'Clothing Boutique',
-    telefon: 'Phone Shop', arked: 'Arcade', foodcourt: 'Food Court', pawagam: 'Cinema',
-    telefonSign: 'PHONES', arkedSign: 'ARCADE', foodcourtSign: 'FOOD COURT', pawagamSign: 'CINEMA',
+    telefon: 'Phone Shop', arked: 'Arcade', foodcourt: 'Food Court',
+    telefonSign: 'PHONES', arkedSign: 'ARCADE', foodcourtSign: 'FOOD COURT',
     mall: 'Mall', crew: 'Staff', floor: 'Floor', newFloor: 'Open Floor', newFloorInfo: '4 new lots with higher rent', allFloors: 'Every floor is open', newShops: 'New shops',
     parking: 'Parking', escalator: 'Escalator', lift: 'Lift', aircond: 'Air con', toilet: 'Toilets', surau: 'Prayer room',
     cleaner: 'Cleaner', guard: 'Guard', technician: 'Technician', info: 'Info counter',
     rating: 'Mall rating', clean: 'Cleanliness', comfort: 'Comfort', variety: 'Shop variety',
     bays: 'bays', speed: 'speed', users: 'use the lift', people: 'people', capUp: 'rent limit', servUp: 'service speed', moreShops: 'visit one more shop', needFloor: 'Needs Floor 2',
     plaza: 'Plaza', concert: 'Concert', market: 'Night market', stage: 'Busker stage', landSale: 'EMPTY LAND', buyLand: 'Buy the land', plazaInfo: 'Open land beside the mall. Buy it, then choose: a concert, a night market or a stage.', plazaOpen: 'The plaza is open!',
+    karaoke: 'Karaoke', bowling: 'Bowling', wayang: 'Cinema', funHall: 'Entertainment hall', funInfo: 'One big space. Choose karaoke,\nbowling or a cinema', pickFun: 'What goes here?', perTicket: 'per ticket', useFun: 'Switch to this', funOn: 'Open now',
+    d_karaoke: 'Cheap tickets, the biggest crowd', d_bowling: 'Families love it, mid-priced tickets', d_wayang: 'The dearest tickets, people stay longer', w_karaoke: 'I want a great karaoke place!', w_bowling: 'I want a great bowling alley!', w_wayang: 'I want a great cinema!',
+    c_fun: 'Floor 3 is ready, boss! Karaoke, bowling or a cinema?', funRefund: 'Floor 3 is now an entertainment hall. Refund for the old shops:',
     perVisit: 'per visit', sooner: 'sooner events', pickShow: 'Pick a show', showOn: 'On now', useShow: 'Switch to this', d_concert: 'Brings big crowds to the mall', d_market: 'Earns money every time a customer stops by', d_stage: 'Events come around sooner', c_plaza: 'The land to the right of the mall is for sale, boss. Let us build a plaza!', w_plaza: 'Is there nowhere to sit outside?', w_concert: 'The concert outside is so small!', w_market: 'The night market has so few stalls.', w_stage: 'The stage outside looks so plain.',
     wants: 'Feedback', mood: 'Happy customers', noWants: 'No complaints yet. Nice work, boss!', voices: 'people', addIt: 'Add it', thanks: 'Complaint solved! Reward',
     student: 'Student', family: 'Family', elder: 'Senior', office: 'Office worker', rider: 'Delivery rider', tourist: 'Tourist', influencer: 'Influencer', vip: 'VIP',
@@ -253,11 +267,12 @@ const TEXT = {
 const t = k => TEXT[state.lang || 'ms'][k];
 
 /* ============================ State and saving ============================ */
-const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew), MKT_UP = Object.keys(CONFIG.marketing), EVENTS = Object.keys(CONFIG.events.list), PERSONAS = Object.keys(CONFIG.personas), PLAZA_UP = Object.keys(CONFIG.plaza.shows);
-const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP].map(k => [k, 0])), parking: 1 });
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null });
+const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PER_FLOOR = 4, MALL_UP = Object.keys(CONFIG.mall), CREW_UP = Object.keys(CONFIG.crew), MKT_UP = Object.keys(CONFIG.marketing), EVENTS = Object.keys(CONFIG.events.list), PERSONAS = Object.keys(CONFIG.personas), PLAZA_UP = Object.keys(CONFIG.plaza.shows), FUN_UP = Object.keys(CONFIG.fun.shows), FUN_FLOOR = CONFIG.floors.findIndex(q => !q.lots);
+const lotCount = floors => Math.min(floors, FUN_FLOOR) * PER_FLOOR;            // the entertainment floor has no lots
+const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP, ...FUN_UP].map(k => [k, 0])), parking: 1 });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null });
 let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
-let state = null, saveFailed = false;
+let state = null, saveFailed = false, refunded = 0;
 
 function loadState() {
   let s = freshState();
@@ -268,9 +283,10 @@ function loadState() {
     if (Number.isFinite(d.money) && d.money >= 0) s.money = d.money;
     if (Number.isFinite(d.hint)) s.hint = d.hint;
     const lv = n => Math.min(CONFIG.maxLevel, Math.max(1, Math.floor(n) || 1));
-    s.floors = Math.min(CONFIG.floors.length, lv(d.floors)); s.lots = Array(s.floors * PER_FLOOR).fill(null);   // saves from version 1 have one floor and no upgrades
+    s.floors = Math.min(CONFIG.floors.length, lv(d.floors)); s.lots = Array(lotCount(s.floors)).fill(null);   // saves from version 1 have one floor and no upgrades
     for (const k in s.up) { const n = d.up && Math.floor(d.up[k]); if (n >= 0) s.up[k] = Math.min(CONFIG.maxLevel, n); }
     s.plaza = d.plaza === true; s.show = s.plaza && PLAZA_UP.includes(d.show) && s.up[d.show] ? d.show : null;
+    s.fun = s.floors > FUN_FLOOR && FUN_UP.includes(d.fun) && s.up[d.fun] ? d.fun : null;
     if (s.plaza && d.up && d.up.trucks !== undefined) {                       // the first plaza had four small plots: keep the food trucks as a market, refund the rest
       const n = k => Math.min(CONFIG.maxLevel, Math.max(0, Math.floor(d.up[k]) || 0)); s.up.market = Math.max(s.up.market, n('trucks')); s.show = s.show || (s.up.market ? 'market' : s.up.stage ? 'stage' : null);
       for (const k of ['fountain', 'playground']) for (let q = 0; q < n(k); q++) s.money += Math.round(2000 * CONFIG.costGrowth ** q);
@@ -279,7 +295,7 @@ function loadState() {
     if (d.event && Number.isFinite(d.event.left)) s.event = { n: Math.abs(Math.floor(d.event.n)) % EVENTS.length || 0, k: EVENTS.includes(d.event.k) ? d.event.k : null, left: Math.min(Math.max(0, d.event.left), CONFIG.events.waitSec) };
     for (const tab of ['social', 'chat']) {
       const a = d.phone && d.phone[tab]; if (!Array.isArray(a)) continue;
-      s.phone[tab] = a.filter(m => m && POSTS[m.k] && POSTS[m.k].tab === tab && Number.isFinite(m.at) && (!m.s || SHOPS.includes(m.s))).slice(0, CONFIG.phone.keep)
+      s.phone[tab] = a.filter(m => m && POSTS[m.k] && POSTS[m.k].tab === tab && Number.isFinite(m.at) && (!m.s || SHOPS.includes(m.s)) && !(m.i >= s.lots.length)).slice(0, CONFIG.phone.keep)
         .map(m => ({ k: m.k, at: m.at, who: Math.abs(Math.floor(m.who)) % FANS.length || 0, s: m.s || null, e: EVENTS.includes(m.e) ? m.e : null, i: Number.isInteger(m.i) ? m.i : null, f: lv(m.f) }));
       s.phone.unread[tab] = Math.min(s.phone[tab].length, Math.max(0, Math.floor(d.phone.unread && d.phone.unread[tab]) || 0));
     }
@@ -291,6 +307,14 @@ function loadState() {
       lot.pending = Number.isFinite(l.pending) ? Math.min(Math.max(0, l.pending), rentCap(lot)) : 0;
       return lot;
     });
+    /* Floor 3 once had four shops, and there was a cinema shop. Pay back everything spent on them. */
+    if (Array.isArray(d.lots)) d.lots.forEach((l, i) => {
+      if (!l || i >= 3 * PER_FLOOR || !(l.type === 'pawagam' || (i >= 2 * PER_FLOOR && SHOPS.includes(l.type)))) return;
+      const f = Math.floor(i / PER_FLOOR), q = l.type === 'pawagam' ? { open: 5200, upgrade: 1600 } : CONFIG.shops[l.type], m = CONFIG.floors[f].lots ? CONFIG.floors[f] : { cost: 8, lots: [0, 2000, 5000, 9000] };
+      refunded += q.open * m.cost + m.lots[i % PER_FLOOR] + (l.pending > 0 && Number.isFinite(l.pending) ? Math.min(l.pending, 1e6) : 0);
+      for (const k of TRACKS) for (let n = 1; n < lv(l[k]); n++) refunded += Math.round(q.upgrade * m.cost * CONFIG.tracks[k].cost * CONFIG.costGrowth ** (n - 1));
+    });
+    refunded = Math.round(refunded); s.money += refunded;
     if (d.mood >= 0 && d.mood <= 1) s.mood = d.mood;
     for (const k in d.wants || {}) { const w = d.wants[k]; if (w && wantLevel(k) !== null && PERSONAS.includes(w.p) && w.n >= 1 && Number.isFinite(w.n)) s.wants[k] = { n: Math.min(999, Math.floor(w.n)), p: w.p, lv: Number.isFinite(w.lv) ? w.lv : wantLevel(k), seen: !!w.seen }; }
   } catch (e) { s = freshState(s.lang); /* missing, corrupt or blocked storage: start fresh */ }
@@ -329,6 +353,7 @@ const POSTS = {
   c_good:   { tab: 'chat', from: 'boss', when: () => rating() >= CONFIG.phone.happyRating ? {} : null },
   // added directly when something happens, never picked at random
   x_aircond: { tab: 'chat', from: 'technician', go: 'floor', once: true }, x_toilet: { tab: 'social', go: 'floor', once: true }, x_parking: { tab: 'social', go: 'floor', once: true }, x_late: { tab: 'chat', from: 'guard', go: 'floor', once: true },
+  c_fun:    { tab: 'chat', from: 'boss', go: 'fun', when: () => state.floors > FUN_FLOOR && !state.fun ? {} : null },
   c_plaza:  { tab: 'chat', from: 'boss', go: 'plaza', when: () => !state.plaza && state.money >= CONFIG.plaza.price ? {} : null },
   p_mine:   { tab: 'social', once: true, mine: true }, p_thanks: { tab: 'social', once: true }, c_event: { tab: 'chat', from: 'boss', once: true }, c_promo: { tab: 'chat', from: 'boss', go: 'rank', once: true },
   c_super:  { tab: 'chat', from: 'boss', go: 'crew', when: () => staffUnlocked('supervisor') && !up('supervisor') ? {} : null },
@@ -355,9 +380,9 @@ function openCost(type, i) { const f = CONFIG.floors[floorOf(i)]; return CONFIG.
 function upgradeCost(lot, track) {
   return Math.round(CONFIG.shops[lot.type].upgrade * CONFIG.floors[lot.f].cost * CONFIG.tracks[track].cost * CONFIG.costGrowth ** (lot[track] - 1));
 }
-const upInfo = k => CONFIG.mall[k] || CONFIG.crew[k] || CONFIG.marketing[k] || CONFIG.plaza.shows[k];
+const upInfo = k => CONFIG.mall[k] || CONFIG.crew[k] || CONFIG.marketing[k] || CONFIG.plaza.shows[k] || CONFIG.fun.shows[k];
 function mallCost(k) { return Math.round(upInfo(k).cost * CONFIG.costGrowth ** up(k)); }
-const staffUnlocked = k => state.rank >= (upInfo(k).rank || 0) && (!CONFIG.plaza.shows[k] || state.plaza), walkBoost = (lv = up('supervisor')) => 1 + CONFIG.crew.supervisor.speedPerLevel * lv;
+const staffUnlocked = k => state.rank >= (upInfo(k).rank || 0) && (!CONFIG.plaza.shows[k] || state.plaza) && (!CONFIG.fun.shows[k] || state.floors > FUN_FLOOR), walkBoost = (lv = up('supervisor')) => 1 + CONFIG.crew.supervisor.speedPerLevel * lv;
 const crewSize = (k, lv = up(k)) => lv ? CONFIG.crewPerTier[tierOf(lv)] : 0;
 const bayCount = (lv = up('parking')) => CONFIG.parking.baysPerTier[tierOf(lv)];
 const rideSpeed = (lv = up('escalator')) => CONFIG.ride.escalator + CONFIG.ride.escalatorPerLevel * lv;
@@ -366,6 +391,8 @@ const moreShops = (lv = up('info')) => CONFIG.visitors.secondShopChance + CONFIG
 const eventPower = (lv = up('atrium')) => 1 + CONFIG.marketing.atrium.powerPerLevel * lv, promoPower = (lv = up('sosmed')) => lv ? CONFIG.promo.boost + CONFIG.promo.boostPerLevel * lv : 0;
 const eventGain = part => state.event.k ? 1 + (CONFIG.events.list[state.event.k][part] - 1) * eventPower() : 1;
 /* Extra demand from marketing and events. When the mall is already at the visitor cap it raises spending instead. */
+const isOn = k => state.show === k || state.fun === k;
+const ticketOf = (k, lv = up(k)) => lv ? CONFIG.fun.shows[k].ticket * CONFIG.incomeGrowth ** (lv - 1) * CONFIG.ranks[state.rank].rent : 0;
 const showLv = k => state.show === k ? up(k) : 0;                             // only the show that is on counts
 const demand = () => (1 + CONFIG.marketing.banner.ratePerLevel * up('banner')) * eventGain('visitors') * (promoLeft > 0 ? 1 + promoPower() : 1) * (1 + CONFIG.plaza.shows.concert.ratePerLevel * showLv('concert')) * (1 + CONFIG.feedback.moodGain * (state.mood - .5));
 function rankReady() { const q = CONFIG.ranks[state.rank + 1]; return !!q && state.collected >= q.collected && rating() >= q.stars && state.floors >= q.floors; }
@@ -373,7 +400,7 @@ const marketRent = (lv = up('market')) => CONFIG.plaza.shows.market.rent * CONFI
 /* A cautious estimate of rent per second with nobody watching: no events, no promotions. */
 function offlineRate() {
   const a = state.lots.filter(Boolean), q = CONFIG.offline; if (!a.length) return 0; const each = Math.min(q.maxSalesPerSec, visitorRate() * q.visits) / a.length;
-  return a.reduce((n, l) => n + rentOf(l) * Math.min(each, .8 / serveOf(l)), 0) * q.share;
+  return a.reduce((n, l) => n + rentOf(l) * Math.min(each, .8 / serveOf(l)), 0) * q.share + (state.fun ? Math.min(q.maxSalesPerSec, visitorRate()) * CONFIG.fun.shows[state.fun].visit * ticketOf(state.fun) * q.share : 0);
 }
 /* ----- customer feedback -----
    A want is a key: a shop type, 'floor', an upgrade name, or 'speed:3' / 'decor:3' for one shop.
@@ -385,7 +412,7 @@ function wantLevel(key) {
 const freeLot = type => state.lots.findIndex((l, i) => !l && canPlace(type, i));
 /* Can the player act on it now? Complaints with no answer are never shown. */
 function wantOpen(key) {
-  const [k] = key.split(':'), lv = wantLevel(key); if (lv === null) return false; if (SHOPS.includes(k)) return !lv && freeLot(k) >= 0; if (k === 'floor') return state.floors < CONFIG.floors.length; if (k === 'plaza') return !state.plaza; if (PLAZA_UP.includes(k) && state.show !== k) return false;
+  const [k] = key.split(':'), lv = wantLevel(key); if (lv === null) return false; if (SHOPS.includes(k)) return !lv && freeLot(k) >= 0; if (k === 'floor') return state.floors < CONFIG.floors.length; if (k === 'plaza') return !state.plaza; if (PLAZA_UP.includes(k) && state.show !== k) return false; if (FUN_UP.includes(k) && lv && state.fun !== k) return false;
   return lv < CONFIG.maxLevel && (!Object.hasOwn(state.up, k) || ((upInfo(k).needs || 1) <= state.floors && staffUnlocked(k)));
 }
 /* What this customer finds missing. share: the part of their wishes that is not met. */
@@ -395,6 +422,7 @@ function opinionOf(v) {
   for (const k of P.needs) {
     if (k === 'decor') { if (v.last >= 0 && state.lots[v.last] && state.lots[v.last].dec < goal) bad.push('decor:' + v.last); }
     else if (k === 'plaza') { if (!state.plaza) bad.push(k); else if (state.show && up(state.show) < goal) bad.push(state.show); }
+    else if (k === 'fun') { if (state.fun && up(state.fun) < goal) bad.push(state.fun); }
     else if (k === 'cleaner' ? litterCount >= CONFIG.feedback.litter : up(k) < goal) bad.push(k);
   }
   const open = bad.filter(k => k && wantOpen(k)); return { open, share: open.length / (P.likes.length + P.needs.length) };
@@ -416,7 +444,7 @@ function answerWants() {
 /* Each part of the rating runs from 0 to 1. */
 function ratingParts() {
   const use = MALL_UP.filter(k => CONFIG.mall[k].comfort && (CONFIG.mall[k].needs || 1) <= state.floors), total = use.reduce((a, k) => a + CONFIG.mall[k].comfort, 0);
-  return { clean: Math.max(0, 1 - litterCount / CONFIG.litter.dirtyAt - (broken.toilet ? CONFIG.problems.dirtyToilet : 0)), comfort: use.reduce((a, k) => a + (broken[k] ? 0 : CONFIG.mall[k].comfort * up(k) / CONFIG.maxLevel), 0) / total, variety: new Set(state.lots.filter(Boolean).map(l => l.type)).size / SHOPS.length };
+  return { clean: Math.max(0, 1 - litterCount / CONFIG.litter.dirtyAt - (broken.toilet ? CONFIG.problems.dirtyToilet : 0)), comfort: use.reduce((a, k) => a + (broken[k] ? 0 : CONFIG.mall[k].comfort * up(k) / CONFIG.maxLevel), 0) / total, variety: (new Set(state.lots.filter(Boolean).map(l => l.type)).size + (state.fun ? 1 : 0)) / (SHOPS.length + 1) };
 }
 function rating() { const p = ratingParts(), q = CONFIG.rating; return 1 + 4 * (p.clean * q.clean + p.comfort * q.comfort + p.variety * q.variety); }
 function rentOf(lot, lv = lot.inc) { return CONFIG.shops[lot.type].rent * CONFIG.floors[lot.f].rent * CONFIG.ranks[state.rank].rent * CONFIG.incomeGrowth ** (lv - 1); }
@@ -425,9 +453,9 @@ function pullOf(lot, lv = lot.dec) { return 1 + CONFIG.visitors.decorPull * (lv 
 function rentCap(lot) { return rentOf(lot) * CONFIG.rentCapCustomers * (1 + CONFIG.crew.guard.capPerLevel * up('guard')); }
 function tierOf(lv) { return CONFIG.tierLevels.filter(x => lv >= x).length; }
 function visitorRate() {
-  const c = CONFIG.visitors, n = openCount();
+  const c = CONFIG.visitors, n = openCount(), F = state.fun ? CONFIG.fun.asShops : 0;
   if (!n) return c.emptyMallRate;
-  return (c.baseRate + n * c.ratePerShop + state.lots.reduce((a, l) => a + (l ? (l.dec - 1) * c.ratePerDecorLevel : 0), 0)) * (CONFIG.rating.rateBase + CONFIG.rating.ratePerStar * rating());
+  return (c.baseRate + (n + F) * c.ratePerShop + (F && F * (up(state.fun) - 1) * c.ratePerDecorLevel) + state.lots.reduce((a, l) => a + (l ? (l.dec - 1) * c.ratePerDecorLevel : 0), 0)) * (CONFIG.rating.rateBase + CONFIG.rating.ratePerStar * rating());
 }
 function cash(n, dec) {
   if (n >= 1e6) return 'RM' + (Math.floor(n / 1e4) / 100) + 'M';
@@ -442,6 +470,14 @@ const W = 720, H = 1280, INK = '#4a2740', FONT = '"Baloo 2","Trebuchet MS",sans-
 /* Each floor is a plan seen from above: two shops over the hall, two under it. Higher floors sit further up the map. */
 const LOT = { w: 340, h: 300 }, HALL = { y: 490, h: 280 }, STEP = 1010, Z = 4000;      // Z keeps depth = Z + y positive on every floor
 const floorY = f => -f * STEP, lotX = i => 20 + (i % 2) * LOT.w, lotY = i => floorY(floorOf(i)) + (i % PER_FLOOR < 2 ? HALL.y - LOT.h : HALL.y + HALL.h);
+/* The entertainment floor: the hall sits lower, leaving one big room above it. Spots are where customers sit or stand, inside FUN. */
+const FUN = { x: 20, y: 190, w: 680, h: 606 }, hallY = f => floorY(f) + (f === FUN_FLOOR ? 306 : 0);
+const laneCount = () => 3 + tierOf(up('bowling')), laneX = n => 340 + (n - (laneCount() - 1) / 2) * 84, rowCount = () => [2, 3, 4, 4][tierOf(up('wayang'))], rowY = n => 322 + n * 70, SEATS = [130, 190, 250, 430, 490, 550];
+function funSpots(k) {
+  const a = []; if (k === 'bowling') for (const y of [452, 528]) for (let n = 0; n < laneCount(); n++) a.push({ x: laneX(n), y, away: y < 500 });
+  if (k === 'wayang') for (let n = 0; n < rowCount(); n++) for (const x of SEATS) a.push({ x, y: rowY(n), away: true });
+  if (k === 'karaoke') for (let n = 0; n < 15; n++) a.push({ x: 210 + (n % 5) * 65, y: 350 + Math.floor(n / 5) * 66 + (n % 2) * 14, away: n % 3 !== 1, dance: true }); return a;
+}
 const isTop = i => i % PER_FLOOR < 2;
 const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (isTop(i) ? 200 + k * 24 : 214 - k * 24) });
 const exitX = i => lotX(i) + 142;
@@ -520,7 +556,11 @@ function icon(c, type, x, y, s) {
     box(c, -16, 6, 32, 12, 4, '#8b52d9', INK, 3); box(c, -2.5, -8, 5, 16, 1, '#dfe3ec', INK, 2.5); oval(c, 0, -11, 7.5, 7.5, '#ff5d5d', INK, 3); oval(c, 9, 11, 2.8, 2.8, '#ffe169');
   } else if (type === 'foodcourt') {
     for (const x of [3, 9]) { c.beginPath(); c.moveTo(x, -2); c.lineTo(x + 7, -19); fs(c, null, INK, 4.5); fs(c, null, '#d8a970', 2); } oval(c, -5, -4, 6, 5, '#ffe9a8', INK, 2.5); oval(c, 4, -4, 6, 5, '#8ccf4d', INK, 2.5); c.beginPath(); c.arc(0, -1, 17, 0, Math.PI); c.closePath(); fs(c, '#e8413a', INK, 3); box(c, -11, 5, 22, 3, 1, '#fff');
-  } else if (type === 'pawagam') {
+  } else if (type === 'karaoke') {
+    c.save(); c.translate(-2, 3); c.rotate(.65); poly(c, [[-5, -6], [5, -6], [3, 18], [-3, 18]], '#4a4658', INK, 3); oval(c, 0, -11, 9.5, 9.5, '#c6cdd8', INK, 3); box(c, -9, -7, 18, 5, 2, '#ffc526', INK, 2); c.restore(); c.beginPath(); c.moveTo(-9, -3); c.lineTo(-9, -17); c.lineTo(-17, -14); c.lineTo(-17, 1); fs(c, null, INK, 3); for (const [x, y] of [[-12, -2], [-20, 2]]) oval(c, x, y, 4, 3.2, '#ff5d9a', INK, 2);
+  } else if (type === 'bowling') {
+    drawPin(c, 8, -2, 1.15); oval(c, -6, 6, 13, 13, '#2f8fd8', INK, 3); for (const [x, y] of [[-9, 1], [-3, 0], [-5, 6]]) oval(c, x, y, 1.9, 1.9, '#173f66'); oval(c, -12, 10, 2, 3, '#a8dcff');
+  } else if (type === 'wayang') {
     for (const [x, y] of [[-8, -9], [0, -13], [8, -9], [-3, -7], [4, -6]]) oval(c, x, y, 5.5, 5, '#fff3c0', INK, 2); poly(c, [[-14, -5], [14, -5], [10, 18], [-10, 18]], '#fff', INK, 3); for (const x of [-7, 3]) poly(c, [[x, -3], [x + 5, -3], [x + 4, 16], [x + 1, 16]], '#e8413a');
   } else if (type === 'parking') {
     box(c, -17, -17, 34, 34, 8, '#2f8fd8', INK, 3); label(c, 'P', 0, 1, 27, '#fff');
@@ -575,7 +615,7 @@ function icon(c, type, x, y, s) {
 /* ============================ Chibi cutout parts (one atlas) ============================ */
 const CELL = 72, HEADS = 10, PARTS = [...Array(HEADS + 2).keys()]                                     // the last two heads are seniors, customers only
   .map(i => 'head' + i)
-  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr', 'gcap', 'helmet', 'broom', 'wrench', 'can', 'paper', 'cup', 'crown', 'clip', 'bpack', 'balloon', 'cane', 'laptop', 'rhelmet', 'camera', 'sunhat', 'selfie', 'shades', 'handbag', 'guitar', 'mic']);
+  .concat(['tee', 'dress', 'shirt', 'leg', 'arm0', 'arm1', 'arm2', 'arm3', 'bag', 'heart', 'cross', 'coin', 'puff', 'shadow', 'staff', 'mgr', 'gcap', 'helmet', 'broom', 'hairback', 'ball', 'note', 'wrench', 'can', 'paper', 'cup', 'crown', 'clip', 'bpack', 'balloon', 'cane', 'laptop', 'rhelmet', 'camera', 'sunhat', 'selfie', 'shades', 'handbag', 'guitar', 'mic']);
 const SKIN = ['#ffd9b5', '#f0b98a', '#c98a5b', '#8f5a3a'];
 const HEAD_SKIN = [0, 1, 1, 2, 0, 3, 2, 1, 0, 3, 2, 0];
 /* How each customer type looks. tool: [part, x], hat: part on the head */
@@ -649,6 +689,9 @@ function drawPart(c, name) {
   if (name === 'selfie') { c.beginPath(); c.moveTo(4, 6); c.lineTo(-4, -12); fs(c, null, INK, 4); box(c, -12, -27, 14, 20, 3, '#2d2438', INK, 2.3); box(c, -9.5, -24, 9, 13, 1, '#7cd8ff'); }
   if (name === 'shades') { for (const x of [-5, 12]) { rr(c, x - 7.5, -2, 15, 11, [3, 3, 6, 6]); fs(c, '#2a2030', '#ffd45e', 1.8); } box(c, 1, 0, 5, 2.5, 1, '#ffd45e'); oval(c, -20, 11, 3, 3, '#ffd45e', INK, 1.5); }
   if (name === 'handbag') { c.beginPath(); c.arc(0, 0, 7, Math.PI, 0); fs(c, null, INK, 4); fs(c, null, '#ffd45e', 2); box(c, -12, 0, 24, 17, 4, '#e24f8d', INK, 2.5); oval(c, 0, 5, 3, 3, '#ffd45e', INK, 1.5); }
+  if (name === 'hairback') { oval(c, 0, -1, 23.5, 22, '#fff', INK, 2.5); c.beginPath(); c.arc(0, -2, 15, 3.6, 4.7); fs(c, null, 'rgba(255,255,255,.35)', 3); }
+  if (name === 'ball') { oval(c, 2, 4, 15, 14, 'rgba(50,20,30,.3)'); oval(c, 0, 0, 14, 14, '#fff', INK, 3); for (const [x, y] of [[-4, -5], [3, -6], [0, 0]]) oval(c, x, y, 2, 2, INK); }
+  if (name === 'note') { c.beginPath(); c.moveTo(5, 9); c.lineTo(5, -14); c.quadraticCurveTo(14, -12, 13, -3); fs(c, null, INK, 7); fs(c, null, '#fff', 3); oval(c, -1, 10, 8, 6.5, '#fff', INK, 2.5); }
   if (name === 'mic') { box(c, -2, -14, 4, 16, 1, '#4a4658', INK, 2); oval(c, 0, -17, 5.5, 5.5, '#c6cdd8', INK, 2); }
   if (name === 'guitar') { c.rotate(1.1); icon(c, 'stage', 0, 2, 40); }
   if (name === 'clip') icon(c, 'supervisor', 0, 2, 27);
@@ -684,8 +727,14 @@ function dress(c, head, body, shirt, pants) {
   p.armF.setFrame('arm' + skin); p.armB.setFrame('arm' + skin);
   p.legF.setTint(pants); p.legB.setTint(pants);
 }
+/* Turn a character's back to us: cover the face with their hair, scarf or cap. */
+const BACKS = [0x3b2430, 0x6b3a22, 0xff9fb8, 0x2b2440, 0x3b2430, 0x1f1a26, 0xff5d5d, 0xf0b98a, 0x5a3320, 0x7fd6c8, 0xc9c9d4, 0xdcdce6];
+function turn(c, away) {
+  const p = c.p; if (!away && !p.back) return; if (!p.back) c.addAt(p.back = part(c.scene, 'hairback', 1, -64), c.getIndex(p.head) + 1);
+  p.back.setVisible(away); if (away) p.back.setTint(BACKS[+p.head.frame.name.slice(4)]).setPosition(p.head.x, p.head.y); if (p.hat && p.hat.frame.name === 'shades') p.hat.setAlpha(away ? 0 : 1);
+}
 function dressAs(scene, c, persona) {
-  const q = LOOKS[persona], p = c.p, head = pick(q.heads), girl = [1, 2, 4, 9, 11].includes(head), body = q.body === 'dress' || (!q.body && girl) ? 'dress' : q.body || 'tee'; dress(c, head, body, pick(q.colors), pick(q.pants || PANTS));
+  turn(c, false); const q = LOOKS[persona], p = c.p, head = pick(q.heads), girl = [1, 2, 4, 9, 11].includes(head), body = q.body === 'dress' || (!q.body && girl) ? 'dress' : q.body || 'tee'; dress(c, head, body, pick(q.colors), pick(q.pants || PANTS));
   if (!p.hat) { c.add(p.hat = part(scene, 'shades', 1, -64)); c.add(p.tool = part(scene, 'bpack', -19, -24)); }                  // customers are pooled, so reuse both
   p.hat.setVisible(!!q.hat); if (q.hat) p.hat.setFrame(q.hat); p.tool.setVisible(!!q.tool); if (q.tool) p.tool.setFrame(q.tool[0]).setX(q.tool[1]);
 }
@@ -693,7 +742,7 @@ function pose(c, phase, moving) {
   const p = c.p, s = moving ? Math.sin(phase) : 0, b = moving ? Math.abs(Math.cos(phase)) * 3 : Math.sin(phase * .3) * .8;
   p.legF.rotation = s * .6; p.legB.rotation = -s * .6; p.armF.rotation = -s * .6 + .12; p.armB.rotation = s * .6 - .12;
   p.body.y = -32 - b; p.head.y = -64 - b * 1.3; p.head.rotation = s * .05; p.bag.y = -28 - b; p.armF.y = p.armB.y = -43 - b;
-  if (p.hat) { p.hat.y = p.head.y; p.hat.rotation = p.head.rotation; } if (p.tool) { p.tool.y = -24 - b; p.tool.rotation = s * .25; }
+  if (p.back) p.back.y = p.head.y; if (p.hat) { p.hat.y = p.head.y; p.hat.rotation = p.head.rotation; } if (p.tool) { p.tool.y = -24 - b; p.tool.rotation = s * .25; }
 }
 
 /* ============================ Scenery, seen from above ============================ */
@@ -786,22 +835,22 @@ function drawSpace(c) {
 /* Floor plan of the mall. It gets its colour back as more lots open. */
 const FAC_Y = 100, PLAN_H = 1000;
 function drawPlan(c, f) {
-  const k = openCount(f) / PER_FLOOR, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), pale = mix('#cfc6b8', '#fff4dc', k);
+  const fun = f === FUN_FLOOR, dy = fun ? 306 : 0, top = HALL.y + dy, k = fun ? (state.fun ? 1 : 0) : openCount(f) / PER_FLOOR, wall = mix('#b9aea6', '#ff8a5c', k), trim = mix('#9a918c', '#ffd45e', k), pale = mix('#cfc6b8', '#fff4dc', k);
   c.translate(0, -FAC_Y);
   box(c, 12, 186, 704, 912, 12, 'rgba(70,40,40,.25)'); box(c, 6, 176, 708, 910, 12, wall, INK, 5); box(c, 13, 183, 694, 896, 8, trim, INK, 3);
   box(c, 130, 106, 460, 66, 18, mix('#7d747c', '#c22f5e', k), INK, 5); box(c, 140, 115, 440, 48, 11, mix('#5f5762', '#8e1c48', k), mix('#8c838b', '#ffd45e', k), 3);
   // hall floor: Peranakan-style tiles, running out through both side entrances
-  c.save(); c.beginPath(); c.rect(f ? 20 : 0, HALL.y, f ? W - 40 : W, HALL.h); c.clip(); c.fillStyle = pale; c.fillRect(0, HALL.y, W, HALL.h);
+  c.save(); c.beginPath(); c.rect(f ? 20 : 0, top, f ? W - 40 : W, HALL.h); c.clip(); c.fillStyle = pale; c.fillRect(0, top, W, HALL.h);
   const a = mix('#a9a49b', '#46b3ae', k), b = mix('#b8aaa0', '#f49a7a', k), n = 40;
   for (let r = 0; r < 7; r++) for (let q = 0; q < 18; q++) {
-    const x = 20 + q * n, y = HALL.y + 20 + r * n; c.strokeStyle = mix(pale, a, .35); c.lineWidth = 1.5; c.strokeRect(x - 20, y - 20, n, n);
+    const x = 20 + q * n, y = top + 20 + r * n; c.strokeStyle = mix(pale, a, .35); c.lineWidth = 1.5; c.strokeRect(x - 20, y - 20, n, n);
     poly(c, [[x, y - 16], [x + 16, y], [x, y + 16], [x - 16, y]], a); poly(c, [[x, y - 9], [x + 9, y], [x, y + 9], [x - 9, y]], pale); oval(c, x, y, 3.5, 3.5, b); oval(c, x + 20, y + 20, 5, 5, b);
   }
-  const cy = 668; oval(c, 476, cy, 74, 74, pale, INK, 3); oval(c, 476, cy, 66, 66, a); oval(c, 476, cy, 54, 54, pale); for (let i = 0; i < 8; i++) { const t0 = i * Math.PI / 4; oval(c, 476 + Math.cos(t0) * 38, cy + Math.sin(t0) * 38, 11, 11, b); } star(c, 476, cy, 30, mix('#aaa', '#ffd45e', k), INK);
-  c.fillStyle = 'rgba(70,30,50,.16)'; c.fillRect(0, HALL.y, W, 12); c.restore();
+  const cy = 668 + dy; oval(c, 476, cy, 74, 74, pale, INK, 3); oval(c, 476, cy, 66, 66, a); oval(c, 476, cy, 54, 54, pale); for (let i = 0; i < 8; i++) { const t0 = i * Math.PI / 4; oval(c, 476 + Math.cos(t0) * 38, cy + Math.sin(t0) * 38, 11, 11, b); } star(c, 476, cy, 30, mix('#aaa', '#ffd45e', k), INK);
+  c.fillStyle = 'rgba(70,30,50,.16)'; c.fillRect(0, top, W, 12); c.restore();
   if (!f) for (const x of [0, 706]) { box(c, x, 604, 14, 144, 3, '#bfeaf2', INK, 3); box(c, x + 3, 674, 8, 4, 1, INK); }      // glass doors
   else label(c, t('floor').toUpperCase() + ' ' + (f + 1), 360, 140, 38, k ? '#ffe98a' : '#c9bfc6', 400, INK, 8);
-  plant(c, 452, 514, 15); plant(c, 210, 750, 15); plant(c, 396, 750, 15);
+  plant(c, 452, 514 + dy, 15); plant(c, 210, 750 + dy, 15); plant(c, 396, 750 + dy, 15);
   if (k < 1) { c.globalAlpha = .55 * (1 - k); for (const [x, y] of [[60, 690], [330, 640], [650, 620], [250, 655]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y + 9); c.lineTo(x + 9, y + 20); c.lineTo(x + 27, y + 30); fs(c, null, INK, 3); } c.globalAlpha = 1; }
 }
 function plant(c, x, y, r) { oval(c, x, y, r, r, '#fff', INK, 3); for (let a = 0; a < 6; a++) { c.save(); c.translate(x, y); c.rotate(a * Math.PI / 3); oval(c, r * .55, 0, r * .62, r * .3, '#4fb065', INK, 2); c.restore(); } oval(c, x, y, r * .25, r * .25, '#8fe08f'); }
@@ -812,6 +861,61 @@ function drawCar(c, col, kind) {                                              //
   if (kind === 'bus') { box(c, x + L - 18, 13, 11, 40, 4, '#bfeaf2', INK, 2.5); for (const wx of [14, 52]) box(c, x + wx, 20, 26, 26, 5, mix(col, '#ffffff', .3), INK, 2.5); }
   else { box(c, x + 18, 13, 58, 40, 12, '#bfeaf2', INK, 3); box(c, x + 29, 14, 32, 38, 8, mix(col, '#ffffff', .18), INK, 2.5); if (kind === 'taxi') { box(c, x + 39, 20, 12, 26, 3, '#ffe169', INK, 2.5); box(c, x + 82, 9, 6, 48, 0, '#fff'); } }
   for (const y of [14, 46]) oval(c, x + L - 5, y + 3, 3, 5, '#fff3a8', INK, 1.5);
+}
+
+/* ============================ Entertainment hall ============================ */
+function drawPin(c, x, y, s = 1) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(-3, -14); c.bezierCurveTo(-5, -20, 5, -20, 3, -14); c.bezierCurveTo(2, -8, 8, -2, 7, 6); c.quadraticCurveTo(6, 13, 4, 14); c.lineTo(-4, 14); c.quadraticCurveTo(-6, 13, -7, 6); c.bezierCurveTo(-8, -2, -2, -8, -3, -14); c.closePath(); fs(c, '#fff', INK, 2.5); box(c, -3.2, -12, 6.4, 3, 0, '#e8413a'); c.restore();
+}
+function drawFun(c) {
+  const { w, h } = FUN, k = state.fun, T = k ? tierOf(up(k)) : 0, A = { karaoke: '#8b52d9', bowling: '#2f8fd8', wayang: '#b8283c' }[k] || '#8d8189', top = T === 3 ? '#ffd45e' : k ? mix(A, '#ffffff', .1) : A;
+  const floor = { karaoke: '#4b3a78', bowling: '#8a93b8', wayang: '#5a2438' }[k] || '#b8adb3', wall = { karaoke: '#6a4bb0', bowling: '#bfe3f7', wayang: '#7d2f45' }[k] || '#cfc6cb';
+  box(c, 2, 2, w - 4, h - 4, 5, top, INK, 4); box(c, 12, 12, w - 24, h - 24, 2, floor, INK, 3);
+  box(c, 190, h - 16, 300, 20, 0, mix(floor, '#ffffff', .25)); for (const x of [190, 490]) box(c, x - 5, h - 15, 10, 15, 2, top, INK, 3); for (const x of [24, 504]) box(c, x, h - 11, 152, 7, 3, '#bfeaf2', INK, 2);
+  box(c, 12, 12, w - 24, 56, 1, wall, INK, 3); c.fillStyle = 'rgba(40,10,40,.2)'; c.fillRect(14, 69, w - 28, 10);
+  if (!k) {
+    c.setLineDash([18, 12]); rr(c, 34, 96, w - 68, h - 150, 24); fs(c, 'rgba(255,255,255,.35)', INK, 4); c.setLineDash([]); label(c, t('pickFun'), w / 2, 152, 42, INK, w - 110);
+    FUN_UP.forEach((q, n) => { const x = 148 + n * 192; rr(c, x - 84, 198, 168, 176, 22); fs(c, '#fff8ea', INK, 4); icon(c, q, x, 272, 92); label(c, t(q), x, 348, 27, INK, 154); }); oval(c, w / 2, 458, 42, 42, '#2c9c55', INK, 4); oval(c, w / 2, 455, 37, 36, '#4fd07a'); box(c, w / 2 - 7, 432, 14, 46, 5, '#fff'); box(c, w / 2 - 23, 448, 46, 14, 5, '#fff'); return;
+  }
+  if (k === 'karaoke') {
+    c.save(); c.beginPath(); c.rect(14, 80, w - 28, h - 96); c.clip(); for (let y = 0; y < 10; y++) for (let x = 0; x < 12; x++) if ((x + y) % 2) { c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(14 + x * 55, 80 + y * 55, 55, 55); } c.restore();
+    if (T >= 1) for (let y = 0; y < 4; y++) for (let x = 0; x < 5; x++) box(c, 178 + x * 65, 308 + y * 62, 61, 58, 6, mix(['#ff5d9a', '#ffc83d', '#4fb3ff', '#8b52d9'][(x + y * 3) % 4], '#4b3a78', T >= 2 ? .35 : .65), T === 3 ? '#ffe169' : 'rgba(255,255,255,.25)', 2);
+    box(c, 176, 84, 328, 176, 12, '#2d2050', INK, 4); for (let q = 0; q < 10; q++) for (const x of [180 + q * 9, 410 + q * 9]) box(c, x, 86, 9, 120, [0, 0, 5, 5], q % 2 ? '#e24f8d' : '#c22f6e', null); box(c, 272, 90, 136, 84, 6, '#17122c', T === 3 ? '#ffd45e' : '#fff', 4);
+    box(c, 168, 200, 344, 62, 10, T === 3 ? '#e8b84a' : '#d9a066', INK, 4); box(c, 168, 252, 344, 20, 6, '#a66a3a', INK, 4); for (let q = 0; q < 11; q++) oval(c, 186 + q * 31, 262, 4.5, 4.5, q % 2 ? '#fff' : '#ffe169', INK, 1.5);
+    for (const x of T >= 1 ? [114, 516] : [114]) { box(c, x, 128, 50, 112, 7, '#3a3546', INK, 3.5); oval(c, x + 25, 154, 12, 12, '#8b808a', INK, 2.5); oval(c, x + 25, 202, 18, 18, '#8b808a', INK, 2.5); oval(c, x + 25, 202, 7, 7, '#4a4658'); }
+    for (let q = 0; q < [1, 2, 3, 3][T]; q++) for (const d of [0, 1]) {       // booths with friends in them
+      const x = d ? 548 : 22, y = 296 + q * 94, col = T === 3 ? '#e0a51e' : ['#e24f8d', '#4fb3ff', '#35b565'][(q + d) % 3], hx = d ? x + 78 : x + 32; box(c, x + 4, y + 8, 110, 78, 14, 'rgba(20,5,40,.35)'); box(c, d ? x + 66 : x, y, 44, 78, 14, col, INK, 3.5); box(c, x, y, 110, 30, 14, mix(col, '#ffffff', .15), INK, 3.5);
+      for (const [a, b, n] of [[hx, y + 18, 1 + q * 2 + d], [d ? x + 34 : x + 76, y + 14, 4 + q - d]]) { c.save(); c.translate(a, b); c.scale(.66, .66); rr(c, -15, 14, 30, 26, 10); fs(c, ['#ffc83d', '#6fd08c', '#ff8fc0'][(n + q) % 3], INK, 3); drawHead(c, n % HEADS); c.restore(); }
+      box(c, d ? x + 8 : x + 50, y + 44, 52, 32, 8, '#fff4e2', INK, 3); for (const [g, col2] of [[13, '#ff8f3a'], [28, '#8ccf4d'], [41, '#4fb3ff']]) { const a = (d ? x + 8 : x + 50) + g; box(c, a - 4, y + 48, 8, 13, 2, col2, INK, 1.8); }
+    }
+    if (T >= 2) drawBulbs(c, w, 74);
+  } else if (k === 'bowling') {
+    const n = laneCount(), x0 = laneX(0) - 42, wide = n * 84; box(c, 14, 404, w - 28, h - 420, 0, '#e9c48d'); for (let y = 424; y < h - 20; y += 26) { c.beginPath(); c.moveTo(14, y); c.lineTo(w - 14, y); fs(c, null, '#d3a869', 2); }
+    for (let q = 0; q < 14; q++) { const x = q < 7 ? 30 : w - 62, y = 96 + (q % 7) * 44; if (q < 7 ? x + 40 < x0 : x > x0 + wide) star(c, x + 16, y + 8, 9, ['#ffe169', '#ff8fc0', '#7cd8ff'][q % 3]); }
+    for (let q = 0; q < n; q++) { const x = x0 + q * 84; box(c, x + 4, 84, 76, 324, 3, '#6b7496', INK, 3); box(c, x + 14, 84, 56, 324, 0, T === 3 ? '#ffe0a0' : '#f2cf96', INK, 2); for (const d of [28, 42, 56]) { c.beginPath(); c.moveTo(x + d, 130); c.lineTo(x + d, 406); fs(c, null, '#dcb377', 1.5); } for (const [d, y] of [[28, 300], [42, 284], [56, 300]]) poly(c, [[x + d - 5, y + 9], [x + d, y - 4], [x + d + 5, y + 9]], '#b8642f'); c.fillStyle = 'rgba(40,20,50,.5)'; c.fillRect(x + 15, 86, 54, 50); }
+    box(c, x0, 66, wide, 30, 5, T === 3 ? '#ffd45e' : ['#8d93a5', '#e24f8d', '#8b52d9'][T] || '#2f8fd8', INK, 3.5); for (let q = 0; q < n; q++) { box(c, x0 + q * 84 + 20, 70, 44, 20, 4, '#2d2438', INK, 2); label(c, String(q + 1), x0 + q * 84 + 42, 81, 17, '#7cf0a0'); }
+    box(c, x0, 404, wide, 7, 0, '#e8413a', INK, 2);
+    for (const x of T >= 1 ? [20, w - 76] : [20]) { box(c, x, 446, 56, 116, 8, '#7d5a8c', INK, 3.5); for (let r = 0; r < 3; r++) { box(c, x + 5, 470 + r * 34, 46, 7, 2, '#4a3058'); for (let q = 0; q < 2; q++) { oval(c, x + 17 + q * 22, 461 + r * 34, 10, 10, ['#ff5d5d', '#4fb3ff', '#6fd08c', '#ffc83d', '#b98cff', '#ff8fc0'][r * 2 + q], INK, 2.5); oval(c, x + 15 + q * 22, 458 + r * 34, 1.6, 1.6, INK); } } }
+    if (T >= 2) drawBulbs(c, w, 410);
+  } else {
+    c.save(); c.beginPath(); c.rect(14, 80, w - 28, h - 96); c.clip(); for (let q = 0; q < 40; q++) star(c, 30 + (q * 157) % 640, 250 + (q * 89) % 340, 6, 'rgba(255,212,94,.16)'); poly(c, [[150, 240], [530, 240], [620, 520], [60, 520]], 'rgba(255,255,255,.07)'); c.restore();
+    for (const x of [18, 570]) for (let q = 0; q < 5; q++) { rr(c, x + q * 18.5, 70, 18.5, 176, [0, 0, 8, 8]); fs(c, q % 2 ? '#d93c46' : '#a8202f', INK, 2); } box(c, 112, 78, 456, 166, 8, '#201828', T === 3 ? '#ffd45e' : INK, 6);
+    box(c, 306, 286, 68, h - 302, 0, '#c0392b'); for (const x of [306, 370]) box(c, x, 286, 4, h - 302, 0, '#ffd45e'); if (T >= 1) for (let y = 300; y < h - 30; y += 36) for (const x of [300, 380]) oval(c, x, y, 3.5, 3.5, '#ffe98a', INK, 1.5);
+    if (T >= 2) for (const x of [20, 628]) { box(c, x, 300, 32, 74, 6, '#3a3546', INK, 3); oval(c, x + 16, 320, 8, 8, '#8b808a', INK, 2); oval(c, x + 16, 350, 11, 11, '#8b808a', INK, 2); }
+    for (const x of T >= 1 ? [22, 590] : [22]) { box(c, x, 500, 62, 66, 6, '#e8413a', INK, 3.5); box(c, x + 6, 474, 50, 36, 5, '#fff3c0', INK, 3); for (let q = 0; q < 9; q++) oval(c, x + 14 + (q * 11) % 36, 484 + (q * 7) % 18, 5, 4.5, '#fff8dc', '#d9a514', 1.5); for (const a of [12, 32]) box(c, x + a, 514, 10, 48, 0, '#fff'); icon(c, 'wayang', x + 31, 540, 32); }
+  }
+  // sign on the back wall
+  box(c, 210, 8, 260, 54, 13, T ? A : mix(A, '#c8b8a8', .45), INK, 4); if (T === 3) box(c, 216, 14, 248, 42, 8, null, '#ffd45e', 4); if (T >= 2) for (let q = 0; q < 13; q++) for (const y of [15, 55]) oval(c, 226 + q * 19, y, 3, 3, q % 2 ? '#fff' : '#ffe169');
+  icon(c, k, 244, 35, 38); label(c, t(k).toUpperCase(), 354, 37, 32, '#fff', 180, mix(A, '#2a1020', .5), 5);
+}
+/* Three cinema seats from behind; they hide the legs of whoever sits there. */
+function drawSeats(c, T) { const col = ['#8a5a6a', '#d93c46', '#b8283c', '#e0a51e'][T]; for (let q = 0; q < 3; q++) { const x = 4 + q * 60; rr(c, x, 4, 52, 44, [16, 16, 6, 6]); fs(c, col, INK, 3); rr(c, x + 8, 10, 36, 20, 10); fs(c, mix(col, '#ffffff', .22)); if (T === 3) star(c, x + 26, 34, 7, '#fff3a8'); } for (let q = 0; q < 4; q++) box(c, q * 60 - 2 + (q ? 0 : 2), 26, 9, 22, 3, mix(col, '#2a1020', .35), INK, 2.5); }
+function drawMovie(c, n) {                                                     // 440 x 150
+  c.save(); rr(c, 0, 0, 440, 150, 4); c.clip();
+  if (n === 0) { c.fillStyle = '#ffb07a'; c.fillRect(0, 0, 440, 150); oval(c, 330, 62, 34, 34, '#fff3a8'); for (let q = 0; q < 8; q++) box(c, q * 58, 70 - (q * 23) % 44, 50, 90, 2, '#a8506a'); c.fillStyle = '#4a4658'; c.fillRect(0, 112, 440, 40); for (let q = 0; q < 7; q++) box(c, 10 + q * 66, 130, 34, 5, 1, '#ffe169'); c.save(); c.translate(150, 78); drawCar(c, '#ff5d5d', 'car'); c.restore(); }
+  if (n === 1) { c.fillStyle = '#1f2a5a'; c.fillRect(0, 0, 440, 150); for (let q = 0; q < 26; q++) oval(c, (q * 71) % 440, (q * 37) % 120, 2, 2, '#fff'); oval(c, 90, 48, 26, 26, '#ffe98a'); oval(c, 220, 170, 190, 60, '#6fd08c', INK, 3); poly(c, [[250, 92], [270, 30], [290, 92]], '#fff', INK, 3); oval(c, 270, 60, 8, 8, '#7cd8ff', INK, 2.5); poly(c, [[256, 92], [270, 128], [284, 92]], '#ff9f4a'); }
+  if (n === 2) { c.fillStyle = '#ffc2d8'; c.fillRect(0, 0, 440, 150); for (let q = 0; q < 9; q++) { c.save(); c.translate(30 + q * 50, 26 + (q * 41) % 96); c.scale(.7, .7); drawPart(c, 'heart'); c.restore(); } for (const [x, v] of [[170, 3], [268, 2]]) { c.save(); c.translate(x, 86); c.scale(1.9, 1.9); rr(c, -17, 16, 34, 40, 12); fs(c, v === 2 ? '#8b52d9' : '#35b565', INK, 2.5); drawHead(c, v); c.restore(); } }
+  c.restore();
 }
 
 /* Festive shapes: used as event icons, garlands and the centrepiece on every floor. */
@@ -887,11 +991,6 @@ function cabinet(c, x, y, k, I) {
 function table(c, x, y, k, I) {
   for (const d of [-20, 20]) oval(c, x + d, y + 2, 7, 7, '#e8413a', INK, 2.5); oval(c, x, y, 19, 16, I === 3 ? '#ffe9a8' : '#fff', INK, 3); oval(c, x - 5, y - 2, 7, 5.5, ITEM_COL[k % 6], INK, 2); oval(c, x - 5, y - 3, 4, 2.5, '#fff3c0'); box(c, x + 5, y - 7, 7, 10, 2, ITEM_COL[(k + 3) % 6], INK, 2);
 }
-function drawScreen(c, I) {
-  box(c, 176, 72, 146, 56, 5, '#2d2438', I === 3 ? '#ffd45e' : INK, 5); const g = c.createLinearGradient(0, 76, 0, 124); g.addColorStop(0, '#7cd8ff'); g.addColorStop(1, '#ffc8a0'); rr(c, 182, 78, 134, 44, 2); fs(c, g); poly(c, [[190, 122], [226, 94], [252, 122]], '#4f9a55'); oval(c, 288, 92, 8, 8, '#fff3c0');
-  poly(c, [[184, 130], [314, 130], [326, 250], [172, 250]], 'rgba(255,255,255,.12)');
-  for (let q = 0; q < Math.min(3, I + 1); q++) for (let k = 0; k < (I ? 5 : 3); k++) { const n = I ? 5 : 3, x = 176 + 146 * (k + .5) / n, y = 158 + q * 40; box(c, x - 11, y - 14, 22, 24, 7, I === 3 ? '#e0a51e' : '#d93c46', INK, 2.5); box(c, x - 11, y + 2, 22, 11, 4, I === 3 ? '#ffd45e' : '#ff7078', INK, 2.5); }
-}
 function garment(c, x, y, k) {                                                // hangs from x,y
   const a = ITEM_COL[(k * 2 + 5) % 6]; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 5); fs(c, null, INK, 2);
   if (k % 2) poly(c, [[x - 5, y + 5], [x + 5, y + 5], [x + 5, y + 16], [x + 11, y + 35], [x - 11, y + 35], [x - 5, y + 16]], a, INK, 2);
@@ -929,7 +1028,6 @@ function drawShop(c, lot, i) {
     if (D >= 2) { const y0 = isTop(i) ? 160 : FACE - 10; box(c, 92, y0, 56, isTop(i) ? 160 : 180, 8, mix(q.color, '#ffffff', .2), INK, 2.5); box(c, 98, y0 + 6, 44, isTop(i) ? 160 : 168, 5, null, D === 3 ? '#ffe169' : '#fff', 3); }
   });
   // stock: more rows as income grows
-  if (lot.type === 'pawagam') drawScreen(c, I); else {
   const rows = Math.min(3, I + 1), x0 = 176, sw = 146, n = I === 0 ? 3 : 5, shelf = I === 3 ? '#ffd45e' : mix(q.color, '#ffffff', .45);
   for (let r = 0; r < rows; r++) {
     const y = 116 + r * 58;
@@ -938,7 +1036,6 @@ function drawShop(c, lot, i) {
     else if (lot.type === 'arked') for (let k = 0; k < (I ? 4 : 2); k++) cabinet(c, x0 + sw * (k + .5) / (I ? 4 : 2), y + 20, k + r * 2, I);
     else if (lot.type === 'foodcourt') for (let k = 0; k < (I ? 3 : 2); k++) table(c, x0 + sw * (k + .5) / (I ? 3 : 2), y, k + r * 2, I);
     else { box(c, x0, y - 12, sw, 22, 4, shelf, INK, 3); box(c, x0, y + 7, sw, 15, 3, mix(shelf, INK, .22), INK, 3); for (let k = 0; k < n; k++) product(c, lot.type, x0 + sw * (k + .5) / n, y + 3, k + r * 2); }
-  }
   }
   if (I === 3) { oval(c, 300, 268, 21, 15, '#fff', INK, 3); star(c, 300, 262, 16, '#ffc526', INK); }
   if (D >= 1) plant(c, 32, h - 34, 16); if (D >= 2) plant(c, 190, h - 34, 16); if (D === 3) plant(c, 246, h - 34, 14);
@@ -998,12 +1095,41 @@ function defineScenes() {
       this.scene.launch('UI');
     }
     makeFloor(f) {
-      const y = floorY(f), ps = Math.min(S, 2); this.plans[f] = this.add.image(0, y + FAC_Y, paint(this, 'plan' + f, W, PLAN_H, () => {}, ps)).setOrigin(0).setScale(1 / ps).setDepth(5);
-      for (const k in FAC) { const [fx, fy, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; this.add.image(fx, y + fy, paint(this, 'fac' + k, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(FLAT.includes(k) ? 11 : Z + y + fy + h - 4); }
+      const y = floorY(f), hy = hallY(f), ps = Math.min(S, 2); this.plans[f] = this.add.image(0, y + FAC_Y, paint(this, 'plan' + f, W, PLAN_H, () => {}, ps)).setOrigin(0).setScale(1 / ps).setDepth(5);
+      for (const k in FAC) { const [fx, fy, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; this.add.image(fx, hy + fy, paint(this, 'fac' + k, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(FLAT.includes(k) ? 11 : Z + hy + fy + h - 4); }
       paint(this, 'belt', 16, 20, c => { c.fillStyle = '#7b788a'; c.fillRect(0, 0, 16, 20); c.fillStyle = '#a9a6b8'; c.fillRect(0, 0, 8, 20); c.fillStyle = '#ffe169'; c.fillRect(0, 0, 1.6, 20); });
-      for (const [dy, d] of [[17, 1], [49, -1]]) this.belts.push({ im: this.add.tileSprite(FAC.escalator[0] + 12, y + FAC.escalator[1] + dy, 216 * S, 20 * S, 'belt').setOrigin(0).setScale(1 / S).setDepth(12), d });
-      for (const [key, x, dy, w, h, d] of [['garland', 0, 470, W, 50, 30], ['garland', 0, 1056, W, 50, 30], ['centre', 396, 588, 160, 160, 13]]) this.decor.push(this.add.image(x, y + dy, paint(this, key, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(d).setVisible(false));
-      for (let i = f * PER_FLOOR; i < (f + 1) * PER_FLOOR; i++) this.lots[i] = this.makeLot(i);
+      for (const [dy, d] of [[17, 1], [49, -1]]) this.belts.push({ im: this.add.tileSprite(FAC.escalator[0] + 12, hy + FAC.escalator[1] + dy, 216 * S, 20 * S, 'belt').setOrigin(0).setScale(1 / S).setDepth(12), d });
+      for (const [key, x, dy, w, h, d] of [['garland', 0, 470, W, 50, 30], ['garland', 0, 1056, W, 50, 30], ['centre', 396, 588, 160, 160, 13]]) this.decor.push(this.add.image(x, (dy > 1000 ? y : hy) + dy, paint(this, key, w, h, () => {})).setOrigin(0).setScale(1 / S).setDepth(d).setVisible(false));
+      if (f === FUN_FLOOR) return this.makeFun(); for (let i = f * PER_FLOOR; i < (f + 1) * PER_FLOOR; i++) this.lots[i] = this.makeLot(i);
+    }
+    makeFun() {
+      const X = FUN.x, Y = floorY(FUN_FLOOR) + FUN.y, ps = Math.min(S, 2), put = (key, x, y, w, h, depth) => this.add.image(X + x, Y + y, paint(this, key, w, h, () => {})).setScale(1 / S).setDepth(depth); this.funY = Y;
+      this.add.image(X, Y, paint(this, 'fun', FUN.w, FUN.h, () => {}, ps)).setOrigin(0).setScale(1 / ps).setDepth(8);
+      const F = this.fx = {}; F.lights = [0, 1, 2, 3].map(n => put('light' + n, 340, 420, 130, 90, 9).setAlpha(.4)); for (let n = 0; n < 4; n++) paint(this, 'light' + n, 130, 90, c => oval(c, 65, 45, 62, 42, ['#ffe169', '#ff5d9a', '#7cd8ff', '#9cff8f'][n]));
+      for (const n of [0, 1]) paint(this, 'lyric' + n, 124, 72, c => { c.fillStyle = n ? '#3a2a80' : '#7a2a6a'; c.fillRect(0, 0, 124, 72); label(c, n ? 'OH YEAH!' : 'LA LA LA', 62, 20, 23, n ? '#ffe169' : '#fff'); });
+      F.lyric = put('lyric', 340, 132, 124, 72, 9).setTexture('lyric0');
+      F.singers = [[340, 236, 1, 'dress', 0xff5d9a, 1.05, 'mic', 1], [242, 232, 5, 'tee', 0xffc83d, .92, 'mic', 3], [438, 232, 6, 'tee', 0x4fb3ff, .92, 'guitar', 6]].map(([x, y, head, body, col, size, prop, from]) => { const c = makeChibi(this).setPosition(X + x, Y + y).setDepth(Z + Y + y).setScale(size); dress(c, head, body, col, 0x3c4a7a); c.add(c.p.tool = part(this, prop, prop === 'mic' ? 12 : -6, -26)); return { c, from, y: Y + y }; });
+      F.notes = [0, 1, 2, 3].map(n => part(this, 'note', X + 340, Y).setTint([0xffe169, 0xff8fc0, 0x7cd8ff, 0x9cff8f][n]).setDepth(Z + Y + 300));
+      for (let n = 0; n < 2; n++) paint(this, 'pins' + n, 60, 50, c => { for (const [x, y] of n ? [[14, 26]] : [[12, 20], [24, 20], [36, 20], [48, 20], [18, 27], [30, 27], [42, 27], [24, 33], [36, 33]]) drawPin(c, x, y, .62); if (n) { c.save(); c.translate(36, 30); c.rotate(1.4); drawPin(c, 0, 0, .62); c.restore(); } });
+      F.pins = [...Array(6).keys()].map(n => put('pin' + n, 0, 116, 60, 50, 9).setTexture('pins0')); F.balls = F.pins.map((_, n) => part(this, 'ball', 0, 0).setTint([0xff5d5d, 0x4fb3ff, 0x6fd08c, 0xffc83d, 0xb98cff, 0xff8fc0][n]).setDepth(13));
+      for (let n = 0; n < 3; n++) paint(this, 'movie' + n, 440, 150, c => drawMovie(c, n)); F.movie = put('movie', 340, 161, 440, 150, 9).setTexture('movie0');
+      F.seats = []; for (let n = 0; n < 4; n++) for (const x of [190, 490]) F.seats.push({ n, im: put('seats', x, rowY(n) - 14, 184, 52, Z + Y + rowY(n) + 2) });
+    }
+    repaintFun() {
+      if (state.floors <= FUN_FLOOR) return; const k = state.fun, T = k ? tierOf(up(k)) : 0, F = this.fx, on = (o, v) => o.setVisible(v); paint(this, 'plan' + FUN_FLOOR, W, PLAN_H, c => drawPlan(c, FUN_FLOOR), Math.min(S, 2)); paint(this, 'fun', FUN.w, FUN.h, drawFun, Math.min(S, 2));
+      const K = k === 'karaoke', B = k === 'bowling', M = k === 'wayang'; F.lights.forEach((o, n) => on(o, K && n <= T)); on(F.lyric, K); F.notes.forEach(o => on(o, K)); F.singers.forEach(o => on(o.c, K && up(k) >= o.from)); on(F.movie, M);
+      F.pins.forEach((o, n) => { on(o, B && n < laneCount()); o.setX(FUN.x + laneX(n)); F.balls[n].setVisible(false); }); if (M) paint(this, 'seats', 184, 52, c => drawSeats(c, T)); F.seats.forEach(o => on(o.im, M && o.n < rowCount()));
+    }
+    /* Moving parts of the hall: dancing lights, rolling balls, the film. */
+    playFun(time) {
+      const k = state.fun, F = this.fx, X = FUN.x, Y = this.funY; if (!k || state.floors <= FUN_FLOOR) return;
+      if (k === 'karaoke') {
+        F.lights.forEach((o, n) => o.setPosition(X + 340 + Math.sin(time / 900 + n * 1.6) * 130, Y + 430 + Math.cos(time / 700 + n * 2.1) * 90)); F.lyric.setTexture('lyric' + Math.floor(time / 900) % 2);
+        F.singers.forEach((o, n) => { pose(o.c, time / 170 + n, true); o.c.y = o.y - Math.abs(Math.sin(time / 200 + n)) * 7; }); F.notes.forEach((o, n) => { const q = (time / 2600 + n / 4) % 1; o.setPosition(X + 340 + (n - 1.5) * 92 + Math.sin(q * 9 + n) * 12, Y + 190 - q * 100).setAlpha(Math.min(1, (1 - q) * 2)).setScale((.6 + q * .4) / S); });
+      } else if (k === 'bowling') {
+        const busy = {}; for (const v of this.visitors) if (v.way[0] && v.way[0].at === k && v.seat < laneCount()) busy[v.seat] = 1;
+        for (let n = 0; n < laneCount(); n++) { const q = (time / 2300 + n * .37) % 1, roll = busy[n] && q < .55; F.balls[n].setVisible(!!roll); if (roll) F.balls[n].setPosition(X + laneX(n) + Math.sin(n * 7 + q * 3) * 5, Y + 418 - q / .55 * 290).setRotation(-time / 90); F.pins[n].setTexture(busy[n] && q >= .53 && q < .9 ? 'pins1' : 'pins0'); }
+      } else F.movie.setTexture('movie' + Math.floor(time / 2400) % 3);
     }
     makeLot(i) {
       const x = lotX(i), y = lotY(i), L = { queue: [], t: 0 };
@@ -1072,7 +1198,8 @@ function defineScenes() {
       for (const l of this.litter) if (Math.hypot(x - l.im.x, y - l.im.y) < 30) return { litter: l };
       for (let i = 0; i < this.lots.length; i++) if (x > lotX(i) && x < lotX(i) + LOT.w && y > lotY(i) && y < lotY(i) + LOT.h) return { lot: i };
       for (const v of this.visitors) if (Math.abs(x - v.x) < 24 && y < v.y + 8 && y > v.y - 72) return { visitor: v };
-      for (let f = 0; f < state.floors; f++) for (const k in FAC) { const [a, b, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; if (x > a && x < a + w && y > b + floorY(f) && y < b + h + floorY(f)) return { fac: k }; }
+      for (let f = 0; f < state.floors; f++) for (const k in FAC) { const [a, b, w, h] = FAC[k]; if (GROUND_ONLY.includes(k) && f) continue; if (x > a && x < a + w && y > b + hallY(f) && y < b + h + hallY(f)) return { fac: k }; }
+      if (state.floors > FUN_FLOOR && x > FUN.x && x < FUN.x + FUN.w && y > this.funY && y < this.funY + FUN.h) return { fun: true };
       if (x > LAND.x && x < LAND.x + LAND.w && y > LAND.y && y < LAND.y + LAND.h) return { plaza: true };
       if (y > 1260 && y < BOTTOM && x > 20 && x < 700) return { fac: 'parking' };
       return null;
@@ -1082,7 +1209,7 @@ function defineScenes() {
       if (!h) { ui.closePhone(); return ui.closeSheet(); } if ('coin' in h) return this.collect(h.coin);
       if (h.problem) return this.pokeProblem(h.problem);
       if (h.litter) { this.sweep(h.litter); return; }
-      if (h.plaza) return ui.plazaSheet(true);
+      if (h.plaza) return ui.plazaSheet(true); if (h.fun) return ui.funSheet(true);
       if (h.visitor) { const v = h.visitor, k = v.mind === undefined ? opinionOf(v).open[0] : v.mind; return ui.toast(`${t(v.p)}: ${k && wantLevel(k) !== null ? wantText(k) + ' ' + t('tag_' + v.p) : t('w_ok')}`); }
       if (h.fac) return CONFIG.crew[h.fac] || CONFIG.marketing[h.fac] ? ui.crewSheet(true) : ui.mallSheet(true);
       const b = this.lots[h.lot].bg; this.tweens.killTweensOf(b); b.setScale(1 / S);
@@ -1106,7 +1233,7 @@ function defineScenes() {
       this.letters.forEach((l, i) => { l.lit = i < lit; l.setColor(l.lit ? '#ffe98a' : '#8b808a').setAlpha(1); }); this.repaintMall();
     }
     repaintMall() {
-      this.showDecor();
+      this.showDecor(); this.repaintFun();
       for (const k in FAC) paint(this, 'fac' + k, FAC[k][2], FAC[k][3], c => drawFacility(c, k)); paint(this, 'bays', W, 106, drawBays);
       paint(this, 'land', LAND.w, LAND.h, drawLand, Math.min(S, 1.5)); paint(this, 'space', SPACE.w, SPACE.h, drawSpace); { const big = state.show === 'concert', T = state.show && tierOf(up(state.show)); this.crowd.forEach((im, n) => { im.setVisible(big || (state.show === 'stage' && !n)); paint(this, 'crowd' + n, 600, 100, c => drawCrowd(c, n, (big ? 6 : 4) + (T || 0) - n)); }); } this.beams.forEach((b, n) => b.setVisible(showLv('concert') >= [1, 3, 3, 1][n])); this.actors.forEach(a => a.c.setVisible(showLv(a.k) >= a.from));
       this.belts.forEach(b => b.im.setVisible(up('escalator') > 0)); this.syncCrew();
@@ -1135,19 +1262,20 @@ function defineScenes() {
     }
     buyUp(k) {
       if (up(k) >= CONFIG.maxLevel || (upInfo(k).needs || 1) > state.floors || !staffUnlocked(k)) return false; const cost = mallCost(k); if (state.money < cost) return false;
-      const before = up(k) && tierOf(up(k)) + 1; state.money -= cost; state.up[k]++; if (!before && PLAZA_UP.includes(k)) state.show = k; answerWants(); save(); this.repaintMall();
-      if (tierOf(up(k)) + 1 > before) { ui.toast(before ? t('newLook') : t(k) + ' ' + t(CONFIG.crew[k] ? 'hired' : 'opened')); if (state.show === k) { if (before) this.puffSpace(); else this.clearSpace(); } if (FAC[k]) { const [x, y, w, h] = FAC[k], f = GROUND_ONLY.includes(k) ? 0 : this.viewFloor(); this.puff(x + w / 2, y + h / 2 + floorY(f), 60, 9); } }
+      const before = up(k) && tierOf(up(k)) + 1; state.money -= cost; state.up[k]++; if (!before && PLAZA_UP.includes(k)) state.show = k; if (!before && FUN_UP.includes(k)) state.fun = k; answerWants(); save(); this.repaintMall();
+      if (tierOf(up(k)) + 1 > before) { ui.toast(before ? t('newLook') : t(k) + ' ' + t(CONFIG.crew[k] ? 'hired' : 'opened')); if (state.show === k) { if (before) this.puffSpace(); else this.clearSpace(); } if (state.fun === k) { if (before) this.puffFun(); else { this.clearFun(); ui.confetti(45); } } if (FAC[k]) { const [x, y, w, h] = FAC[k], f = GROUND_ONLY.includes(k) ? 0 : this.viewFloor(); this.puff(x + w / 2, y + h / 2 + hallY(f), 60, 9); } }
       return true;
     }
     puffSpace() { for (let k = 0; k < 6; k++) this.puff(SPACE.x + 150 + (k % 2) * 310, SPACE.y + 140 + (k >> 1) * 270, 150, 9); }
-    setShow(k) { if (!state.plaza || !up(k) || state.show === k) return false; state.show = k; save(); this.repaintMall(); this.clearSpace(); ui.toast(t(k) + '!'); return true; }
+    puffFun() { for (let k = 0; k < 6; k++) this.puff(FUN.x + 130 + (k % 3) * 210, this.funY + 170 + Math.floor(k / 3) * 270, 150, 9); }
+    setShow(k) { const fun = FUN_UP.includes(k); if (!staffUnlocked(k) || !up(k) || isOn(k)) return false; state[fun ? 'fun' : 'show'] = k; save(); this.repaintMall(); if (fun) this.clearFun(); else this.clearSpace(); ui.toast(t(k) + '!'); return true; }
     buyPlaza() {
       if (state.plaza || state.money < CONFIG.plaza.price) return false; state.money -= CONFIG.plaza.price; state.plaza = true; answerWants(); save(); this.repaintMall();
       this.puffSpace(); ui.confetti(); ui.toast(t('plazaOpen')); return true;
     }
     buyFloor() {
       const f = state.floors, q = CONFIG.floors[f]; if (!q || state.money < q.price) return false;
-      state.money -= q.price; state.floors++; for (let k = 0; k < PER_FLOOR; k++) state.lots.push(null); state.up.escalator = Math.max(1, up('escalator')); answerWants(); save();
+      state.money -= q.price; state.floors++; while (state.lots.length < lotCount(state.floors)) state.lots.push(null); if (f === FUN_FLOOR) addPost('c_fun', {}); state.up.escalator = Math.max(1, up('escalator')); answerWants(); save();
       this.makeFloor(f); this.showDecor(); this.repaintAll(); this.goFloor(f); this.time.delayedCall(320, () => { for (let k = 0; k < 4; k++) this.puff(190 + (k % 2) * 340, floorY(f) + 340 + (k >> 1) * 580, 150, 12); ui.confetti(); ui.toast(`${t('floor')} ${f + 1} ${t('floorOpen')}`); });
       return true;
     }
@@ -1205,6 +1333,19 @@ function defineScenes() {
       if (v.car) { go(near, gate + j()); go(W + SIDE, v.lane); v.exit = W + 40; } else { const x = m && !back ? aisle : rand(SPACE.x + 60, SPACE.x + SPACE.w - 60); go(x, ROAD.path + rand(-12, 8)); go(EDGE + 50, ROAD.path); v.home = true; }
     }
     /* The show has changed: under cover of the smoke, move people clear of the new layout and send them home. */
+    clearFun() {
+      for (const v of this.visitors) {
+        if (v.f !== FUN_FLOOR || !v.way.some(w => w.room)) continue; const inside = v.y < this.funY + FUN.h; v.way = []; v.seat = -1; turn(v.c, false);
+        if (inside) { v.x = Phaser.Math.Clamp(v.x, 300, 420); v.y = this.funY + rand(560, 590); v.way.push({ x: v.x, y: hallY(FUN_FLOOR) + v.lane, room: 1 }); }
+      }
+      this.puffFun();
+    }
+    /* Go into the hall, take a free spot, stay, pay and come back out. */
+    enterFun(v) {
+      const k = state.fun, Y = this.funY, lane = hallY(FUN_FLOOR) + v.lane, a = funSpots(k).map((q, n) => ({ ...q, n })).filter(q => !this.visitors.some(o => o !== v && o.seat === q.n)); if (!a.length) return;
+      const s = k === 'bowling' ? a[0] : pick(a), x = 360 + rand(-60, 60), go = (px, py) => v.way.push({ x: px, y: py, room: 1 }), row = k === 'wayang'; v.seat = s.n; go(x, lane); go(x, Y + 570); if (row) go(360, Y + s.y); go(FUN.x + s.x, Y + s.y);
+      v.way.push({ stay: rand(...CONFIG.fun.shows[k].staySec), at: k, face: s.n % 2 ? 1 : -1, away: s.away, dance: s.dance, room: 1 }); if (row) go(360, Y + s.y); go(x, Y + 570); go(x, lane);
+    }
     clearSpace() {
       for (const v of this.visitors) {
         if (v.f || v.x < W + 20 || v.y > SPACE.y + SPACE.h || !v.way.some(w => w.stay !== undefined || w.y < ROAD.path - 60)) { if (!v.f && v.way.some(w => w.stay !== undefined)) { v.way = []; v.home = false; } continue; }
@@ -1213,8 +1354,8 @@ function defineScenes() {
       this.puffSpace();
     }
     enjoy(v, k) {
-      this.emote(v, 'heart'); feel(true); if (k !== 'market' || state.show !== k) return; const got = marketRent() * v.worth * eventGain('rent'); state.money += got; state.collected += got; this.earned += got;
-      if (this.atPlaza()) { const f = txt(this, v.x, v.y - 96, '+' + cash(got), 24, '#ffe169', { stroke: INK, sw: 7, res: 2 }).setDepth(Z + 3050); this.tweens.add({ targets: f, y: '-=40', alpha: { from: 1, to: 0 }, duration: 1000, ease: 'Quad.in', onComplete: () => f.destroy() }); }
+      this.emote(v, 'heart'); feel(true); if (!isOn(k) || !(k === 'market' || FUN_UP.includes(k))) return; const fun = k !== 'market', got = (fun ? ticketOf(k) : marketRent()) * v.worth * eventGain('rent'); state.money += got; state.collected += got; this.earned += got;
+      if (fun ? this.viewFloor() === FUN_FLOOR : this.atPlaza()) { const f = txt(this, v.x, v.y - 96, '+' + cash(got), 24, '#ffe169', { stroke: INK, sw: 7, res: 2 }).setDepth(Z + 3050); this.tweens.add({ targets: f, y: '-=40', alpha: { from: 1, to: 0 }, duration: 1000, ease: 'Quad.in', onComplete: () => f.destroy() }); }
     }
     speak(v, key) { if (this.clock - (this.spoke || 0) < CONFIG.feedback.bubbleSec) return; this.spoke = this.clock; this.emote(v, 'say', key); }
     plan(likes = []) {
@@ -1244,14 +1385,14 @@ function defineScenes() {
     follow(v, dt) {
       const w = v.way[0]; if (!w) return false;
       if (w.wait !== undefined) { w.wait -= dt; v.c.setAlpha(0); if (w.wait <= 0) v.way.shift(); return true; }
-      if (w.stay !== undefined) { this.move(v, v.x, v.y, 0, dt); v.c.scaleX = w.face * v.size; if ((w.stay -= dt) <= 0) { v.way.shift(); this.enjoy(v, w.at); } return true; }
+      if (w.stay !== undefined) { this.move(v, v.x, v.y, 0, dt); v.c.scaleX = w.face * v.size; if (w.dance) pose(v.c, v.phase += dt * 3, true); if (w.away) turn(v.c, true); if ((w.stay -= dt) <= 0) { v.way.shift(); v.seat = -1; turn(v.c, false); this.enjoy(v, w.at); } return true; }
       if (w.floor !== undefined) { v.f = w.floor; v.x = w.x; v.y = w.y; v.c.setAlpha(1); this.move(v, v.x, v.y, 0, dt); v.way.shift(); return true; }
       if (w.cross && !v.crossing) { if (!this.canCross()) { this.move(v, v.x, v.y, 0, dt); return true; } v.crossing = true; }
       if (this.move(v, w.x, w.y, w.ride ? rideSpeed() : v.speed * (w.out ? CONFIG.parking.outdoorWalk : 1), dt, !w.ride)) { v.way.shift(); v.crossing = false; }
       return true;
     }
     route(v, g) {
-      const at = (f, x, y, o) => ({ x, y: floorY(f) + y, ...o }), q = CONFIG.ride;
+      const at = (f, x, y, o) => ({ x, y: hallY(f) + y, ...o }), q = CONFIG.ride;
       if (Math.random() < liftShare()) { v.way.push(at(v.f, 53, 590), { wait: q.liftSec - q.liftSecPerLevel * up('lift') }, at(g, 53, 590, { floor: g }), at(g, rand(60, 110), v.lane)); return; }
       const d = g > v.f ? 1 : -1, a = d > 0 ? ESC.left : ESC.right, b = d > 0 ? ESC.right : ESC.left, y = d > 0 ? ESC.up : ESC.down;
       for (let f = v.f; f !== g; f += d) v.way.push(at(f, a, ESC.front), at(f, a, y), at(f, b, y, { ride: 1 }), at(f + d, b, y, { floor: f + d }), at(f + d, b, ESC.front));
@@ -1265,7 +1406,9 @@ function defineScenes() {
         return;
       }
       if (Math.random() < CONFIG.litter.perVisitorSec * dt && v.x > 40 && v.x < W - 40) this.drop(v);
-      const lane = floorY(v.f) + v.lane, goal = v.plan.length ? floorOf(v.plan[0]) : 0; if (goal !== v.f) return this.route(v, goal);
+      if (!v.plan.length && v.fun === undefined) { const k = state.fun; v.fun = !!k && Math.random() < CONFIG.fun.shows[k].visit * (CONFIG.personas[v.p].likes.includes(k) ? CONFIG.fun.likePull : 1); }
+      if (v.fun && v.f === FUN_FLOOR && !v.plan.length) { v.fun = false; if (state.fun) return this.enterFun(v); }
+      const lane = hallY(v.f) + v.lane, goal = v.plan.length ? floorOf(v.plan[0]) : v.fun ? FUN_FLOOR : 0; if (goal !== v.f) return this.route(v, goal);
       if (v.plan.length) {
         const i = v.plan[0]; if (!this.move(v, queueSpot(i, 0).x, lane, v.speed, dt)) return;
         v.plan.shift(); const L = this.lots[i];
@@ -1307,7 +1450,7 @@ function defineScenes() {
       const busy = x => this.problems.some(p => p.k === x), C = CONFIG.problems; if (this.problems.length >= C.maxAtOnce || busy(k)) return false; let p;
       if (k === 'late') { const d = anyLot((l, i) => l.pending > rentOf(l) * 5); if (!d) return false; const i = d.i, f = floorOf(i); p = { x: lotX(i) + 52, y: lotY(i) + 62, f, i, s: d.s, spot: { x: lotX(i) + 120, y: floorY(f) + (isTop(i) ? LANE[0] : LANE[1]) } }; this.lots[i].late = true; this.updateCoin(i); }
       else if (k === 'parking') p = { x: 361, y: 1300, f: 0, spot: { x: 60, y: 720 } };
-      else { if (!up(k)) return false; const f = Phaser.Math.Between(0, state.floors - 1), [x, y, w] = FAC[k]; p = { x: x + w / 2, y: floorY(f) + y - 4, f, spot: k === 'toilet' ? { x: x + w / 2, y: floorY(f) + 600 } : { x: x - 14, y: floorY(f) + 738 } }; broken[k] = true; }
+      else { if (!up(k)) return false; const f = Phaser.Math.Between(0, state.floors - 1), [x, y, w] = FAC[k]; p = { x: x + w / 2, y: hallY(f) + y - 4, f, spot: k === 'toilet' ? { x: x + w / 2, y: hallY(f) + 600 } : { x: x - 14, y: hallY(f) + 738 } }; broken[k] = true; }
       paint(this, 'alarm', 92, 104, c => { c.beginPath(); c.moveTo(34, 78); c.lineTo(46, 99); c.lineTo(58, 78); fs(c, '#ff3b47', INK, 4); oval(c, 46, 44, 40, 40, '#ff3b47', INK, 4); oval(c, 46, 42, 31, 31, '#fff'); });
       p.k = k; p.age = 0; p.taps = 0; p.c = this.add.container(p.x, p.y, [this.add.image(0, 0, 'alarm').setScale(1 / S), this.add.image(0, -10, paint(this, 'al_' + k, 60, 60, c => icon(c, k, 30, 30, 46))).setScale(1 / S), p.tx = txt(this, 0, 32, k === 'late' ? t('late') : '!', 23, '#fff', { stroke: INK, sw: 7, res: 2 })]).setDepth(Z + 3100).setScale(0);
       this.tweens.add({ targets: p.c, scale: .95, duration: 320, ease: 'Back.out' }); this.problems.push(p); addPost('x_' + k, { f: p.f + 1, s: p.s || null, i: p.i ?? null }); return true;
@@ -1371,7 +1514,7 @@ function defineScenes() {
         let best = 1e9; for (const l of this.litter) if (!this.crew.some(o => o !== e && o.job === l)) { const d = Math.hypot(l.x - e.x, l.y - e.y) + Math.abs(l.f - e.f) * 600; if (d < best) { best = d; e.job = l; } } if (e.job) { e.rest = 0; return; }
       }
       this.move(e, e.x, e.y, 0, dt); if ((e.rest -= dt) > 0) return;             // nothing to do: stroll around
-      e.rest = rand(1, 4); e.lane = rand(...LANE); if (state.floors > 1 && Math.random() < .3) this.route(e, (e.f + 1) % state.floors); else e.way.push({ x: rand(60, W - 60), y: floorY(e.f) + e.lane });
+      e.rest = rand(1, 4); e.lane = rand(...LANE); if (state.floors > 1 && Math.random() < .3) this.route(e, (e.f + 1) % state.floors); else e.way.push({ x: rand(60, W - 60), y: hallY(e.f) + e.lane });
     }
     sale(v) {
       const i = v.lot, L = this.lots[i], s = state.lots[i], got = Math.min(rentOf(s) * eventGain('rent') * v.worth, Math.max(0, rentCap(s) - s.pending));
@@ -1453,6 +1596,7 @@ function defineScenes() {
         if (L.queue.length && L.t > 0 && state.lots[i]) { const x = lotX(i) + 36, y = lotY(i) + 244, f = Math.min(1, L.t / serveOf(state.lots[i])); g.fillStyle(0x4a2740).fillRoundedRect(x, y, 62, 12, 6).fillStyle(0xffffff).fillRoundedRect(x + 2.5, y + 2.5, 57, 7, 3.5).fillStyle(0x4fd07a).fillRoundedRect(x + 2.5, y + 2.5, Math.max(7, 57 * f), 7, 3.5); }
       });
       if (this.atPlaza() && state.show) { this.crowd.forEach((im, n) => { im.y = SPACE.y + 330 + n * 44 - Math.abs(Math.sin(time / 210 + n * 1.5)) * 7; }); this.beams.forEach((b, n) => b.setRotation(Math.sin(time / 620 + n * 1.7) * .32)); for (const a of this.actors) { pose(a.c, time / 170 + a.n, a.k === 'concert'); a.c.y = a.y - Math.abs(Math.sin(time / (a.k === 'concert' ? 190 : 280) + a.n)) * (a.k === 'concert' ? 9 : 4); } }
+      if (this.fx) this.playFun(time);
       for (const b of this.bubbles || []) if (b.active) b.follow();
       for (const p of this.problems) p.c.y = p.y + Math.sin(time / 150) * 5;
       // tutorial pointer
@@ -1508,6 +1652,7 @@ function defineScenes() {
       this.tweens.add({ targets: this.badge, scale: 1.18, duration: 480, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); this.fresh = { social: 0, chat: 0 };   // fresh: items to mark with a red dot while the phone is open
       b.add([im, this.badge]); this.hud.add(b); this.syncBadge();
       if (state.lang && !state.phone.chat.length && !state.phone.social.length) addPost('c_hello', {});
+      if (refunded) { const n = refunded; refunded = 0; addPost('c_fun', {}); save(); this.time.delayedCall(1500, () => this.toast(`${t('funRefund')} +${cash(n)}`)); }
     }
     syncBadge() { const u = state.phone.unread, n = u.social + u.chat + newWants(); this.badge.setVisible(n > 0); this.badgeTxt.setText(String(n)); }
     phoneRing(tab) {
@@ -1549,10 +1694,10 @@ function defineScenes() {
       });
     }
     goWant(key) {
-      const [k, n] = key.split(':'); this.closePhone(); if (!wantOpen(key)) return; if (k === 'floor' || MALL_UP.includes(k)) return this.mallSheet(true); if (CREW_UP.includes(k)) return this.crewSheet(true); if (k === 'plaza' || PLAZA_UP.includes(k)) return this.plazaSheet(true); this.showLot(n === undefined ? freeLot(k) : +n);
+      const [k, n] = key.split(':'); this.closePhone(); if (!wantOpen(key)) return; if (k === 'floor' || MALL_UP.includes(k)) return this.mallSheet(true); if (CREW_UP.includes(k)) return this.crewSheet(true); if (k === 'plaza' || PLAZA_UP.includes(k)) return this.plazaSheet(true); if (FUN_UP.includes(k)) return this.funSheet(true); this.showLot(n === undefined ? freeLot(k) : +n);
     }
     goPost(m) {
-      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'rank') return this.rankSheet(true); if (go === 'plaza') return this.plazaSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
+      const go = POSTS[m.k].go; this.closePhone(); if (go === 'mall') return this.mallSheet(true); if (go === 'crew') return this.crewSheet(true); if (go === 'rank') return this.rankSheet(true); if (go === 'plaza') return this.plazaSheet(true); if (go === 'fun') return state.floors > FUN_FLOOR && this.funSheet(true); if (go === 'floor') return world.goFloor(Math.min(m.f, state.floors) - 1);
       this.showLot(m.i);
     }
     showLot(i) { const c = world.cameras.main; if (world.slide) world.slide.stop(); const y = world.limitY(world.homeY(floorOf(i))); c.setScroll(world.rangeX(y)[0], y); this.openLot(i); }
@@ -1616,7 +1761,7 @@ function defineScenes() {
       // next floor
       const f = state.floors, q = CONFIG.floors[f]; s.add([this.add.image(16, 148, paint(this, 'rowF', 688, 116, c => box(c, 3, 3, 682, 110, 20, '#ffe9a8', INK, 4))).setOrigin(0).setScale(1 / S), this.add.image(62, 205, paint(this, 'icfloor', 68, 68, c => icon(c, 'floor', 34, 34, 60))).setScale(1 / S)]);
       if (!q) s.add(txt(this, 108, 205, t('allFloors'), 27, INK, { ox: 0 })); else {
-        const fresh = SHOPS.filter(k => CONFIG.shops[k].needs === f + 1).map(t).join(', '); s.add([txt(this, 108, 177, `${t('newFloor')} ${f + 1}`, 27, INK, { ox: 0 }), txt(this, 108, 220, t('newFloorInfo') + (fresh ? `\n${t('newShops')}: ${fresh}` : ''), 18, '#7a5566', { ox: 0, align: 'left', ls: -4 })]);
+        const fresh = SHOPS.filter(k => CONFIG.shops[k].needs === f + 1).map(t).join(', '); s.add([txt(this, 108, 177, `${t('newFloor')} ${f + 1}`, 27, INK, { ox: 0 }), txt(this, 108, 220, (f === FUN_FLOOR ? t('funInfo') : t('newFloorInfo')) + (fresh ? `\n${t('newShops')}: ${fresh}` : ''), 18, '#7a5566', { ox: 0, align: 'left', ls: -4 })]);
         const b = this.button(594, 206, 184, 78, cash(q.price), '#e24f8d', () => { if (!world.buyFloor()) return this.broke(b); this.closeSheet(true); }, 28); s.add(b); const e = () => b.enable(state.money >= q.price); e(); this.live.push(e);
       }
       const info = { parking: [v => bayCount(v), 'bays'], escalator: [v => v ? '×' + (rideSpeed(v) / rideSpeed(1)).toFixed(1) : '-', 'speed'], lift: [v => pc(liftShare(v)), 'users'] }, comfort = [v => v * 10 + '%', 'comfort'];
@@ -1633,10 +1778,18 @@ function defineScenes() {
       const P = CONFIG.plaza, h = state.plaza ? 610 : 330, s = this.makeSheet(h, anim); world.goPlaza(h); s.add(txt(this, 30, 50, t('plaza'), 34, INK, { ox: 0 }));
       if (!state.plaza) { s.add([this.add.image(86, 142, paint(this, 'icPlazaBig', 110, 110, c => icon(c, 'plaza', 55, 55, 100))).setScale(1 / S), txt(this, 160, 142, t('plazaInfo'), 24, '#7a5566', { ox: 0, wrap: 520, align: 'left', ls: -6 })]); const b = this.button(W / 2, 256, 560, 88, `${t('buyLand')}  ${cash(P.price)}`, '#35b565', () => { if (!world.buyPlaza()) return this.broke(b); this.plazaSheet(false); }, 34), f = () => b.enable(state.money >= P.price); s.add(b); f(); this.live.push(f); return; }
       const pc = v => '+' + Math.round(v * 100) + '%', L = P.shows, info = { concert: [v => pc(v * L.concert.ratePerLevel), 'moreVisitors'], market: [v => v ? cash(marketRent(v), 1) : cash(0), 'perVisit'], stage: [v => pc(v * L.stage.soonerPerLevel), 'sooner'] };
-      PLAZA_UP.forEach((k, r) => {
-        const v = up(k), [fn, tail] = info[k], y = 88 + r * 172; this.upRow(s, y, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), buy: () => world.buyUp(k), again: () => this.plazaSheet(false) });
-        if (state.show === k) s.add([this.add.image(16, y + 114, paint(this, 'showOn', 688, 46, c => box(c, 3, 3, 682, 40, 16, '#c9f2c2', '#35b565', 3))).setOrigin(0).setScale(1 / S), txt(this, W / 2, y + 136, t('showOn'), 22, '#1f7f45')]);
-        else if (v) s.add(this.button(W / 2, y + 138, 688, 50, t('useShow'), '#2f8fd8', () => { world.setShow(k); this.plazaSheet(false); }, 22)); else s.add(txt(this, W / 2, y + 136, t('d_' + k), 21, '#7a5566'));
+      this.showRows(s, PLAZA_UP, info, 'showOn', 'useShow', () => this.plazaSheet(false));
+    }
+    funSheet(anim) {
+      const s = this.makeSheet(610, anim); world.pad = 0; world.goFloor(FUN_FLOOR); s.add(txt(this, 30, 50, t('funHall'), 34, INK, { ox: 0 }));
+      this.showRows(s, FUN_UP, Object.fromEntries(FUN_UP.map(k => [k, [v => cash(ticketOf(k, v)), 'perTicket']])), 'funOn', 'useFun', () => this.funSheet(false));
+    }
+    /* One row per choice: its upgrade, then whether it is on, a button to switch to it, or what it does. */
+    showRows(s, keys, info, onText, useText, again) {
+      keys.forEach((k, r) => {
+        const v = up(k), [fn, tail] = info[k], y = 88 + r * 172; this.upRow(s, y, { key: k, name: t(k), lv: v, now: fn(v), next: fn(Math.min(CONFIG.maxLevel, v + 1)), tail: t(tail).toLowerCase(), cost: mallCost(k), buy: () => world.buyUp(k), again });
+        if (isOn(k)) s.add([this.add.image(16, y + 114, paint(this, 'showOn', 688, 46, c => box(c, 3, 3, 682, 40, 16, '#c9f2c2', '#35b565', 3))).setOrigin(0).setScale(1 / S), txt(this, W / 2, y + 136, t(onText), 22, '#1f7f45')]);
+        else if (v) s.add(this.button(W / 2, y + 138, 688, 50, t(useText), '#2f8fd8', () => { world.setShow(k); again(); }, 22)); else s.add(txt(this, W / 2, y + 136, t('d_' + k), 21, '#7a5566'));
       });
     }
     rankSheet(anim) {
