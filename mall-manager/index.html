@@ -34,21 +34,21 @@ const CONFIG = {
   incomeGrowth: 1.10,              // rent per level (slower than cost)
   serveGrowth: 1.08,               // service speed per level
 floors: [                         // one entry per floor; cost and rent multiply every shop on it
-    { price: 0,     cost: 1, rent: 1,   lots: [0, 100, 400, 1000] },
-    { price: 7000,  cost: 3, rent: 1.5, lots: [0, 500, 1500, 3000] },
-    { price: 38000 }                // no lots: one big entertainment hall, see fun below
+    { price: 0,     cost: 1, rent: 1,   lots: [0, 100, 800, 2000] },
+    { price: 20000, cost: 3, rent: 1.5, lots: [0, 1000, 3000, 6000] },
+    { price: 140000 }               // no lots: one big entertainment hall, see fun below
   ],
   maxSameShopPerFloor: 1,
   rentCapCustomers: 60,            // uncollected rent stops at this many sales
   shops: {
-    runcit:  { open: 250,  rent: 8,  serveSec: 2.0, upgrade: 40,  color: '#f0703a', dark: '#b8431c', wall: '#ffe9b8', floor: '#e9b872' },
-    kafe:    { open: 450,  rent: 13, serveSec: 2.6, upgrade: 130, color: '#8a5a3c', dark: '#5b3522', wall: '#f6dfc4', floor: '#b98358' },
-    farmasi: { open: 900,  rent: 20, serveSec: 3.0, upgrade: 320, color: '#1fa98c', dark: '#0f6f5d', wall: '#dff6ee', floor: '#b5ddd2' },
-    butik:   { open: 2000, rent: 30, serveSec: 3.6, upgrade: 700, color: '#e24f8d', dark: '#a52a61', wall: '#ffe0ec', floor: '#e8b3c4' },
+    runcit:  { open: 250,  rent: 8,  serveSec: 2.0, upgrade: 90,  color: '#f0703a', dark: '#b8431c', wall: '#ffe9b8', floor: '#e9b872' },
+    kafe:    { open: 650,  rent: 13, serveSec: 2.6, upgrade: 450, color: '#8a5a3c', dark: '#5b3522', wall: '#f6dfc4', floor: '#b98358' },
+    farmasi: { open: 1800,  rent: 20, serveSec: 3.0, upgrade: 1100, color: '#1fa98c', dark: '#0f6f5d', wall: '#dff6ee', floor: '#b5ddd2' },
+    butik:   { open: 4000, rent: 30, serveSec: 3.6, upgrade: 2500, color: '#e24f8d', dark: '#a52a61', wall: '#ffe0ec', floor: '#e8b3c4' },
     // needs: how many floors the mall must have before this shop can open
-    telefon:   { needs: 2, open: 2400, rent: 38, serveSec: 3.8, upgrade: 800,  color: '#3f7fe0', dark: '#234c92', wall: '#dfeaff', floor: '#b4c8ea' },
-    arked:     { needs: 2, open: 3400, rent: 48, serveSec: 4.0, upgrade: 1000, color: '#8b52d9', dark: '#542a90', wall: '#e9dcff', floor: '#6b5a9a' },
-    foodcourt: { needs: 2, open: 3600, rent: 58, serveSec: 3.6, upgrade: 1200, color: '#e8a317', dark: '#94600a', wall: '#fff0c9', floor: '#efd09a' }
+    telefon:   { needs: 2, open: 4800, rent: 38, serveSec: 3.8, upgrade: 2800,  color: '#3f7fe0', dark: '#234c92', wall: '#dfeaff', floor: '#b4c8ea' },
+    arked:     { needs: 2, open: 6800, rent: 48, serveSec: 4.0, upgrade: 3500, color: '#8b52d9', dark: '#542a90', wall: '#e9dcff', floor: '#6b5a9a' },
+    foodcourt: { needs: 2, open: 7200, rent: 58, serveSec: 3.6, upgrade: 4200, color: '#e8a317', dark: '#94600a', wall: '#fff0c9', floor: '#efd09a' }
   },
   tracks: {                        // price multiplier for each upgrade track
     inc: { cost: 1.0 },
@@ -57,24 +57,24 @@ floors: [                         // one entry per floor; cost and rent multiply
   },
   // Mall facilities and staff. cost = first level, then costGrowth per level. comfort = weight in the rating.
   mall: {
-    parking:   { cost: 300 },
-    escalator: { cost: 900,  comfort: 0.15, needs: 2 },
-    lift:      { cost: 1500, comfort: 0.15, needs: 2 },
-    aircond:   { cost: 400,  comfort: 0.30 },
-    toilet:    { cost: 350,  comfort: 0.25 },
-    surau:     { cost: 300,  comfort: 0.15 }
+    parking:   { cost: 1000 },
+    escalator: { cost: 3200,  comfort: 0.15, needs: 2 },
+    lift:      { cost: 5200, comfort: 0.15, needs: 2 },
+    aircond:   { cost: 1400,  comfort: 0.30 },
+    toilet:    { cost: 1200,  comfort: 0.25 },
+    surau:     { cost: 1000,  comfort: 0.15 }
   },
   crew: {
-    cleaner:    { cost: 250 },
-    guard:      { cost: 400, capPerLevel: 0.10 },      // uncollected rent limit
-    technician: { cost: 600, speedPerLevel: 0.015 },   // service speed in every shop
-    info:       { cost: 500, chancePerLevel: 0.02 },   // chance of visiting one more shop
-    supervisor: { cost: 2500, rank: 1, walk: 70, speedPerLevel: 0.10, collectSec: 0.8, minSales: 8 }   // collects rent; rank = promotions needed, minSales = smallest amount worth a trip
+    cleaner:    { cost: 900 },
+    guard:      { cost: 1400, capPerLevel: 0.10 },      // uncollected rent limit
+    technician: { cost: 2100, speedPerLevel: 0.015 },   // service speed in every shop
+    info:       { cost: 1800, chancePerLevel: 0.02 },   // chance of visiting one more shop
+    supervisor: { cost: 8500, rank: 1, walk: 70, speedPerLevel: 0.10, collectSec: 0.8, minSales: 8 }   // collects rent; rank = promotions needed, minSales = smallest amount worth a trip
   },
   marketing: {
-    banner: { cost: 500, ratePerLevel: 0.03 },         // more visitors, always
-    sosmed: { cost: 600 },                             // lets the player post a promotion from the phone
-    atrium: { cost: 900, powerPerLevel: 0.04, secPerLevel: 4 }   // stronger and longer events
+    banner: { cost: 1800, ratePerLevel: 0.03 },         // more visitors, always
+    sosmed: { cost: 2100 },                             // lets the player post a promotion from the phone
+    atrium: { cost: 3200, powerPerLevel: 0.04, secPerLevel: 4 }   // stronger and longer events
   },
   promo: { boost: 0.3, boostPerLevel: 0.05, lastSec: 30, waitSec: 120 },
   events: {
@@ -94,27 +94,27 @@ floors: [                         // one entry per floor; cost and rent multiply
   },
   ranks: [                         // what each promotion needs, and the bonus on all rent
     { key: 'supervisor', rent: 1 },
-    { key: 'mallManager', rent: 1.1,  collected: 8000,    stars: 2.8, floors: 1 },
-    { key: 'areaManager', rent: 1.25, collected: 120000,  stars: 3.8, floors: 2 },
-    { key: 'ceo',         rent: 1.5,  collected: 900000,  stars: 4.5, floors: 3 }
+    { key: 'mallManager', rent: 1.1,  collected: 20000,   stars: 2.8, floors: 1 },
+    { key: 'areaManager', rent: 1.25, collected: 420000,  stars: 3.8, floors: 2 },
+    { key: 'ceo',         rent: 1.5,  collected: 4000000, stars: 4.5, floors: 3 }
   ],
   offline: { maxHours: 4, minSec: 120, share: 0.2, visits: 2, maxSalesPerSec: 1.8 },
   crewPerTier: [1, 2, 3, 4],       // staff on the floor at each look tier
   plaza: {                         // one open space to the right of the mall; the player picks what to hold there
-    price: 6000, staySec: [4, 9], floorRent: [1, 1.5, 2.3],
+    price: 20000, staySec: [4, 9], floorRent: [1, 1.5, 2.3],
     shows: {                       // visit: share of customers who stop by on the way out
-      concert: { cost: 4000, visit: 0.4,  ratePerLevel: 0.04 },                    // more visitors
-      market:  { cost: 3500, visit: 0.35, rent: 8 },                               // each visit pays straight away, no coin to collect
-      stage:   { cost: 2500, visit: 0.3,  soonerPerLevel: 0.05 }                   // shorter wait for the next event
+      concert: { cost: 14000, visit: 0.4,  ratePerLevel: 0.04 },                    // more visitors
+      market:  { cost: 12000, visit: 0.35, rent: 8 },                               // each visit pays straight away, no coin to collect
+      stage:   { cost: 9000, visit: 0.3,  soonerPerLevel: 0.05 }                   // shorter wait for the next event
     }
   },
   fun: {                           // the top floor: one space; the player picks what it is. Tickets are paid on the spot
     asShops: 4,                    // draws people to the mall like this many shops, its level counting as their decor
     likePull: 1.4,                 // how much more often fans of it go up
     shows: {                       // visit: share of customers who go up after shopping
-      karaoke: { cost: 14000, visit: 0.50, ticket: 90,  staySec: [4, 7] },
-      bowling: { cost: 20000, visit: 0.42, ticket: 125, staySec: [5, 8] },
-      wayang:  { cost: 28000, visit: 0.36, ticket: 170, staySec: [7, 11] }
+      karaoke: { cost: 55000, visit: 0.50, ticket: 90,  staySec: [4, 7] },
+      bowling: { cost: 80000, visit: 0.42, ticket: 125, staySec: [5, 8] },
+      wayang:  { cost: 110000, visit: 0.36, ticket: 170, staySec: [7, 11] }
     }
   },
   /* Customer types. share: how common, spend: × rent, pace: × walking speed, queue: longest queue they will join,
@@ -307,12 +307,14 @@ function loadState() {
       lot.pending = Number.isFinite(l.pending) ? Math.min(Math.max(0, l.pending), rentCap(lot)) : 0;
       return lot;
     });
-    /* Floor 3 once had four shops, and there was a cinema shop. Pay back everything spent on them. */
+    /* Floor 3 once had four shops, and there was a cinema shop. Pay back everything spent on them, at the prices of that time: [open, upgrade]. */
+    const paid = { runcit: [250, 40], kafe: [450, 130], farmasi: [900, 320], butik: [2000, 700], telefon: [2400, 800], arked: [3400, 1000], foodcourt: [3600, 1200], pawagam: [5200, 1600] };
+    const paidLots = [[0, 100, 400, 1000], [0, 500, 1500, 3000], [0, 2000, 5000, 9000]], paidFloor = [1, 3, 8];
     if (Array.isArray(d.lots)) d.lots.forEach((l, i) => {
       if (!l || i >= 3 * PER_FLOOR || !(l.type === 'pawagam' || (i >= 2 * PER_FLOOR && SHOPS.includes(l.type)))) return;
-      const f = Math.floor(i / PER_FLOOR), q = l.type === 'pawagam' ? { open: 5200, upgrade: 1600 } : CONFIG.shops[l.type], m = CONFIG.floors[f].lots ? CONFIG.floors[f] : { cost: 8, lots: [0, 2000, 5000, 9000] };
-      refunded += q.open * m.cost + m.lots[i % PER_FLOOR] + (l.pending > 0 && Number.isFinite(l.pending) ? Math.min(l.pending, 1e6) : 0);
-      for (const k of TRACKS) for (let n = 1; n < lv(l[k]); n++) refunded += Math.round(q.upgrade * m.cost * CONFIG.tracks[k].cost * CONFIG.costGrowth ** (n - 1));
+      const f = Math.floor(i / PER_FLOOR), [open, upgrade] = paid[l.type], m = paidFloor[f];
+      refunded += open * m + paidLots[f][i % PER_FLOOR] + (l.pending > 0 && Number.isFinite(l.pending) ? Math.min(l.pending, 1e6) : 0);
+      for (const k of TRACKS) for (let n = 1; n < lv(l[k]); n++) refunded += Math.round(upgrade * m * CONFIG.tracks[k].cost * CONFIG.costGrowth ** (n - 1));
     });
     refunded = Math.round(refunded); s.money += refunded;
     if (d.mood >= 0 && d.mood <= 1) s.mood = d.mood;
