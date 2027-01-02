@@ -58,6 +58,14 @@ const CONFIG = {
     secondShopChance: 0.55,
     decorPull: 0.10                // extra chance of being picked, per decor level
   },
+  parking: {
+    bays: [73, 155, 237, 487, 569, 651],   // x centre of each bay
+    share: 0.35,                   // part of the visitors who come by car
+    party: [1, 2],                 // people per car
+    driveSpeed: 84,                // px per second
+    turnSec: 1.5,                  // time to turn into or back out of a bay
+    outdoorWalk: 1.5               // visitors walk faster outside
+  },
   camera: { minZoom: 1, maxZoom: 2.4, wheelStep: 1.12, tapSlop: 12 }
 };
 
@@ -158,6 +166,8 @@ const LOT = { w: 340, h: 300 }, HALL = { y: 490, h: 200 };
 const lotX = i => 20 + (i % 2) * LOT.w, lotY = i => i < 2 ? HALL.y - LOT.h : HALL.y + HALL.h;
 const queueSpot = (i, k) => ({ x: lotX(i) + 112, y: lotY(i) + (i < 2 ? 200 + k * 24 : 214 - k * 24) });
 const exitX = i => lotX(i) + 142;
+const ROAD = { far: 1090, near: 1149, bayY: 1232, edge: 1184, path: 1036, zebra: [318, 402], turn: 55 };
+const CAR_COLORS = ['#57c8ff', '#fff8ea', '#b98cff', '#6fd08c', '#ff9f4a', '#ff86b3'];
 const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 let RES = 1, S = 2;                // canvas resolution and texture supersampling
 
@@ -320,8 +330,11 @@ function drawGround(c) {
   c.fillStyle = '#ffe9a8'; for (let x = 20; x < W; x += 90) { rr(c, x, 1118, 50, 6, 3); c.fill(); }
   c.fillStyle = '#fff'; for (let i = 0; i < 6; i++) { rr(c, 318, 1070 + i * 18, 84, 10, 2); c.fill(); }
   // parking bays
-  c.fillStyle = '#7b788a'; c.fillRect(0, 1180, W, 100); c.fillStyle = '#fff'; c.fillRect(0, 1178, W, 4); for (let x = 30; x < W; x += 82) c.fillRect(x, 1180, 4, 100);
-  ['#57c8ff', null, '#fff8ea', '#b98cff', null, '#6fd08c', '#ff9f4a', null].forEach((col, i) => { if (col) { c.save(); c.translate(73 + i * 82, 1236); c.rotate(-Math.PI / 2); c.scale(.86, .86); c.translate(-62, -34); drawCar(c, col, 'car'); c.restore(); } });
+  c.fillStyle = '#7b788a'; c.fillRect(0, 1180, W, 100); c.fillStyle = '#fff';
+  for (const x of [30, 444]) { c.fillRect(x, 1178, 248, 4); for (let k = 0; k < 4; k++) c.fillRect(x + k * 82, 1180, 4, 100); }
+  for (const x of CONFIG.parking.bays) { c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 13, 1222); c.lineTo(x, 1236); c.lineTo(x + 13, 1222); c.stroke(); }
+  c.fillStyle = '#ecd9ba'; c.fillRect(282, 1180, 160, 100); c.strokeStyle = '#d8bf98'; c.lineWidth = 2; for (let x = 318; x < 440; x += 36) { c.beginPath(); c.moveTo(x, 1180); c.lineTo(x, 1280); c.stroke(); }
+  box(c, 336, 1210, 50, 54, 10, '#2f8fd8', INK, 4); box(c, 341, 1215, 40, 44, 6, null, '#fff', 2.5); label(c, 'P', 361, 1239, 40, '#fff');
   for (const [x, y, r] of [[36, 128, 30], [98, 140, 23], [622, 138, 24], [684, 126, 31], [36, 40, 34], [330, 40, 34], [560, 36, 34]]) tree(c, x, y, r);
 }
 /* Floor plan of the mall. It gets its colour back as more lots open. */
@@ -451,7 +464,8 @@ function defineScenes() {
       paint(this, 'cloud', 170, 90, c => { for (const [x, y, q] of [[40, 50, 26], [76, 38, 34], [114, 46, 30], [140, 56, 20]]) oval(c, x, y, q, q, '#2a2050'); });
       this.clouds = [[80, 420, 2], [560, 860, 2.4]].map(([x, y, s]) => this.add.image(x, y, 'cloud').setScale(s / S).setAlpha(.07).setDepth(1700));   // drifting cloud shadows
       this.cars = [['car', '#ff5d5d', 1090, 1, 84], ['bus', '#4f8fe8', 1149, -1, 70], ['taxi', '#e8413a', 1090, 1, 84], ['car', '#ffd045', 1149, -1, 70]].map(([k, col, y, d, v], i) =>
-        ({ im: this.add.image(i * 230, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setFlipX(d < 0).setDepth(4), d, v, y }));
+        ({ im: this.add.image(i * 230, y, paint(this, 'car' + i, 124, 68, c => drawCar(c, col, k))).setScale(.84 / S).setRotation(d < 0 ? Math.PI : 0).setDepth(4), d, v, half: k === 'bus' ? 50 : 42, mode: 'drive' }));
+      CAR_COLORS.forEach((col, i) => paint(this, 'park' + i, 124, 68, c => drawCar(c, col, 'car')));
       this.bars = this.add.graphics().setDepth(1900);
       this.lots = state.lots.map((_, i) => this.makeLot(i));
       this.visitors = []; this.pool = []; this.spawnT = 1; this.saveT = 0; this.earned = 0; this.rate = 0; this.rateT = 0;
@@ -578,11 +592,13 @@ function defineScenes() {
     }
 
     /* ----- visitors ----- */
-    spawn() {
+    spawn(car) {
       const c = this.pool.pop() || makeChibi(this), head = Phaser.Math.Between(0, HEADS - 1), girl = [1, 2, 4, 8, 9].includes(head);
       dress(c, head, girl && Math.random() < .6 ? 'dress' : 'tee', pick(TEES), pick(PANTS));
       const left = Math.random() < .5, v = { c, x: left ? -30 : W + 30, y: rand(HALL.y + 56, HALL.y + HALL.h - 12), exit: Math.random() < .5 ? -40 : W + 40, speed: rand(...CONFIG.visitors.walkSpeed), phase: rand(0, 6), plan: this.plan(), out: [], lot: -1, queued: false, size: head === 8 ? .62 : rand(.72, .8) };
-      v.lane = v.y; c.setVisible(true).setAlpha(1).setPosition(v.x, v.y); this.visitors.push(v);
+      v.lane = v.y; v.way = []; v.car = car || null;
+      if (car) { const side = v.x; v.x = car.bay + rand(-14, 14); v.y = ROAD.edge; const zx = 360 + rand(-22, 22); v.way = [{ x: zx, y: ROAD.edge }, { x: zx, y: ROAD.path, cross: true }, { x: side, y: ROAD.path }, { x: side, y: v.lane, jump: true }]; }
+      c.setVisible(true).setAlpha(1).setPosition(v.x, v.y); this.visitors.push(v);
     }
     plan() {
       const o = state.lots.map((l, i) => l ? { i, w: pullOf(l) } : null).filter(Boolean), out = [];
@@ -595,8 +611,13 @@ function defineScenes() {
     clearVisitors() { this.visitors = []; this.lots.forEach(L => { L.queue = []; }); }
     emote(v, frame) { const im = part(this, frame, v.x, v.y - 84).setScale(0).setDepth(1800); this.tweens.add({ targets: im, scale: .75 / S, y: '-=22', duration: 260, ease: 'Back.out', hold: 420, yoyo: true, onComplete: () => im.destroy() }); }
     stepVisitor(v, dt) {
-      let tx = v.exit, ty = v.lane, walking = true;
-      if (v.queued) {
+      let tx = v.exit, ty = v.lane, walking = true, speed = v.speed;
+      if (v.way.length) {                                                     // outside, between the car and a side entrance
+        const w = v.way[0]; tx = w.x; ty = w.y; speed *= CONFIG.parking.outdoorWalk;
+        if (w.jump) { v.x = tx; v.y = ty; v.way.shift(); return; }            // round the side of the building, out of view
+        if (w.cross && !v.crossing) { if (this.canCross()) v.crossing = true; else walking = false; }
+        if (walking && Math.hypot(tx - v.x, ty - v.y) < 3) { v.way.shift(); v.crossing = false; if (!v.way.length && v.home) { v.gone = true; v.car.back++; return; } }
+      } else if (v.queued) {
         const L = this.lots[v.lot], k = L.queue.indexOf(v), s = queueSpot(v.lot, k); tx = s.x; ty = s.y;
         if (Math.hypot(tx - v.x, ty - v.y) < 2) {
           walking = false; v.c.scaleX = -v.size;                               // face the counter
@@ -611,13 +632,16 @@ function defineScenes() {
           if (L.queue.length < CONFIG.visitors.queueMax) { v.lot = i; v.queued = true; L.queue.push(v); if (L.queue.length === 1) L.t = 0; }
           else this.emote(v, 'cross');
         }
-      } else if (Math.abs(tx - v.x) < 4) { v.gone = true; return; }
+      } else if (Math.abs(tx - v.x) < 4) {
+        if (!v.car) { v.gone = true; return; }
+        const zx = 360 + rand(-22, 22); v.home = true; v.way = [{ x: v.exit, y: ROAD.path, jump: true }, { x: zx, y: ROAD.path }, { x: zx, y: ROAD.edge, cross: true }, { x: v.car.bay, y: ROAD.edge }]; return;
+      }
       if (walking) {
-        const dx = tx - v.x, dy = ty - v.y, d = Math.hypot(dx, dy), m = Math.min(d, v.speed * dt);
+        const dx = tx - v.x, dy = ty - v.y, d = Math.hypot(dx, dy), m = Math.min(d, speed * dt);
         if (d > .01) { v.x += dx / d * m; v.y += dy / d * m; }
         if (Math.abs(dx) > 3) v.c.scaleX = dx < 0 ? -v.size : v.size;
       }
-      v.phase += dt * (walking ? v.speed * .13 : 5); pose(v.c, v.phase, walking);
+      v.phase += dt * (walking ? speed * .13 : 5); pose(v.c, v.phase, walking);
       v.c.scaleY = v.size; v.c.setPosition(v.x, v.y).setDepth(100 + v.y);
     }
     sale(v) {
@@ -628,11 +652,50 @@ function defineScenes() {
       if (got > 0) { const im = part(this, 'coin', lotX(i) + 66, lotY(i) + 180).setScale(.45 / S).setDepth(1850); this.tweens.add({ targets: im, x: L.coin.x, y: L.coin.y, duration: 480, ease: 'Cubic.in', onComplete: () => { im.destroy(); this.updateCoin(i); if (L.coin.visible && !this.tweens.isTweening(L.coinImg)) this.tweens.add({ targets: L.coinImg, scale: 1.45 / S, duration: 90, yoyo: true }); } }); }
     }
 
+    /* ----- cars: traffic, parking and the zebra crossing ----- */
+    onRoad(c) { return c.mode === 'drive' || ((c.mode === 'in' || c.mode === 'out') && c.im.y < 1200); }
+    canCross() {                                                              // wait for cars on the zebra or too close to stop
+      const [a, b] = ROAD.zebra; return !this.cars.some(c => { if (!this.onRoad(c)) return false; const l = c.im.x - c.half, r = c.im.x + c.half; return c.d < 0 ? r > a && l < b + 34 && !(c.held && l > b) : l < b && r > a - 34 && !(c.held && r < a); });
+    }
+    crossing() { return this.visitors.some(v => v.crossing); }
+    arriveByCar() {
+      const P = CONFIG.parking, free = P.bays.filter(x => !this.cars.some(c => c.bay === x));
+      if (!free.length || this.cars.some(c => c.d < 0 && this.onRoad(c) && c.im.x > W + 40)) return 0;
+      const n = Phaser.Math.Between(...P.party);
+      this.cars.push({ im: this.add.image(W + 130, ROAD.near, 'park' + Phaser.Math.Between(0, CAR_COLORS.length - 1)).setScale(.84 / S).setRotation(Math.PI).setDepth(4), d: -1, v: P.driveSpeed, half: 42, mode: 'drive', bay: pick(free), party: n, left: n, back: 0, k: 0 });
+      return n;
+    }
+    stepCar(c, dt) {
+      const im = c.im, P = CONFIG.parking, walkers = this.crossing();
+      const mouth = () => this.visitors.some(v => v.y > 1170 && Math.abs(v.x - c.bay) < 46);
+      if (c.mode === 'drive') {
+        const front = im.x + c.d * c.half, [a, b] = ROAD.zebra, toZebra = c.d < 0 ? front - b : a - front;
+        c.held = (walkers && toZebra >= 0 && toZebra < 12) || this.cars.some(o => o !== c && o.d === c.d && this.onRoad(o) && (o.im.x - im.x) * c.d > 0 && (o.im.x - im.x) * c.d - o.half - c.half < 16);
+        if (c.held) return;
+        const stop = c.bay && !c.leaving ? c.bay + ROAD.turn : -1e4; im.x = c.d < 0 ? Math.max(stop, im.x - c.v * dt) : im.x + c.v * dt;
+        if (im.x === stop && !mouth()) c.mode = 'in';
+        if (c.d > 0 && im.x > W + 160) im.x = -160;
+        if (c.d < 0 && im.x < -160) { if (c.leaving) c.gone = true; else if (!this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > W + 20)) im.x = W + 160; }
+      } else if (c.mode === 'parked') {
+        while (c.left && this.visitors.length < CONFIG.visitors.max) { c.left--; this.spawn(c); }
+        const busy = this.cars.some(o => o !== c && o.d < 0 && this.onRoad(o) && o.im.x > c.bay - 60 && o.im.x < c.bay + 270);
+        if (c.back === c.party && !busy && !walkers && !mouth()) c.mode = 'out';
+      } else {                                                                // curve between the lane and the bay, tail first on the way out
+        c.k = Phaser.Math.Clamp(c.k + (c.mode === 'in' ? dt : -dt) / P.turnSec, 0, 1);
+        const k = c.k * c.k * (3 - 2 * c.k), n = 1 - k, dy = ROAD.bayY - ROAD.near; im.setPosition(c.bay + n * n * ROAD.turn, ROAD.near + k * k * dy).setRotation(Math.atan2(k * dy, -n * ROAD.turn));
+        if (c.k === 1) c.mode = 'parked'; if (c.k === 0) { c.mode = 'drive'; c.leaving = true; }
+      }
+    }
+
     /* One simulation step. Kept apart from rendering so it can be tested at speed. */
     step(dt) {
       if (state.lang) {
-        this.spawnT -= dt; if (this.spawnT <= 0) { if (this.visitors.length < CONFIG.visitors.max) this.spawn(); this.spawnT = rand(.6, 1.4) / visitorRate(); }
+        this.spawnT -= dt; if (this.spawnT <= 0) { let n = 0;
+          if (this.visitors.length < CONFIG.visitors.max) { if (openCount() && Math.random() < CONFIG.parking.share) n = this.arriveByCar(); if (!n) this.spawn(); }
+          this.spawnT = Math.max(1, n) * rand(.6, 1.4) / visitorRate(); }
       }
+      for (const c of this.cars) this.stepCar(c, dt);
+      if (this.cars.some(c => c.gone)) this.cars = this.cars.filter(c => !c.gone || c.im.destroy());
       for (const v of this.visitors) this.stepVisitor(v, dt);
       for (let i = this.visitors.length - 1; i >= 0; i--) if (this.visitors[i].gone) { this.pool.push(this.visitors[i].c.setVisible(false)); this.visitors.splice(i, 1); }
       this.rateT += dt; if (this.rateT >= 1) { this.rate += (this.earned / this.rateT * 60 - this.rate) * .06; this.earned = 0; this.rateT = 0; }
@@ -641,7 +704,6 @@ function defineScenes() {
     update(time, ms) {
       const dt = Math.min(ms, 100) / 1000; this.step(dt);
       for (const c of this.clouds) { c.x += dt * 7; if (c.x > W + 110) c.x = -110; }
-      for (const c of this.cars) { c.im.x += c.d * c.v * dt; if (c.im.x > W + 160) c.im.x -= W + 320; if (c.im.x < -160) c.im.x += W + 320; c.im.y = c.y + Math.sin(time / 90 + c.v) * .8; }
       this.letters.forEach((l, i) => { if (!l.lit && i === openCount() * 2) l.setColor(Math.sin(time / 130) + Math.sin(time / 47) > 1.1 ? '#ffe98a' : '#8b808a'); });
       const g = this.bars.clear();
       this.lots.forEach((L, i) => {
