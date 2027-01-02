@@ -1066,28 +1066,30 @@ function defineScenes() {
       const b = this.phoneBtn = this.add.container(46, 1018); this.phone = null; this.phoneTab = 'social';
       const im = this.add.image(0, 0, paint(this, 'phoneIc', 76, 112, c => { box(c, 7, 8, 64, 100, 14, 'rgba(70,40,60,.3)'); box(c, 4, 3, 64, 100, 14, '#2d2438', INK, 4); box(c, 10, 13, 52, 78, 5, '#7cd8ff'); box(c, 10, 52, 52, 39, 5, '#ff8fc0'); box(c, 26, 7, 20, 3, 1.5, '#8b808a'); rr(c, 17, 25, 38, 26, 9); fs(c, '#fff', INK, 3); poly(c, [[25, 49], [25, 59], [36, 50]], '#fff', INK, 2.5); box(c, 24, 42, 14, 8, 0, '#fff'); for (const x of [27, 36, 45]) oval(c, x, 38, 2.8, 2.8, '#e24f8d'); c.save(); c.translate(36, 75); c.scale(.62, .62); drawPart(c, 'heart'); c.restore(); box(c, 27, 95, 18, 4, 2, '#8b808a'); })).setScale(1 / S).setInteractive({ useHandCursor: true });
       im.on('pointerup', () => this.time.delayedCall(0, () => this.phone ? this.closePhone() : this.openPhone()));
-      this.badge = this.add.container(27, -45, [this.add.image(0, 0, paint(this, 'badge', 42, 42, c => oval(c, 21, 21, 17, 17, '#e8303a', '#fff', 4))).setScale(1 / S), this.badgeTxt = txt(this, 0, 0, '', 23, '#fff')]);
+      this.badge = this.add.container(27, -47, [this.add.image(0, 0, paint(this, 'badge', 42, 42, c => oval(c, 21, 21, 17, 17, '#ff1f2e', '#fff', 4))).setScale(1.4 / S), this.badgeTxt = txt(this, 0, 0, '', 29, '#fff')]);
+      this.tweens.add({ targets: this.badge, scale: 1.18, duration: 480, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); this.fresh = { social: 0, chat: 0 };   // fresh: items to mark with a red dot while the phone is open
       b.add([im, this.badge]); this.hud.add(b); this.syncBadge();
       if (state.lang && !state.phone.chat.length && !state.phone.social.length) addPost('c_hello', {});
     }
     syncBadge() { const u = state.phone.unread, n = u.social + u.chat; this.badge.setVisible(n > 0); this.badgeTxt.setText(String(n)); }
     phoneRing(tab) {
-      if (this.phone) { if (tab === this.phoneTab) state.phone.unread[tab] = 0; this.time.delayedCall(0, () => this.phone && this.drawPhone(false)); }
+      if (this.phone) { this.time.delayedCall(0, () => this.phone && this.drawPhone(false)); }
       else if (!this.tweens.isTweening(this.phoneBtn)) this.tweens.add({ targets: this.phoneBtn, angle: { from: -9, to: 9 }, duration: 60, yoyo: true, repeat: 5, onComplete: () => this.phoneBtn.setAngle(0) });
       this.syncBadge();
     }
-    openPhone() { const u = state.phone.unread; this.closeSheet(); this.phoneTab = !u.social && u.chat ? 'chat' : 'social'; this.drawPhone(true); }
+    openPhone() { const u = state.phone.unread; this.closeSheet(); this.fresh = { social: 0, chat: 0 }; this.phoneTab = !u.social && u.chat ? 'chat' : 'social'; this.drawPhone(true); }
     closePhone() { const p = this.phone; if (!p) return; this.phone = null; this.tweens.killTweensOf(p); this.tweens.add({ targets: p, x: -500, duration: 190, ease: 'Quad.in', onComplete: () => p.destroy() }); }
     drawPhone(anim) {
-      const PW = 470, PH = 890, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } P.unread[tab] = 0; this.syncBadge(); save();
+      const PW = 470, PH = 890, tab = this.phoneTab, P = state.phone; if (this.phone) { this.tweens.killTweensOf(this.phone); this.phone.destroy(); } this.fresh[tab] = Math.min(P[tab].length, this.fresh[tab] + P.unread[tab]); P.unread[tab] = 0; this.syncBadge(); save();
       const p = this.phone = this.add.container(anim ? -500 : 14, 112); p.add(this.add.image(0, 0, paint(this, 'phoneBody', PW + 10, PH + 10, c => { box(c, 9, 12, PW - 4, PH - 6, 46, 'rgba(50,25,50,.35)'); box(c, 3, 3, PW - 6, PH - 6, 46, '#2d2438', INK, 5); box(c, 17, 20, PW - 34, PH - 40, 30, '#fff3dc'); box(c, PW / 2 - 50, 8, 100, 7, 3.5, '#5f5762'); box(c, PW / 2 - 60, PH - 34, 120, 7, 3.5, '#c9b39a'); })).setOrigin(0).setScale(1 / S).setInteractive());
       p.add(txt(this, 40, 54, 'Mall Kita', 30, INK, { ox: 0 })); p.add(this.button(PW - 54, 56, 58, 56, '×', '#e8553a', () => this.closePhone(), 34));
-      ['social', 'chat'].forEach((k, q) => { const b = this.button(132 + q * 206, 118, 200, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8'][q] : '#a08c98', () => { this.phoneTab = k; this.drawPhone(false); }, 25); p.add(b); if (P.unread[k]) b.add([this.add.image(84, -22, 'badge').setScale(.9 / S), txt(this, 84, -22, String(P.unread[k]), 20, '#fff')]); });
+      ['social', 'chat'].forEach((k, q) => { const b = this.button(132 + q * 206, 118, 200, 62, t(k), k === tab ? ['#e24f8d', '#2f8fd8'][q] : '#a08c98', () => { this.phoneTab = k; this.drawPhone(false); }, 25); p.add(b); if (P.unread[k]) b.add([this.add.image(84, -20, 'badge').setScale(1.05 / S), txt(this, 84, -20, String(P.unread[k]), 23, '#fff')]); });
       if (!P[tab].length) p.add(txt(this, PW / 2, 380, t('noPosts'), 23, '#7a5566'));
       P[tab].forEach((m, q) => {
         const y = 158 + q * 136, d = POSTS[m.k], soc = tab === 'social', lotGone = d.go === 'lot' && !(m.i >= 0 && m.i < state.lots.length), go = d.go && !lotGone;
         p.add([this.add.image(26, y, paint(this, 'post' + tab, 418, 130, c => { box(c, 3, 3, 412, 124, 20, soc ? '#fffdf6' : '#e3f3ff', soc ? '#d9b891' : '#9cc4e0', 3); oval(c, 42, 42, 29, 29, soc ? '#ffd0e0' : '#bfe0f5', INK, 3); })).setOrigin(0).setScale(1 / S), part(this, soc ? 'head' + m.who : SENDER[d.from], 67, y + 43).setScale(.86 / S),
           txt(this, 108, y + 23, soc ? '@' + FANS[m.who] : t(d.from), 20, soc ? '#c22f5e' : '#1f6ea8', { ox: 0 }), txt(this, 430, y + 23, agoText(m.at), 17, '#a08c98', { ox: 1 }), txt(this, 108, y + 42, postText(m), 19, INK, { ox: 0, oy: 0, wrap: go ? 226 : 318, align: 'left', ls: -7 })]);
+        if (q < this.fresh[tab]) p.add(this.add.image(91, y + 20, 'badge').setScale(.62 / S));
         if (go) p.add(this.button(389, y + 88, 98, 60, t('go'), '#35b565', () => this.goPost(m), 20));
       });
       if (anim) this.tweens.add({ targets: p, x: 14, duration: 280, ease: 'Back.out', easeParams: [.9] });
