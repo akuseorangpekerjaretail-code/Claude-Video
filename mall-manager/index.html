@@ -114,7 +114,8 @@ floors: [                         // one entry per floor; cost and rent multiply
   stories: {                         // people with a "!" who need help; see STORIES for what they say
     firstSec: 60, everySec: [300, 420], waitSec: 150,   // first one, time between them, how long they wait for a tap
     need: {                          // the least a story waits for before it can come; stories not listed here always can
-      makcik: { rank: 'supervisor', stars: 3, floors: 2, shop: 'farmasi', up: { info: 4 } }
+      makcik: { rank: 'supervisor', stars: 3, floors: 2, shop: 'farmasi', up: { info: 4 } },
+      adik: { done: 'makcik', stars: 4, visitors: 30, up: { escalator: 1, lift: 1, parking: 3 } }   // done = story that must be finished first; visitors = people inside right now
     },
     giftSec: 45, minGift: 60,        // thanks for helping: seconds of income, and the least they give
     mood: 0.06, refuse: 0.03,        // customer satisfaction gained by helping, lost by refusing
@@ -306,7 +307,7 @@ const SHOPS = Object.keys(CONFIG.shops), TRACKS = Object.keys(CONFIG.tracks), PE
 const lotCount = floors => Math.min(floors, FUN_FLOOR) * PER_FLOOR;            // the entertainment floor has no lots
 const freshUp = () => ({ ...Object.fromEntries([...MALL_UP, ...CREW_UP, ...MKT_UP, ...PLAZA_UP, ...FUN_UP].map(k => [k, 0])), parking: 1 });
 const TALES = ['makcik', 'adik', 'rider', 'influencer', 'pakcik'];   // the stories in STORIES, known before the save is read
-const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null, tales: 0, told: {} });
+const freshState = lang => ({ v: 2, lang: lang || null, money: CONFIG.startMoney, floors: 1, lots: Array(PER_FLOOR).fill(null), up: freshUp(), hint: 0, phone: { social: [], chat: [], unread: { social: 0, chat: 0 } }, rank: 0, collected: 0, seen: 0, event: { n: 0, k: null, left: CONFIG.events.waitSec }, wants: {}, mood: 0.5, plaza: false, show: null, fun: null, place: null, tales: 0, told: {}, done: {} });
 let litterCount = 0, broken = {}, promoLeft = 0, promoWait = 0;       // broken: facilities out of order right now
 let state = null, saveFailed = false, refunded = 0, talk = null, shelf = null;       // talk: the conversation on screen; shelf: the shelf game
 
@@ -356,6 +357,7 @@ function loadState() {
     if (Number.isInteger(d.place) && d.place >= 1 && d.place <= CONFIG.board.rivals.length + 1) s.place = d.place;
     if (Number.isInteger(d.tales) && d.tales >= 0) s.tales = d.tales;
     if (d.told && typeof d.told === 'object') for (const k of TALES) { const n = d.told[k]; if (Number.isInteger(n) && n > 0) s.told[k] = n; } else if (s.tales) s.told.makcik = Math.ceil(s.tales / TALES.length);   // saves from before this was kept
+    { const a = d.done && typeof d.done === 'object' ? d.done : s.told; for (const k of TALES) if (Number.isInteger(a[k]) && a[k] > 0) s.done[k] = a[k]; }   // older saves did not tell helped from refused
     if (d.mood >= 0 && d.mood <= 1) s.mood = d.mood;
     for (const k in d.wants || {}) { const w = d.wants[k]; if (w && wantLevel(k) !== null && PERSONAS.includes(w.p) && w.n >= 1 && Number.isFinite(w.n)) s.wants[k] = { n: Math.min(999, Math.floor(w.n)), p: w.p, lv: Number.isFinite(w.lv) ? w.lv : wantLevel(k), seen: !!w.seen }; }
   } catch (e) { s = freshState(s.lang); /* missing, corrupt or blocked storage: start fresh */ }
@@ -438,7 +440,11 @@ const showLv = k => state.show === k ? up(k) : 0;                             //
 const demand = () => (1 + CONFIG.marketing.banner.ratePerLevel * up('banner')) * eventGain('visitors') * (promoLeft > 0 ? 1 + promoPower() : 1) * (1 + CONFIG.plaza.shows.concert.ratePerLevel * showLv('concert')) * (1 + CONFIG.feedback.moodGain * (state.mood - .5));
 /* The chart, best first. Rival points drift by the hour; ours are the row with you: true. */
 /* Is the mall ready for this story? See CONFIG.stories.need. */
-function storyReady(k) { const q = CONFIG.stories.need[k]; return !q || (state.rank >= CONFIG.ranks.findIndex(r => r.key === q.rank) && rating() >= q.stars && state.floors >= q.floors && state.lots.some(l => l && l.type === q.shop) && Object.keys(q.up).every(u => up(u) >= q.up[u])); }
+function storyReady(k) {
+  const q = CONFIG.stories.need[k]; if (!q) return true;
+  return (!q.rank || state.rank >= CONFIG.ranks.findIndex(r => r.key === q.rank)) && rating() >= (q.stars || 0) && state.floors >= (q.floors || 1) && (!q.shop || state.lots.some(l => l && l.type === q.shop))
+    && (!q.done || state.done[q.done] > 0) && (!q.visitors || world.visitors.length >= q.visitors) && Object.keys(q.up || {}).every(u => up(u) >= q.up[u]);
+}
 const points = () => Math.round(Math.sqrt(state.collected) * rating() / 5);
 function chart() {
   const h = Date.now() / 3600000, B = CONFIG.board, a = B.rivals.map(([name, town, pts, col], n) => ({ name, town, col, pts: Math.round(pts * (1 + B.drift * Math.sin(h * .7 + n * 2.1))) }));
@@ -1781,7 +1787,7 @@ function defineScenes() {
     openShelf() { const st = this.story; this.scene.launch('Shelf', { q: st.q, again: st.replay ? 0 : state.told[st.q.k] || 0, done: n => st.gameOnly ? this.endStory() : this.thanks(n) }); this.scene.pause('World'); this.scene.pause('UI'); }
     thanks(stars = 1) {
       if (!this.story) return; if (ui) { ui.closePhone(); ui.closeSheet(); } const q = CONFIG.stories, gift = Math.max(q.minGift, Math.round(offlineRate() * q.giftSec)) * (1 + Math.max(0, stars - 1) * CONFIG.shelf.bonus) | 0;
-      this.talk(this.story.q[state.lang].end, null, () => { if (this.story.replay) { this.endStory(); return ui.confetti(40); } state.money += gift; state.mood = Math.min(1, state.mood + q.mood); this.told(); addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
+      this.talk(this.story.q[state.lang].end, null, () => { if (this.story.replay) { this.endStory(); return ui.confetti(40); } state.money += gift; state.mood = Math.min(1, state.mood + q.mood); { const k = this.story.q.k; state.done[k] = (state.done[k] || 0) + 1; } this.told(); addPost('p_help', { who: this.story.q.npc.head % FANS.length }); this.endStory(); save(); ui.confetti(40); ui.flyCoins(W / 2, 760, gift); ui.toast(`${t('helped')} +${cash(gift)}`); });
     }
     endStory() {
       for (const a of this.cast || []) { this.setMark(a, false); this.tweens.killTweensOf(a.c); this.tweens.add({ targets: a.c, alpha: 0, duration: 400, onComplete: () => a.c.destroy() }); } for (const o of this.items || []) { this.tweens.killTweensOf(o.c.list[0]); o.c.destroy(); }
